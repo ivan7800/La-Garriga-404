@@ -122,6 +122,14 @@ export function makeCar(c){
  m.box(0,base+.055,l*.5+.022,grilleW,grilleH,.045,'#172227');
  if(suv||sedan||gt){for(let j=0;j<7;j++)m.box(-grilleW*.43+j*grilleW*.143,base+.065,l*.5+.049,.024,grilleH-.025,.022,'#88959b');m.box(0,base+.045,l*.5+.045,grilleW+.06,.025,.026,'#a4aaa9');}m.box(0,base+.01,-l*.5-.004,w*.65,.14,.035,'#263039');m.box(0,base+.17,-l*.50-.02,.35,.13,.025,'#e6e2d0');m.box(0,base-.035,l*.48,w*.91,.06,.22,'#171c20');
  if(c.profile==='super'||c.profile==='hyper'){m.box(0,shoulder+.15,-l*.4,w*.78,.055,.24,'#222b31');for(const s of [-1,1])m.box(s*w*.24,shoulder-.04,-l*.4,.055,.18,.06,'#222930');}
+ // RC4.1: model-specific premium trim, brake vents and rear exhausts.
+ for(const s of [-1,1]){
+  m.box(s*w*.49,base+.04,0,.045,.055,l*.53,'#242b30',-.25);
+  m.box(s*w*.48,shoulder-.19,-l*.12,.028,.025,l*.19,'#9ba6ab',-.45);
+  if(c.profile!=='hyper'){m.box(s*w*.31,base+.04,-l*.50-.035,.19,.085,.075,'#9da6aa',-.6);m.box(s*w*.31,base+.055,-l*.50-.079,.13,.048,.012,'#171c20');}
+  for(let j=0;j<4;j++)m.box(s*w*.30,base+.12+j*.027,l*.50+.036,w*.13,.012,.014,'#47545b');
+ }
+ m.box(0,shoulder-.32,l*.50+.036,.31,.095,.025,'#d7d9d4');
  return m;
 }
 function torusZ(m,x,y,z,R,r,col){const P=(a,b)=>[x+(R+r*Math.cos(b))*Math.cos(a),y+(R+r*Math.cos(b))*Math.sin(a),z+r*Math.sin(b)];for(let i=0;i<36;i++)for(let j=0;j<8;j++){const a=i*Math.PI/18,b=(i+1)*Math.PI/18,c=j*Math.PI/4,d=(j+1)*Math.PI/4;m.quad(P(a,c),P(b,c),P(b,d),P(a,d),col,-.3);}}
@@ -137,6 +145,13 @@ export function makeCockpit(c){
  m.box(-.16,dash-.18,z-.05,.36,.33,.15,'#151e23');m.box(-.16,dash-.10,z-.14,.30,.23,.015,'#36545e',.65);for(let i=0;i<3;i++)m.box(-.16,dash-.07+i*.05,z-.15,.23,.013,.008,'#92c4c6',.4);
  m.box(0,.29,-.13,.24,.21,.65,'#353a3b');m.box(0,.50,.02,.15,.035,.16,'#bfc4bc',-.3);
  const swx=w*.23,swy=dash+.025,swz=.16;torusZ(m,swx,swy,swz,.19,.026,'#25282a');m.box(swx,swy-.045,swz-.02,.35,.075,.05,'#383c40');m.box(swx,swy-.18,swz-.02,.065,.16,.05,'#383c40');m.box(swx,swy-.07,swz-.04,.12,.14,.08,trim);
+ // RC4.1: stitched leather, ambient strips and metallic air vents.
+ for(const s of [-1,1]){
+  m.box(s*w*.42,dash-.085,-.04,.018,.018,l*.32,'#d6a86e',.65);
+  for(let i=0;i<7;i++)m.box(s*w*.40,seat+.19,-.80+i*.065,.43,.009,.012,'#d4b28e');
+  for(let i=0;i<4;i++)m.box(s*w*.31,dash-.015+i*.018,z-.18,.17,.008,.018,'#a2afb1',-.35);
+ }
+ m.box(0,.51,-.24,.11,.025,.11,'#89969b',-.4);
  // side mirrors, rear view mirror and slim A-pillars
  for(const s of [-1,1]){m.box(s*w*.47,dash+.03,.63,.055,h*.34,.055,'#262e32');m.box(s*w*.56,dash+.04,.60,.25,.10,.15,c.color,-.4);m.box(s*w*.56,dash+.055,.52,.23,.075,.012,'#8ba4a7',-.45);}
  m.box(0,h*.93,.48,.30,.09,.045,'#2d3335');m.box(0,h*.94,.45,.26,.055,.015,'#8a9b9e',-.4);

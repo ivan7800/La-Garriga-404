@@ -26,6 +26,30 @@ function footprintBuilding(m,b,detail=true){
   if(detail&&L>2.8){const rows=Math.min(5,Math.max(1,Math.floor(h/3))),cols=Math.min(7,Math.max(1,Math.floor(L/3.2)));for(let f=0;f<rows;f++){const y=1.05+f*2.85;if(y+1.35>h-.20)continue;for(let j=0;j<cols;j++){const mid=(j+.5)/cols,half=Math.min(.18,0.64/L),win=land||((j+f+i)%5===0)?'#9da49a':'#344c51';faceRect(m,a,q,mid-half*1.25,mid+half*1.25,y-.10,y+1.36,.06,'#dcd0b8');faceRect(m,a,q,mid-half,mid+half,y,y+1.24,.095,win,((j+f+i)%5===0?.12:0));faceRect(m,a,q,mid-.04/L,mid+.04/L,y,y+1.24,.105,'#b1b5b1');faceRect(m,a,q,mid-half,mid+half,y+.60,y+.66,.108,'#b1b5b1');if(f>0&&land)faceRect(m,a,q,mid-half*1.35,mid+half*1.35,y-.18,y+.21,.16,'#3e4a46');}}}
   if(detail&&L>3){const mid=.50,w=Math.min(.18,.70/L);faceRect(m,a,q,mid-w,mid+w,.01,2.1,.07,'#5c4d42');faceRect(m,a,q,mid-w*.8,mid+w*.8,.02,1.93,.11,'#3b3e3a');}
  }
+ // RC4.1: Mediterranean facade courses, shutters and balcony railings.
+ if(detail)for(let i=0;i<p.length;i++){
+  const a=p[i],q=p[(i+1)%p.length],L=Math.hypot(a.x-q.x,a.z-q.z);
+  if(L<3)continue;
+  faceRect(m,a,q,0,1,.04,.48,.045,'#a99d89');
+  const rows=Math.min(5,Math.max(1,Math.floor(h/3))),cols=Math.min(7,Math.max(1,Math.floor(L/3.2)));
+  for(let f=0;f<rows;f++){
+   const y=1.05+f*2.85;if(y+1.35>h-.20)continue;
+   if(f>0)faceRect(m,a,q,0,1,y-.48,y-.39,.055,'#c7b49b');
+   for(let j=0;j<cols;j++){
+    const mid=(j+.5)/cols,half=Math.min(.18,.64/L),sw=Math.min(.27/L,half*.45);
+    if((j+i)%3!==0)for(const side of [-1,1]){
+     const u=mid+side*(half+sw*.65);
+     faceRect(m,a,q,u-sw*.5,u+sw*.5,y,y+1.24,.12,'#52695b');
+     for(let k=1;k<5;k++)faceRect(m,a,q,u-sw*.5,u+sw*.5,y+k*.23,y+k*.23+.025,.13,'#819080');
+    }
+    if(f>0&&land){
+     faceRect(m,a,q,mid-half*1.35,mid+half*1.35,y-.18,y-.10,.22,'#d0b99b');
+     for(let k=0;k<5;k++){const u=mid-half*1.2+k*half*.6;faceRect(m,a,q,u-.025/L,u+.025/L,y-.10,y+.52,.23,'#394743');}
+     faceRect(m,a,q,mid-half*1.35,mid+half*1.35,y+.48,y+.53,.23,'#394743');
+    }
+   }
+  }
+ }
  flatPolygon(m,p,h+.02,roof);
  if(b.roof&&p.length<=10&&b.w>4&&b.d>4){let convex=true;for(let i=0;i<p.length;i++){const a=p[i],q=p[(i+1)%p.length],r=p[(i+2)%p.length];if((q.x-a.x)*(r.z-q.z)-(q.z-a.z)*(r.x-q.x)<-.01)convex=false;}if(convex){const cx=p.reduce((a,q)=>a+q.x,0)/p.length,cz=p.reduce((a,q)=>a+q.z,0)/p.length,top=h+Math.min(2.4,Math.min(b.w,b.d)*.19);for(let i=0;i<p.length;i++){let a=p[i],q=p[(i+1)%p.length],a2=[cx+(a.x-cx)*.37,top,cz+(a.z-cz)*.37],q2=[cx+(q.x-cx)*.37,top,cz+(q.z-cz)*.37];m.quad([a.x,h+.05,a.z],[q.x,h+.05,q.z],q2,a2,i%2?'#a56b51':'#945b43');m.tri(a2,q2,[cx,top,cz],'#9c624a');}}}
  if(b.style==='villa'){const r=Math.min(2.0,b.w*.18,b.d*.18);m.cyl(x+b.w*.23,h,z-b.d*.20,r,2.9,'#d6b082',10);m.cone(x+b.w*.23,h+2.9,z-b.d*.20,r*1.18,2.7,'#a85e42',10);}
@@ -80,6 +104,18 @@ export function makeWorld(map){
  }
  if(map.type==='osm')for(const r of map.roads){const L=Math.hypot(r.b.x-r.a.x,r.b.z-r.a.z);if(L<26||r.width<5)continue;const dx=(r.b.x-r.a.x)/L,dz=(r.b.z-r.a.z)/L;for(let j=14;j<L-8;j+=34){const ox=dz*(r.width*.5+.52),oz=-dx*(r.width*.5+.52),x=r.a.x+dx*j+ox,z=r.a.z+dz*j+oz;m.cyl(x,.04,z,.075,4.35,'#46534d',7);m.box(x,4.29,z,.58,.13,.36,'#37464a');m.box(x,4.25,z,.39,.07,.29,'#ffe4a9',.85);}}
  if(map.type==='osm')for(const r of map.roads){if(r.name!=='El Passeig')continue;const L=Math.hypot(r.b.x-r.a.x,r.b.z-r.a.z);if(L<7)continue;const dx=(r.b.x-r.a.x)/L,dz=(r.b.z-r.a.z)/L;for(let j=7;j<L-3;j+=13)for(let side of [-1,1]){const x=r.a.x+dx*j+side*dz*(r.width*.5+1.6),z=r.a.z+dz*j-side*dx*(r.width*.5+1.6);if(map.buildings.some(b=>Math.abs(x-b.x)<b.w/2+.5&&Math.abs(z-b.z)<b.d/2+.5))continue;m.cyl(x,.04,z,.2,3.8,'#68594b',8);m.ball(x,4.4,z,2.4,2.3,2.4,'#567b50',12,7);m.ball(x+.8,5.1,z-.5,1.8,1.8,1.8,'#6c8c58',12,6);}}
+ // RC4.1: street furniture on the Passeig, kept outside the carriageway.
+ if(map.type==='osm')for(const r of map.roads){
+  if(r.name!=='El Passeig')continue;
+  const L=Math.hypot(r.b.x-r.a.x,r.b.z-r.a.z);if(L<22)continue;
+  const dx=(r.b.x-r.a.x)/L,dz=(r.b.z-r.a.z)/L;
+  for(let k=11;k<L-8;k+=32){
+   const x=r.a.x+dx*k+dz*(r.width*.5+1.05),z=r.a.z+dz*k-dx*(r.width*.5+1.05);
+   if(map.buildings.some(b=>Math.abs(x-b.x)<b.w/2+1&&Math.abs(z-b.z)<b.d/2+1))continue;
+   m.cyl(x,.04,z,.23,.72,'#49564e',10);m.cyl(x,.76,z,.26,.055,'#303c36',10);
+   m.box(x+dx*1.1,.04,z+dz*1.1,.20,.75,.20,'#56635b');
+  }
+ }
  return m;
 }
 export function makeWorldChunks(map,size=180){

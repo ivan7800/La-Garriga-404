@@ -1,0 +1,40 @@
+extends Control
+var game: Node3D
+var map_origin := Vector2(1020,28)
+var map_size := Vector2(232,232)
+var font := ThemeDB.fallback_font
+func _process(_delta:float)->void:queue_redraw()
+func line_text(at:Vector2,s:String,size:int=18,col:Color=Color.WHITE)->void:
+	draw_string(font,at,s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,col)
+func map_point(p:Vector2)->Vector2:
+	var b: Array=game.city.bounds
+	return map_origin+Vector2((p.x-b[0])/(b[1]-b[0]),(p.y-b[2])/(b[3]-b[2]))*map_size
+func _draw()->void:
+	if not is_instance_valid(game) or not is_instance_valid(game.car):return
+	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
+	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
+	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
+	line_text(Vector2(43,82),game.objective(),20)
+	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
+	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.credits,"CONDUCCIÓN" if game.driving else "A PIE"],18)
+	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
+	for r in game.city.data.roads:
+		draw_line(map_point(Vector2(r[0][0],r[0][1])),map_point(Vector2(r[1][0],r[1][1])),Color("768890"),1.25,true)
+	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
+	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
+	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
+	if game.stage<3:
+		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
+	draw_circle(p,4.0,Color.WHITE)
+	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
+	draw_line(p,p+Vector2(-sin(heading),-cos(heading))*11,Color.WHITE,2.0,true)
+	line_text(map_origin+Vector2(2,252),"N ↑   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	var prompt:String=game.prompt()
+	if not prompt.is_empty():
+		var w:=font.get_string_size(prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+32
+		draw_rect(Rect2((size.x-w)*0.5,size.y-114,w,41),dark);line_text(Vector2((size.x-w)*0.5+16,size.y-87),prompt,20,accent)
+	if game.driving:
+		draw_rect(Rect2(size.x-214,size.y-127,185,92),dark)
+		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
+		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
+	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · Shift correr · Espacio salto/freno · C cámara · Esc ratón",16)

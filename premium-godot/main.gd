@@ -1,0 +1,226 @@
+extends Node3D
+const City=preload("res://city.gd")
+const HUD=preload("res://hud.gd")
+const START := Vector3(0,0,4)
+const CAR_START := Vector3(-0.35,0,-6)
+const PARK := Vector3(-2.7,0,-43)
+const DELIVERY := Vector3(-5.1,0,-59)
+var city:Node3D
+var character:CharacterBody3D
+var car:CharacterBody3D
+var character_mesh:Node3D
+var legs:Array[Node3D]=[]
+var arms:Array[Node3D]=[]
+var wheels:Array[Node3D]=[]
+var cam:Camera3D
+var marker:Node3D
+var driving:=false
+var car_speed:=0.0
+var yaw:=0.06
+var pitch:=0.24
+var camera_mode:=0
+var stage:=0
+var credits:=0
+var street:="El Passeig"
+var clock:=0.0
+var animation:=0.0
+var test_mode:=false
+var hud:Control
+var checks:=0
+var failures:=0
+
+func _ready()->void:
+	test_mode="--self-test" in OS.get_cmdline_user_args()
+	setup_input()
+	city=City.new();add_child(city);city.build()
+	setup_light();create_character();create_car();create_marker()
+	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=680;add_child(cam);cam.current=true
+	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
+	update_marker();update_camera(1.0)
+	if not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if test_mode:call_deferred("self_test")
+func setup_input()->void:
+	for row in [["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
+		var action:String=row[0];InputMap.add_action(action,0.18)
+		for k in [row[1],row[2]]:
+			var e:=InputEventKey.new();e.physical_keycode=k;InputMap.action_add_event(action,e)
+		if row[3]>=0:
+			var joy:=InputEventJoypadMotion.new();joy.axis=row[3];joy.axis_value=row[4];InputMap.action_add_event(action,joy)
+	for row in [["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
+		var e:=InputEventJoypadButton.new();e.button_index=row[1];InputMap.action_add_event(row[0],e)
+func setup_light()->void:
+	var env:=Environment.new();env.background_mode=Environment.BG_SKY
+	var sky:=Sky.new();var sm:=ProceduralSkyMaterial.new();sm.sky_top_color=Color("4883aa");sm.sky_horizon_color=Color("d2d3bb");sm.ground_horizon_color=Color("d7c7a6");sm.ground_bottom_color=Color("777e76");sky.sky_material=sm;env.sky=sky
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("d0dbe3");env.ambient_light_energy=0.55
+	env.fog_enabled=true;env.fog_light_color=Color("c8d2cf");env.fog_density=0.0015
+	var world:=WorldEnvironment.new();world.environment=env;add_child(world)
+	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
+func create_character()->void:
+	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
+	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
+	character_mesh=Node3D.new();character.add_child(character_mesh)
+	city.box(character_mesh,Vector3(0.46,0.53,0.27),Vector3(0,1.25,0),Color("384f54"))
+	city.box(character_mesh,Vector3(0.37,0.19,0.27),Vector3(0,0.9,0),Color("343943"))
+	city.cylinder(character_mesh,0.13,0.14,0.30,Vector3(0,1.69,0),Color("bc8769"),12)
+	city.cylinder(character_mesh,0.14,0.14,0.095,Vector3(0,1.84,0),Color("3a3029"),12)
+	for side in [-1,1]:
+		var leg:=Node3D.new();character_mesh.add_child(leg);leg.position=Vector3(side*0.12,0.95,0);legs.append(leg)
+		city.box(leg,Vector3(0.18,0.78,0.21),Vector3(0,-0.39,0),Color("343943"));city.box(leg,Vector3(0.19,0.15,0.32),Vector3(0,-0.80,-0.06),Color("24282a"))
+		var arm:=Node3D.new();character_mesh.add_child(arm);arm.position=Vector3(side*0.29,1.45,0);arms.append(arm)
+		city.box(arm,Vector3(0.15,0.43,0.18),Vector3(0,-0.22,0),Color("384f54"));city.box(arm,Vector3(0.13,0.15,0.15),Vector3(0,-0.50,0),Color("bc8769"))
+func create_car()->void:
+	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
+	var shape:=BoxShape3D.new();shape.size=Vector3(1.94,1.26,4.37);city.attach_shape(car,shape,Vector3(0,0.77,0))
+	var paint:=Color("296a78");var black:=Color("18282e")
+	city.box(car,Vector3(1.86,0.53,4.25),Vector3(0,0.63,0),paint)
+	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1))
+	city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),black)
+	city.box(car,Vector3(1.48,0.11,1.57),Vector3(0,1.48,0.28),paint)
+	city.box(car,Vector3(1.76,0.17,0.22),Vector3(0,0.43,-2.16),black)
+	city.box(car,Vector3(1.76,0.17,0.20),Vector3(0,0.43,2.16),black)
+	city.box(car,Vector3(1.62,0.09,0.52),Vector3(0,1.06,1.70),paint)
+	for side in [-1,1]:
+		city.box(car,Vector3(0.48,0.16,0.11),Vector3(side*0.59,0.80,-2.15),Color("e7f2ce"))
+		city.box(car,Vector3(0.49,0.14,0.11),Vector3(side*0.59,0.80,2.15),Color("d64d45"))
+		city.box(car,Vector3(0.16,0.12,0.26),Vector3(side*1.01,1.17,-0.50),paint)
+		for ax in [-1.34,1.43]:
+			var pivot:=Node3D.new();car.add_child(pivot);pivot.position=Vector3(side*0.85,0.38,ax);wheels.append(pivot)
+			var tire:MeshInstance3D=city.cylinder(pivot,0.36,0.36,0.28,Vector3.ZERO,Color("22262a"),24);tire.rotation.z=PI/2
+			var rim:MeshInstance3D=city.cylinder(pivot,0.23,0.23,0.30,Vector3.ZERO,Color("9aa2a6"),16);rim.rotation.z=PI/2
+func create_marker()->void:
+	marker=Node3D.new();add_child(marker)
+	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
+	var inst:=MeshInstance3D.new();inst.mesh=mesh;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("e5bd67");mat.emission_enabled=true;mat.emission=Color("e5bd67");inst.material_override=mat;marker.add_child(inst);inst.position.y=0.15
+	var loc:=Label3D.new();loc.text="DESTINO";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
+func active_position()->Vector3:return car.position if driving else character.position
+func target_position()->Vector3:
+	if stage==0:return car.position
+	if stage==1:return PARK
+	return DELIVERY
+func objective()->String:
+	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Entrega completada · Explora libremente"][stage]
+func prompt()->String:
+	if driving:
+		if absf(car_speed)>1.3:return "Reduce la velocidad para salir"
+		return "E / Y  ·  Salir del vehículo"
+	if character.position.distance_to(car.position)<3.7:return "E / Y  ·  Entrar al vehículo"
+	return ""
+func _unhandled_input(event:InputEvent)->void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving:
+		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
+func _physics_process(dt:float)->void:
+	if not is_instance_valid(car):return
+	if Input.is_action_just_pressed("interact"):interact()
+	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%2
+	if Input.is_action_just_pressed("reset"):reset_position()
+	if driving:drive(dt)
+	else:walk(dt)
+	if stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
+	if stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
+	update_marker();update_camera(dt)
+	clock+=dt
+	if clock>0.4:clock=0;update_street()
+func walk(dt:float)->void:
+	var movement:=Input.get_vector("left","right","forward","back")
+	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
+	var speed:=6.0 if Input.is_action_pressed("run") else 3.4
+	character.velocity.x=direction.x*speed;character.velocity.z=direction.z*speed
+	if not character.is_on_floor():character.velocity.y-=17*dt
+	elif Input.is_action_just_pressed("jump_brake"):character.velocity.y=5.0
+	else:character.velocity.y=0.0
+	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
+	character.move_and_slide()
+	animation+=dt*13*movement.length()
+	for i in range(2):
+		var swing:=sin(animation+i*PI)*movement.length()*0.55;legs[i].rotation.x=swing;arms[i].rotation.x=-swing*0.75
+func drive(dt:float)->void:
+	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
+	var target:=throttle*(21.0 if throttle>=0 else 6.0)
+	var rate:=7.5 if absf(throttle)>0.05 else 4.2
+	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
+	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0
+	car_speed=move_toward(car_speed,target,rate*dt)
+	car.rotation.y-=steer*signf(car_speed)*minf(absf(car_speed)/3.0,1.0)*1.45*dt
+	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
+	if car.get_slide_collision_count()>0:car_speed*=0.45
+	for w in wheels:w.rotation.x-=car_speed*dt/0.36
+	yaw=car.rotation.y
+func interact()->bool:
+	if driving:
+		if absf(car_speed)>1.3:return false
+		for sign_side in [1,-1]:
+			var p:Vector3=car.position+car.global_transform.basis.x*2.15*sign_side
+			var q:=PhysicsShapeQueryParameters3D.new();q.shape=character.get_child(0).shape;q.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*0.95);q.exclude=[character.get_rid()]
+			if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():continue
+			driving=false;car_speed=0;character.position=p;character.velocity=Vector3.ZERO;character.collision_layer=1;character.collision_mask=1;character.show();character.rotation.y=car.rotation.y;yaw=car.rotation.y;return true
+		return false
+	if character.position.distance_to(car.position)>3.7:return false
+	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
+	if stage==0:stage=1
+	return true
+func reset_position()->void:
+	car.position=CAR_START;car.rotation.y=0.06;car_speed=0;character.position=START;character.velocity=Vector3.ZERO;character.show();character.collision_layer=1;character.collision_mask=1;driving=false;yaw=0.06
+	if stage<3:stage=0
+func update_marker()->void:
+	marker.visible=stage<3;marker.position=target_position()
+func update_camera(dt:float)->void:
+	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
+	var heading:=car.rotation.y if driving else yaw
+	var dist:= (7.5 if camera_mode==0 else 12.0) if driving else (5.0 if camera_mode==0 else 8.5)
+	var elevation:= (3.0 if camera_mode==0 else 6.8) if driving else (1.35+pitch*dist if camera_mode==0 else 4.8)
+	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
+	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
+	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():desired=hit.position+(origin-hit.position).normalized()*0.35
+	cam.position=cam.position.lerp(desired,minf(1.0,dt*11.0));cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+func update_street()->void:
+	var p:=active_position();var best:=INF
+	for r in city.data.roads:
+		var a:Vector3=city.point(r[0]);var b:Vector3=city.point(r[1]);var near:=Geometry3D.get_closest_point_to_segment(Vector3(p.x,0,p.z),a,b);var d:=near.distance_squared_to(p)
+		if d<best:best=d;street=str(r[3])
+func require(ok:bool,msg:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error("FAIL: "+msg)
+	else:print("PASS: "+msg)
+func frames(n:int)->void:
+	for i in range(n):await get_tree().physics_frame
+func self_test()->void:
+	await frames(5)
+	require(city.building_polygons>400,"OSM building polygons generated")
+	require(city.data.roads.size()>400,"OSM road segments loaded")
+	require(not interact(),"distant car entry refused")
+	var before:=character.position
+	Input.action_press("forward");await frames(140);Input.action_release("forward");await frames(2)
+	require(character.position.distance_to(before)>4.5,"player walks via actual physics input")
+	require(interact(),"nearby car entry succeeds")
+	require(driving and stage==1,"campaign task changes on entry")
+	var start:=car.position
+	Input.action_press("forward");await frames(100);Input.action_release("forward")
+	require(car.position.distance_to(start)>6.0 and car_speed>3,"car accelerates and moves")
+	require(not interact(),"exit at speed refused")
+	Input.action_press("jump_brake");await frames(100);Input.action_release("jump_brake");await frames(2)
+	require(absf(car_speed)<0.1,"brake stops vehicle")
+	require(interact() and not driving,"safe exit restores pedestrian")
+	reset_position();await frames(2);require(character.position.distance_to(START)<0.15,"reset returns to spawn")
+	# Check physical boundary collision by approaching it from inside (isolated test setup).
+	character.position=Vector3(city.bounds[1]-0.9,0,0); character.rotation.y=-PI/2; yaw=-PI/2;await frames(3)
+	Input.action_press("forward");await frames(90);Input.action_release("forward");await frames(2)
+	require(character.position.x<city.bounds[1]-0.3,"physical map boundary prevents departure")
+	reset_position();await frames(2)
+	# Complete a delivery through physical movement, without teleporting between checkpoints.
+	Input.action_press("forward");await frames(140);Input.action_release("forward");await frames(2)
+	require(interact(),"entry before mission checkpoint")
+	Input.action_press("forward");await frames(168);Input.action_release("forward")
+	Input.action_press("jump_brake");await frames(95);Input.action_release("jump_brake");await frames(2)
+	print("Mission parking: ",car.position," / ",PARK," speed ",car_speed)
+	require(stage==2,"parking reached by physical driving triggers walking delivery")
+	require(interact(),"vehicle can exit at destination")
+	Input.action_press("left");Input.action_press("forward");await frames(65);Input.action_release("left")
+	await frames(165);Input.action_release("forward");await frames(2)
+	print("Delivery walker: ",character.position," / ",DELIVERY)
+	require(stage==3 and credits==450,"delivery reached on foot grants reward")
+	await frames(10);require(credits==450,"reward cannot repeat")
+	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

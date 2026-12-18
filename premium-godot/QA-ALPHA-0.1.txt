@@ -1,0 +1,22 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: OSM building polygons generated
+PASS: OSM road segments loaded
+PASS: distant car entry refused
+PASS: player walks via actual physics input
+PASS: nearby car entry succeeds
+PASS: campaign task changes on entry
+PASS: car accelerates and moves
+PASS: exit at speed refused
+PASS: brake stops vehicle
+PASS: safe exit restores pedestrian
+PASS: reset returns to spawn
+PASS: physical map boundary prevents departure
+PASS: entry before mission checkpoint
+Mission parking: (-2.824174, 0.0, -47.18672) / (-2.7, 0.0, -43.0) speed 0.0
+PASS: parking reached by physical driving triggers walking delivery
+PASS: vehicle can exit at destination
+Delivery walker: (-2.209471, -0.000801, -58.48256) / (-5.1, 0.0, -59.0)
+PASS: delivery reached on foot grants reward
+PASS: reward cannot repeat
+LG404_QA 17/17 passed

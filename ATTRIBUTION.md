@@ -1,0 +1,14 @@
+# Datos y referencias
+Cartografía: © OpenStreetMap contributors — https://www.openstreetmap.org/copyright
+Datos obtenidos de la API OSM 0.6 el 18/12/2026: https://api.openstreetmap.org/api/0.6/map
+Base de datos y extracto derivado publicados con ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+La representación gráfica de juego se simplifica a partir de vías, huellas, caminos, polígonos y POI; no se incluyen tiles gráficos de OSM. Las alturas sin atributo, vegetación complementaria, texturas, estilos de fachadas y modelos de vehículos originales son recreaciones.
+
+La geometría/etiquetas de las teselas consultadas se incluyen en data/OSM-LaGarriga-2026-12-18.zip (eliminados atributos de identidad del colaborador y changeset). Los datos derivados procesables están en src/map-data.mjs, los hashes y límites originales en OSM-SOURCE.json y el transformador en tools/compile-osm.py. No se publican datos personales añadidos ni ubicación de la vivienda del usuario.
+
+Contexto de patrimonio (fuentes públicas, no imágenes ni modelos copiados):
+- Ajuntament de la Garriga, Illa Raspall: https://lagarriga.cat/la-garriga/equipaments/conjunt-modernista-illa-raspall
+- Ajuntament de la Garriga, La Doma: https://www.lagarriga.cat/equipaments/la-doma
+- Ajuntament de la Garriga, Can Raspall: https://lagarriga.cat/la-garriga/equipaments/can-raspall
+- Patrimonio constructivo: https://www.diba.cat/es/web/spal/-/pla-de-proteccio-del-patrimoni-i-cataleg-de-bens-historics-i-ambientals-de-la-garriga
+No se han copiado edificios como modelos exactos ni las interfaces/activos de otro videojuego. Interiores Club 404 y Garaje 404 son ficticios.

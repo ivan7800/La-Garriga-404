@@ -1,0 +1,145 @@
+{
+  "source": "https://api.openstreetmap.org/api/0.6/map",
+  "license": "https://www.openstreetmap.org/copyright",
+  "dates": "2026-12-18",
+  "tiles": [
+    {
+      "file": "center.osm",
+      "sha256": "bfcceedf8d099d110c010d4673d3a7b8011bd884c01919ddffb5d2a546cd93a1",
+      "bounds": {
+        "minlat": "41.6820000",
+        "minlon": "2.2840000",
+        "maxlat": "41.6890000",
+        "maxlon": "2.2900000"
+      }
+    },
+    {
+      "file": "tile0.osm",
+      "sha256": "46533e5f925e3b1d3537cd8a767f7c24f7703b87a5e28115d1b999027a11968f",
+      "bounds": {
+        "minlat": "41.6760000",
+        "minlon": "2.2750000",
+        "maxlat": "41.6840000",
+        "maxlon": "2.2840000"
+      }
+    },
+    {
+      "file": "tile1.osm",
+      "sha256": "85eddf9ccc66ef5340aa7b4d43762483983f0991abe24d371ed23a51519f8272",
+      "bounds": {
+        "minlat": "41.6760000",
+        "minlon": "2.2840000",
+        "maxlat": "41.6840000",
+        "maxlon": "2.2930000"
+      }
+    },
+    {
+      "file": "tile2.osm",
+      "sha256": "7b83d5461382181d0808bc113d01ff2d1c642d5cf2036dc09b8ff757ca4253af",
+      "bounds": {
+        "minlat": "41.6760000",
+        "minlon": "2.2930000",
+        "maxlat": "41.6840000",
+        "maxlon": "2.3000000"
+      }
+    },
+    {
+      "file": "tile3.osm",
+      "sha256": "8f0da29ea5d7a2b2f11cfcce268f3c261d56713714616355e1bb12e4a4e204cb",
+      "bounds": {
+        "minlat": "41.6840000",
+        "minlon": "2.2750000",
+        "maxlat": "41.6920000",
+        "maxlon": "2.2840000"
+      }
+    },
+    {
+      "file": "tile4.osm",
+      "sha256": "3022a2a2b4f2f9a421ad99993adaf0a3efdb015d527d39a494745d67a7ed2ff4",
+      "bounds": {
+        "minlat": "41.6840000",
+        "minlon": "2.2840000",
+        "maxlat": "41.6920000",
+        "maxlon": "2.2930000"
+      }
+    },
+    {
+      "file": "tile5.osm",
+      "sha256": "23587882be94713e4c0b14ec5aa9c4a2afb07bab2cd6f19ead0ba8cc44e5031a",
+      "bounds": {
+        "minlat": "41.6840000",
+        "minlon": "2.2930000",
+        "maxlat": "41.6920000",
+        "maxlon": "2.3000000"
+      }
+    },
+    {
+      "file": "tile6.osm",
+      "sha256": "9390bd73527124f54f97b2482f451f033b81e20926e1da0ccb3246158fad9db4",
+      "bounds": {
+        "minlat": "41.6920000",
+        "minlon": "2.2750000",
+        "maxlat": "41.6970000",
+        "maxlon": "2.2840000"
+      }
+    },
+    {
+      "file": "tile7.osm",
+      "sha256": "3869b8afb5decd2982f0409d501010cb2e9cb4282a3b3a92b87821fb23d9509f",
+      "bounds": {
+        "minlat": "41.6920000",
+        "minlon": "2.2840000",
+        "maxlat": "41.6970000",
+        "maxlon": "2.2930000"
+      }
+    },
+    {
+      "file": "tile8.osm",
+      "sha256": "f6489683831dceac5c6c6ce20d5a387f1fbefeb4ec7c914864ff5a992b54ebe9",
+      "bounds": {
+        "minlat": "41.6920000",
+        "minlon": "2.2930000",
+        "maxlat": "41.6970000",
+        "maxlon": "2.3000000"
+      }
+    }
+  ],
+  "counts": {
+    "roads": 3596,
+    "paths": 2100,
+    "buildings": 1515,
+    "trees": 96,
+    "places": 362,
+    "water": 33,
+    "rails": 53,
+    "areas": 195
+  },
+  "meta": {
+    "origin": [
+      41.685,
+      2.2866
+    ],
+    "source": "OpenStreetMap API 0.6",
+    "date": "2026-12-18",
+    "tileCount": 10,
+    "streetCount": 180,
+    "landmarks": [
+      "Torre Iris",
+      "Casa Barbey",
+      "Església de la Doma",
+      "Església de Sant Esteve",
+      "Ajuntament de la Garriga",
+      "Can Raspall · equipament municipal",
+      "Cine Alhambra",
+      "Gran Hotel Balneari Blancafort",
+      "Refugi Antiaeri de l'Estació de la Garriga",
+      "Plaça del Silenci"
+    ],
+    "attribution": "© OpenStreetMap contributors · ODbL 1.0"
+  },
+  "archive": {
+    "file": "data/OSM-LaGarriga-2026-12-18.zip",
+    "sha256": "80a756154d3343a8bbfd51595b49c3c83dcd3952cebac70c5a280e72b76a777b",
+    "note": "Geometría y etiquetas OSM conservadas; atributos uid/user/changeset eliminados de XML. SHA de cada tile en sources corresponde al original de API antes de dicha omisión."
+  }
+}

@@ -1,5 +1,38 @@
 # LA GARRIGA VICE — 404
 
-Proyecto independiente de mundo abierto urbano basado en La Garriga. Migración inicial de RC3 — Premium Open World (Preview).
+**RC3 · Premium Open World (preview)**
 
-El código y datos de la edición RC3 se incorporan en el siguiente commit. No es una versión GOLD.
+Mundo abierto urbano 3D original ambientado en La Garriga (Barcelona), con cartografía real de OpenStreetMap, coches deportivos y de lujo, cámaras de cabina, garaje, personalización, tráfico, peatones, policía, misiones e interiores prototipo.
+
+## Jugar
+
+[GitHub Pages](https://ivan7800.github.io/La-Garriga-404/) (cuando el despliegue haya finalizado).
+
+También puedes descargar el repositorio y abrir `index.html` directamente en un navegador con WebGL.
+
+## Desarrollo
+
+- `src/`: código fuente modular.
+- `data/`: cartografía OSM y sus datos de procedencia en `OSM-SOURCE.json`.
+- `tests/`: pruebas de regresión.
+- `legacy/`: RC1 y RC2 originales.
+- `evidence/`: capturas y evidencia de QA.
+- [Guía de juego](LEEME.md) · [QA de RC3](QA-RC3.md) · [Importar cartografía](IMPORTAR-OSM.md) · [Atribución y licencias](ATTRIBUTION.md).
+
+Node.js 22 recomendado (no requiere instalar dependencias para compilar ni para las pruebas unitarias):
+
+```bash
+node build.mjs
+cp LA-GARRIGA-VICE-404.html index.html
+node --test tests/*.test.mjs
+```
+
+En Windows PowerShell, sustituir `cp` por `Copy-Item`.
+
+## Release y próximos pasos
+
+`main` conserva la versión publicable. GitHub Actions recompila y ejecuta las pruebas antes del despliegue de Pages. Para activar Pages por primera vez, seleccionar GitHub Actions en Settings → Pages si no aparece configurado.
+
+RC3 es una **preview**, no una versión GOLD. Los modelos arquitectónicos son interpretaciones; quedan pendientes la aceptación humana en navegadores y dispositivos físicos, la optimización y la fidelidad al terreno. El objetivo es continuar el desarrollo desde este repositorio.
+
+Datos cartográficos © colaboradores de OpenStreetMap, ODbL 1.0; consultar ATTRIBUTION.md.

@@ -1,0 +1,39 @@
+✔ standalone bundle smoke in mocked DOM/WebGL (not real browser) (1866.172048ms)
+✔ six distinct luxury originals, unique profiles and specifications (1.537806ms)
+✔ map has roads, buildings, water and railroad; spawn is safe (1.263323ms)
+✔ forward acceleration and realistic direction (1.872029ms)
+✔ reverse and brake (1.273998ms)
+✔ steering responds in motion (0.70373ms)
+✔ car collision protects building boundary (1.139246ms)
+✔ map boundary prevents escape (0.399943ms)
+✔ all vehicle meshes are finite, rich and distinct (36.724235ms)
+✔ world, person, mission meshes finite (668.600957ms)
+✔ reject invalid OSM, preserve valid geometry and safe spawn (1.223462ms)
+✔ clean persistence and malformed values (0.230868ms)
+✔ day/night and weather reused (0.450459ms)
+✔ standard gamepad mappings reused (0.261834ms)
+✔ real OSM snapshot, attribution, source IDs, 180 named streets (2.32074ms)
+✔ all mapped coordinates and widths finite and source provenance (5.283558ms)
+✔ real map safe spawn and actual forward movement (9.460958ms)
+✔ concave building polygon collision excludes missing corner (0.670329ms)
+✔ graph follows one-way direction (0.5645ms)
+✔ real graph path to city hall, valid connected edges (23.334303ms)
+✔ all six missions have sufficient reachable destinations on real map (60.539067ms)
+✔ mission checkpoint, hold, correct mode and completion (0.650279ms)
+✔ timed mission expiration and clean chauffeur condition (0.321805ms)
+✔ pursuit complete only on escape, caught fails (0.339992ms)
+✔ actual traffic and pedestrians advance on finite geometry (60.641252ms)
+✔ police spawns on roads when heat is raised (39.188551ms)
+✔ interception state, fee event eligibility and heat reset (27.179284ms)
+✔ escape heat decays when no nearby police (25.486836ms)
+✔ vehicle customization sanitizes unknown colors and persists chosen trim (0.459001ms)
+✔ all six 3D cockpit meshes are finite and sufficiently detailed (65.127618ms)
+✔ real map divided into cullable chunks and ground geometry finite (960.235218ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1993.374537

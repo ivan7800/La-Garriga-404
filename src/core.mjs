@@ -47,9 +47,12 @@ export function blocked(map,x,z,r=1){
  const g=spatial(map),k=keyCell(x,z);
  return (g.buildings.get(k)||[]).some(o=>touches(o,x,z,r))||(g.water.get(k)||[]).some(o=>touches(o,x,z,r)&&!nearbyRoads(map,x,z).some(rd=>distanceToRoad(x,z,rd)<Math.max(.5,rd.width*.5-r)));
 }
+// Heading increases toward screen-left: forward = (sin(h), cos(h)).
+// The camera's right vector is (-cos(h), sin(h)), so A increases heading and D decreases it.
+export const steering=(keys)=>Number(keys.has('KeyA'))-Number(keys.has('KeyD'));
 export function stepDrive(p,keys,car,map,dt){
  dt=clamp(dt,0,.05);
- const f=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),s=Number(keys.has('KeyD'))-Number(keys.has('KeyA'));
+ const f=Number(keys.has('KeyW'))-Number(keys.has('KeyS')),s=steering(keys);
  if(f) p.speed+=f*car.acc*dt*(f<0&&p.speed>0?2.3:1);
  else p.speed*=Math.exp(-.65*dt);
  if(keys.has('Space'))p.speed*=Math.exp(-6*dt);
@@ -61,6 +64,14 @@ export function stepDrive(p,keys,car,map,dt){
  // conservative circular footprint samples along the longitudinal axis
  const ok=(x,z)=>[-car.length*.29,0,car.length*.29].every(k=>!blocked(map,x+Math.sin(p.heading)*k,z+Math.cos(p.heading)*k,car.width*.54));
  if(ok(nx,nz)){p.x=nx;p.z=nz;}else p.speed*=-.14;
+}
+export function stepWalk(p,keys,map,dt,vehicle=null){
+ dt=clamp(dt,0,.05);
+ p.heading+=steering(keys)*dt*2.2;
+ const direction=Number(keys.has('KeyW'))-Number(keys.has('KeyS'));
+ p.speed=direction*(keys.has('ShiftLeft')?6.3:3.9);
+ const x=p.x+Math.sin(p.heading)*p.speed*dt,z=p.z+Math.cos(p.heading)*p.speed*dt;
+ if(!blocked(map,x,z,.38)&&(!vehicle||dist({x,z},vehicle)>1.25)){p.x=x;p.z=z;}
 }
 export function importOSM(raw){
  if(!raw||!Array.isArray(raw.elements)||raw.elements.length>160000)throw Error('JSON Overpass inválido o demasiado grande.');

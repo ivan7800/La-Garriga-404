@@ -23,14 +23,15 @@ function pose(graph,e,t,offset=0){const a=graph.nodes[e.from],b=graph.nodes[e.to
 function seedRand(seed=404){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);}
 function chooseEdge(graph,e,rand,planned=[]){if(planned.length&&planned[0].from===e.to)return planned.shift();const out=graph.nodes[e.to].edges;if(!out.length)return null;const opts=out.filter(q=>q.to!==e.from&&graph.main.has(q.to));return (opts.length?opts:out)[Math.floor(rand()*(opts.length||out.length))];}
 // Deterministic simulated junction signals, not surveyed real signal locations.
+export function signalized(graph,edge){const n=graph.nodes[edge.to];return !!n&&new Set(n.edges.map(e=>e.to).concat(edge.from)).size>=3;}
 export function junctionGreen(graph,edge,time){
- const n=graph.nodes[edge.to];if(!n||new Set(n.edges.map(e=>e.to).concat(edge.from)).size<3)return true;
+ const n=graph.nodes[edge.to];if(!signalized(graph,edge))return true;
  const a=graph.nodes[edge.from],axis=Math.abs(n.x-a.x)>Math.abs(n.z-a.z)?0:1;
  const phase=((time+n.id%17)%28+28)%28;
  return axis===0?phase<12:phase>=14&&phase<26;
 }
 export class CitySim{
- constructor(map,{cars=22,peds=32}={}){this.map=map;this.graph=createGraph(map);this.pedGraph=createGraph(map,true);this.rng=seedRand();this.traffic=[];this.peds=[];this.police=[];this.heat=0;this.quiet=0;this.capture=0;this.event='';this.replan=0;this.interior=false;this.lastCollision=-100;this.time=0;this.limit=50;this.spawn(map.spawn,cars,peds);}
+ constructor(map,{cars=22,peds=32}={}){this.map=map;this.graph=createGraph(map);this.pedGraph=createGraph(map,true);this.rng=seedRand();this.signals=this.graph.edges.filter(e=>e.len>=8&&signalized(this.graph,e)).map(e=>({...pose(this.graph,e,1-2.8/e.len,e.width*.5+.35),edge:e}));this.traffic=[];this.peds=[];this.police=[];this.heat=0;this.quiet=0;this.capture=0;this.event='';this.replan=0;this.interior=false;this.lastCollision=-100;this.time=0;this.limit=50;this.spawn(map.spawn,cars,peds);}
  spawn(player,cars,peds){const fill=(array,g,n,ped)=>{let candidates=g.edges.filter(e=>g.main.has(e.from)&&e.len>4&&dist(g.nodes[e.from],player)<700&&dist(g.nodes[e.from],player)>20);if(!candidates.length)candidates=g.edges.filter(e=>g.main.has(e.from)&&e.len>4);for(let i=0;i<n&&candidates.length;i++){const e=candidates[Math.floor(this.rng()*candidates.length)],t=this.rng(),offset=ped?(e.road.kind==='footway'||e.road.kind==='pedestrian'?0:e.width/2+.8):Math.min(1.7,e.width*.23);const p=pose(g,e,t,offset);if(blocked(this.map,p.x,p.z,ped?.28:1.05))continue;array.push({...p,e,t,speed:ped?1.1+this.rng()*.65:5+this.rng()*6,offset,car:FLEET[i%FLEET.length],variant:i%5,phase:this.rng()*Math.PI*2,planned:[]});}};fill(this.traffic,this.graph,cars,false);fill(this.peds,this.pedGraph,peds,true);}
  level(){return Math.min(5,Math.ceil(this.heat/20));}
  incident(type){if(this.time-this.lastCollision<1.6)return;this.lastCollision=this.time;this.heat=clamp(this.heat+(type==='pedestrian'?18:10),0,100);this.quiet=0;this.event='Incidente de tráfico · búsqueda aumentada';}

@@ -37,7 +37,7 @@ function footprintBuilding(m,b,detail=true){
    if(f>0)faceRect(m,a,q,0,1,y-.48,y-.39,.055,'#c7b49b');
    for(let j=0;j<cols;j++){
     const mid=(j+.5)/cols,half=Math.min(.18,.64/L),sw=Math.min(.27/L,half*.45);
-    if((j+i)%3!==0)for(const side of [-1,1]){
+    if((land||f===0)&&(j+i)%3!==0)for(const side of [-1,1]){
      const u=mid+side*(half+sw*.65);
      faceRect(m,a,q,u-sw*.5,u+sw*.5,y,y+1.24,.12,'#52695b');
      for(let k=1;k<5;k++)faceRect(m,a,q,u-sw*.5,u+sw*.5,y+k*.23,y+k*.23+.025,.13,'#819080');
@@ -92,7 +92,7 @@ export function makeWorld(map){
   }
  }
  for(const bd of map.buildings)building(m,bd,map.type==='demo'||map.buildings.length<1000);
- for(const t of map.trees.slice(0,900)){for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;m.tri([t.x+1,.019,t.z+.7],[t.x+1+Math.cos(a)*t.h*.35,.019,t.z+.7+Math.sin(a)*t.h*.30],[t.x+1+Math.cos(b)*t.h*.35,.019,t.z+.7+Math.sin(b)*t.h*.30],'#687c5c');}m.cyl(t.x,0,t.z,.22,t.h*.52,'#685341',7);m.ball(t.x,t.h*.68,t.z,t.h*.34,t.h*.45,t.h*.34,'#496749');m.ball(t.x+.8,t.h*.8,t.z-.3,t.h*.26,t.h*.32,t.h*.26,'#678356');}
+ for(const t of map.trees.slice(0,900)){for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;m.tri([t.x+1,.019,t.z+.7],[t.x+1+Math.cos(a)*t.h*.35,.019,t.z+.7+Math.sin(a)*t.h*.30],[t.x+1+Math.cos(b)*t.h*.35,.019,t.z+.7+Math.sin(b)*t.h*.30],'#687c5c');}m.cyl(t.x,0,t.z,.22,t.h*.52,'#685341',7);m.ball(t.x,t.h*.68,t.z,t.h*.34,t.h*.45,t.h*.34,'#496749');m.ball(t.x+.8,t.h*.8,t.z-.3,t.h*.26,t.h*.32,t.h*.26,'#678356');m.ball(t.x-.65,t.h*.76,t.z+.45,t.h*.22,t.h*.25,t.h*.22,'#59764b',9,5);}
  for(const r of map.rails){m.slab(r.a,r.b,3.8,.07,'#756b62');const l=Math.hypot(r.b.x-r.a.x,r.b.z-r.a.z),dx=(r.b.x-r.a.x)/l,dz=(r.b.z-r.a.z)/l;for(const side of [-.75,.75])m.slab({x:r.a.x+dz*side,z:r.a.z-dx*side},{x:r.b.x+dz*side,z:r.b.z-dx*side},.12,.12,'#384248');for(let k=0;k<l;k+=1.4)m.slab({x:r.a.x+dx*k+dz*1.35,z:r.a.z+dz*k-dx*1.35},{x:r.a.x+dx*k-dz*1.35,z:r.a.z+dz*k+dx*1.35},.18,.1,'#56473e');}
  if(map.type==='demo'){
   for(let x=-220;x<=220;x+=110)for(let z=-268;z<=268;z+=38){if(Math.abs(z%108)<14)continue;m.cyl(x+9.4,.06,z,.09,4.6,'#354740',7);m.box(x+8.9,4.52,z,1.05,.14,.36,'#3b4a44');m.box(x+8.9,4.48,z,.7,.07,.29,'#ffe0a0',.7);}
@@ -214,6 +214,6 @@ export class Renderer{
  }
  upload(mesh){const g=this.g,b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array(mesh.v),g.STATIC_DRAW);return {buffer:b,count:mesh.v.length/10};}
  remove(mesh){if(mesh)this.g.deleteBuffer(mesh.buffer);}
- begin(eye,target,night,fog,quality){const g=this.g,cv=this.canvas,ratio=Math.min(devicePixelRatio,1.75)*quality,w=Math.max(1,Math.round(cv.clientWidth*ratio)),h=Math.max(1,Math.round(cv.clientHeight*ratio));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}g.viewport(0,0,w,h);const sky=[.64-.55*night,.76-.65*night,.82-.59*night];g.clearColor(...sky,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix4fv(this.u.vp,false,mul(perspective(62*radians,w/h,.085,1800),lookAt(eye,target)));g.uniform3fv(this.u.eye,eye);g.uniform1f(this.u.light,1-.72*night);g.uniform3fv(this.u.fogCol,sky);g.uniform1f(this.u.fogDensity,.00135+fog*.009);}
+ begin(eye,target,night,fog,quality){const g=this.g,cv=this.canvas,ratio=Math.min(devicePixelRatio,1.75)*quality,w=Math.max(1,Math.round(cv.clientWidth*ratio)),h=Math.max(1,Math.round(cv.clientHeight*ratio));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}g.viewport(0,0,w,h);const dusk=4*night*(1-night);const sky=[.64-.55*night+.13*dusk,.76-.65*night-.08*dusk,.82-.59*night-.10*dusk];g.clearColor(...sky,1);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniformMatrix4fv(this.u.vp,false,mul(perspective(62*radians,w/h,.085,1800),lookAt(eye,target)));g.uniform3fv(this.u.eye,eye);g.uniform1f(this.u.light,1-.72*night);g.uniform3fv(this.u.fogCol,sky);g.uniform1f(this.u.fogDensity,.00135+fog*.009);}
  draw(m,x=0,y=0,z=0,h=0){const g=this.g;g.bindBuffer(g.ARRAY_BUFFER,m.buffer);let off=0;for(let i=0;i<4;i++){const n=i===3?1:3;g.enableVertexAttribArray(this.a[i]);g.vertexAttribPointer(this.a[i],n,g.FLOAT,false,40,off);off+=n*4;}g.uniform3f(this.u.offset,x,y,z);g.uniform2f(this.u.rot,Math.cos(h),Math.sin(h));g.drawArrays(g.TRIANGLES,0,m.count);}
 }

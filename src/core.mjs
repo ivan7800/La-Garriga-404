@@ -110,7 +110,9 @@ export function importOSM(raw){
  map.spawn={x:(sp.a.x+sp.b.x)/2,z:(sp.a.z+sp.b.z)/2,heading:Math.atan2(sp.b.x-sp.a.x,sp.b.z-sp.a.z)};
  return map;
 }
-export function cleanGame(o){return {car:FLEET.some(c=>c.id===o?.car)?o.car:FLEET[0].id,credits:clamp(Number.isSafeInteger(o?.credits)?o.credits:0,0,999999),completed:clamp(Number.isSafeInteger(o?.completed)?o.completed:0,0,9999),sound:o?.sound!==false,custom:cleanCustom(o?.custom),rank:clamp(Number.isSafeInteger(o?.rank)?o.rank:0,0,9999)};}
+export const CAR_PRICES={aureon:0,velar:4800,noctis:1600,montara:2200,elysian:3200,ion:8500};
+export function buyCar(saved,id){const price=CAR_PRICES[id];if(!Object.hasOwn(CAR_PRICES,id)||saved.owned.includes(id)||saved.credits<price)return false;saved.credits-=price;saved.owned.push(id);return true;}
+export function cleanGame(o){return {owned:[...new Set(['aureon',...(Array.isArray(o?.owned)?o.owned.filter(id=>FLEET.some(c=>c.id===id)):FLEET.some(c=>c.id===o?.car)?[o.car]:[])])],car:FLEET.some(c=>c.id===o?.car)?o.car:FLEET[0].id,credits:clamp(Number.isSafeInteger(o?.credits)?o.credits:0,0,999999),completed:clamp(Number.isSafeInteger(o?.completed)?o.completed:0,0,9999),sound:o?.sound!==false,custom:cleanCustom(o?.custom),rank:clamp(Number.isSafeInteger(o?.rank)?o.rank:0,0,9999)};}
 export const PAINTS=['#9c262c','#e4ae44','#253743','#40564c','#305b9c','#c6c8cd','#171b20','#f0eadc','#8c423e','#805d9b'];
 export const TRIMS=['#c49661','#ddd2be','#342e2c','#524438'];
 export function cleanCustom(raw){const out={};for(const c of FLEET){const x=raw?.[c.id];if(x&&typeof x==='object')out[c.id]={paint:PAINTS.includes(x.paint)?x.paint:c.color,trim:TRIMS.includes(x.trim)?x.trim:TRIMS[0],rim:x.rim==='black'?'black':'silver'};}return out;}

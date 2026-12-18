@@ -23,7 +23,7 @@ func _draw()->void:
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
 	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
-	if game.stage<3:
+	if game.stage<6:
 		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y

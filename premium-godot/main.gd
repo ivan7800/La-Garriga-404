@@ -26,6 +26,10 @@ var clock:=0.0
 var animation:=0.0
 var test_mode:=false
 var hud:Control
+var population = preload("res://street_life.gd").new()
+var steering := 0.0
+const KIOSK := Vector3(-6.0,0,-38.7)
+const CASELLES := Vector3(-22,0,40.3)
 var checks:=0
 var failures:=0
 
@@ -34,6 +38,10 @@ func _ready()->void:
 	setup_input()
 	city=City.new();add_child(city);city.build()
 	setup_light();create_character();create_car();create_marker()
+	add_child(population)
+	population.populate(self)
+	character.collision_mask=3
+	car.collision_mask=3
 	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=680;add_child(cam);cam.current=true
 	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
 	update_marker();update_camera(1.0)
@@ -59,6 +67,10 @@ func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
 	character_mesh=Node3D.new();character.add_child(character_mesh)
+	city.box(character_mesh,Vector3(0.34,0.40,0.14),Vector3(0,1.26,0.19),Color("9b6039"))
+	city.box(character_mesh,Vector3(0.30,0.15,0.06),Vector3(0,1.19,0.28),Color("764830"))
+	for side in [-1,1]:
+		city.box(character_mesh,Vector3(0.045,0.49,0.31),Vector3(side*0.145,1.31,0),Color("483934"))
 	city.box(character_mesh,Vector3(0.46,0.53,0.27),Vector3(0,1.25,0),Color("384f54"))
 	city.box(character_mesh,Vector3(0.37,0.19,0.27),Vector3(0,0.9,0),Color("343943"))
 	city.cylinder(character_mesh,0.13,0.14,0.30,Vector3(0,1.69,0),Color("bc8769"),12)
@@ -83,10 +95,16 @@ func create_car()->void:
 		city.box(car,Vector3(0.48,0.16,0.11),Vector3(side*0.59,0.80,-2.15),Color("e7f2ce"))
 		city.box(car,Vector3(0.49,0.14,0.11),Vector3(side*0.59,0.80,2.15),Color("d64d45"))
 		city.box(car,Vector3(0.16,0.12,0.26),Vector3(side*1.01,1.17,-0.50),paint)
+		city.box(car,Vector3(0.06,0.13,3.68),Vector3(side*0.95,0.37,0),black)
+		city.box(car,Vector3(0.08,0.58,0.085),Vector3(side*0.80,1.16,0.21),paint)
+		city.box(car,Vector3(0.04,0.06,0.26),Vector3(side*0.94,0.80,0.32),Color("bac6c9"))
 		for ax in [-1.34,1.43]:
 			var pivot:=Node3D.new();car.add_child(pivot);pivot.position=Vector3(side*0.85,0.38,ax);wheels.append(pivot)
 			var tire:MeshInstance3D=city.cylinder(pivot,0.36,0.36,0.28,Vector3.ZERO,Color("22262a"),24);tire.rotation.z=PI/2
 			var rim:MeshInstance3D=city.cylinder(pivot,0.23,0.23,0.30,Vector3.ZERO,Color("9aa2a6"),16);rim.rotation.z=PI/2
+			for i in range(5):
+				var spoke:Node3D=city.box(pivot,Vector3(0.025,0.40,0.032),Vector3(side*0.16,0,0),black)
+				spoke.rotation.x=i*PI/5
 func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
@@ -96,9 +114,12 @@ func active_position()->Vector3:return car.position if driving else character.po
 func target_position()->Vector3:
 	if stage==0:return car.position
 	if stage==1:return PARK
-	return DELIVERY
+	if stage==2:return DELIVERY
+	if stage==3:return KIOSK
+	if stage==4:return car.position
+	return CASELLES
 func objective()->String:
-	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Entrega completada · Explora libremente"][stage]
+	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
 	if driving:
 		if absf(car_speed)>1.3:return "Reduce la velocidad para salir"
@@ -116,10 +137,17 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("interact"):interact()
 	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%2
 	if Input.is_action_just_pressed("reset"):reset_position()
+	population.advance(dt)
 	if driving:drive(dt)
 	else:walk(dt)
 	if stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
 	if stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
+	if stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
+		stage=4
+		credits+=100
+	if stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
+		stage=6
+		credits+=650
 	update_marker();update_camera(dt)
 	clock+=dt
 	if clock>0.4:clock=0;update_street()
@@ -136,6 +164,10 @@ func walk(dt:float)->void:
 	animation+=dt*13*movement.length()
 	for i in range(2):
 		var swing:=sin(animation+i*PI)*movement.length()*0.55;legs[i].rotation.x=swing;arms[i].rotation.x=-swing*0.75
+		if not character.is_on_floor():
+			legs[i].rotation.x=0.52 if i==0 else -0.34
+			arms[i].rotation.x=-0.65
+	character_mesh.position.y=absf(sin(animation))*movement.length()*0.045
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var target:=throttle*(21.0 if throttle>=0 else 6.0)
@@ -143,7 +175,12 @@ func drive(dt:float)->void:
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
 	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0
 	car_speed=move_toward(car_speed,target,rate*dt)
-	car.rotation.y-=steer*signf(car_speed)*minf(absf(car_speed)/3.0,1.0)*1.45*dt
+	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
+	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
+	var angle:=steering*lerpf(0.54,0.15,speed_ratio)
+	car.rotation.y-=car_speed*tan(angle)/2.77*dt
+	for index in [0,2]:
+		wheels[index].rotation.y=-angle
 	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
 	if car.get_slide_collision_count()>0:car_speed*=0.45
 	for w in wheels:w.rotation.x-=car_speed*dt/0.36
@@ -153,19 +190,22 @@ func interact()->bool:
 		if absf(car_speed)>1.3:return false
 		for sign_side in [1,-1]:
 			var p:Vector3=car.position+car.global_transform.basis.x*2.15*sign_side
-			var q:=PhysicsShapeQueryParameters3D.new();q.shape=character.get_child(0).shape;q.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*0.95);q.exclude=[character.get_rid()]
+			var q:=PhysicsShapeQueryParameters3D.new();q.collision_mask=3;q.shape=character.get_child(0).shape;q.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*0.95);q.exclude=[character.get_rid()]
 			if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():continue
-			driving=false;car_speed=0;character.position=p;character.velocity=Vector3.ZERO;character.collision_layer=1;character.collision_mask=1;character.show();character.rotation.y=car.rotation.y;yaw=car.rotation.y;return true
+			driving=false;car_speed=0;character.position=p;character.velocity=Vector3.ZERO;character.collision_layer=1;character.collision_mask=3;character.show();character.rotation.y=car.rotation.y;yaw=car.rotation.y;return true
 		return false
 	if character.position.distance_to(car.position)>3.7:return false
 	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
 	if stage==0:stage=1
+	elif stage==4:stage=5
 	return true
 func reset_position()->void:
-	car.position=CAR_START;car.rotation.y=0.06;car_speed=0;character.position=START;character.velocity=Vector3.ZERO;character.show();character.collision_layer=1;character.collision_mask=1;driving=false;yaw=0.06
+	car.position=CAR_START;car.rotation.y=0.06;car_speed=0;character.position=START;character.velocity=Vector3.ZERO;character.show();character.collision_layer=1;character.collision_mask=3;driving=false;yaw=0.06
+	steering=0
 	if stage<3:stage=0
+	elif stage==5:stage=4
 func update_marker()->void:
-	marker.visible=stage<3;marker.position=target_position()
+	marker.visible=stage<6;marker.position=target_position()
 func update_camera(dt:float)->void:
 	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
 	var heading:=car.rotation.y if driving else yaw
@@ -192,9 +232,16 @@ func self_test()->void:
 	require(city.building_polygons>400,"OSM building polygons generated")
 	require(city.data.roads.size()>400,"OSM road segments loaded")
 	require(not interact(),"distant car entry refused")
+	var motors:Array=population.actors.filter(func(a):return a.motor)
+	var walkers:Array=population.actors.filter(func(a):return not a.motor)
+	require(motors.size()>=8 and walkers.size()>=12,"urban population loaded")
+	var traffic_start:Vector3=motors[0].body.position
+	var ped_start:Vector3=walkers[0].body.position
 	var before:=character.position
 	Input.action_press("forward");await frames(140);Input.action_release("forward");await frames(2)
 	require(character.position.distance_to(before)>4.5,"player walks via actual physics input")
+	require(traffic_start.distance_to(motors[0].body.position)>1,"traffic advances")
+	require(ped_start.distance_to(walkers[0].body.position)>0.5,"pedestrians advance")
 	require(interact(),"nearby car entry succeeds")
 	require(driving and stage==1,"campaign task changes on entry")
 	var start:=car.position
@@ -223,4 +270,43 @@ func self_test()->void:
 	print("Delivery walker: ",character.position," / ",DELIVERY)
 	require(stage==3 and credits==450,"delivery reached on foot grants reward")
 	await frames(10);require(credits==450,"reward cannot repeat")
+	# Isolated contract checks for the follow-up courier job.
+	character.position=KIOSK
+	await frames(4)
+	require(stage==4 and credits==550,"envelope collection pays once")
+	reset_position()
+	character.position=CAR_START+Vector3.RIGHT*2.5
+	await frames(2)
+	require(interact() and stage==5,"courier enters car")
+	car.position=CASELLES
+	car_speed=5
+	await frames(2)
+	require(stage==5 and credits==550,"passing through does not pay")
+	car_speed=0
+	await frames(5)
+	require(stage==6 and credits==1200,"parked courier paid once")
+	reset_position()
+	await frames(3)
+	require(stage==6 and credits==1200,"reset preserves completed jobs")
+	print("Population ",motors.size()," vehicles / ",walkers.size()," pedestrians")
+	character.position=CAR_START+Vector3.RIGHT*2.5
+	await frames(2)
+	require(interact(),"entry after campaign")
+	var initial_heading:=car.rotation.y
+	Input.action_press("left")
+	await frames(15)
+	require(is_equal_approx(car.rotation.y,initial_heading),"stationary steering does not spin car")
+	Input.action_press("forward")
+	await frames(36)
+	Input.action_release("forward")
+	require(car.rotation.y>initial_heading,"left turn while driving forward")
+	Input.action_press("jump_brake")
+	await frames(23)
+	Input.action_release("jump_brake")
+	initial_heading=car.rotation.y
+	Input.action_press("back")
+	await frames(34)
+	Input.action_release("left")
+	Input.action_release("back")
+	require(car.rotation.y<initial_heading,"reverse steering changes yaw in opposite direction")
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

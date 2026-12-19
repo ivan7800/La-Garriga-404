@@ -106,14 +106,15 @@ func advance(dt:float) -> void:
 			goal = actor.curve.sample_baked(fposmod(actor.distance+2.6,actor.length))
 		var heading := body.position.direction_to(goal)
 		var blocked := false
-		for obstacle in [game.car,game.character]:
+		for obstacle in [game.blue,game.red,game.character]:
+			if not obstacle.visible: continue
 			if obstacle == game.character and game.driving: continue
 			var delta:Vector3 = obstacle.position-body.position
 			if delta.dot(heading)>0 and delta.length() < (7.5 if actor.motor else 3.2):
 				blocked = true
 		if actor.motor:
 			for other in actors:
-				if not other.motor or other==actor: continue
+				if not other.motor or other.body==body: continue
 				var gap:Vector3 = other.body.position-body.position
 				if gap.dot(heading)>0 and gap.length()<7.5 and absf(gap.cross(heading).y)<1.9:
 					blocked=true

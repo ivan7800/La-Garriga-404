@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Alternate slots so an interrupted write leaves the last valid checkpoint intact.
-const REWARDS := {3:450, 4:550, 6:1200}
+const REWARDS := {3:450, 4:550, 6:1200, 7:2100, 8:3500}
 var prefix: String
 var generation := 0
 var checkpoint := 0

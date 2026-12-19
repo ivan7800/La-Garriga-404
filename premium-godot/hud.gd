@@ -23,7 +23,7 @@ func _draw()->void:
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
 	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
-	if game.stage<6:
+	if game.stage<8:
 		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
@@ -40,4 +40,19 @@ func _draw()->void:
 		draw_rect(Rect2(size.x-214,size.y-127,185,92),dark)
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · Shift correr · Espacio salto/freno · C cámara · Esc ratón",16)
+	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · R reiniciar posición · Espacio salto/freno · C cámara · Esc ratón",16)
+	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
+		var at:=map_point(Vector2(pair[0].x,pair[0].z))
+		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)
+		line_text(at+Vector2(14,5),pair[1],14,Color("69ffce"))
+	if game.driving:
+		draw_rect(Rect2(size.x-214,size.y-164,185,34),dark)
+		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else "GT",game.car.get_meta("damage")],16,accent)
+	var police=game.patrol
+	if police.level:
+		var alert:=Color("ff806c")
+		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
+		draw_rect(Rect2(24,207,520,59),dark)
+		line_text(Vector2(43,232),"POLICÍA   %d / 3      ·      Patrulla a %d m"%[police.level,police.gap],18,alert)
+		draw_rect(Rect2(43,245,478,6),Color("425260"))
+		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))

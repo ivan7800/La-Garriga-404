@@ -65,6 +65,35 @@ var stolen:=false
 var cargo:=false
 var cooldown:=0.0
 
+var ambience=preload("res://ambience.gd").new()
+var guide:=PackedVector3Array()
+var arrows:Array[MeshInstance3D]=[]
+var beam:=SpotLight3D.new()
+var paused:=false
+func setup_guide()->void:
+	add_child(beam)
+	beam.spot_range=26
+	beam.spot_angle=32
+	beam.light_color=Color("fff0b6")
+	beam.light_energy=3
+	for i in 12:
+		var arrow:MeshInstance3D=city.box(self,Vector3(0.14,0.035,0.6),Vector3.ZERO,Color("ffd074"))
+		arrow.material_override.emission_enabled=true
+		arrow.material_override.emission=Color("ee9e38")
+		arrow.hide()
+		arrows.append(arrow)
+func route()->void:
+	guide.clear()
+	for arrow in arrows:arrow.hide()
+	if not driving or stage>=11 or venues.inside>=0 or stage in [2,3]:return
+	var graph:AStar3D=patrol.network
+	guide=graph.get_point_path(graph.get_closest_point(car.position),graph.get_closest_point(target_position()))
+	for i in mini(arrows.size(),guide.size()-1):
+		var arrow:=arrows[i]
+		arrow.position=guide[i]+Vector3.UP*0.12
+		if car.position.distance_to(guide[i])>3:
+			arrow.look_at(guide[i+1]+Vector3.UP*0.12)
+			arrow.show()
 var venues=preload("res://venues.gd").new()
 var jacket:MeshInstance3D
 var climate=preload("res://climate.gd").new()
@@ -227,6 +256,8 @@ func _ready()->void:
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	venues.setup(self)
+	add_child(ambience)
+	setup_guide()
 	add_child(population)
 	population.populate(self)
 	character.collision_mask=3
@@ -239,6 +270,11 @@ func _ready()->void:
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
 	elif OS.has_feature("web"):print("LG404_READY")
 func capture_qa()->void:
+	hud.hide()
+	marker.hide()
+	set_physics_process(false)
+	cam.position=Vector3(3.2,1.65,-0.5)
+	cam.look_at(Vector3(-2.2,1.15,-7),Vector3.UP)
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image:=get_viewport().get_texture().get_image()
@@ -247,17 +283,19 @@ func capture_qa()->void:
 	for x in range(0,image.get_width(),32):
 		for y in range(0,image.get_height(),32):
 			colors[image.get_pixel(x,y).to_html()]=true
+	ambience.silence()
+	await get_tree().create_timer(0.2).timeout
 	print("LG404_RENDER ",image.get_size()," colors ",colors.size())
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
 
 func setup_input()->void:
-	for row in [["visit",KEY_H,KEY_H,-1,0],["repair",KEY_F,KEY_F,-1,0],["swap",KEY_G,KEY_G,-1,0],["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
+	for row in [["pause_game",KEY_P,KEY_P,-1,0],["mute",KEY_M,KEY_M,-1,0],["visit",KEY_H,KEY_H,-1,0],["repair",KEY_F,KEY_F,-1,0],["swap",KEY_G,KEY_G,-1,0],["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
 		var action:String=row[0];InputMap.add_action(action,0.18)
 		for k in [row[1],row[2]]:
 			var e:=InputEventKey.new();e.physical_keycode=k;InputMap.action_add_event(action,e)
 		if row[3]>=0:
 			var joy:=InputEventJoypadMotion.new();joy.axis=row[3];joy.axis_value=row[4];InputMap.action_add_event(action,joy)
-	for row in [["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
+	for row in [["pause_game",JOY_BUTTON_START],["mute",JOY_BUTTON_DPAD_DOWN],["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
 		var e:=InputEventJoypadButton.new();e.button_index=row[1];InputMap.action_add_event(row[0],e)
 func setup_light()->void:
 	var env:=Environment.new();env.background_mode=Environment.BG_SKY
@@ -352,11 +390,24 @@ func _unhandled_input(event:InputEvent)->void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving:
+	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving and not paused:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(car):return
+	if Input.is_action_just_pressed("mute"):
+		ambience.muted=not ambience.muted
+		note("Audio desactivado" if ambience.muted else "Audio activado")
+	if Input.is_action_just_pressed("pause_game"):paused=not paused
+	if paused:
+		for sound in [ambience.engine,ambience.rain,ambience.siren]:sound.volume_db=-80
+		return
 	climate.advance(dt)
+	ambience.mix(self)
+	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
+	if beam.visible:
+		beam.transform=car.transform
+		beam.position+=-car.basis.z*2.35+Vector3.UP*0.86
+		beam.rotate_object_local(Vector3.RIGHT,-0.09)
 	venues.tick(dt)
 	if Input.is_action_just_pressed("visit"):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
@@ -383,8 +434,14 @@ func _physics_process(dt:float)->void:
 	if credits!=old_credits:checkpoint()
 	update_marker();update_camera(dt)
 	clock+=dt
-	if clock>0.4:clock=0;update_street()
+	if clock>0.4:clock=0;update_street();route()
 func walk(dt:float)->void:
+	var pads:=Input.get_connected_joypads()
+	if not pads.is_empty():
+		var horizontal:=Input.get_joy_axis(pads[0],JOY_AXIS_RIGHT_X)
+		var vertical:=Input.get_joy_axis(pads[0],JOY_AXIS_RIGHT_Y)
+		if absf(horizontal)>0.18:yaw-=horizontal*2.7*dt
+		if absf(vertical)>0.18:pitch=clampf(pitch+vertical*dt,0.10,0.75)
 	var movement:=Input.get_vector("left","right","forward","back")
 	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
 	var speed:=(8.0 if venues.boost>0 else 6.0) if Input.is_action_pressed("run") else 3.4
@@ -694,5 +751,16 @@ func self_test()->void:
 		venues.visit()
 		require(venues.inside<0 and character.position.distance_to(venues.SITES[i])<1,"leave room "+str(i))
 	require(venues.boost>0 and venues.coat==1,"coffee and wardrobe")
+	reset_position()
+	character.position=CAR_START+Vector3.RIGHT*2
+	interact()
+	for i in 3:
+		stage=8+i
+		route()
+		require(guide.size()>1 and guide[-1].distance_to(venues.SITES[i])<4,"mapped route to district "+str(i))
+		car.position=venues.SITES[i]
+	require(ambience.engine.stream.data.size()==44100 and ambience.rain.playing,"generated engine and weather audio")
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
+	ambience.silence()
+	await get_tree().create_timer(0.2).timeout
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

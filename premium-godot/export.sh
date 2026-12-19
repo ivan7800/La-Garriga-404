@@ -27,6 +27,9 @@ grep -q 'LG404_QA' "$temp/qa"
 "$editor" --headless --export-release Web "$root/dist/premium/index.html"
 "$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
 "$editor" --headless --export-release Linux "$temp/linux/LaGarriga.x86_64"
+test -s "$temp/win/LaGarriga.exe"
+test -s "$temp/win/LaGarriga.pck"
+test -s "$root/dist/premium/index.wasm"
 chmod +x "$temp/linux/LaGarriga.x86_64"
 timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test | grep LG404_QA
 cp README.md ../ATTRIBUTION.md "$temp/win/"
@@ -42,6 +45,7 @@ mv "$root/dist/index.html" "$root/dist/classic/index.html"
 sed -i 's/RC4\.1/RC4.2/g' "$root/dist/classic/index.html"
 cp ../ATTRIBUTION.md "$root/dist/classic/"
 cp portal.html "$root/dist/index.html"
+(cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip > SHA256.txt)
 cp smoke.cjs "$temp/"
 cd "$temp"
 npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1

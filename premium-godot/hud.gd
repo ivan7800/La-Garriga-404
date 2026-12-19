@@ -32,6 +32,10 @@ func _draw()->void:
 			streets.append(map_point(Vector2(r[0][0],r[0][1])))
 			streets.append(map_point(Vector2(r[1][0],r[1][1])))
 	draw_multiline(streets,Color("798e96"),1.0)
+	if game.guide.size()>1:
+		var route:=PackedVector2Array()
+		for q in game.guide:route.append(map_point(Vector2(q.x,q.z)))
+		draw_polyline(route,accent,2.4)
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
 	var pos:Vector3=game.active_position() if game.venues.inside<0 else game.venues.last;var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
@@ -58,7 +62,7 @@ func _draw()->void:
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
 		line_text(Vector2(size.x-196,size.y-50),"Fuel %d%%"%game.venues.fuel,14)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · Esc ratón",16)
+	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · M sonido",16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)
@@ -75,3 +79,11 @@ func _draw()->void:
 		line_text(Vector2(43,232),"POLICÍA   %d / 3      ·      Patrulla a %d m"%[police.level,police.gap],18,alert)
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
+
+	if game.paused:
+		draw_rect(Rect2(Vector2.ZERO,size),Color(0.02,0.05,0.08,0.84))
+		line_text(Vector2(350,265),"LA GARRIGA   /   PAUSA",38,accent)
+		line_text(Vector2(350,321),game.objective(),22)
+		line_text(Vector2(350,376),"P / Start   ·   Volver a la partida",20)
+		line_text(Vector2(350,413),"M / ↓   ·   Sonido "+("desactivado" if game.ambience.muted else "activado"),20)
+		line_text(Vector2(350,458),"H / ↑   ·   Comercios     F / B   ·   Taller     G / RB   ·   Garaje",17,accent)

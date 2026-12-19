@@ -25,6 +25,8 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html ATTRIBUTION.md .nojekyll dist/
+      - name: Validate and export Godot
+        run: bash premium-godot/export.sh
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

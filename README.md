@@ -1,16 +1,22 @@
 # LA GARRIGA VICE — 404
 
-**RC4.0 · Urban Life — Controls Preview**
+**Living City · Godot 4.8 · Alpha 0.5**
+
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Guía de Godot](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.5.txt)
+
+El desarrollo principal está en `premium-godot/`. La compilación de Pages incluye el juego Godot, los paquetes de escritorio y la edición clásica con sus controles táctiles. Cada edición usa sus propios guardados.
+
+## Edición clásica · RC4.2
 
 Mundo abierto urbano 3D original ambientado en La Garriga (Barcelona), con cartografía real de OpenStreetMap, coches deportivos y de lujo, cámaras de cabina, garaje, personalización, tráfico, peatones, policía, misiones e interiores prototipo.
 
 ## Jugar
 
-[GitHub Pages](https://ivan7800.github.io/La-Garriga-404/) (cuando el despliegue haya finalizado).
+[GitHub Pages](https://ivan7800.github.io/La-Garriga-404/) · [Abrir el clásico](https://ivan7800.github.io/La-Garriga-404/classic/).
 
 También puedes descargar el repositorio y abrir `index.html` directamente en un navegador con WebGL.
 
-## Desarrollo
+## Desarrollo de la edición clásica
 
 - `src/`: código fuente modular.
 - `data/`: cartografía OSM y sus datos de procedencia en `OSM-SOURCE.json`.

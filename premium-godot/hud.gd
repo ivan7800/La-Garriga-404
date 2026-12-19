@@ -2,6 +2,7 @@ extends Control
 var game: Node3D
 var map_origin := Vector2(1020,28)
 var map_size := Vector2(232,232)
+var streets:=PackedVector2Array()
 var font := ThemeDB.fallback_font
 func _process(_delta:float)->void:queue_redraw()
 func line_text(at:Vector2,s:String,size:int=18,col:Color=Color.WHITE)->void:
@@ -11,19 +12,39 @@ func map_point(p:Vector2)->Vector2:
 	return map_origin+Vector2((p.x-b[0])/(b[1]-b[0]),(p.y-b[2])/(b[3]-b[2]))*map_size
 func _draw()->void:
 	if not is_instance_valid(game) or not is_instance_valid(game.car):return
+	if game.climate.wetness>0.01:
+		var drops:=PackedVector2Array()
+		for i in int(330*game.climate.wetness):
+			var top:=Vector2(fposmod(i*113.17-game.climate.elapsed*104,size.x),fposmod(i*93.71+game.climate.elapsed*(560+i%4*70),size.y))
+			drops.append(top)
+			drops.append(top+Vector2(-2,13))
+		if drops.size()>0:draw_multiline(drops,Color(0.7,0.85,1.0,0.38))
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
+	line_text(Vector2(343,50),game.climate.status(),15)
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
 	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.credits,"CONDUCCIÓN" if game.driving else "A PIE"],18)
 	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
-	for r in game.city.data.roads:
-		draw_line(map_point(Vector2(r[0][0],r[0][1])),map_point(Vector2(r[1][0],r[1][1])),Color("768890"),1.25,true)
+	if streets.is_empty():
+		for r in game.city.data.roads:
+			streets.append(map_point(Vector2(r[0][0],r[0][1])))
+			streets.append(map_point(Vector2(r[1][0],r[1][1])))
+	draw_multiline(streets,Color("798e96"),1.0)
+	if game.guide.size()>1:
+		var route:=PackedVector2Array()
+		for q in game.guide:route.append(map_point(Vector2(q.x,q.z)))
+		draw_polyline(route,accent,2.4)
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
-	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
+	var pos:Vector3=game.active_position() if game.venues.inside<0 else game.venues.last;var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
-	if game.stage<8:
+	for i in 3:
+		var site:Vector3=game.venues.SITES[i]
+		var at:=map_point(Vector2(site.x,site.z))
+		draw_circle(at,3.8,Color("63ebc6"))
+		line_text(at+Vector2(7,5),["R3","Riu","Gas"][i],13)
+	if game.stage<11:
 		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
@@ -39,20 +60,30 @@ func _draw()->void:
 	if game.driving:
 		draw_rect(Rect2(size.x-214,size.y-127,185,92),dark)
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
+		line_text(Vector2(size.x-196,size.y-50),"Fuel %d%%"%game.venues.fuel,14)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · R reiniciar posición · Espacio salto/freno · C cámara · Esc ratón",16)
+	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · M sonido",16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)
 		line_text(at+Vector2(14,5),pair[1],14,Color("69ffce"))
 	if game.driving:
 		draw_rect(Rect2(size.x-214,size.y-164,185,34),dark)
-		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else "GT",game.car.get_meta("damage")],16,accent)
+		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else ("GT" if game.car==game.blue else "Urbano"),game.car.get_meta("damage")],16,accent)
 	var police=game.patrol
 	if police.level:
+		if police.backup.visible:draw_circle(map_point(Vector2(police.backup.position.x,police.backup.position.z)),4,Color("69aaff"))
 		var alert:=Color("ff806c")
 		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
 		draw_rect(Rect2(24,207,520,59),dark)
 		line_text(Vector2(43,232),"POLICÍA   %d / 3      ·      Patrulla a %d m"%[police.level,police.gap],18,alert)
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
+
+	if game.paused:
+		draw_rect(Rect2(Vector2.ZERO,size),Color(0.02,0.05,0.08,0.84))
+		line_text(Vector2(350,265),"LA GARRIGA   /   PAUSA",38,accent)
+		line_text(Vector2(350,321),game.objective(),22)
+		line_text(Vector2(350,376),"P / Start   ·   Volver a la partida",20)
+		line_text(Vector2(350,413),"M / ↓   ·   Sonido "+("desactivado" if game.ambience.muted else "activado"),20)
+		line_text(Vector2(350,458),"H / ↑   ·   Comercios     F / B   ·   Taller     G / RB   ·   Garaje",17,accent)

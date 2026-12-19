@@ -1,6 +1,7 @@
 extends Node3D
 ## Native geometry from the existing OSM snapshot. All architecture details are original approximations.
 var data: Dictionary
+var lamps:Array[OmniLight3D]=[]
 var geo := SurfaceTool.new()
 var solid := SurfaceTool.new()
 var windows := SurfaceTool.new()
@@ -16,9 +17,19 @@ func build() -> void:
 	solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# Flat terrain is deliberate in this first playable district.
-	quad(geo, Vector3(-300,0,-330),Vector3(-300,0,290),Vector3(300,0,290),Vector3(300,0,-330),Color("a5a18a"),Vector3.UP)
+	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color("a5a18a"),Vector3.UP)
 	for a in data.areas:
 		polygon(geo,a.p,0.008,Color("718466") if a.kind in ["park","grass","garden"] else Color("bcb09a"))
+	for patch in data.water:polygon(geo,patch,0.013,Color("378798"))
+	for rail in data.rails:
+		var a:=point(rail[0])
+		var b:=point(rail[1])
+		var side:=a.direction_to(b).cross(Vector3.UP)*0.74
+		for i in [-1,1]:
+			var q:Vector3=side*i
+			var w:=side*0.10
+			var lift:=Vector3.UP*0.038
+			quad(geo,a+q-w+lift,b+q-w+lift,b+q+w+lift,a+q+w+lift,Color("6d5951"),Vector3.UP)
 	for r in data.paths:
 		road(r,0.015,Color("b8aa96"),0.0)
 	for r in data.roads:
@@ -34,8 +45,8 @@ func build() -> void:
 	finish(windows, false)
 	var floor_body := StaticBody3D.new()
 	var floor_shape := BoxShape3D.new()
-	floor_shape.size = Vector3(600,1,620)
-	attach_shape(floor_body,floor_shape,Vector3(0,-0.5,-20))
+	floor_shape.size = Vector3(1320,1,1590)
+	attach_shape(floor_body,floor_shape,Vector3(-260,-0.5,105))
 	add_child(floor_body)
 	# Physical district edges, clearly visible by low barriers.
 	for edge in [[Vector3(bounds[0],0,(bounds[2]+bounds[3])/2),Vector3(0.7,2.4,bounds[3]-bounds[2])],[Vector3(bounds[1],0,(bounds[2]+bounds[3])/2),Vector3(0.7,2.4,bounds[3]-bounds[2])],[Vector3(0,0,bounds[2]),Vector3(bounds[1]-bounds[0],2.4,0.7)],[Vector3(0,0,bounds[3]),Vector3(bounds[1]-bounds[0],2.4,0.7)]]:
@@ -55,9 +66,29 @@ func build() -> void:
 	# Planted avenue lamps along the initial playable street, offset from its centerline.
 	for i in range(-30,34,13):
 		for side in [-1,1]:
-			var lamp := Node3D.new(); add_child(lamp); lamp.position=Vector3(side*4.1-0.059*i,0,i)
+			var lamp := Node3D.new(); add_child(lamp); lamp.position=Vector3(side*4.1+0.059*i,0,i)
 			cylinder(lamp,0.055,0.12,3.8,Vector3.UP*1.9,Color("424b49"))
 			box(lamp,Vector3(0.45,0.25,0.45),Vector3.UP*3.86,Color("e9cf91"))
+
+			var glow:=OmniLight3D.new()
+			glow.light_color=Color("ffcd82")
+			glow.position=Vector3.UP*3.65
+			glow.omni_range=10
+			lamp.add_child(glow)
+			lamps.append(glow)
+	for site in data.places:
+		var label:=Label3D.new()
+		label.text=site.name
+		label.position=point(site.p,14)
+		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		label.visibility_range_end=125
+		label.pixel_size=0.032
+		add_child(label)
+	for z in range(-175,-105,10):
+		var x:=73.0+(z+141)*0.058
+		box(self,Vector3(4,0.2,10),Vector3(x+6,0.1,z),Color("cab998"))
+		box(self,Vector3(4.4,0.24,10),Vector3(x+6,3.8,z),Color("34746e"))
+		cylinder(self,0.09,0.12,3.8,Vector3(x+6,1.9,z),Color("304249"))
 
 func point(p: Array,y:float=0.0) -> Vector3:
 	return Vector3(p[0],y,p[1])
@@ -111,6 +142,21 @@ func building(b:Dictionary) -> void:
 		quad(windows,a+offset,end+offset,end+offset+Vector3.UP*0.45,a+offset+Vector3.UP*0.45,shade.darkened(0.22),normal)
 		quad(windows,a+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*h,a+offset+Vector3.UP*h,shade.lightened(0.12),normal)
 		if d.length()<2.4:continue
+		if b.style=="industrial":
+			var gate:=a+d*0.5+normal*0.055
+			var span:=axis*minf(2.6,d.length()*0.43)
+			for j in 10:
+				var base:=gate+Vector3.UP*j*0.28
+				quad(windows,base-span,base+span,base+span+Vector3.UP*0.26,base-span+Vector3.UP*0.26,Color("516575"),normal)
+			continue
+		if b.style=="villa":
+			var mid:=a+d*0.5+Vector3.UP*h+normal*0.05
+			for j in 16:
+				var left:=float(j)/16
+				var right:=float(j+1)/16
+				var l:=mid+d*(left-0.5)
+				var r:=mid+d*(right-0.5)
+				quad(windows,l,r,r+Vector3.UP*(0.5+sin(PI*right)*1.3),l+Vector3.UP*(0.5+sin(PI*left)*1.3),Color("f7dfb4") if j%2 else Color("4c9e90"),normal)
 		for floor_i in range(maxi(1,int(h/3.0))):
 			var y:=1.0+floor_i*2.9
 			if y+1.4>h-0.3:continue
@@ -121,6 +167,14 @@ func building(b:Dictionary) -> void:
 				quad(windows,c-half,c+half,c+half+Vector3.UP*1.45,c-half+Vector3.UP*1.45,Color("74695b"),normal)
 				var glass:=c+normal*0.025+Vector3.UP*0.12; var inner:=axis*0.39
 				quad(windows,glass-inner,glass+inner,glass+inner+Vector3.UP*1.15,glass-inner+Vector3.UP*1.15,Color("35494c"),normal)
+				if b.style=="villa":
+					var foot:=c+normal*0.38
+					for j in 9:
+						var rail:=foot+axis*(j-4)*0.16
+						quad(windows,rail,rail+axis*0.04,rail+axis*0.04+Vector3.UP*0.66,rail+Vector3.UP*0.66,Color("233734"),normal)
+					for lift in [0.0,0.63]:
+						var line:Vector3=foot+Vector3.UP*lift
+						quad(windows,line-axis*0.68,line+axis*0.68,line+axis*0.68+Vector3.UP*0.07,line-axis*0.68+Vector3.UP*0.07,Color("265c52"),normal)
 func finish(st:SurfaceTool,collision:bool) -> void:
 	var mesh:=st.commit();var mi:=MeshInstance3D.new();mi.mesh=mesh
 	var mat:=StandardMaterial3D.new();mat.vertex_color_use_as_albedo=true;mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.roughness=0.88;mi.material_override=mat;add_child(mi)

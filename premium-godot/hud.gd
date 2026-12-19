@@ -33,9 +33,14 @@ func _draw()->void:
 			streets.append(map_point(Vector2(r[1][0],r[1][1])))
 	draw_multiline(streets,Color("798e96"),1.0)
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
-	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
+	var pos:Vector3=game.active_position() if game.venues.inside<0 else game.venues.last;var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
-	if game.stage<8:
+	for i in 3:
+		var site:Vector3=game.venues.SITES[i]
+		var at:=map_point(Vector2(site.x,site.z))
+		draw_circle(at,3.8,Color("63ebc6"))
+		line_text(at+Vector2(7,5),["R3","Riu","Gas"][i],13)
+	if game.stage<11:
 		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
@@ -51,8 +56,9 @@ func _draw()->void:
 	if game.driving:
 		draw_rect(Rect2(size.x-214,size.y-127,185,92),dark)
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
+		line_text(Vector2(size.x-196,size.y-50),"Fuel %d%%"%game.venues.fuel,14)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · R reiniciar posición · Espacio salto/freno · C cámara · Esc ratón",16)
+	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · Esc ratón",16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)

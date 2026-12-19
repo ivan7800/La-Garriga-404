@@ -23,7 +23,7 @@ cd "$root/premium-godot"
 "$editor" --headless --editor --import --quit
 timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/qa"
 grep -q 'LG404_QA' "$temp/qa"
-! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:' "$temp/qa" || exit 1
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
 "$editor" --headless --export-release Web "$root/dist/premium/index.html"
 "$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
 "$editor" --headless --export-release Linux "$temp/linux/LaGarriga.x86_64"
@@ -31,7 +31,9 @@ test -s "$temp/win/LaGarriga.exe"
 test -s "$temp/win/LaGarriga.pck"
 test -s "$root/dist/premium/index.wasm"
 chmod +x "$temp/linux/LaGarriga.x86_64"
-timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test | grep LG404_QA
+timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/linux-qa"
+grep -q LG404_QA "$temp/linux-qa"
+! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
 cp README.md ../ATTRIBUTION.md "$temp/win/"
 cp README.md ../ATTRIBUTION.md "$temp/linux/"
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)

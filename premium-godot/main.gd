@@ -249,6 +249,7 @@ func jobs(dt:float)->void:
 
 func _ready()->void:
 	test_mode="--self-test" in OS.get_cmdline_user_args()
+	get_tree().auto_accept_quit=OS.has_feature("web")
 	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new()
 	if not test_mode:load_progress()
 	setup_input()
@@ -269,6 +270,22 @@ func _ready()->void:
 	if test_mode:call_deferred("self_test")
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
 	elif OS.has_feature("web"):print("LG404_READY")
+var closing:=false
+func _notification(what:int)->void:
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
+		await drain_audio()
+		get_tree().quit()
+
+func drain_audio()->void:
+	closing=true
+	set_physics_process(false)
+	ambience.silence()
+	# The audio mixer runs on wall time even when --fixed-fps accelerates the game.
+	var deadline:=Time.get_ticks_msec()+320
+	while Time.get_ticks_msec()<deadline:
+		OS.delay_msec(8)
+		await get_tree().process_frame
+
 func capture_qa()->void:
 	hud.hide()
 	marker.hide()
@@ -283,8 +300,7 @@ func capture_qa()->void:
 	for x in range(0,image.get_width(),32):
 		for y in range(0,image.get_height(),32):
 			colors[image.get_pixel(x,y).to_html()]=true
-	ambience.silence()
-	await get_tree().create_timer(0.2).timeout
+	await drain_audio()
 	print("LG404_RENDER ",image.get_size()," colors ",colors.size())
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
 
@@ -761,6 +777,5 @@ func self_test()->void:
 		car.position=venues.SITES[i]
 	require(ambience.engine.stream.data.size()==44100 and ambience.rain.playing,"generated engine and weather audio")
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
-	ambience.silence()
-	await get_tree().create_timer(0.2).timeout
+	await drain_audio()
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

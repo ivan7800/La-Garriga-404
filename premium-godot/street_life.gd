@@ -101,12 +101,18 @@ func make_loop(points:Array) -> Curve3D:
 func advance(dt:float) -> void:
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
+		if not body.visible:continue
 		var goal: Vector3 = actor.b
+		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_to(game.active_position())<22
+		if panic and goal.distance_to(game.active_position())<actor.a.distance_to(game.active_position()):
+			actor.b=actor.a
+			actor.a=goal
+			goal=actor.b
 		if actor.motor:
 			goal = actor.curve.sample_baked(fposmod(actor.distance+2.6,actor.length))
 		var heading := body.position.direction_to(goal)
 		var blocked := false
-		for obstacle in [game.blue,game.red,game.character]:
+		for obstacle in [game.car,game.red,game.character]:
 			if not obstacle.visible: continue
 			if obstacle == game.character and game.driving: continue
 			var delta:Vector3 = obstacle.position-body.position
@@ -114,7 +120,7 @@ func advance(dt:float) -> void:
 				blocked = true
 		if actor.motor:
 			for other in actors:
-				if not other.motor or other.body==body: continue
+				if not other.motor or not other.body.visible or other.body==body: continue
 				var gap:Vector3 = other.body.position-body.position
 				if gap.dot(heading)>0 and gap.length()<7.5 and absf(gap.cross(heading).y)<1.9:
 					blocked=true
@@ -131,7 +137,7 @@ func advance(dt:float) -> void:
 			actor.a=goal
 			continue
 		body.look_at(goal)
-		body.position=body.position.move_toward(goal,actor.speed*dt)
+		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else 1.0))
 		actor.phase+=dt*actor.speed*5
 		for i in actor.parts.size():
 			actor.parts[i].rotation.x=sin(actor.phase)*0.45*(1 if i in [0,3] else -1)

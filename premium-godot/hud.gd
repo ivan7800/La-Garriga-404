@@ -2,6 +2,7 @@ extends Control
 var game: Node3D
 var map_origin := Vector2(1020,28)
 var map_size := Vector2(232,232)
+var streets:=PackedVector2Array()
 var font := ThemeDB.fallback_font
 func _process(_delta:float)->void:queue_redraw()
 func line_text(at:Vector2,s:String,size:int=18,col:Color=Color.WHITE)->void:
@@ -11,15 +12,26 @@ func map_point(p:Vector2)->Vector2:
 	return map_origin+Vector2((p.x-b[0])/(b[1]-b[0]),(p.y-b[2])/(b[3]-b[2]))*map_size
 func _draw()->void:
 	if not is_instance_valid(game) or not is_instance_valid(game.car):return
+	if game.climate.wetness>0.01:
+		var drops:=PackedVector2Array()
+		for i in int(330*game.climate.wetness):
+			var top:=Vector2(fposmod(i*113.17-game.climate.elapsed*104,size.x),fposmod(i*93.71+game.climate.elapsed*(560+i%4*70),size.y))
+			drops.append(top)
+			drops.append(top+Vector2(-2,13))
+		if drops.size()>0:draw_multiline(drops,Color(0.7,0.85,1.0,0.38))
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
+	line_text(Vector2(343,50),game.climate.status(),15)
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
 	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.credits,"CONDUCCIÓN" if game.driving else "A PIE"],18)
 	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
-	for r in game.city.data.roads:
-		draw_line(map_point(Vector2(r[0][0],r[0][1])),map_point(Vector2(r[1][0],r[1][1])),Color("768890"),1.25,true)
+	if streets.is_empty():
+		for r in game.city.data.roads:
+			streets.append(map_point(Vector2(r[0][0],r[0][1])))
+			streets.append(map_point(Vector2(r[1][0],r[1][1])))
+	draw_multiline(streets,Color("798e96"),1.0)
 	var b: Array=game.city.bounds;var c:=Rect2(map_origin,map_size);draw_rect(c,Color("7a897d"),false,1)
 	var pos:Vector3=game.active_position();var p:=map_point(Vector2(pos.x,pos.z));var car:Vector3=game.car.position
 	draw_circle(map_point(Vector2(car.x,car.z)),3.6,Color("6dc0ed"))
@@ -47,9 +59,10 @@ func _draw()->void:
 		line_text(at+Vector2(14,5),pair[1],14,Color("69ffce"))
 	if game.driving:
 		draw_rect(Rect2(size.x-214,size.y-164,185,34),dark)
-		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else "GT",game.car.get_meta("damage")],16,accent)
+		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else ("GT" if game.car==game.blue else "Urbano"),game.car.get_meta("damage")],16,accent)
 	var police=game.patrol
 	if police.level:
+		if police.backup.visible:draw_circle(map_point(Vector2(police.backup.position.x,police.backup.position.z)),4,Color("69aaff"))
 		var alert:=Color("ff806c")
 		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
 		draw_rect(Rect2(24,207,520,59),dark)

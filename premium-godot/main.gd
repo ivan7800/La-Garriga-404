@@ -65,6 +65,57 @@ var stolen:=false
 var cargo:=false
 var cooldown:=0.0
 
+var climate=preload("res://climate.gd").new()
+var borrowed:Dictionary={}
+var temporary:CharacterBody3D
+
+func nearby_motor()->Dictionary:
+	if driving or stolen or cargo:return {}
+	var result:Dictionary={}
+	var distance:=3.6
+	for actor in population.actors:
+		if not actor.motor or not actor.body.visible:continue
+		var d:=character.position.distance_to(actor.body.position)
+		if d<distance:
+			distance=d
+			result=actor
+	return result
+
+func return_motor()->void:
+	if borrowed.is_empty():return
+	borrowed.body.visible=true
+	borrowed.body.collision_layer=2
+	borrowed.pace=0.0
+	temporary.collision_layer=0
+	temporary.hide()
+	temporary.queue_free()
+	temporary=null
+	borrowed={}
+
+func take_motor(actor:Dictionary)->void:
+	return_motor()
+	borrowed=actor
+	var body:AnimatableBody3D=actor.body
+	temporary=CharacterBody3D.new()
+	add_child(temporary)
+	temporary.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
+	temporary.transform=body.transform
+	for part in body.get_children():temporary.add_child(part.duplicate())
+	temporary.collision_mask=3
+	temporary.set_meta("damage",0)
+	body.hide()
+	body.collision_layer=0
+	blue.hide()
+	blue.collision_layer=0
+	if stage!=6:
+		red.hide()
+		red.collision_layer=0
+	car=temporary
+	wheels=[]
+	car_speed=0
+	steering=0
+	patrol.start(car.position,mini(3,patrol.level+1))
+
 func note(message:String)->void:
 	save_notice=message
 	notice_seconds=3.5
@@ -94,6 +145,7 @@ func build_fleet()->void:
 	reset_fleet()
 
 func select_vehicle(next:CharacterBody3D)->void:
+	return_motor()
 	car=next
 	wheels=red_wheels if car==red else blue_wheels
 	for body in [red,blue]:
@@ -149,7 +201,7 @@ func jobs(dt:float)->void:
 		return
 	if result=="escaped":note("Patrulla despistada · Entrega disponible")
 	if patrol.level:return
-	if stage==6 and stolen and parked(GARAGE):
+	if stage==6 and stolen and car==red and parked(GARAGE):
 		stage=7
 		stolen=false
 		credits+=900
@@ -193,6 +245,8 @@ func setup_light()->void:
 	env.fog_enabled=true;env.fog_light_color=Color("c8d2cf");env.fog_density=0.0015
 	var world:=WorldEnvironment.new();world.environment=env;add_child(world)
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
+	add_child(climate)
+	climate.setup(city,env,sun)
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
@@ -258,6 +312,7 @@ func objective()->String:
 	if stage==8:return "Exploración libre · Dos coches en garaje"
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
+	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return "E / Y  ·  Tomar coche del tráfico"
 	if can_steal():return "E / Y  ·  Robar el Fúria RS"
 	if parked(SHOP):return "F / B  ·  Reparar gratis     E / Y  ·  Salir"
 	if parked(GARAGE) and stage>=7 and not cargo:return "G / RB  ·  Cambiar coche     E / Y  ·  Salir"
@@ -274,6 +329,7 @@ func _unhandled_input(event:InputEvent)->void:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(car):return
+	climate.advance(dt)
 	notice_seconds=maxf(0,notice_seconds-dt)
 	var old_credits:=credits
 	if Input.is_action_just_pressed("interact"):interact()
@@ -284,15 +340,16 @@ func _physics_process(dt:float)->void:
 	population.advance(dt)
 	if driving:drive(dt)
 	else:walk(dt)
-	if stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
-	if stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
-	if stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
+	if not patrol.level and stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
+	if not patrol.level and stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
+	if not patrol.level and stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
 		stage=4
 		credits+=100
-	if stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
+	if not patrol.level and stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
 		stage=6
 		credits+=650
-		select_vehicle(blue)
+		red.show()
+		red.collision_layer=1
 	jobs(dt)
 	if credits!=old_credits:checkpoint()
 	update_marker();update_camera(dt)
@@ -317,17 +374,17 @@ func walk(dt:float)->void:
 	character_mesh.position.y=absf(sin(animation))*movement.length()*0.045
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
-	var limit:=24.0 if car==red else 21.0
+	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
-	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0
+	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0-3.5*climate.wetness
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
 	var angle:=steering*lerpf(0.54,0.15,speed_ratio)
 	car.rotation.y-=car_speed*tan(angle)/2.77*dt
-	for index in [0,2]:
+	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
 	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
 	if car.get_slide_collision_count()>0:
@@ -348,7 +405,10 @@ func interact()->bool:
 		stolen=true
 		select_vehicle(red)
 		patrol.start(red.position,1)
-	if character.position.distance_to(car.position)>3.7:return false
+	if character.position.distance_to(car.position)>3.7:
+		var candidate:=nearby_motor()
+		if candidate.is_empty():return false
+		take_motor(candidate)
 	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
 	if stage==0:stage=1
 	elif stage==4:stage=5
@@ -541,5 +601,40 @@ func self_test()->void:
 	require(car.get_meta("damage")>0 and car.position.z>-12,"physics collision reduces vehicle condition")
 	require(patrol.level==3,"collision raises pursuit to level three")
 	barrier.queue_free()
+	reset_position()
+	await frames(3)
+	require(city.building_polygons>1300 and city.data.roads.size()>1900,"extended district geometry")
+	require(city.data.rails.size()>0 and city.data.water.size()>0 and city.data.buildings.any(func(b):return b.style=="industrial"),"rail, water and industrial geometry")
+	require(patrol.network.get_point_count()>3000 and patrol.deployments>=2,"street graph and support dispatch")
+	var acquired:=0
+	var restored:=true
+	for motor in motors:
+		character.position=motor.body.position+motor.body.basis.x*1.65
+		if interact() and car==temporary and not motor.body.visible and patrol.level>0:
+			acquired+=1
+		reset_position()
+		restored=restored and motor.body.visible and motor.body.collision_layer==2 and temporary==null
+	require(acquired==12,"all traffic cars can be taken")
+	require(restored and car==blue,"all traffic actors return after reset")
+	var sample:Dictionary=motors[0]
+	character.position=sample.body.position+sample.body.basis.x*1.65
+	interact()
+	Input.action_press("forward")
+	await frames(12)
+	Input.action_release("forward")
+	require(driving and car==temporary and car_speed>0.1,"traffic car responds to physical throttle")
+	reset_position()
+	climate.hour=23.99
+	climate.advance(0.6)
+	require(climate.hour<0.1 and city.lamps[0].visible,"night lights and midnight rollover")
+	climate.elapsed=89.8
+	climate.weather=0
+	climate.advance(4.5)
+	require(climate.wetness>0.9 and climate.weather==1,"dynamic rain")
+	climate.advance(90)
+	require(climate.weather==2 and climate.env.fog_density>0.02,"fog transition")
+	climate.hour=12
+	climate.advance(0)
+	require(not city.lamps[0].visible and climate.sun.light_energy>0.4,"daylight replaces street lighting")
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

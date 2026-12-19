@@ -1,5 +1,5 @@
 extends Node3D
-# Arcade pursuit along the player's trail. The patrol is a visual proximity sensor.
+# Patrols use a two-way emergency road graph. Capture is proximity based.
 var level:=0
 var clear_time:=0.0
 var close_time:=0.0
@@ -7,6 +7,50 @@ var trail:Array[Vector3]=[]
 var lights:Array[Node3D]=[]
 var elapsed:=0.0
 var gap:=0.0
+
+var network:=AStar3D.new()
+var backup:Node3D
+var refresh:=0.0
+var support_path:Array[Vector3]=[]
+var deployments:=0
+
+func roads(city:Node3D)->void:
+	var nodes:={}
+	for street in city.data.roads:
+		var a:Vector3=city.point(street[0])
+		var b:Vector3=city.point(street[1])
+		if a.distance_to(b)<0.1:continue
+		var steps:=ceili(a.distance_to(b)/3.0)
+		var prev:=-1
+		for i in range(steps+1):
+			var p:=a.lerp(b,float(i)/steps).snapped(Vector3(0.01,0.01,0.01))
+			if not nodes.has(p):
+				nodes[p]=nodes.size()
+				network.add_point(nodes[p],p)
+			var id:int=nodes[p]
+			if prev>=0 and prev!=id and not network.are_points_connected(prev,id):network.connect_points(prev,id)
+			prev=id
+	backup=Node3D.new()
+	get_parent().add_child(backup)
+	for part in get_children():backup.add_child(part.duplicate())
+	backup.hide()
+
+func plan(unit:Node3D,target:Vector3,path:Array[Vector3])->void:
+	var from_id:=network.get_closest_point(unit.position)
+	var to_id:=network.get_closest_point(target)
+	var points:=network.get_point_path(from_id,to_id,true)
+	path.clear()
+	for p in points:
+		if p.distance_to(unit.position)>0.4:path.append(p)
+
+func chase(unit:Node3D,path:Array[Vector3],budget:float)->void:
+	while not path.is_empty() and budget>0:
+		var point:=path[0]
+		var distance:=unit.position.distance_to(point)
+		if distance>0.01:unit.look_at(point)
+		unit.position=unit.position.move_toward(point,budget)
+		budget-=distance
+		if budget>=0:path.pop_front()
 
 func build(city:Node3D)->void:
 	hide()
@@ -22,9 +66,13 @@ func build(city:Node3D)->void:
 		lamp.material_override.emission_enabled=true
 		lamp.material_override.emission=tint
 		lights.append(lamp)
+	roads(city)
 
 func stop()->void:
 	level=0
+	backup.hide()
+	support_path.clear()
+	refresh=0
 	trail.clear()
 	clear_time=0
 	close_time=0
@@ -33,10 +81,18 @@ func stop()->void:
 func start(target:Vector3,severity:int)->void:
 	stop()
 	level=severity
-	position=target+Vector3(0.84,0,14)
+	var origin:=network.get_closest_point(target)
+	var candidate:=network.get_closest_point(target+Vector3(0.84,0,14))
+	if network.get_point_position(candidate).distance_to(target)<10 or network.get_id_path(candidate,origin).is_empty():
+		for i in range(8):
+			var trial:=network.get_closest_point(target+Vector3(0,0,16).rotated(Vector3.UP,i*PI/4))
+			if network.get_point_position(trial).distance_to(target)>=10 and not network.get_id_path(trial,origin).is_empty():
+				candidate=trial
+				break
+	position=network.get_point_position(candidate)
 	gap=14
-	trail.append(target)
-	look_at(target)
+	plan(self,target,trail)
+	if position.distance_to(target)>0.01:look_at(target)
 	show()
 
 func advance(target:Vector3,dt:float)->String:
@@ -45,16 +101,21 @@ func advance(target:Vector3,dt:float)->String:
 	elapsed+=dt
 	lights[0].visible=fmod(elapsed,0.42)<0.21
 	lights[1].visible=not lights[0].visible
-	if trail.is_empty() or trail.back().distance_to(target)>1:trail.append(target)
-	var budget:float=(6+2*level)*dt
-	while not trail.is_empty() and budget>0:
-		var point:=trail[0]
-		var distance:=position.distance_to(point)
-		if distance>0.01:look_at(point)
-		position=position.move_toward(point,budget)
-		budget-=distance
-		if budget>=0:trail.pop_front()
+	if level>=2 and not backup.visible:
+		backup.position=network.get_point_position(network.get_closest_point(position+(position-target).normalized()*12))
+		backup.show()
+		deployments+=1
+		refresh=0
+	refresh-=dt
+	if refresh<=0:
+		plan(self,target,trail)
+		if backup.visible:plan(backup,target,support_path)
+		refresh=0.45
+	chase(self,trail,(6+2*level)*dt)
 	gap=position.distance_to(target)
+	if backup.visible:
+		chase(backup,support_path,(5+2*level)*dt)
+		gap=minf(gap,backup.position.distance_to(target))
 	close_time=close_time+dt if gap<5 else 0
 	clear_time=clear_time+dt if gap>16 else 0
 	if close_time>=1.8:

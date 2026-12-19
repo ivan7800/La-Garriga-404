@@ -1,0 +1,545 @@
+extends Node3D
+const City=preload("res://city.gd")
+const HUD=preload("res://hud.gd")
+const START := Vector3(0,0,4)
+const CAR_START := Vector3(-0.35,0,-6)
+const PARK := Vector3(-2.7,0,-43)
+const DELIVERY := Vector3(-5.1,0,-59)
+var city:Node3D
+var character:CharacterBody3D
+var car:CharacterBody3D
+var character_mesh:Node3D
+var legs:Array[Node3D]=[]
+var arms:Array[Node3D]=[]
+var wheels:Array[Node3D]=[]
+var cam:Camera3D
+var marker:Node3D
+var driving:=false
+var car_speed:=0.0
+var yaw:=0.06
+var pitch:=0.24
+var camera_mode:=0
+var stage:=0
+var credits:=0
+var street:="El Passeig"
+var clock:=0.0
+var animation:=0.0
+var test_mode:=false
+const Progress=preload("res://progress.gd")
+var progress:Progress
+var save_notice:=""
+var notice_seconds:=0.0
+func load_progress()->void:
+	var d:=progress.restore()
+	if not d.is_empty():
+		stage=int(d.stage)
+		credits=int(d.credits)
+		save_notice="Progreso recuperado"
+		notice_seconds=4.0
+	elif FileAccess.file_exists(progress.slot(0)) or FileAccess.file_exists(progress.slot(1)):
+		save_notice="Guardado ilegible · Inicio desde cero"
+		notice_seconds=8.0
+
+func checkpoint()->void:
+	save_notice="Progreso guardado" if progress.save(stage,credits) else "Error al guardar · Progreso solo en memoria"
+	notice_seconds=4.0
+
+var hud:Control
+var population = preload("res://street_life.gd").new()
+var steering := 0.0
+const KIOSK := Vector3(-6.0,0,-38.7)
+const CASELLES := Vector3(-22,0,40.3)
+var checks:=0
+var failures:=0
+
+const GARAGE:=Vector3(-1.9,0,-32)
+const SHOP:=Vector3(0,0,0)
+const DEPOT:=Vector3(1.6,0,27)
+const RED_START:=Vector3(1,0,17)
+var patrol=preload("res://pursuit.gd").new()
+var blue:CharacterBody3D
+var red:CharacterBody3D
+var blue_wheels:Array[Node3D]
+var red_wheels:Array[Node3D]
+var stolen:=false
+var cargo:=false
+var cooldown:=0.0
+
+func note(message:String)->void:
+	save_notice=message
+	notice_seconds=3.5
+
+func build_fleet()->void:
+	create_car()
+	blue=car
+	blue_wheels=wheels
+	wheels=[]
+	create_car(Color("c63a32"))
+	red=car
+	red_wheels=wheels
+	city.box(red,Vector3(1.88,0.09,0.36),Vector3(0,1.28,1.85),Color("1d222b"))
+	for side in [-1,1]:
+		city.box(red,Vector3(0.09,0.32,0.14),Vector3(side*0.62,1.13,1.85),Color("252d38"))
+	add_child(patrol)
+	patrol.build(city)
+	for pair in [[GARAGE,"GARAJE  /  G"],[SHOP,"TALLER  /  F"]]:
+		var signpost:=Label3D.new()
+		add_child(signpost)
+		signpost.text=pair[1]
+		signpost.position=pair[0]+Vector3(3.1,2.5,0)
+		signpost.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		signpost.font_size=42
+		signpost.modulate=Color("69ffce")
+		city.box(self,Vector3(5,0.025,0.18),pair[0]+Vector3.UP*0.08,Color("54dbaa"))
+	reset_fleet()
+
+func select_vehicle(next:CharacterBody3D)->void:
+	car=next
+	wheels=red_wheels if car==red else blue_wheels
+	for body in [red,blue]:
+		body.visible=body==car or (body==red and stage==6 and not stolen)
+		body.collision_layer=1 if body.visible else 0
+		body.collision_mask=3 if body.visible else 0
+
+func reset_fleet()->void:
+	if stolen:red.set_meta("damage",0)
+	stolen=false
+	cargo=false
+	patrol.stop()
+	red.position=RED_START
+	red.rotation.y=0.06
+	select_vehicle(blue)
+
+func can_steal()->bool:
+	return stage==6 and not stolen and not driving and character.position.distance_to(red.position)<3.7
+
+func parked(where:Vector3)->bool:
+	return driving and absf(car_speed)<0.6 and car.position.distance_to(where)<4.5
+
+func repair()->void:
+	if not parked(SHOP) or patrol.level:
+		note("Taller · Detente en T sin alerta")
+		return
+	car.set_meta("damage",0)
+	note("Reparación completa · Sin coste")
+
+func swap()->void:
+	if not parked(GARAGE) or patrol.level or stage<7 or cargo:
+		note("Garaje · Aparca en G tras entregar el rojo")
+		return
+	var pose:=car.transform
+	select_vehicle(red if car==blue else blue)
+	car.transform=pose
+	car_speed=0
+	steering=0
+	note("Garaje · "+("Fúria RS" if car==red else "Turó GT"))
+
+func impact(speed:float)->void:
+	if speed<5 or cooldown>0:return
+	cooldown=0.7
+	car.set_meta("damage",mini(100,int(car.get_meta("damage"))+roundi(speed*2)))
+	if patrol.level:patrol.level=mini(3,patrol.level+1)
+
+func jobs(dt:float)->void:
+	cooldown=maxf(0,cooldown-dt)
+	var result:String=patrol.advance(active_position(),dt)
+	if result=="caught":
+		reset_position()
+		note("Detenido · Reintenta el encargo")
+		return
+	if result=="escaped":note("Patrulla despistada · Entrega disponible")
+	if patrol.level:return
+	if stage==6 and stolen and parked(GARAGE):
+		stage=7
+		stolen=false
+		credits+=900
+	elif stage==7 and not cargo and parked(DEPOT):
+		cargo=true
+		patrol.start(car.position,2)
+	elif stage==7 and cargo and parked(PARK):
+		cargo=false
+		stage=8
+		credits+=1400
+
+func _ready()->void:
+	test_mode="--self-test" in OS.get_cmdline_user_args()
+	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new()
+	if not test_mode:load_progress()
+	setup_input()
+	city=City.new();add_child(city);city.build()
+	setup_light();create_character();build_fleet();create_marker()
+	add_child(population)
+	population.populate(self)
+	character.collision_mask=3
+	car.collision_mask=3
+	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=680;add_child(cam);cam.current=true
+	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
+	update_marker();update_camera(1.0)
+	if not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if test_mode:call_deferred("self_test")
+func setup_input()->void:
+	for row in [["repair",KEY_F,KEY_F,-1,0],["swap",KEY_G,KEY_G,-1,0],["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
+		var action:String=row[0];InputMap.add_action(action,0.18)
+		for k in [row[1],row[2]]:
+			var e:=InputEventKey.new();e.physical_keycode=k;InputMap.action_add_event(action,e)
+		if row[3]>=0:
+			var joy:=InputEventJoypadMotion.new();joy.axis=row[3];joy.axis_value=row[4];InputMap.action_add_event(action,joy)
+	for row in [["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
+		var e:=InputEventJoypadButton.new();e.button_index=row[1];InputMap.action_add_event(row[0],e)
+func setup_light()->void:
+	var env:=Environment.new();env.background_mode=Environment.BG_SKY
+	var sky:=Sky.new();var sm:=ProceduralSkyMaterial.new();sm.sky_top_color=Color("4883aa");sm.sky_horizon_color=Color("d2d3bb");sm.ground_horizon_color=Color("d7c7a6");sm.ground_bottom_color=Color("777e76");sky.sky_material=sm;env.sky=sky
+	env.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.ambient_light_color=Color("d0dbe3");env.ambient_light_energy=0.55
+	env.fog_enabled=true;env.fog_light_color=Color("c8d2cf");env.fog_density=0.0015
+	var world:=WorldEnvironment.new();world.environment=env;add_child(world)
+	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
+func create_character()->void:
+	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
+	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
+	character_mesh=Node3D.new();character.add_child(character_mesh)
+	city.box(character_mesh,Vector3(0.34,0.40,0.14),Vector3(0,1.26,0.19),Color("9b6039"))
+	city.box(character_mesh,Vector3(0.30,0.15,0.06),Vector3(0,1.19,0.28),Color("764830"))
+	for side in [-1,1]:
+		city.box(character_mesh,Vector3(0.045,0.49,0.31),Vector3(side*0.145,1.31,0),Color("483934"))
+	city.box(character_mesh,Vector3(0.46,0.53,0.27),Vector3(0,1.25,0),Color("384f54"))
+	city.box(character_mesh,Vector3(0.37,0.19,0.27),Vector3(0,0.9,0),Color("343943"))
+	city.cylinder(character_mesh,0.13,0.14,0.30,Vector3(0,1.69,0),Color("bc8769"),12)
+	city.cylinder(character_mesh,0.14,0.14,0.095,Vector3(0,1.84,0),Color("3a3029"),12)
+	for side in [-1,1]:
+		var leg:=Node3D.new();character_mesh.add_child(leg);leg.position=Vector3(side*0.12,0.95,0);legs.append(leg)
+		city.box(leg,Vector3(0.18,0.78,0.21),Vector3(0,-0.39,0),Color("343943"));city.box(leg,Vector3(0.19,0.15,0.32),Vector3(0,-0.80,-0.06),Color("24282a"))
+		var arm:=Node3D.new();character_mesh.add_child(arm);arm.position=Vector3(side*0.29,1.45,0);arms.append(arm)
+		city.box(arm,Vector3(0.15,0.43,0.18),Vector3(0,-0.22,0),Color("384f54"));city.box(arm,Vector3(0.13,0.15,0.15),Vector3(0,-0.50,0),Color("bc8769"))
+func create_car(paint:=Color("296a78"))->void:
+	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
+	var shape:=BoxShape3D.new();shape.size=Vector3(1.94,1.26,4.37);city.attach_shape(car,shape,Vector3(0,0.77,0))
+	car.set_meta("damage",0)
+	var black:=Color("18282e")
+	city.box(car,Vector3(1.86,0.53,4.25),Vector3(0,0.63,0),paint)
+	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1))
+	city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),black)
+	city.box(car,Vector3(1.48,0.11,1.57),Vector3(0,1.48,0.28),paint)
+	city.box(car,Vector3(1.76,0.17,0.22),Vector3(0,0.43,-2.16),black)
+	city.box(car,Vector3(1.76,0.17,0.20),Vector3(0,0.43,2.16),black)
+	city.box(car,Vector3(1.62,0.09,0.52),Vector3(0,1.06,1.70),paint)
+	for side in [-1,1]:
+		city.box(car,Vector3(0.48,0.16,0.11),Vector3(side*0.59,0.80,-2.15),Color("e7f2ce"))
+		city.box(car,Vector3(0.49,0.14,0.11),Vector3(side*0.59,0.80,2.15),Color("d64d45"))
+		city.box(car,Vector3(0.16,0.12,0.26),Vector3(side*1.01,1.17,-0.50),paint)
+		city.box(car,Vector3(0.06,0.13,3.68),Vector3(side*0.95,0.37,0),black)
+		city.box(car,Vector3(0.08,0.58,0.085),Vector3(side*0.80,1.16,0.21),paint)
+		city.box(car,Vector3(0.04,0.06,0.26),Vector3(side*0.94,0.80,0.32),Color("bac6c9"))
+		for ax in [-1.34,1.43]:
+			var pivot:=Node3D.new();car.add_child(pivot);pivot.position=Vector3(side*0.85,0.38,ax);wheels.append(pivot)
+			var tire:MeshInstance3D=city.cylinder(pivot,0.36,0.36,0.28,Vector3.ZERO,Color("22262a"),24);tire.rotation.z=PI/2
+			var rim:MeshInstance3D=city.cylinder(pivot,0.23,0.23,0.30,Vector3.ZERO,Color("9aa2a6"),16);rim.rotation.z=PI/2
+			for i in range(5):
+				var spoke:Node3D=city.box(pivot,Vector3(0.025,0.40,0.032),Vector3(side*0.16,0,0),black)
+				spoke.rotation.x=i*PI/5
+func create_marker()->void:
+	marker=Node3D.new();add_child(marker)
+	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
+	var inst:=MeshInstance3D.new();inst.mesh=mesh;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("e5bd67");mat.emission_enabled=true;mat.emission=Color("e5bd67");inst.material_override=mat;marker.add_child(inst);inst.position.y=0.15
+	var loc:=Label3D.new();loc.text="DESTINO";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
+func active_position()->Vector3:return car.position if driving else character.position
+func target_position()->Vector3:
+	if stage==6:return GARAGE if stolen else RED_START
+	if stage==7:return PARK if cargo else DEPOT
+	if stage==0:return car.position
+	if stage==1:return PARK
+	if stage==2:return DELIVERY
+	if stage==3:return KIOSK
+	if stage==4:return car.position
+	return CASELLES
+func objective()->String:
+	if patrol.level:return "Huida · Mantén más de 16 m durante 1,5 s"
+	if stage==6:return "Fúria · Aparca en el garaje" if stolen else "Fúria · Roba el deportivo rojo a pie"
+	if stage==7:return "Alijo · Aparca en Plaça del Silenci" if cargo else "Alijo · Para en el depósito de El Passeig"
+	if stage==8:return "Exploración libre · Dos coches en garaje"
+	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
+func prompt()->String:
+	if can_steal():return "E / Y  ·  Robar el Fúria RS"
+	if parked(SHOP):return "F / B  ·  Reparar gratis     E / Y  ·  Salir"
+	if parked(GARAGE) and stage>=7 and not cargo:return "G / RB  ·  Cambiar coche     E / Y  ·  Salir"
+	if driving:
+		if absf(car_speed)>1.3:return "Reduce la velocidad para salir"
+		return "E / Y  ·  Salir del vehículo"
+	if character.position.distance_to(car.position)<3.7:return "E / Y  ·  Entrar al vehículo"
+	return ""
+func _unhandled_input(event:InputEvent)->void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
+		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving:
+		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
+func _physics_process(dt:float)->void:
+	if not is_instance_valid(car):return
+	notice_seconds=maxf(0,notice_seconds-dt)
+	var old_credits:=credits
+	if Input.is_action_just_pressed("interact"):interact()
+	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%2
+	if Input.is_action_just_pressed("reset"):reset_position()
+	if Input.is_action_just_pressed("repair"):repair()
+	if Input.is_action_just_pressed("swap"):swap()
+	population.advance(dt)
+	if driving:drive(dt)
+	else:walk(dt)
+	if stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
+	if stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
+	if stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
+		stage=4
+		credits+=100
+	if stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
+		stage=6
+		credits+=650
+		select_vehicle(blue)
+	jobs(dt)
+	if credits!=old_credits:checkpoint()
+	update_marker();update_camera(dt)
+	clock+=dt
+	if clock>0.4:clock=0;update_street()
+func walk(dt:float)->void:
+	var movement:=Input.get_vector("left","right","forward","back")
+	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
+	var speed:=6.0 if Input.is_action_pressed("run") else 3.4
+	character.velocity.x=direction.x*speed;character.velocity.z=direction.z*speed
+	if not character.is_on_floor():character.velocity.y-=17*dt
+	elif Input.is_action_just_pressed("jump_brake"):character.velocity.y=5.0
+	else:character.velocity.y=0.0
+	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
+	character.move_and_slide()
+	animation+=dt*13*movement.length()
+	for i in range(2):
+		var swing:=sin(animation+i*PI)*movement.length()*0.55;legs[i].rotation.x=swing;arms[i].rotation.x=-swing*0.75
+		if not character.is_on_floor():
+			legs[i].rotation.x=0.52 if i==0 else -0.34
+			arms[i].rotation.x=-0.65
+	character_mesh.position.y=absf(sin(animation))*movement.length()*0.045
+func drive(dt:float)->void:
+	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
+	var limit:=24.0 if car==red else 21.0
+	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
+	var rate:=7.5 if absf(throttle)>0.05 else 4.2
+	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
+	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0
+	car_speed=move_toward(car_speed,target,rate*dt)
+	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
+	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
+	var angle:=steering*lerpf(0.54,0.15,speed_ratio)
+	car.rotation.y-=car_speed*tan(angle)/2.77*dt
+	for index in [0,2]:
+		wheels[index].rotation.y=-angle
+	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
+	if car.get_slide_collision_count()>0:
+		impact(absf(car_speed))
+		car_speed*=0.45
+	for w in wheels:w.rotation.x-=car_speed*dt/0.36
+	yaw=car.rotation.y
+func interact()->bool:
+	if driving:
+		if absf(car_speed)>1.3:return false
+		for sign_side in [1,-1]:
+			var p:Vector3=car.position+car.global_transform.basis.x*2.15*sign_side
+			var q:=PhysicsShapeQueryParameters3D.new();q.collision_mask=3;q.shape=character.get_child(0).shape;q.transform=Transform3D(Basis.IDENTITY,p+Vector3.UP*0.95);q.exclude=[character.get_rid()]
+			if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():continue
+			driving=false;car_speed=0;character.position=p;character.velocity=Vector3.ZERO;character.collision_layer=1;character.collision_mask=3;character.show();character.rotation.y=car.rotation.y;yaw=car.rotation.y;return true
+		return false
+	if can_steal():
+		stolen=true
+		select_vehicle(red)
+		patrol.start(red.position,1)
+	if character.position.distance_to(car.position)>3.7:return false
+	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
+	if stage==0:stage=1
+	elif stage==4:stage=5
+	return true
+func reset_position()->void:
+	reset_fleet()
+	car.position=CAR_START;car.rotation.y=0.06;car_speed=0;character.position=START;character.velocity=Vector3.ZERO;character.show();character.collision_layer=1;character.collision_mask=3;driving=false;yaw=0.06
+	steering=0
+	if stage<3:stage=0
+	elif stage==5:stage=4
+func update_marker()->void:
+	marker.visible=stage<8;marker.position=target_position()
+func update_camera(dt:float)->void:
+	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
+	var heading:=car.rotation.y if driving else yaw
+	var dist:= (7.5 if camera_mode==0 else 12.0) if driving else (5.0 if camera_mode==0 else 8.5)
+	var elevation:= (3.0 if camera_mode==0 else 6.8) if driving else (1.35+pitch*dist if camera_mode==0 else 4.8)
+	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
+	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
+	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():desired=hit.position+(origin-hit.position).normalized()*0.35
+	cam.position=cam.position.lerp(desired,minf(1.0,dt*11.0));cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+func update_street()->void:
+	var p:=active_position();var best:=INF
+	for r in city.data.roads:
+		var a:Vector3=city.point(r[0]);var b:Vector3=city.point(r[1]);var near:=Geometry3D.get_closest_point_to_segment(Vector3(p.x,0,p.z),a,b);var d:=near.distance_squared_to(p)
+		if d<best:best=d;street=str(r[3])
+func require(ok:bool,msg:String)->void:
+	checks+=1
+	if not ok:failures+=1;push_error("FAIL: "+msg)
+	else:print("PASS: "+msg)
+func frames(n:int)->void:
+	for i in range(n):await get_tree().physics_frame
+func self_test()->void:
+	await frames(5)
+	require(city.building_polygons>400,"OSM building polygons generated")
+	require(city.data.roads.size()>400,"OSM road segments loaded")
+	require(not interact(),"distant car entry refused")
+	var motors:Array=population.actors.filter(func(a):return a.motor)
+	var walkers:Array=population.actors.filter(func(a):return not a.motor)
+	require(motors.size()>=8 and walkers.size()>=12,"urban population loaded")
+	var traffic_start:Vector3=motors[0].body.position
+	var ped_start:Vector3=walkers[0].body.position
+	var before:=character.position
+	Input.action_press("forward");await frames(140);Input.action_release("forward");await frames(2)
+	require(character.position.distance_to(before)>4.5,"player walks via actual physics input")
+	require(traffic_start.distance_to(motors[0].body.position)>1,"traffic advances")
+	require(ped_start.distance_to(walkers[0].body.position)>0.5,"pedestrians advance")
+	require(interact(),"nearby car entry succeeds")
+	require(driving and stage==1,"campaign task changes on entry")
+	var start:=car.position
+	Input.action_press("forward");await frames(100);Input.action_release("forward")
+	require(car.position.distance_to(start)>6.0 and car_speed>3,"car accelerates and moves")
+	require(not interact(),"exit at speed refused")
+	Input.action_press("jump_brake");await frames(100);Input.action_release("jump_brake");await frames(2)
+	require(absf(car_speed)<0.1,"brake stops vehicle")
+	require(interact() and not driving,"safe exit restores pedestrian")
+	reset_position();await frames(2);require(character.position.distance_to(START)<0.15,"reset returns to spawn")
+	# Check physical boundary collision by approaching it from inside (isolated test setup).
+	character.position=Vector3(city.bounds[1]-0.9,0,0); character.rotation.y=-PI/2; yaw=-PI/2;await frames(3)
+	Input.action_press("forward");await frames(90);Input.action_release("forward");await frames(2)
+	require(character.position.x<city.bounds[1]-0.3,"physical map boundary prevents departure")
+	reset_position();await frames(2)
+	# Complete a delivery through physical movement, without teleporting between checkpoints.
+	Input.action_press("forward");await frames(140);Input.action_release("forward");await frames(2)
+	require(interact(),"entry before mission checkpoint")
+	Input.action_press("forward");await frames(168);Input.action_release("forward")
+	Input.action_press("jump_brake");await frames(95);Input.action_release("jump_brake");await frames(2)
+	print("Mission parking: ",car.position," / ",PARK," speed ",car_speed)
+	require(stage==2,"parking reached by physical driving triggers walking delivery")
+	require(interact(),"vehicle can exit at destination")
+	Input.action_press("left");Input.action_press("forward");await frames(65);Input.action_release("left")
+	await frames(165);Input.action_release("forward");await frames(2)
+	print("Delivery walker: ",character.position," / ",DELIVERY)
+	require(stage==3 and credits==450,"delivery reached on foot grants reward")
+	await frames(10);require(credits==450,"reward cannot repeat")
+	# Isolated contract checks for the follow-up courier job.
+	character.position=KIOSK
+	await frames(4)
+	require(stage==4 and credits==550,"envelope collection pays once")
+	reset_position()
+	character.position=CAR_START+Vector3.RIGHT*2.5
+	await frames(2)
+	require(interact() and stage==5,"courier enters car")
+	car.position=CASELLES
+	car_speed=5
+	await frames(2)
+	require(stage==5 and credits==550,"passing through does not pay")
+	car_speed=0
+	await frames(5)
+	require(stage==6 and credits==1200,"parked courier paid once")
+	reset_position()
+	await frames(3)
+	require(stage==6 and credits==1200,"reset preserves completed jobs")
+	print("Population ",motors.size()," vehicles / ",walkers.size()," pedestrians")
+	character.position=CAR_START+Vector3.RIGHT*2.5
+	await frames(2)
+	require(interact(),"entry after campaign")
+	var initial_heading:=car.rotation.y
+	Input.action_press("left")
+	await frames(15)
+	require(is_equal_approx(car.rotation.y,initial_heading),"stationary steering does not spin car")
+	Input.action_press("forward")
+	await frames(36)
+	Input.action_release("forward")
+	require(car.rotation.y>initial_heading,"left turn while driving forward")
+	Input.action_press("jump_brake")
+	await frames(23)
+	Input.action_release("jump_brake")
+	initial_heading=car.rotation.y
+	Input.action_press("back")
+	await frames(34)
+	Input.action_release("left")
+	Input.action_release("back")
+	require(car.rotation.y<initial_heading,"reverse steering changes yaw in opposite direction")
+	require(motors.all(func(m):return m.length>120 and m.curve.sample_baked(0).distance_to(m.curve.sample_baked(m.length))<0.05),"all circuits close")
+	require(motors.any(func(m):return m.travelled>70),"traffic travels across connected segments")
+	var disk:=Progress.new(progress.prefix)
+	var latest:=disk.restore()
+	require(latest.get("stage")==6 and latest.get("credits")==1200,"new session restores final reward")
+	require(not disk.save(6,1200) and not disk.save(3,450),"duplicate and stale checkpoints rejected")
+	var damaged:=FileAccess.open(disk.slot(disk.active),FileAccess.WRITE)
+	damaged.store_string("{broken")
+	damaged.close()
+	var recovered:=disk.restore()
+	require(recovered.get("stage")==4 and recovered.get("credits")==550,"interrupted save falls back to envelope")
+	require(not disk.save(6,999999),"mismatched credits rejected")
+	require(disk.save(6,1200),"valid save repairs damaged slot")
+	reset_position()
+	character.position=RED_START+Vector3.RIGHT*2
+	require(interact() and car==red and patrol.level==1,"theft starts pursuit")
+	impact(12)
+	require(red.get_meta("damage")==24 and patrol.level==2,"impact damages red and escalates")
+	repair()
+	require(red.get_meta("damage")==24,"remote repair blocked")
+	await frames(200)
+	require(not driving and not stolen and stage==6 and credits==1200,"patrol arrests stopped driver without reward")
+	character.position=RED_START+Vector3.RIGHT*2
+	require(interact() and patrol.level==1,"retry available")
+	Input.action_press("forward")
+	await frames(184)
+	Input.action_release("forward")
+	Input.action_press("jump_brake")
+	await frames(75)
+	Input.action_release("jump_brake")
+	print("Furia stop ",car.position," gap ",patrol.gap," level ",patrol.level)
+	require(not patrol.level and driving,"physical getaway breaks pursuit")
+	require(stage==7 and credits==2100,"garage delivery unlocks red and pays once")
+	swap()
+	require(car==blue and not red.visible,"garage retrieves blue")
+	impact(15)
+	car.position=SHOP
+	repair()
+	require(blue.get_meta("damage")==0,"workshop restores vehicle")
+	car.position=DEPOT
+	car.rotation.y=0.06
+	await frames(3)
+	require(cargo and patrol.level==2,"contraband pickup starts second pursuit")
+	car.position=PARK
+	await frames(3)
+	require(stage==7 and credits==2100,"wanted delivery blocked")
+	reset_position()
+	require(not cargo and not patrol.level and stage==7,"reset cancels cargo without advancing")
+	character.position=CAR_START+Vector3.RIGHT*2
+	interact()
+	car.position=DEPOT
+	await frames(3)
+	Input.action_press("forward")
+	await frames(250)
+	Input.action_release("forward")
+	Input.action_press("jump_brake")
+	await frames(75)
+	Input.action_release("jump_brake")
+	print("Alijo stop ",car.position," gap ",patrol.gap," level ",patrol.level)
+	require(stage==8 and credits==3500 and not cargo,"physical escape and final payout")
+	require(disk.restore().get("stage")==8,"final save restores both jobs")
+	var barrier:=StaticBody3D.new()
+	add_child(barrier)
+	barrier.position=Vector3(0,1,-12)
+	var barrier_shape:=BoxShape3D.new()
+	barrier_shape.size=Vector3(8,2,1)
+	city.attach_shape(barrier,barrier_shape,Vector3.ZERO)
+	car.position=SHOP
+	car.rotation.y=0
+	car_speed=0
+	patrol.start(SHOP,2)
+	Input.action_press("forward")
+	await frames(105)
+	Input.action_release("forward")
+	require(car.get_meta("damage")>0 and car.position.z>-12,"physics collision reduces vehicle condition")
+	require(patrol.level==3,"collision raises pursuit to level three")
+	barrier.queue_free()
+	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
+	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

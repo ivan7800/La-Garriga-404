@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Run from the repository root on Linux.
+set -euo pipefail
+root="$PWD"
+temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
+cd "$temp"
+url=https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable
+curl -fsSL --retry 3 "${url}_linux.x86_64.zip" -o editor.zip
+curl -fsSL --retry 3 "${url}_export_templates.tpz" -o templates.zip
+sha256sum -c <<'HASH'
+df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  editor.zip
+b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  templates.zip
+HASH
+unzip -q editor.zip
+editor="$temp/Godot_v4.8-stable_linux.x86_64"
+export XDG_DATA_HOME="$temp/share"
+unzip -q templates.zip 'templates/linux_release.x86_64' 'templates/windows_release_x86_64.exe' 'templates/web*release*.zip' 'templates/version.txt'
+mkdir -p "$XDG_DATA_HOME/godot/export_templates"
+mv templates "$XDG_DATA_HOME/godot/export_templates/4.8.stable"
+mkdir -p "$root/dist/premium" "$root/dist/downloads" "$temp/win" "$temp/linux"
+cd "$root/premium-godot"
+"$editor" --headless --editor --import --quit
+timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/qa"
+grep -q 'LG404_QA' "$temp/qa"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:' "$temp/qa" || exit 1
+"$editor" --headless --export-release Web "$root/dist/premium/index.html"
+"$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
+"$editor" --headless --export-release Linux "$temp/linux/LaGarriga.x86_64"
+chmod +x "$temp/linux/LaGarriga.x86_64"
+timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test | grep LG404_QA
+cp README.md ../ATTRIBUTION.md "$temp/win/"
+cp README.md ../ATTRIBUTION.md "$temp/linux/"
+(cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)
+(cd "$temp/linux" && zip -q "$root/dist/downloads/Linux.zip" *)
+cp ../ATTRIBUTION.md "$root/dist/premium/"

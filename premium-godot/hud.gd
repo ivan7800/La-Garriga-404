@@ -29,6 +29,9 @@ func _draw()->void:
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
 	draw_line(p,p+Vector2(-sin(heading),-cos(heading))*11,Color.WHITE,2.0,true)
 	line_text(map_origin+Vector2(2,252),"N ↑   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	if game.notice_seconds>0:
+		draw_rect(Rect2(24,166,520,34),dark)
+		line_text(Vector2(43,190),game.save_notice,17,accent)
 	var prompt:String=game.prompt()
 	if not prompt.is_empty():
 		var w:=font.get_string_size(prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+32

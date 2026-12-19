@@ -25,6 +25,25 @@ var street:="El Passeig"
 var clock:=0.0
 var animation:=0.0
 var test_mode:=false
+const Progress=preload("res://progress.gd")
+var progress:Progress
+var save_notice:=""
+var notice_seconds:=0.0
+func load_progress()->void:
+	var d:=progress.restore()
+	if not d.is_empty():
+		stage=int(d.stage)
+		credits=int(d.credits)
+		save_notice="Progreso recuperado"
+		notice_seconds=4.0
+	elif FileAccess.file_exists(progress.slot(0)) or FileAccess.file_exists(progress.slot(1)):
+		save_notice="Guardado ilegible · Inicio desde cero"
+		notice_seconds=8.0
+
+func checkpoint()->void:
+	save_notice="Progreso guardado" if progress.save(stage,credits) else "Error al guardar · Progreso solo en memoria"
+	notice_seconds=4.0
+
 var hud:Control
 var population = preload("res://street_life.gd").new()
 var steering := 0.0
@@ -35,6 +54,8 @@ var failures:=0
 
 func _ready()->void:
 	test_mode="--self-test" in OS.get_cmdline_user_args()
+	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new()
+	if not test_mode:load_progress()
 	setup_input()
 	city=City.new();add_child(city);city.build()
 	setup_light();create_character();create_car();create_marker()
@@ -134,6 +155,8 @@ func _unhandled_input(event:InputEvent)->void:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(car):return
+	notice_seconds=maxf(0,notice_seconds-dt)
+	var old_credits:=credits
 	if Input.is_action_just_pressed("interact"):interact()
 	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%2
 	if Input.is_action_just_pressed("reset"):reset_position()
@@ -148,6 +171,7 @@ func _physics_process(dt:float)->void:
 	if stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
 		stage=6
 		credits+=650
+	if credits!=old_credits:checkpoint()
 	update_marker();update_camera(dt)
 	clock+=dt
 	if clock>0.4:clock=0;update_street()
@@ -309,4 +333,18 @@ func self_test()->void:
 	Input.action_release("left")
 	Input.action_release("back")
 	require(car.rotation.y<initial_heading,"reverse steering changes yaw in opposite direction")
+	require(motors.all(func(m):return m.length>120 and m.curve.sample_baked(0).distance_to(m.curve.sample_baked(m.length))<0.05),"all circuits close")
+	require(motors.any(func(m):return m.travelled>70),"traffic travels across connected segments")
+	var disk:=Progress.new(progress.prefix)
+	var latest:=disk.restore()
+	require(latest.get("stage")==6 and latest.get("credits")==1200,"new session restores final reward")
+	require(not disk.save(6,1200) and not disk.save(3,450),"duplicate and stale checkpoints rejected")
+	var damaged:=FileAccess.open(disk.slot(disk.active),FileAccess.WRITE)
+	damaged.store_string("{broken")
+	damaged.close()
+	var recovered:=disk.restore()
+	require(recovered.get("stage")==4 and recovered.get("credits")==550,"interrupted save falls back to envelope")
+	require(not disk.save(6,999999),"mismatched credits rejected")
+	require(disk.save(6,1200),"valid save repairs damaged slot")
+	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

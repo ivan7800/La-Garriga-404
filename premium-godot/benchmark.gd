@@ -77,7 +77,7 @@ func run(g:Node3D,short:bool)->void:
 		row.merge({"stage":PHASES[i],"seconds":clock,"peak_static_bytes":OS.get_static_memory_peak_usage(),"max_draws":draws,"max_objects":objects})
 		results.append(row)
 		print("LG404_BENCH ",JSON.stringify(row))
-	var report:={"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
+	var report:={"scale_3d":g.get_viewport().scaling_3d_scale,"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
 	var prefix:="user://benchmark-404-"+str(int(Time.get_unix_time_from_system()))
 	var file:=FileAccess.open(prefix+".json",FileAccess.WRITE)
 	var csv:=FileAccess.open(prefix+".csv",FileAccess.WRITE)

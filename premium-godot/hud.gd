@@ -45,7 +45,7 @@ func _draw()->void:
 			drops.append(top)
 			drops.append(top+Vector2(-2,13))
 		if drops.size()>0:draw_multiline(drops,Color(0.7,0.85,1.0,0.38))
-	if game.camera_mode==2 and game.driving and game.vehicle_kind<6:
+	if game.camera_mode==2 and game.driving and game.vehicle_kind not in [6,7]:
 		draw_polygon(PackedVector2Array([Vector2(0,536),Vector2(340,507),Vector2(915,507),Vector2(1280,538),Vector2(1280,720),Vector2(0,720)]),PackedColorArray([Color("182129")]))
 		draw_arc(Vector2(640,674),137,0,TAU,50,Color("080f15"),22,true)
 		var bar:=Vector2(125,0).rotated(game.steering*1.05)
@@ -130,7 +130,7 @@ func _draw()->void:
 		draw_circle(map_point(Vector2(event.x,event.z)),4,Color("ffa336"))
 	if cpn.rival.visible and game.active_position().distance_to(cpn.rival.position)<25:
 		draw_rect(Rect2(24,381,344,52),dark)
-		line_text(Vector2(38,404),("Cendra" if cpn.faction==0 else "Els del Pont")+"   /   "+("2" if cpn.wing.visible else "1"),18,Color("ffb38b"))
+		line_text(Vector2(38,404),cpn.CREWS[cpn.faction]+"   /   "+("2" if cpn.wing.visible else "1"),18,Color("ffb38b"))
 		draw_rect(Rect2(38,414,cpn.enemy_hp*3,6),Color("e37964"))
 	if cpn.active():
 		draw_rect(Rect2(24,341,410,35),dark)

@@ -2,7 +2,21 @@
 
 **Alpha 0.8 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-## Novedades de la Alpha 0.8
+## Alpha 0.8 · Congost
+
+Abre **J → Mercado, banco y radio → Concesionario**. Las cinco páginas ofrecen 25 variantes paramétricas nuevas entre urbanos, berlinas, GT, todoterrenos y camionetas. Compra un modelo y vuelve a pulsar su nombre a pie en G para conducirlo. Cada variante tiene dimensiones, batalla, masa, potencia y velocidad propias. El agarre en mojado reduce la aceleración y aumenta el deslizamiento lateral. Los cinco vehículos anteriores se mantienen. El tráfico usa 24 de las carrocerías nuevas, con física simplificada al tomar prestado un vehículo.
+
+En las cuatro bibliotecas y los cuatro gimnasios entra con H y elige **J → Reto del local**. En el archivo busca 123 sumando a dos ruedas cada vez. En el gimnasio pulsa Golpear al cruzar el verde tres veces en cinco intentos. Cada local paga 220 CR una vez por perfil. Puedes repetir para practicar. Los interiores siguen compartiendo la envolvente y cuentan con variantes de distribución.
+
+En doce capítulos debes recoger un indicio antes de la entrega. Sigue el indicador 1/2 y 2/2. En las alertas de nivel 4 y 5 un tercer coche busca un cruce en tu trayectoria. Hay cinco grupos con distintas distancias de flanqueo y ritmos de ataque.
+
+La calidad normal usa una escala interna del 83 % en 3D y conserva la interfaz a resolución completa. La calidad alta renderiza al 100 % con MSAA 4×. En equipos lentos prueba el perfil bajo al 60 % sin sombras. No se han certificado requisitos de hardware.
+
+### Guia de Congost
+
+Obre **J → Mercat, banc i ràdio → Concessionari**. Compra el model i demana’l a peu al garatge G. Entra en una biblioteca o un gimnàs amb H i tria **J → Repte del local**. A l’arxiu combina les rodes per obtenir 123. Al gimnàs encerta tres cops a la zona verda en cinc intents. Cada local paga 220 CR el primer cop. En dotze capítols cal recollir una pista abans del lliurament.
+
+## Novedades de la Alpha 0.8 inicial
 
 El protagonista usa un esqueleto de 15 huesos con movimiento procedural, respiración y parpadeo. En El Passeig hay árboles con ramas y hojas movidas por el viento, bancos, arcos y mosaicos. Los edificios y personajes mantienen una estética estilizada.
 
@@ -79,7 +93,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.8.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-CONGOST.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 
@@ -91,9 +105,9 @@ Desde la raíz, tras importar con Godot 4.8, ejecuta en Linux:
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 20 --script res://journey.gd
 ```
 
-El recorrido automatizado alcanzó el desenlace «Puertas abiertas» en 3.042,5 segundos de simulación (50 min 42,5 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
+El recorrido automatizado alcanzó el desenlace «Puertas abiertas» en 4.278 segundos de simulación en la primera prueba de Congost (71 min 18 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
 
-El ensayo de [historia](QA-JOURNEY-0.8.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 80 contratos. El registro de rutas de QA suma distancias de red de cada tramo, incluidas las paradas intermedias, sin desplazamientos entre encargos.
+El ensayo de [historia](QA-JOURNEY-CONGOST.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 80 contratos. El registro de rutas de QA suma distancias de red de cada tramo, incluidas las paradas intermedias, sin desplazamientos entre encargos.
 
 Para medir el rendimiento en un dispositivo, activa **Opciones → FPS**. Cada minuto de partida, el panel muestra los FPS medios y el percentil 99 del tiempo entre fotogramas. Un p99 de 40 ms indica que el 99 % de los intervalos ha durado como máximo 40 ms. Las pausas quedan fuera del cálculo. Desactiva y activa el panel para reiniciar las muestras. El test unitario usa tiempos sintéticos para validar las operaciones.
 
@@ -118,7 +132,7 @@ chmod +x LaGarriga-x86_64.AppImage
 ./LaGarriga-x86_64.AppImage
 ```
 
-Si falta FUSE, ejecuta `./LaGarriga-x86_64.AppImage --appimage-extract-and-run`. Los cuatro archivos se pueden comprobar con SHA256.txt. Para reconstruirlos con export.sh instala también NSIS en Linux. La compilación descarga appimagetool y el runtime de AppImage y comprueba sus huellas antes de usarlos.
+Si falta FUSE, ejecuta `./LaGarriga-x86_64.AppImage --appimage-extract-and-run`. Los cuatro archivos se pueden comprobar con SHA256.txt. Para reconstruirlos con export.sh instala también NSIS y librsvg2-bin en Linux. La compilación descarga appimagetool y el runtime de AppImage y comprueba sus huellas antes de usarlos.
 
 ## Manual en català · Alpha 0.8
 

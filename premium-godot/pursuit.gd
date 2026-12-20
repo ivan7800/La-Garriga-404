@@ -10,6 +10,9 @@ var gap:=0.0
 
 var foot:=AStar3D.new()
 var network:=AStar3D.new()
+var roadblock:Node3D
+var blocking_path:Array[Vector3]=[]
+var closure:=Vector3.ZERO
 var backup:Node3D
 var refresh:=0.0
 var support_path:Array[Vector3]=[]
@@ -55,6 +58,19 @@ func roads(city:Node3D)->void:
 	get_parent().add_child(backup)
 	for part in get_children():backup.add_child(part.duplicate())
 	backup.hide()
+	roadblock=Node3D.new()
+	get_parent().add_child(roadblock)
+	for part in get_children():roadblock.add_child(part.duplicate())
+	roadblock.hide()
+
+func junction(target:Vector3,velocity:Vector3)->Vector3:
+	var future:=target+velocity.limit_length(15)*2.8
+	var anchor:=network.get_closest_point(target)
+	var dest:=network.get_closest_point(future)
+	var route:=network.get_id_path(anchor,dest)
+	for i in range(route.size()-1,0,-1):
+		if network.get_point_connections(route[i]).size()>=3:return network.get_point_position(route[i])
+	return network.get_point_position(route[-1]) if not route.is_empty() else target
 
 func plan(unit:Node3D,target:Vector3,path:Array[Vector3])->void:
 	var from_id:=network.get_closest_point(unit.position)
@@ -92,6 +108,8 @@ func build(city:Node3D)->void:
 func stop()->void:
 	level=0
 	response=0
+	roadblock.hide()
+	blocking_path.clear()
 	backup.hide()
 	support_path.clear()
 	refresh=0
@@ -135,15 +153,22 @@ func advance(target:Vector3,dt:float)->String:
 		backup.show()
 		deployments+=1
 		refresh=0
+	if level>=4 and not roadblock.visible:
+		roadblock.position=network.get_point_position(network.get_closest_point(target+Vector3(26,0,20)))
+		if roadblock.position.distance_to(target)<14:roadblock.position=backup.position
+		roadblock.show()
+		refresh=0
 	refresh-=dt
 	if refresh<=0:
-		sight=sees(self,target) or (backup.visible and sees(backup,target))
+		sight=sees(self,target) or (backup.visible and sees(backup,target)) or (roadblock.visible and sees(roadblock,target))
 		if sight:
 			var g=get_parent()
 			var speed:Vector3=-g.car.basis.z*g.car_speed if g.driving else g.character.velocity
 			intercept=forecast(target,speed)
+			if roadblock.visible:closure=junction(target,speed)
 			last_seen=target
 		plan(self,last_seen,trail)
+		if roadblock.visible:plan(roadblock,closure if sight else last_seen,blocking_path)
 		if backup.visible:plan(backup,intercept if sight else last_seen,support_path)
 		refresh=0.32 if level>=2 else 0.45
 	lost=0.0 if sight else lost+dt
@@ -152,6 +177,9 @@ func advance(target:Vector3,dt:float)->String:
 	if backup.visible:
 		chase(backup,support_path,(5+2*level)*dt)
 		gap=minf(gap,backup.position.distance_to(target))
+	if roadblock.visible:
+		chase(roadblock,blocking_path,(6+2*level)*dt)
+		gap=minf(gap,roadblock.position.distance_to(target))
 	close_time=close_time+dt if gap<5 and sight else 0
 	clear_time=clear_time+dt if gap>16 else 0
 	if close_time>=1.8:

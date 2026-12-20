@@ -54,8 +54,24 @@ const FI:=["La portada · El barri coneix els noms. Se suspenen els enderrocs.",
 static func point(index:int)->Vector3:
 	var p:Array=POINTS[index]
 	return Vector3(p[0],0,p[1])
+# Site, evidence in Spanish and Catalan. The original task arrays remain immutable.
+const EVIDENCE:={
+5:[15,"La imprenta conserva el molde de la firma. Tiene una grieta en la erre.","La impremta conserva el motlle de la signatura. Té una esquerda a la erra."],
+7:[19,"En la taquilla del centro hay dos albornoces. Uno lleva el nombre de mi madre.","A la taquilla del centre hi ha dos barnussos. Un duu el nom de ma mare."],
+10:[8,"El contador sigue girando. La tubería baja hasta la escuela.","El comptador continua girant. La canonada baixa fins a l’escola."],
+13:[14,"Hay cal en el pedal izquierdo. Quien llevó las cajas vino en bici.","Hi ha cal al pedal esquerre. Qui va portar les caixes va venir amb bici."],
+17:[6,"El campanero dejó la llave dentro del zapato de su hija.","El campaner va deixar la clau dins la sabata de la filla."],
+18:[1,"Se oye un tren antes del disparo. A esa hora ya no pasaban trenes.","Se sent un tren abans del tret. A aquella hora ja no passaven trens."],
+24:[17,"En el libro de huéspedes la misma letra ocupa doce páginas.","Al llibre d’hostes la mateixa lletra ocupa dotze pàgines."],
+28:[5,"Encontré la puerta del coche en una chatarrería. El seguro infantil estaba echado.","Vaig trobar la porta del cotxe en una deixalleria. El bloqueig infantil estava posat."],
+31:[4,"La carta volvió sin abrir. El sello de devolución es de mañana.","La carta va tornar sense obrir. El segell de devolució és de demà."],
+36:[13,"Una niña responde a los dos timbres. A cada uno con un apellido distinto.","Una nena respon als dos timbres. A cadascun amb un cognom diferent."],
+39:[2,"El papel se ha secado. Queda el nombre de la enfermera que hizo las copias.","El paper s’ha assecat. Queda el nom de la infermera que va fer les còpies."],
+41:[15,"El cristal refleja a quien hizo la foto. Mi hermano sostenía la cámara.","El vidre reflecteix qui va fer la foto. El meu germà sostenia la càmera."]}
 static func job(index:int,side:bool)->Array:
-	if not side:return CHAPTERS[index]
+	if not side:
+		if not EVIDENCE.has(index):return CHAPTERS[index]
+		return CHAPTERS[index]+[EVIDENCE[index][0]]
 	if index>=40:
 		var j:=index-40
 		var origin:=(j*7+1)%20

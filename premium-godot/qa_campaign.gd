@@ -92,7 +92,7 @@ static func run(g:Node3D)->void:
 				for j in range(1,track.size()):distance+=track[j-1].distance_to(track[j])
 				a=b
 		print("LG404_ROUTE ", "contracts " if side else "story ", snappedf(distance/1000,0.01)," km")
-	g.require(reachable,"165 route legs within interaction radius")
+	g.require(reachable,"177 route legs within interaction radius")
 	var endings:={}
 	for votes in 6:
 		c.truth=votes
@@ -138,17 +138,32 @@ static func run(g:Node3D)->void:
 	g.require(c.truth==5 and c.kills==13,"branch votes and encounters retained")
 	g.require(not c.interact(),"no repeated final payout")
 	g.reset_position()
-	for id in [5,6,7]:
+	var fleet_cash:int=c.cash
+	c.cash+=100000
+	for id in range(5,33):
 		g.character.position=g.GARAGE+Vector3.RIGHT*2
 		g.require(c.buy(id) and g.request_vehicle(id)=="" and g.car==g.hired and g.driving,"garage delivery "+str(id))
+		if id>=8:
+			Input.action_press("forward")
+			for tick in 6:g.drive(1.0/60)
+			Input.action_release("forward")
+			var speed:float=g.car_speed
+			Input.action_press("jump_brake")
+			for tick in 6:g.drive(1.0/60)
+			Input.action_release("jump_brake")
+			g.require(speed>0.1 and absf(g.car_speed)<0.01,"power and braking "+str(id))
+			g.require((g.wheels.size()==4 and is_equal_approx(g.car.get_child(1).shape.size.z,g.Fleet.MODELS[id-8][2]) and not c.buy(id)),"wheel set, collider and repeat purchase "+str(id))
 		g.reset_position()
+	c.cash=fleet_cash
 	c.save()
+	c.bag=0
 	var saved:int=c.money()
 	c.chapter=0
 	c.errands=0
 	c.cash=0
 	c.serial=0
 	c.restore()
+	g.require(c.owned(32) and c.owned(8),"vehicle ownership over bit 31 survives restart")
 	g.require(c.chapter==45 and c.errands==80 and c.money()==saved,"story and bank restore")
 	var slot:=FileAccess.open(c.prefix+str(c.last_slot)+".cfg",FileAccess.WRITE)
 	slot.store_string("[life]\nn=0\n")
@@ -217,6 +232,10 @@ static func run(g:Node3D)->void:
 		g.cooldown=0
 		g.impact(6)
 		g.require(g.patrol.level==level,"pressure capped at five")
+	g.patrol.advance(g.START,0.1)
+	g.require(g.patrol.roadblock.visible and g.patrol.backup.visible and g.patrol.closure.is_finite(),"three-unit road response")
+	g.patrol.stop()
+	g.require(not g.patrol.roadblock.visible and g.patrol.blocking_path.is_empty(),"perimeter stands down")
 	g.reset_position()
 	var locals_ok:=true
 	for i in 35:
@@ -224,6 +243,19 @@ static func run(g:Node3D)->void:
 		g.character.position=g.venues.SITES[i]
 		g.venues.visit()
 		if g.venues.inside!=i or not g.venues.sets[i].visible:locals_ok=false
+		if i==15:
+			var funds:int=c.money()
+			for repeat in 2:
+				g.menu.start_activity()
+				for step in range(6,-1,-1):
+					for count in 3:g.menu.dial_lock((15+step*step)%3)
+			g.require(c.money()==funds+220 and c.medals==1,"archive puzzle pays once")
+		if i==19:
+			g.menu.start_activity()
+			for hit in 3:
+				g.menu.beat_start=Time.get_ticks_msec()-roundi(500.0/(0.68+0.12*hit))
+				g.menu.punch()
+			g.require(not g.paused and c.medals==17,"training three correct beats")
 		if i>=3:
 			g.venues.service(i)
 			if g.paused:g.menu.close()
@@ -241,9 +273,11 @@ static func run(g:Node3D)->void:
 	c.bank=0
 	c.engine_level=0
 	c.negatives=0
+	c.medals=0
 	c.restore()
+	g.require(c.medals==17,"medal rewards persist")
 	g.require(c.bank==500 and c.engine_level==1 and c.negatives==15,"new fields survive reload")
-	for page in ["directory","services","home","settings","help","phone","map","store","slots","pause"]:
+	for page in ["collection","directory","services","home","settings","help","phone","map","store","slots","pause"]:
 		g.menu.open(page)
 		await g.get_tree().process_frame
 		g.require(g.paused and g.menu.first.is_visible_in_tree(),"menu "+page)

@@ -20,7 +20,7 @@ func setup(game:Node3D)->void:
 	pad=Control.new()
 	add_child(pad)
 	pad.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	for d in [["left","◀",20,537],["right","▶",202,537],["forward","▲",111,449],["back","▼",111,625],["interact","E",1178,622],["jump_brake","A",1088,622],["run","⇧",998,622],["strike","Q",1178,534],["fire","T",1088,534],["cover","Z",998,534],["visit","H",1178,446],["camera","C",1088,446],["repair","F",998,446],["swap","G",908,446],["phone","J",1178,358],["pause_game","Ⅱ",1088,358],["heal","+",998,358]]:
+	for d in [["left","<",20,537],["right",">",202,537],["forward","^",111,449],["back","v",111,625],["interact","E",1178,622],["jump_brake","A",1088,622],["run","Run",998,622],["strike","Q",1178,534],["fire","T",1088,534],["cover","Z",998,534],["visit","H",1178,446],["camera","C",1088,446],["repair","F",998,446],["swap","G",908,446],["phone","J",1178,358],["pause_game","II",1088,358],["heal","+",998,358]]:
 		var b:=TouchScreenButton.new()
 		pad.add_child(b)
 		var tex:=GradientTexture2D.new()
@@ -173,11 +173,11 @@ func open(id:String)->void:
 			text_at(c.title(),500,190,665,130,27,GOLD)
 			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
 			text_at(t("Salud %d   ·   Botiquines %d   ·   Munición %d","Salut %d   ·   Farmacioles %d   ·   Munició %d")%[c.health,c.kits,c.ammo],500,410,660,60,20,TEAL)
-			text_at(t("Logros","Fites")+"    "+("◆" if c.chapter>=30 else "◇")+" Final   "+("◆" if c.errands==40 else "◇")+" 40/40   "+("◆" if c.secrets==1023 else "◇")+" Arxiu",500,490,630,65,21)
+			text_at(t("Logros","Fites")+"    "+("+" if c.chapter>=30 else "-")+" Final   "+("+" if c.errands==40 else "-")+" 40/40   "+("+" if c.secrets==1023 else "-")+" Arxiu",500,490,630,65,21)
 		"store":
 			for i in 8:
 				var name_item:String=(c.GOODS_CA if c.ca else c.GOODS)[i]
-				btn(name_item+"  ·  "+((t("Pedir","Demana") if i>=5 else "✓") if c.owned(i) and i not in [0,2] else str(c.COST[i])+" CR"),purchase.bind(i))
+				btn(name_item+"  ·  "+((t("Pedir","Demana") if i>=5 else "OK") if c.owned(i) and i not in [0,2] else str(c.COST[i])+" CR"),purchase.bind(i))
 			btn(t("Volver","Torna"),open.bind("phone"))
 			text_at(t("El piso permite volver a Banys. La cafetería genera 120 CR por encargo. Pide los vehículos a pie junto al garaje G.","El pis permet tornar a Banys. La cafeteria genera 120 CR per encàrrec. Demana vehicles a peu al garatge G."),460,265,580,220,22,TEAL)
 			if c.owned(3) and not g.patrol.level and c.phase==0:
@@ -209,7 +209,7 @@ func open(id:String)->void:
 				b.pressed.connect(pin.bind(i))
 		"help":
 			btn(t("Volver","Torna"),open.bind("pause"))
-			text_at("WASD / Stick L   ·   "+t("Mover","Mou")+"\nE / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / ←   ·   "+t("Teléfono","Telèfon")+"\nQ / LT   ·   "+t("Golpe","Cop")+"     T / RT   ·   "+t("Disparo","Tret")+"\nZ   ·   "+t("Cubrirse","Cobrir-se")+"     B   ·   "+t("Botiquín","Farmaciola")+"\nH / ↑   ·   Local     C / X   ·   "+t("Cámara","Càmera")+"\nF / B   ·   "+t("Taller","Taller")+"     G / RB   ·   "+t("Garaje","Garatge")+"\nR / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
+			text_at("WASD / Stick L   ·   "+t("Mover","Mou")+"\nE / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\nQ / LT   ·   "+t("Golpe","Cop")+"     T / RT   ·   "+t("Disparo","Tret")+"\nZ   ·   "+t("Cubrirse","Cobrir-se")+"     B   ·   "+t("Botiquín","Farmaciola")+"\nH / Arriba   ·   Local     C / X   ·   "+t("Cámara","Càmera")+"\nF / B   ·   "+t("Taller","Taller")+"     G / RB   ·   "+t("Garaje","Garatge")+"\nR / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
 	text_at(message,70,646,1100,60,18,GOLD)
 	message=""
 	if first:first.call_deferred("grab_focus")

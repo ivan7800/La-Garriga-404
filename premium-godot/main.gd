@@ -489,7 +489,7 @@ func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
 	var inst:=MeshInstance3D.new();inst.mesh=mesh;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("e5bd67");mat.emission_enabled=true;mat.emission=Color("e5bd67");inst.material_override=mat;marker.add_child(inst);inst.position.y=0.15
-	var loc:=Label3D.new();loc.text="◆";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
+	var loc:=Label3D.new();loc.text="+";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
 	if campaign.active():return campaign.location()
@@ -519,10 +519,10 @@ func objective()->String:
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
-	if venues.inside>=0:return "E / Y  ·  Usar servicio      H / ↑ mando  ·  Salir"
+	if venues.inside>=0:return "E / Y  ·  Usar servicio      H / Arriba mando  ·  Salir"
 	if venues.nearby()>=0 and not patrol.level:
-		if driving and venues.nearby()==2:return "H / ↑ mando  ·  Repostar parado     E / Y  ·  Salir"
-		if not driving:return "H / ↑ mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
+		if driving and venues.nearby()==2:return "H / Arriba mando  ·  Repostar parado     E / Y  ·  Salir"
+		if not driving:return "H / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
 	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return "E / Y  ·  Tomar coche del tráfico"
 	if can_steal():return "E / Y  ·  Robar el Fúria RS"
 	if parked(SHOP):return "F / B  ·  Reparar gratis     E / Y  ·  Salir"

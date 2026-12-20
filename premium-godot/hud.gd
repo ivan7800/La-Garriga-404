@@ -56,7 +56,7 @@ func _draw()->void:
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
 	draw_line(p,p+Vector2(-sin(heading),-cos(heading))*11,Color.WHITE,2.0,true)
-	line_text(map_origin+Vector2(2,252),"N ↑   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	line_text(map_origin+Vector2(2,252),"Norte   ·   © OpenStreetMap",14,Color("d4d7d0"))
 	if game.notice_seconds>0:
 		draw_rect(Rect2(24,166,520,34),dark)
 		line_text(Vector2(43,190),game.save_notice,17,accent)
@@ -69,7 +69,9 @@ func _draw()->void:
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
 		line_text(Vector2(size.x-196,size.y-50),"Fuel %d%%"%game.venues.fuel,14)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	if not game.touch:line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · J teléfono",16)
+	if not game.touch:
+		draw_rect(Rect2(18,size.y-52,986,34),dark)
+		line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · J teléfono",16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)
@@ -89,7 +91,7 @@ func _draw()->void:
 
 	var cpn=game.campaign
 	draw_rect(Rect2(24,277,242,56),dark)
-	line_text(Vector2(36,298),"HP %d   ·   %d  +     %d  ◉"%[cpn.health,cpn.kits,cpn.ammo],15)
+	line_text(Vector2(36,298),"HP %d  ·  Kit %d  ·  Mun. %d"%[cpn.health,cpn.kits,cpn.ammo],15)
 	draw_rect(Rect2(36,305,cpn.health*2.1,6),Color("e37964"))
 	draw_rect(Rect2(36,317,cpn.energy*2.1,5),Color("70e3c3"))
 	if game.scenery.incident.visible:

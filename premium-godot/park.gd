@@ -8,16 +8,17 @@ var meshes:Array[Mesh]=[]
 func foliage()->Mesh:
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 104:
+	for i in 64:
 		var y:=rng.randf_range(-1,1)
 		var az:=rng.randf()*TAU
 		var n:=Vector3(sqrt(1-y*y)*cos(az),y,sqrt(1-y*y)*sin(az))
 		var p:=n*rng.randf_range(0.52,1.0)
-		var x:=Vector3(-sin(az),0,cos(az))*rng.randf_range(0.073,0.172)
+		var x:=Vector3(-sin(az),0,cos(az))*rng.randf_range(0.094,0.201)
 		var z:=x.cross(n)*rng.randf_range(0.98,1.83)
 		var col:=Color("2e4a32").lerp(Color("acc35c"),clampf(0.33+0.38*y+rng.randf_range(-0.2,0.26),0,1))
 		city.quad(st,p-x,p+z,p+x,p-z,col,n)
-		city.triangle(st,p-x*0.43,p+x*0.43,p+z*0.67+0.14*n,col.lightened(0.064),n)
+		if i%3==0:city.triangle(st,p-x*0.43,p+x*0.43,p+z*0.67+0.14*n,col.lightened(0.064),n)
+	st.index()
 	return st.commit()
 func build(c:Node3D)->void:
 	city=c
@@ -31,8 +32,8 @@ func build(c:Node3D)->void:
 	bark.material=c.material(Color("795944"))
 	var leaf:=foliage()
 	var core:=SphereMesh.new()
-	core.radial_segments=10
-	core.rings=5
+	core.radial_segments=8
+	core.rings=4
 	var model:=core.surface_get_arrays(0)
 	var vertices:PackedVector3Array=model[Mesh.ARRAY_VERTEX]
 	for idx in vertices.size():
@@ -49,7 +50,7 @@ func build(c:Node3D)->void:
 		for side in [-1,1]:sites.append([z*0.058+side*5.45,z,7.9])
 	for t in sites:
 		var p:=Vector3(t[0],0,t[1])
-		var key:=Vector2i(floori(p.x/90),floori(p.z/90))
+		var key:=Vector2i(floori(p.x/54),floori(p.z/54))
 		if not sections.has(key):sections[key]=[[],[],[]]
 		var list:Array=sections[key]
 		var h:=float(t[2])
@@ -103,7 +104,7 @@ func build(c:Node3D)->void:
 				layer.material_override=leaf_mat
 				layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				batches.append(layer)
-			layer.visibility_range_end=300 if i!=2 else 115
+			layer.visibility_range_end=245 if i!=2 else 115
 			add_child(layer)
 func quality(value:int)->void:
-	for layer in batches:layer.visibility_range_end=[40,95,160][value]
+	for layer in batches:layer.visibility_range_end=[30,65,136][value]

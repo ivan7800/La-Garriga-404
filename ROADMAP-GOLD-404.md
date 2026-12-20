@@ -4,6 +4,8 @@
 
 Base de recuperación `73ecd85db1acca748aef616d38db9bb8dfc04c63`. [397 pruebas](premium-godot/QA-ALPHA-0.9.txt) en Godot 4.8. Cinco carrocerías GLB originales, chaqueta con pesos de piel, vegetación, teja, forja, jardineras, horizonte y detalles de cinco edificios. Los modelos estilizados no son réplicas arquitectónicas. [Encuadres de referencia](qa/ecos-before.jpg) de la versión anterior.
 
+El [recorrido automático](qa/journey-mediterrani.txt) completó 45 capítulos en 4613,9 segundos simulados y la [prueba de estabilidad](qa/stress-mediterrani.txt) terminó con el mismo número de nodos con el que empezó. Ambos corresponden a la revisión `3d450800a64ca088eb0b2e56469c6cd40ea17577`, previa a la indexación de geometría y los ajustes de distancia. La primera medición en llvmpipe quedó entre 3,7 y 6,2 FPS. Consulta la medición posterior en el artefacto measurements de la PR 17.
+
 Siguen pendientes las pruebas de rendimiento en GPU física de Windows, Linux, móviles y Steam Deck, la evaluación humana de la campaña y la mejora de los personajes secundarios. Los perfiles gráficos no garantizan una tasa de imágenes determinada.
 
 ## Historial · Alpha 0.8 · Ecos

@@ -12,7 +12,7 @@ var rng := RandomNumberGenerator.new()
 
 var chunks:Array[Dictionary]=[]
 func refresh_detail(pos:Vector3,quality:int)->void:
-	var radius:float=[135,205,415][quality]
+	var radius:float=[112,166,415][quality]
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
 		if distance<radius and cell.node==null:
@@ -20,8 +20,11 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 			mi.mesh=cell.mesh
 			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.material_override=surfaces
+			mi.visibility_range_end=radius+40
 			add_child(mi)
 			cell.node=mi
+		elif cell.node!=null and distance<=radius+40:
+			cell.node.visibility_range_end=radius+40
 		elif distance>radius+40 and cell.node!=null:
 			cell.node.queue_free()
 			cell.node=null
@@ -72,6 +75,7 @@ func build() -> void:
 		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for b in cells[key]:building(b)
 		finish(solid,true)
+		windows.index()
 		var detail:=windows.commit()
 		if detail and detail.get_surface_count():
 			chunks.append({"centre":Vector3((key.x+0.5)*120,0,(key.y+0.5)*120),"mesh":detail,"node":null})
@@ -240,6 +244,7 @@ func building(b:Dictionary) -> void:
 						var line:Vector3=foot+Vector3.UP*lift
 						quad(windows,line-axis*0.68,line+axis*0.68,line+axis*0.68+Vector3.UP*0.07,line-axis*0.68+Vector3.UP*0.07,Color("265c52"),normal)
 func finish(st:SurfaceTool,collision:bool) -> void:
+	st.index()
 	var mesh:=st.commit()
 	if not mesh or mesh.get_surface_count()==0:return
 	var mi:=MeshInstance3D.new();mi.mesh=mesh
@@ -407,6 +412,7 @@ func bake_parts(parent:Node3D,cutoff:float)->void:
 	var paint:=StandardMaterial3D.new()
 	paint.vertex_color_use_as_albedo=true
 	paint.vertex_color_is_srgb=true
+	surface.index()
 	result.mesh=surface.commit()
 	result.material_override=paint
 	result.visibility_range_end=cutoff

@@ -16,9 +16,9 @@
     "human_duration": null,
     "physical_devices": [],
     "automated_seconds": 4613.9,
-    "automated_run": "qa/journey-ecos.txt",
-    "stress": "qa/stress-ecos.txt",
-    "journey_and_stress_commit": "dc53c2f49ba408e115ae6c943d715d92c52e9128",
+    "automated_run": "qa/journey-mediterrani.txt",
+    "stress": "qa/stress-mediterrani.txt",
+    "journey_and_stress_commit": "3d450800a64ca088eb0b2e56469c6cd40ea17577",
     "body_meshes": 5
   },
   "roadmap": "ROADMAP-GOLD-404.md",

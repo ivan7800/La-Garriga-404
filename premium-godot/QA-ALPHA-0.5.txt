@@ -1,5 +1,7 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
+PASS: window panels outside footprint winding 0
+PASS: window panels outside footprint winding 1
 PASS: OSM building polygons generated
 PASS: OSM road segments loaded
 PASS: distant car entry refused
@@ -83,4 +85,4 @@ PASS: mapped route to district 0
 PASS: mapped route to district 1
 PASS: mapped route to district 2
 PASS: generated engine and weather audio
-LG404_QA 78/78 passed
+LG404_QA 80/80 passed

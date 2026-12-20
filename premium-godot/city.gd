@@ -93,7 +93,9 @@ func build() -> void:
 func point(p: Array,y:float=0.0) -> Vector3:
 	return Vector3(p[0],y,p[1])
 func triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,col:Color,n:Vector3) -> void:
-	for v in [a,b,c]:
+	# Godot takes clockwise triangles as front faces.
+	var flip:bool=(b-a).cross(c-a).dot(n)>0
+	for v in ([a,c,b] if flip else [a,b,c]):
 		st.set_color(col); st.set_normal(n); st.add_vertex(v)
 func quad(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,col:Color,n:Vector3) -> void:
 	triangle(st,a,b,c,col,n);triangle(st,a,c,d,col,n)
@@ -122,6 +124,10 @@ func markings(r:Array) -> void:
 	for t in range(5,int(d.length())-4,9):
 		var s := a+axis*t; var e := s+axis*2.7
 		quad(geo,s-side,e-side,e+side,s+side,Color("bdbbad"),Vector3.UP)
+# x,z footprints use Godot 2D winding. Offset panels away from the interior.
+func exterior(axis:Vector3,cw:bool)->Vector3:
+	return Vector3(-axis.z,0,axis.x)*(1.0 if cw else -1.0)
+
 func building(b:Dictionary) -> void:
 	var p: Array=b.p; var h:=clampf(float(b.h),3.0,28.0); var col:=Color(str(b.c))
 	var poly := PackedVector2Array()
@@ -134,8 +140,8 @@ func building(b:Dictionary) -> void:
 	for i in range(p.size()):
 		var a:=point(p[i]);var end:=point(p[(i+1)%p.size()]);var d:=end-a
 		if d.length()<0.10:continue
-		var axis:=d.normalized();var normal:=Vector3(-axis.z,0,axis.x)*(-1 if cw else 1)
-		var shade:=col.darkened(rng.randf_range(0.0,0.07))
+		var axis:=d.normalized();var normal:=exterior(axis,cw)
+		var shade:=col.darkened(rng.randf_range(0.04,0.13))
 		quad(solid,a,end,end+Vector3.UP*h,a+Vector3.UP*h,shade,normal)
 		# Architectural cornice, stone plinth and shuttered windows on each usable facade.
 		var offset:=normal*0.025
@@ -163,10 +169,22 @@ func building(b:Dictionary) -> void:
 			for k in range(1,maxi(2,int(d.length()/2.8)+1)):
 				var u:=d.length()*k/float(maxi(2,int(d.length()/2.8)+1))
 				var c:=a+axis*u+Vector3.UP*y+normal*0.035
+				if floor_i==0 and k==1:
+					var door:=c-Vector3.UP*y
+					var span:=axis*0.68
+					quad(windows,door-span,door+span,door+span+Vector3.UP*2.35,door-span+Vector3.UP*2.35,Color("524031"),normal)
+					var pane:=door+Vector3.UP*1.12+normal*0.02
+					quad(windows,pane-axis*0.46,pane+axis*0.46,pane+axis*0.46+Vector3.UP*0.96,pane-axis*0.46+Vector3.UP*0.96,Color("26434b"),normal)
+					continue
 				var half:=axis*0.53
 				quad(windows,c-half,c+half,c+half+Vector3.UP*1.45,c-half+Vector3.UP*1.45,Color("74695b"),normal)
 				var glass:=c+normal*0.025+Vector3.UP*0.12; var inner:=axis*0.39
 				quad(windows,glass-inner,glass+inner,glass+inner+Vector3.UP*1.15,glass-inner+Vector3.UP*1.15,Color("35494c"),normal)
+				if floor_i==0 or b.style=="villa":
+					for side in [-1,1]:
+						var slat:Vector3=c+axis*side*0.6+normal*0.045
+						var strip:=axis*0.13
+						quad(windows,slat-strip,slat+strip,slat+strip+Vector3.UP*1.45,slat-strip+Vector3.UP*1.45,Color("28665f"),normal)
 				if b.style=="villa":
 					var foot:=c+normal*0.38
 					for j in 9:

@@ -27,6 +27,13 @@ jobs:
           cp index.html ATTRIBUTION.md .nojekyll dist/
       - name: Validate and export Godot
         run: bash premium-godot/export.sh
+      - name: Save render for visual review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-preview
+          path: dist/passeig.png
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

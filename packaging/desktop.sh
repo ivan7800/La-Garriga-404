@@ -9,7 +9,7 @@ cp "$src/windows.nsi" "$work/win/"
 (cd "$work/win" && makensis -INPUTCHARSET UTF8 windows.nsi)
 cp "$work/win/LaGarriga-Setup-x64.exe" "$out/"
 cp "$work/linux/"{LaGarriga.x86_64,LaGarriga.pck,ATTRIBUTION.md,README.md} "$work/AppDir/"
-cp "$src/linux.svg" "$work/AppDir/lagarriga.svg"
+rsvg-convert -w 256 -h 256 "$src/linux.svg" -o "$work/AppDir/lagarriga.png"
 cd "$work"
 cat >AppDir/lagarriga.desktop <<'DESKTOP'
 [Desktop Entry]

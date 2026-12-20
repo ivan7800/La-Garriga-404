@@ -26,7 +26,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             bench=true
           elif [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            if ! git diff --quiet HEAD^1 HEAD -- premium-godot ':!premium-godot/*.md' ':!premium-godot/export.sh' ':!premium-godot/portal.html'; then bench=true; fi
+            if ! git diff --quiet HEAD^1 HEAD -- premium-godot ':!premium-godot/*.md' ':!premium-godot/export.sh' ':!premium-godot/portal.html' ':!premium-godot/smoke.cjs'; then bench=true; fi
           fi
           echo "benchmark=$bench" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
@@ -40,7 +40,7 @@ jobs:
           mkdir -p dist
           cp index.html ATTRIBUTION.md .nojekyll dist/
       - name: Install NSIS
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nsis
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nsis librsvg2-bin
       - name: Validate and export Godot
         run: bash premium-godot/export.sh
       - name: Save Linux build for benchmark

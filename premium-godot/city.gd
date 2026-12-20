@@ -10,6 +10,21 @@ var bounds: Array
 var building_polygons := 0
 var rng := RandomNumberGenerator.new()
 
+var chunks:Array[Dictionary]=[]
+func refresh_detail(pos:Vector3,quality:int)->void:
+	var radius:float=[185,285,415][quality]
+	for cell in chunks:
+		var distance:=pos.distance_to(cell.centre)
+		if distance<radius and cell.node==null:
+			var mi:=MeshInstance3D.new()
+			mi.mesh=cell.mesh
+			mi.material_override=surfaces
+			add_child(mi)
+			cell.node=mi
+		elif distance>radius+40 and cell.node!=null:
+			cell.node.queue_free()
+			cell.node=null
+
 func build() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
@@ -40,11 +55,24 @@ func build() -> void:
 		road(r,0.045,Color("4b5155"),0.0)
 		if float(r[2]) >= 6.0 and str(r[4]) not in ["service","track"]:
 			markings(r)
+	finish(geo,false)
+	# Keep physical shells loaded. Attach detailed facades only in neighbouring cells.
+	var cells:={}
 	for b in data.buildings:
-		building(b)
-	finish(geo, false)
-	finish(solid, true)
-	finish(windows, false)
+		var key:=Vector2i(floori(b.p[0][0]/120.0),floori(b.p[0][1]/120.0))
+		if not cells.has(key):cells[key]=[]
+		cells[key].append(b)
+	for key in cells:
+		solid=SurfaceTool.new()
+		windows=SurfaceTool.new()
+		solid.begin(Mesh.PRIMITIVE_TRIANGLES)
+		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for b in cells[key]:building(b)
+		finish(solid,true)
+		var detail:=windows.commit()
+		if detail and detail.get_surface_count():
+			chunks.append({"centre":Vector3((key.x+0.5)*120,0,(key.y+0.5)*120),"mesh":detail,"node":null})
+	refresh_detail(Vector3.ZERO,1)
 	var floor_body := StaticBody3D.new()
 	var floor_shape := BoxShape3D.new()
 	floor_shape.size = Vector3(1320,1,1590)
@@ -196,7 +224,9 @@ func building(b:Dictionary) -> void:
 						var line:Vector3=foot+Vector3.UP*lift
 						quad(windows,line-axis*0.68,line+axis*0.68,line+axis*0.68+Vector3.UP*0.07,line-axis*0.68+Vector3.UP*0.07,Color("265c52"),normal)
 func finish(st:SurfaceTool,collision:bool) -> void:
-	var mesh:=st.commit();var mi:=MeshInstance3D.new();mi.mesh=mesh
+	var mesh:=st.commit()
+	if not mesh or mesh.get_surface_count()==0:return
+	var mi:=MeshInstance3D.new();mi.mesh=mesh
 	mi.material_override=surfaces
 	add_child(mi)
 	if collision:

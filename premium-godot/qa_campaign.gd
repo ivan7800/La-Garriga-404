@@ -83,6 +83,45 @@ static func run(g:Node3D)->void:
 	c.serial=0
 	c.restore()
 	g.require(c.serial>0 and c.chapter==30,"secondary profile checkpoint recovery")
+	g.climate.hour=3
+	g.require(not g.venues.is_open(0) and g.venues.is_open(2),"night hours and 24h service")
+	g.climate.hour=12
+	g.require(g.venues.is_open(0) and g.venues.is_open(1),"daytime shopping")
+	g.require(g.city.chunks.size()>10 and g.city.chunks.any(func(cell):return cell.node==null),"distance-based facade groups")
+	g.scenery.cycle=0
+	g.scenery.advance(12)
+	g.require(g.scenery.red,"traffic signal cycle")
+	g.scenery.advance(6)
+	g.require(not g.scenery.red,"green phase")
+	var prev:Vector3=g.scenery.train[0].position
+	g.scenery.advance(1)
+	g.require(prev.distance_to(g.scenery.train[0].position)>1,"rail motion")
+	for attempt in 8:
+		g.scenery.dispatch(g)
+		if g.scenery.incident.visible:break
+	g.require(g.scenery.ambulance.visible and g.scenery.aid_path.size()>1,"emergency vehicle route")
+	g.scenery.urban_tick(g,33)
+	g.require(not g.scenery.incident.visible,"temporary incident clears")
+	g.require(g.ambience.music.stream.loop_end==128000,"original radio loop")
+	g.require(g.profile_path(1)=="user://progress" and g.profile_path(2)!=g.profile_path(3),"three distinct profiles preserve original root")
+	g.require(g.menu.pad.get_child_count()>=16,"multi-touch actions")
+	c.mode=1
+	c.chapter=6
+	c.phase=1
+	c.choice=true
+	g.menu.open("choice")
+	await g.get_tree().process_frame
+	g.require(g.menu.first.is_visible_in_tree(),"story decision screen")
+	var old_cash:int=c.cash
+	c.decide(false)
+	g.require(c.chapter==7 and c.cash>old_cash+500,"silence branch rewards and advances")
+	g.menu.close()
+	g.quality=0
+	g.apply_quality()
+	g.require(not g.climate.sun.shadow_enabled,"low detail preset")
+	g.quality=2
+	g.apply_quality()
+	g.require(g.climate.sun.shadow_enabled,"high detail preset")
 	for page in ["home","settings","help","phone","map","store","slots","pause"]:
 		g.menu.open(page)
 		await g.get_tree().process_frame

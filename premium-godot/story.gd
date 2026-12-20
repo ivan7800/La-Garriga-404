@@ -5,10 +5,10 @@ const SITES:=["El Passeig","Estació","Congost","Polígon","Banys","Calàbria","
 const POINTS:=[[0,4],[61.83,-120.76],[-422.28,-183.7],[-545.47,647.7],[-140.19,47.53],[-176.44,-314.18],[-107.02,-241.46],[-128.9,-198.97],[-64.92,198.78],[-763.65,-323.86],[-11.13,-47.19],[-70.06,-24.45],[-567.06,327.06],[-461.27,-130.83],[-314.47,213.13],[-305.06,-423.62],[105.44,-159.14],[-276.33,538.19],[-158.24,441.04],[-235.52,118.06]]
 const CHAPTERS:=[
 [0,0,1,"walk","La consigna","Tu padre pagó diez años de consigna. Hoy vence el último recibo.","La consigna","El teu pare va pagar deu anys de consigna. Avui venç el darrer rebut."],
-[1,1,16,"foot","Billete de ida","No abras el sobre aquí. Cruza hasta la ronda y busca la bicicleta azul.","Bitllet d’anada","No obris el sobre aquí. Travessa fins a la ronda i busca la bicicleta blava."],
+[1,1,16,"foot","Billete de ida","No abras el sobre aquí. Cruza hasta la ronda y espera mi llamada.","Bitllet d’anada","No obris el sobre aquí. Travessa fins a la ronda i espera la meva trucada."],
 [2,16,5,"drive","La última sesión","Esa cinta se grabó el día del incendio. Llévala a la cabina del cine.","La darrera sessió","La cinta es va gravar el dia de l’incendi. Porta-la a la cabina del cinema."],
 [3,5,15,"timed","Edición de tarde","La rotativa para en cuatro minutos. Necesito la foto del coche blanco.","Edició de tarda","La rotativa s’atura en quatre minuts. Necessito la foto del cotxe blanc."],
-[4,15,6,"fight","Los cobradores","Dos tipos vigilan el quiosco. Uno lleva el anillo de tu padre.","Els cobradors","Dos homes vigilen el quiosc. Un duu l’anell del teu pare."],
+[4,15,6,"fight","Los cobradores","El vigilante del quiosco lleva el anillo de tu padre.","Els cobradors","El vigilant del quiosc duu l’anell del teu pare."],
 [5,6,7,"walk","Una firma de más","La finca cambió de dueño tres días después de que muriera el vendedor.","Una firma de més","La finca va canviar d’amo tres dies després de morir el venedor."],
 [6,7,10,"choice","El nombre tachado","Mi hermana firmó aquella venta. ¿Publicarás su nombre?","El nom ratllat","La meva germana va signar aquella venda. Publicaràs el seu nom?"],
 [7,10,4,"foot","Aguas calientes","Sigue a pie. El coche se oye desde los baños.","Aigües calentes","Segueix a peu. El cotxe se sent des dels banys."],

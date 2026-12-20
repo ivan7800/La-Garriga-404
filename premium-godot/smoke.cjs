@@ -11,6 +11,7 @@ const { chromium } = require('playwright-core')
   await ready
   await page.locator('canvas').first().waitFor({state:'visible'})
   const play=page.waitForEvent("console",{predicate:m=>m.text().includes("LG404_PLAY"),timeout:30000})
+  await page.screenshot({path:"menu.png"})
   await page.mouse.click(180,198)
   await play
   console.log("LG404_MENU_PLAY")

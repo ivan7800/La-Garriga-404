@@ -8,6 +8,7 @@ var red:=false
 const CROSSINGS:=[Vector3(2.32,0,39.04),Vector3(-422.28,0,-183.7),Vector3(-545.47,0,647.7)]
 func setup(district:Node3D)->void:
 	city=district
+	services()
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=177
 	var mountain:=SurfaceTool.new()
@@ -77,8 +78,88 @@ func advance(dt:float)->void:
 		train[i].position=rail.sample_baked(offset)
 		train[i].look_at(rail.sample_baked(offset+1))
 func must_stop(pos:Vector3,heading:Vector3)->bool:
+	if incident.visible and incident.position.distance_to(pos)<7 and (incident.position-pos).dot(heading)>0:return true
 	if red:
 		for point in CROSSINGS:
 			var delta:Vector3=point-pos
 			if delta.length()<11 and delta.dot(heading)>4:return true
 	return false
+var ambulance:=Node3D.new()
+var incident:=Node3D.new()
+var beacon:MeshInstance3D
+var event_time:=0.0
+var next_event:=55.0
+var aid_path:=PackedVector3Array()
+var aid_target:=0
+
+var rng_events:=RandomNumberGenerator.new()
+var event_count:=0
+var service_signs:Array[Label3D]=[]
+func services()->void:
+	rng_events.seed=6439
+	add_child(ambulance)
+	add_child(incident)
+	ambulance.hide()
+	incident.hide()
+	city.box(ambulance,Vector3(2,2.1,4.35),Vector3.UP*1.38,Color("eedf72"))
+	city.box(ambulance,Vector3(2.07,0.82,1.3),Vector3(0,1.85,-1.58),Color("223451"))
+	for i in [-1,1]:
+		for z in [-1.4,1.4]:city.cylinder(ambulance,0.38,0.38,0.32,Vector3(0.94*i,0.4,z),Color("161821")).rotation.z=PI/2
+		for dims in [Vector3(2.04,0.25,1.05),Vector3(2.04,1.05,0.25)]:
+			if i==1:city.box(ambulance,dims,Vector3(0,1.6,0.55),Color("ce392c"))
+	beacon=city.box(ambulance,Vector3(1.4,0.22,0.35),Vector3(0,2.54,-1.28),Color("3588ff"))
+	var wreck:=Node3D.new()
+	incident.add_child(wreck)
+	wreck.rotation=Vector3(0.04,0.72,-0.16)
+	city.box(wreck,Vector3(1.78,0.8,3.8),Vector3.UP*0.68,Color("924534"))
+	city.box(wreck,Vector3(1.42,0.58,2.1),Vector3.UP*1.25,Color("233b46"))
+	for i in 4:
+		city.cylinder(incident,0.045,0.28,0.7,Vector3(i-1.5,0.36,3.2),Color("ec7127"))
+	for pair in [[Vector3(-65,0,198),"URGÈNCIES"],[Vector3(-129,0,-199),"POLICIA LOCAL"]]:
+		var signpost:=Label3D.new()
+		add_child(signpost)
+		signpost.text=pair[1]
+		signpost.position=pair[0]+Vector3(2.5,3.3,0)
+		signpost.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		signpost.visibility_range_end=72
+		signpost.pixel_size=0.024
+		service_signs.append(signpost)
+	for point in [Vector3(61,0,-118),Vector3(-422,0,-180),Vector3(-143,0,46)]:
+		for i in 3:
+			var seat:Vector3=point+Vector3(4.5,0,3*i)
+			city.cylinder(self,0.52,0.52,0.095,seat+Vector3.UP*0.8,Color("f7dbad"))
+			city.cylinder(self,0.05,0.1,2.6,seat+Vector3.UP*1.3,Color("795940"))
+			city.cylinder(self,0.1,1.23,0.48,seat+Vector3.UP*2.7,Color("bf6741") if i%2 else Color("367872"))
+			for j in [-1,1]:city.box(self,Vector3(0.47,0.5,0.44),seat+Vector3(0.82*j,0.25,0),Color("694634"))
+func dispatch(game:Node3D)->void:
+	var network:AStar3D=game.patrol.network
+	var index:=rng_events.randi_range(0,19)
+	var site:Vector3=game.campaign.Story.point(index)
+	if site.distance_to(game.active_position())<20:return
+	incident.position=site+Vector3.RIGHT*2.2
+	var start:=network.get_closest_point(site+Vector3(60,0,80))
+	aid_path=network.get_point_path(start,network.get_closest_point(site))
+	if aid_path.size()<2:return
+	ambulance.position=aid_path[0]
+	aid_target=1
+	event_time=32
+	event_count+=1
+	incident.show()
+	ambulance.show()
+	game.note("112  ·  "+game.campaign.Story.SITES[index])
+func urban_tick(game:Node3D,dt:float)->void:
+	next_event-=dt
+	if next_event<0:
+		next_event=rng_events.randf_range(70,135)
+		if not game.patrol.level:dispatch(game)
+	if event_time>0:
+		event_time-=dt
+		beacon.visible=fmod(event_time,0.44)<0.22
+		if aid_target<aid_path.size():
+			var goal:=aid_path[aid_target]
+			if ambulance.position.distance_to(goal)>0.01:ambulance.look_at(goal)
+			ambulance.position=ambulance.position.move_toward(goal,11*dt)
+			if ambulance.position.distance_to(goal)<0.08:aid_target+=1
+		if event_time<=0:
+			ambulance.hide()
+			incident.hide()

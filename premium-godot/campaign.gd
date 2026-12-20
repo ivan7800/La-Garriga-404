@@ -36,6 +36,7 @@ var auto_time:=0.0
 var incident:=""
 var prefix:=""
 var kills:=0
+var notice:=0.0
 var started:=false
 
 func tr2(es:String,cat:String)->String:return cat if ca else es
@@ -208,10 +209,12 @@ func tick(dt:float)->void:
 			tell(tr2("Te han visto. Vuelve a pie.","T’han vist. Torna a peu."))
 	if rival.visible and not game.driving:
 		var d:float=rival.position.distance_to(game.character.position)
-		if d<11 and d>0.2:
+		if d<11 and Vector2(rival.position.x,rival.position.z).distance_to(Vector2(game.character.position.x,game.character.position.z))>0.05:
+			var check:=PhysicsRayQueryParameters3D.create(rival.position+Vector3.UP,game.character.position+Vector3.UP,1,[game.character.get_rid()])
+			var blocked:=not game.get_world_3d().direct_space_state.intersect_ray(check).is_empty()
 			rival.look_at(Vector3(game.character.position.x,0,game.character.position.z))
 			combat_clock+=dt
-			if combat_clock>=1.55:
+			if combat_clock>=1.55 and not blocked:
 				combat_clock=0
 				health-=3 if cover else 14
 	if health<=0:
@@ -253,6 +256,14 @@ func restore()->void:
 	for i in 2:
 		var cfg:=ConfigFile.new()
 		if cfg.load(prefix+str(i)+".cfg")!=OK:continue
+		var valid:=true
+		for field in ["n","chapter","errands","truth","mode","cash","health","ammo","kits","bag","secrets","kills","coat","weather","blue","red","quality"]:
+			if typeof(cfg.get_value("life",field,"missing"))!=TYPE_INT:valid=false
+		for field in ["ca","radio","started","mute","touch"]:
+			if typeof(cfg.get_value("life",field,"missing"))!=TYPE_BOOL:valid=false
+		for field in ["hour","fuel"]:
+			if typeof(cfg.get_value("life",field,"missing")) not in [TYPE_FLOAT,TYPE_INT]:valid=false
+		if not valid:continue
 		var n:int=cfg.get_value("life","n",0)
 		if n<=serial or not cfg.has_section_key("life","chapter"):continue
 		best=cfg
@@ -272,5 +283,5 @@ func restore()->void:
 	game.blue.set_meta("damage",best.get_value("life","blue",0))
 	game.red.set_meta("damage",best.get_value("life","red",0))
 	game.ambience.muted=best.get_value("life","mute",false)
-	game.quality=best.get_value("life","quality",1)
+	game.quality=clampi(best.get_value("life","quality",1),0,2)
 	game.touch=best.get_value("life","touch",game.touch)

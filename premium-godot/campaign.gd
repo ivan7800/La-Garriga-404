@@ -11,6 +11,36 @@ var truth:=0
 var mode:=0
 var phase:=0
 var cash:=0
+var bank:=0
+var negatives:=0
+var engine_level:=0
+var brake_level:=0
+var paint:=0
+var station:=0
+const PAINTS:=["296a78","eec465","93352e","314064","ced9ce","34363f"]
+func exchange(amount:int)->bool:
+	if amount==0 or amount>money() or -amount>bank:return false
+	bank+=amount
+	cash-=amount
+	if save():return true
+	bank-=amount
+	cash+=amount
+	return false
+func upgrade(item:int)->String:
+	if not game.parked(game.SHOP) or game.patrol.level or game.car!=game.blue:
+		return tr2("Aparca el Turó GT en T sin alerta.","Aparca el Turó GT a T sense alerta.")
+	if item<0 or item>2:return ""
+	if (item==0 and engine_level>=3) or (item==1 and brake_level>=3):return tr2("Nivel máximo","Nivell màxim")
+	var price:int=[650,450,120][item]
+	if money()<price:return tr2("Saldo insuficiente","Saldo insuficient")
+	cash-=price
+	if item==0:engine_level+=1
+	elif item==1:brake_level+=1
+	else:
+		paint=(paint+1)%PAINTS.size()
+		game.repaint()
+	if not save():return tr2("Error de guardado","Error de desament")
+	return tr2("Mejora instalada","Millora instal·lada")
 var health:=100
 var energy:=100.0
 var ammo:=0
@@ -107,13 +137,17 @@ func setup(owner_game:Node3D)->void:
 
 func owned(i:int)->bool:return (bag & (1<<i))!=0
 func money()->int:return game.credits+cash
-func active()->bool:return (mode==1 and chapter<30) or (mode==2 and errands<40)
+func active()->bool:return (mode==1 and chapter<45) or (mode==2 and errands<80)
 func task()->Array:return Story.job(errands if mode==2 else chapter,mode==2) if active() else []
-func location()->Vector3:return Story.point(task()[1+phase]) if active() else Vector3.ZERO
+var midway:=false
+func leg()->int:return 8 if phase==1 and task().size()>8 and not midway else 1+phase
+func location()->Vector3:return Story.point(task()[leg()]) if active() else Vector3.ZERO
 func title()->String:
-	if not active():return ending() if chapter==30 else tr2("Exploración libre","Exploració lliure")
+	if not active():return ending() if chapter==45 else tr2("Exploración libre","Exploració lliure")
 	return task()[6 if ca else 4]
 func ending()->String:
+	if truth>=5:return tr2("Puertas abiertas · Las familias recuperan la escuela y el archivo.","Portes obertes · Les famílies recuperen l’escola i l’arxiu.")
+	if truth==4:return tr2("La beca · La indemnización paga los estudios de seis familias.","La beca · La indemnització paga els estudis de sis famílies.")
 	var index:=0 if truth>=2 else (1 if truth==1 else 2)
 	return Story.FI[index] if ca else Story.ENDS[index]
 func label()->String:
@@ -129,7 +163,7 @@ func label()->String:
 			"foot":action=tr2("Solo a pie","Només a peu")
 			"choice":action=tr2("Decide a pie","Decideix a peu")
 	if phase==0 and t[3] in ["drive","escape","timed"]:action=tr2("Aparca con ","Aparca amb ")+Story.PEOPLE[t[0]]
-	return action+" · "+Story.SITES[t[1+phase]]
+	return ("1/2 · " if leg()==8 else ("2/2 · " if midway else ""))+action+" · "+Story.SITES[t[leg()]]
 func tell(text:String)->void:
 	lines=text
 	line_time=7
@@ -140,7 +174,7 @@ func sync()->void:
 		contact.position=location()+Vector3(1.8,0,0)
 		var who:int=task()[0]
 		nameplate.text=Story.PEOPLE[who]
-		var fabric:=Color(["267270","974837","405381","845234","a75365","477855","314862","93384c","4b6c81","494052","a06d33","4c443f"][who])
+		var fabric:=Color(["267270","974837","405381","845234","a75365","477855","314862","93384c","4b6c81","494052","a06d33","4c443f","704975","587264","c59252"][who])
 		contact.get_node("Coat").material_override.albedo_color=fabric
 		for side in ["Left","Right"]:contact.get_node(side+"/Sleeve").material_override.albedo_color=fabric.darkened(0.18)
 		contact.get_node("Hair").visible=who in [0,2,5,7,10]
@@ -163,6 +197,7 @@ func switch(value:int)->void:
 	cancel()
 	save()
 func cancel()->void:
+	midway=false
 	phase=0
 	choice=false
 	timer=0
@@ -187,12 +222,16 @@ func interact()->bool:
 		if mode==1 and not game.test_mode:game.film.begin(game)
 		tell(Story.PEOPLE[t[0]]+"   /   "+t[7 if ca else 5])
 		phase=1
-		timer=240
+		timer=660 if t.size()>8 else 240
 		enemy_hp=100
 		if t[3]=="escape":
 			game.patrol.start(game.car.position,2)
 			game.patrol.response=3.0
 		sync()
+		return true
+	if leg()==8:
+		midway=true
+		tell(tr2("Primera parada completada","Primera parada completada")+" · "+Story.SITES[t[2]])
 		return true
 	if t[3]=="fight" and enemy_hp>0:return false
 	if t[3]=="choice":
@@ -211,7 +250,7 @@ func finish()->void:
 	if mode==1:chapter+=1
 	else:errands+=1
 	cash+=reward
-	tell(ending() if mode==1 and chapter==30 else tr2("Encargo completado","Encàrrec completat")+"   +%d CR"%reward)
+	tell(ending() if mode==1 and chapter==45 else tr2("Encargo completado","Encàrrec completat")+"   +%d CR"%reward)
 	cancel()
 	save()
 
@@ -316,7 +355,7 @@ func tick(dt:float)->void:
 func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
-	var values:={"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	var values:={"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -326,6 +365,9 @@ func save()->bool:
 	serial+=1
 	last_slot=slot
 	return true
+func read_int(cfg:ConfigFile,key:String,limit:int)->int:
+	var value=cfg.get_value("life",key,0)
+	return clampi(value,0,limit) if typeof(value)==TYPE_INT else 0
 func restore()->void:
 	var best:ConfigFile
 	for i in 2:
@@ -347,10 +389,18 @@ func restore()->void:
 	if not best:return
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
+	negatives=read_int(best,"negatives",15)
+	bank=read_int(best,"bank",100000000)
+	engine_level=read_int(best,"motor",3)
+	brake_level=read_int(best,"brakes",3)
+	paint=read_int(best,"paint",PAINTS.size()-1)
+	station=read_int(best,"station",5)
+	game.repaint()
+	if game.ambience.station!=station:game.ambience.select_station(station)
 	var seconds=best.get_value("life","seconds",0.0)
 	if typeof(seconds) in [TYPE_FLOAT,TYPE_INT]:play_seconds=maxf(0,seconds)
-	chapter=clampi(chapter,0,30)
-	errands=clampi(errands,0,40)
+	chapter=clampi(chapter,0,45)
+	errands=clampi(errands,0,80)
 	cash=maxi(-game.credits,cash)
 	game.venues.fuel=best.get_value("life","fuel",100.0)
 	game.venues.coat=clampi(best.get_value("life","coat",0),0,2)

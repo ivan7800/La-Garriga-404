@@ -27,6 +27,13 @@ jobs:
           cp index.html ATTRIBUTION.md .nojekyll dist/
       - name: Validate and export Godot
         run: bash premium-godot/export.sh
+      - name: Save Linux build for benchmark
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-benchmark
+          path: dist/downloads/Linux.zip
+          retention-days: 2
       - name: Save render for visual review
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -47,6 +54,36 @@ jobs:
         if: github.event_name != 'pull_request'
         with:
           path: dist
+  render-benchmark:
+    needs: test
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-benchmark
+      - name: Five minute software render
+        run: |
+          unzip -q Linux.zip
+          chmod +x LaGarriga.x86_64
+          export XDG_DATA_HOME="$RUNNER_TEMP/bench"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          timeout 520 xvfb-run -a ./LaGarriga.x86_64 --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark > bench.log 2>&1 || { tail -100 bench.log; exit 1; }
+          cat bench.log
+          if grep -qE 'ERROR:|FAIL:' bench.log; then exit 1; fi
+          cp "$XDG_DATA_HOME"/LaGarrigaVice404-Premium/benchmark-404-* .
+          python3 - <<'PY'
+          import json,glob
+          report=json.load(open(glob.glob('benchmark-404-*.json')[0]))
+          assert len(report['stages'])==5
+          assert all(s['seconds']>=60 and s['frames']>0 and s['max_draws']>0 for s in report['stages'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measurements
+          path: benchmark-404-*
+          retention-days: 14
   windows:
     needs: test
     runs-on: windows-latest

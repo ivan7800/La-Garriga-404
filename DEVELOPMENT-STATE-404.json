@@ -1,0 +1,26 @@
+{
+  "version": "0.8",
+  "stage": "alpha",
+  "gold": false,
+  "baseline": "12a1a32f0ff4944f0bb96d1b3079a1225cbbc31e",
+  "pull_request": 11,
+  "engine": "Godot 4.8",
+  "qa": {
+    "baseline": 137,
+    "local": 157,
+    "chapters": 45,
+    "contracts_fixtures": 80,
+    "route_legs": 165,
+    "automated_seconds": 3042.5,
+    "human_duration": null,
+    "physical_devices": []
+  },
+  "roadmap": "ROADMAP-GOLD-404.md",
+  "next": "Completar animación y arte, ampliar conducción y comprobar los recorridos con jugadores.",
+  "verify_before_resume": [
+    "commits/main",
+    "pulls/11",
+    "actions/runs?branch=main",
+    "premium-godot/README.md"
+  ]
+}

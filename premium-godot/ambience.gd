@@ -5,6 +5,14 @@ var siren:AudioStreamPlayer
 var rain:AudioStreamPlayer
 var music:AudioStreamPlayer
 var muted:=false
+var station:=0
+const DIAL:=["Congost FM","Fosca","Carretera 17","Vapor","Batec","La Doma"]
+func select_station(id:int)->void:
+	station=clampi(id,0,5)
+	music.stop()
+	music.stream=null
+	music.queue_free()
+	music=tune()
 
 func loop(kind:int)->AudioStreamPlayer:
 	var clip:=AudioStreamWAV.new()
@@ -40,7 +48,7 @@ func _ready()->void:
 	music=tune()
 
 func mix(game:Node3D)->void:
-	music.volume_db=-11 if game.driving and game.campaign.radio and not muted else -80
+	music.volume_db=-11 if (game.driving or game.venues.inside in [23,24,25,26]) and game.campaign.radio and not muted else -80
 	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
 	engine.volume_db=-15 if game.driving and not muted else -80
 	siren.volume_db=-11-minf(game.patrol.gap,50)*0.42 if game.patrol.level and not muted else -80
@@ -55,7 +63,10 @@ func tune()->AudioStreamPlayer:
 	var rate:=16000
 	var pcm:=PackedByteArray()
 	var pattern:=[57,64,69,72,67,64,60,64,53,60,65,69,72,69,65,60,55,62,67,71,74,71,67,62,52,59,64,68,71,68,64,59]
-	var beat:=4000
+	if station>0:
+		var chord:Array=[[0,3,7,10,12,7,5,3],[0,7,12,14,9,7,4,0],[12,7,9,14,16,19,14,7],[0,0,7,0,12,10,7,5],[0,5,7,3,12,10,3,5]][station-1]
+		for k in pattern.size():pattern[k]=[49,52,48,45,50][station-1]+chord[k%8]+[0,-2,-5,2][k/8]
+	var beat:int=[4000,5200,3400,5800,3100,4700][station]
 	pcm.resize(beat*pattern.size()*2)
 	for step in pattern.size():
 		var hz:=440*pow(2,(pattern[step]-69)/12.0)
@@ -63,7 +74,7 @@ func tune()->AudioStreamPlayer:
 		for j in beat:
 			var t:=float(j)/rate
 			var env:=minf(1,t*120)*exp(-14*t)*minf(1,(beat-j)/240.0)
-			var sample:=0.27*sin(TAU*hz*t)+0.11*sin(TAU*hz*2*t)
+			var sample:=0.27*sin(TAU*hz*t)+0.11*sin(TAU*hz*(2+station%3)*t)
 			if step%2==0:sample+=0.32*sin(TAU*bass*t)+0.17*sin(TAU*75*t)
 			pcm.encode_s16((step*beat+j)*2,int(sample*env*32767))
 	clip.format=AudioStreamWAV.FORMAT_16_BITS

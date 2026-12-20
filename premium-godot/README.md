@@ -2,7 +2,16 @@
 
 **Alpha 0.8 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-## Novedades de la Alpha 0.7
+## Novedades de la Alpha 0.8
+
+El protagonista usa un esqueleto de 15 huesos con movimiento procedural, respiración y parpadeo. En El Passeig hay árboles con ramas y hojas movidas por el viento, bancos, arcos y mosaicos. Los edificios y personajes mantienen una estética estilizada.
+
+- **Historia y teléfono → Historia** incluye 15 capítulos nuevos tras el cierre de la primera investigación. Una partida que terminó la historia anterior continúa desde el capítulo 31. Los encargos 41 a 80 requieren validar dos paradas en orden.
+- **J → Mapa y GPS → Directorio de locales** ofrece 35 accesos. Seleccionar uno cambia a exploración libre entre misiones. Pulsa H a pie para entrar o salir y E para usar el servicio. Los locales comparten sala y módulos de mobiliario. Busca las pistas en las cuatro bibliotecas y los negativos en cuatro estudios.
+- **J → Mercado, banco y radio** permite ingresar y retirar 500 CR, cambiar entre seis bucles musicales originales y mejorar motor, frenos y pintura del Turó GT estacionado en T. Los ajustes se conservan por perfil. La radio suena al conducir o en las tiendas de música.
+- **C** alterna entre seis vistas en vehículo, incluidas las de capó, trasera y panorámica. La presión policial escala hasta cinco con impactos durante la persecución.
+
+## Funciones de la Alpha 0.7
 
 - Cada conversación de historia tiene tres planos de cámara en el propio escenario. Salta la escena con espacio, A o tocando el centro de la pantalla. La acción y los plazos se detienen durante la conversación.
 - El teléfono cuenta el tiempo de historia desde esta actualización, incluidas las escenas y los reintentos. Excluye pausas, prólogo y encargos. Activa FPS en Opciones para consultar el rendimiento durante la partida.
@@ -52,9 +61,9 @@ En táctil usa el bloque izquierdo para conducir o caminar. Desliza en el centro
 
 ## Historia, actividades y economía
 
-La historia original sigue los documentos que dejó un conductor tras el incendio de una finca. Los personajes y negocios son ficticios. Los 30 capítulos breves se reparten entre 12 contactos. Tres decisiones sobre las pruebas llevan a tres desenlaces. Los 40 encargos secundarios combinan ocho rutas por modalidad en recados, taxi, urgencias, fuga y escolta. Las tareas comparten mecánicas. Se recogen diez documentos dorados a pie. El teléfono registra el final, el archivo y los encargos.
+La historia original sigue los documentos que dejó un conductor tras el incendio de una finca. Los personajes y negocios son ficticios. Los 45 capítulos breves se reparten entre 15 contactos. Cinco decisiones sobre las pruebas llevan a cinco desenlaces. Los 80 encargos secundarios combinan diez series de ocho rutas. Las tareas comparten mecánicas. Se recogen diez documentos dorados a pie. El teléfono registra el final, el archivo y los encargos.
 
-Cendra y Els del Pont atacan en parejas. Comparten una barra de resistencia. Al bajar a la mitad, el segundo se retira. Las armas requieren compra y munición. Hay selección automática de objetivo, comprobación de visibilidad y cobertura simplificada. Al perder la salud vuelves a la zona de urgencias con una penalización de hasta 150 CR. Tras una detención reapareces en el punto policial. Mantén a ambas patrullas a más de 16 metros durante 1,5 a 2,22 segundos según la alerta o evita que te vean durante 4,5 segundos.
+Cendra y Els del Pont atacan en parejas. Comparten una barra de resistencia. Al bajar a la mitad, el segundo se retira. Las armas requieren compra y munición. Hay selección automática de objetivo, comprobación de visibilidad y cobertura simplificada. Al perder la salud vuelves a la zona de urgencias con una penalización de hasta 150 CR. Tras una detención reapareces en el punto policial. Mantén a ambas patrullas a más de 16 metros durante 1,5 a 2,94 segundos según la alerta o evita que te vean durante 4,5 segundos.
 
 Puedes comprar un piso con regreso rápido, una cafetería que aporta 120 CR a cada encargo y tres vehículos. Tras comprarlos vuelve al mercado a pie junto a G y selecciona Pedir. Los 24 coches del tráfico se pueden tomar de uno en uno fuera de los transportes especiales. El depósito vacío reduce la velocidad. La bicicleta no consume combustible. El café abre de 6 a 23, la tienda de 9 a 21 y la estación de servicio a todas horas. Los servicios básicos son gratuitos. La radio se activa en Opciones.
 
@@ -70,7 +79,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.7.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 70 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.8.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 
@@ -82,10 +91,18 @@ Desde la raíz, tras importar con Godot 4.8, ejecuta en Linux:
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 20 --script res://journey.gd
 ```
 
-El recorrido automatizado alcanzó el desenlace «La portada» en 2.301,6 segundos de simulación (38 min 21,6 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
+El recorrido automatizado alcanzó el desenlace «Puertas abiertas» en 3.042,5 segundos de simulación (50 min 42,5 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
 
-El ensayo de [historia](QA-JOURNEY-0.7.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 40 contratos. El registro de rutas de QA suma distancias de red entre los dos extremos de cada misión, sin desplazamientos entre encargos.
+El ensayo de [historia](QA-JOURNEY-0.8.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 80 contratos. El registro de rutas de QA suma distancias de red de cada tramo, incluidas las paradas intermedias, sin desplazamientos entre encargos.
 
 Para medir el rendimiento en un dispositivo, activa **Opciones → FPS**. Cada minuto de partida, el panel muestra los FPS medios y el percentil 99 del tiempo entre fotogramas. Un p99 de 40 ms indica que el 99 % de los intervalos ha durado como máximo 40 ms. Las pausas quedan fuera del cálculo. Desactiva y activa el panel para reiniciar las muestras. El test unitario usa tiempos sintéticos para validar las operaciones.
 
 Para aceptar una plataforma, registra el modelo, sistema, resolución, calidad y tres muestras de un minuto en El Passeig, conduciendo bajo lluvia y con dos patrullas. Prueba también guardar, cerrar, reanudar, salir del coche y saltar una escena. En móvil comprueba movimiento simultáneo con giro y acción. En Steam Deck comprueba la navegación por mando y la reanudación tras suspender. No hay mediciones físicas certificadas.
+
+## Prueba de escritorio de cinco minutos
+
+Ejecuta desde la carpeta descomprimida en una terminal. En Windows usa `LaGarriga.exe -- --benchmark` y en Linux `./LaGarriga.x86_64 -- --benchmark`. Para comprobar el formato de salida en diez segundos cambia el argumento a `--benchmark-short`. El juego se cerrará automáticamente al terminar.
+
+La prueba usa una reproducción programada con cámara sobre el paseo, conducción en tráfico, lluvia, persecución y noche. Cada tramo dura al menos 60 segundos en el modo completo. Utiliza el perfil gráfico normal, sin leer ni modificar la partida. Genera JSON y CSV con prefijo benchmark-404 en la carpeta de datos LaGarrigaVice404-Premium de cada usuario. Consulta el registro LG404_REPORT para la ruta exacta.
+
+La media divide fotogramas por tiempo. Los índices low_1 y low_0_1 invierten el tiempo medio del 1 % y el 0,1 % de cuadros más lentos. El pico de memoria estática corresponde a Godot, no a la memoria de vídeo. Las ejecuciones sin interfaz solo comprueban la lógica. Las ejecuciones con renderizado por software no sustituyen las pruebas en GPU física.

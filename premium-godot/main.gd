@@ -227,12 +227,17 @@ func take_motor(actor:Dictionary)->void:
 	wheels=[]
 	car_speed=0
 	steering=0
-	patrol.start(car.position,mini(3,patrol.level+1))
+	patrol.start(car.position,mini(5,patrol.level+1))
 
 func note(message:String)->void:
 	save_notice=message
 	notice_seconds=3.5
 
+func repaint()->void:
+	var paint:=Color(campaign.PAINTS[campaign.paint])
+	for part in blue.get_children():
+		if part.has_meta("bodywork"):part.material_override.albedo_color=paint
+	blue.get_node("Bonnet").material_override.albedo_color=paint.lightened(0.1)
 func build_fleet()->void:
 	create_car()
 	blue=car
@@ -289,7 +294,7 @@ func dispatch()->bool:
 	if campaign.task()[3] not in ["drive","escape","timed"] or character.position.distance_to(campaign.location())>8:return false
 	var graph:AStar3D=patrol.network
 	var start:int=graph.get_closest_point(campaign.location())
-	var end:int=graph.get_closest_point(campaign.Story.point(campaign.task()[2]))
+	var end:int=graph.get_closest_point(campaign.Story.point(campaign.task()[8 if campaign.task().size()>8 else 2]))
 	var trip:=graph.get_point_path(start,end)
 	if trip.size()<2:return false
 	var pose:=Transform3D(Basis.looking_at(trip[1]-trip[0]),trip[0])
@@ -339,7 +344,7 @@ func impact(speed:float)->void:
 	if speed>13:campaign.health-=roundi(speed*0.6)
 	cooldown=0.7
 	car.set_meta("damage",mini(100,int(car.get_meta("damage"))+roundi(speed*2)))
-	if patrol.level:patrol.level=mini(3,patrol.level+1)
+	if patrol.level:patrol.level=mini(5,patrol.level+1)
 
 func jobs(dt:float)->void:
 	cooldown=maxf(0,cooldown-dt)
@@ -368,7 +373,9 @@ func jobs(dt:float)->void:
 		credits+=1400
 
 func _ready()->void:
-	test_mode="--self-test" in OS.get_cmdline_user_args()
+	var args:=OS.get_cmdline_user_args()
+	var bench:="--benchmark" in args or "--benchmark-short" in args
+	test_mode=bench or "--self-test" in args
 	get_tree().auto_accept_quit=OS.has_feature("web")
 	profile=Engine.get_meta("lg_profile",1)
 	touch=DisplayServer.is_touchscreen_available()
@@ -396,11 +403,15 @@ func _ready()->void:
 	apply_quality()
 	update_marker();update_camera(1.0)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	if test_mode:call_deferred("self_test")
+	if bench:call_deferred("run_bench","--benchmark-short" in args)
+	elif test_mode:call_deferred("self_test")
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
 	else:
 		menu.open("home")
 		if OS.has_feature("web"):print("LG404_READY")
+func run_bench(short:bool)->void:
+	var tester=preload("res://benchmark.gd").new()
+	await tester.run(self,short)
 var closing:=false
 func _notification(what:int)->void:
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
@@ -517,6 +528,9 @@ func create_car(paint:=Color("296a78"))->void:
 			for i in range(5):
 				var spoke:Node3D=city.box(pivot,Vector3(0.025,0.40,0.032),Vector3(side*0.16,0,0),black)
 				spoke.rotation.x=i*PI/5
+	for part in car.get_children():
+		if part is MeshInstance3D and part.material_override and part.material_override.albedo_color.is_equal_approx(paint):
+			part.set_meta("bodywork",true)
 func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
@@ -525,7 +539,9 @@ func create_marker()->void:
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
 	if campaign.active():return campaign.location()
-	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:return campaign.Story.point(menu.pinned)
+	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
+		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
+		return campaign.Story.point(menu.pinned)
 	if stage>=8 and stage<11:return venues.SITES[stage-8]
 	if stage==6:return GARAGE if stolen else RED_START
 	if stage==7:return PARK if cargo else DEPOT
@@ -536,7 +552,8 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
-	if patrol.level:return campaign.tr2("Huida · Mantén más de 16 m durante 1,5 s","Fugida · Mantén més de 16 m durant 1,5 s")
+	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
 	if campaign.ca:
 		if stage==6:return "Fúria · Aparca al garatge" if stolen else "Fúria · Roba el cotxe vermell a peu"
@@ -613,7 +630,7 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("interact"):
 		interact()
 		if film.remaining>0:return
-	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%3
+	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%(6 if driving else 3)
 	if Input.is_action_just_pressed("reset"):reset_position()
 	if Input.is_action_just_pressed("repair"):repair()
 	if Input.is_action_just_pressed("swap"):swap()
@@ -663,11 +680,15 @@ func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
 	if vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
+	if car==blue:limit+=campaign.engine_level*1.35
 	if venues.fuel<=0 and vehicle_kind!=6:limit=7
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
 	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0-3.5*climate.wetness
+	if car==blue:
+		if Input.is_action_pressed("jump_brake"):rate+=campaign.brake_level*1.7
+		elif absf(target)>absf(car_speed):rate+=campaign.engine_level*0.68
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
@@ -763,6 +784,13 @@ func update_marker()->void:
 func update_camera(dt:float)->void:
 	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
 	var heading:=car.rotation.y if driving else yaw
+	if not driving and camera_mode>2:camera_mode=0
+	if driving and camera_mode==3:
+		cam.position=origin+car.basis*Vector3(0,0.42,-1.47)
+		cam.rotation=Vector3(-0.09,heading,0)
+		return
+	if driving and camera_mode==4:heading+=PI
+	if driving and camera_mode==5:heading+=sin(climate.elapsed*0.48)*1.12
 	character_mesh.visible=camera_mode!=2
 	if camera_mode==2:
 		cam.position=origin+Vector3(0,0.52 if driving else 0.22,-0.91 if driving else 0.0).rotated(Vector3.UP,heading)

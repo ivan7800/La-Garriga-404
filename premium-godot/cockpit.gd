@@ -18,10 +18,10 @@ func build(city:Node3D)->void:
 	city.box(dash,Vector3(2.5,0.006,0.018),Vector3(0,-0.354,-0.691),amber)
 	for side in [-1,1]:
 		city.box(dash,Vector3(0.083,1.37,0.081),Vector3(side*0.971,0.12,-0.858),graphite).rotation.z=side*0.35
-		city.box(dash,Vector3(0.175,0.059,0.031),Vector3(side*0.49,-0.304,-0.684),black)
+		city.box(dash,Vector3(0.175,0.059,0.031),Vector3(side*0.602,-0.304,-0.684),black)
 		for slat in 7:
-			city.box(dash,Vector3(0.006,0.047,0.009),Vector3(side*0.49+0.023*(slat-3),-0.304,-0.666),silver)
-		var origin:=Vector3(side*0.125,-0.276,-0.672)
+			city.box(dash,Vector3(0.006,0.047,0.009),Vector3(side*0.602+0.023*(slat-3),-0.304,-0.666),silver)
+		var origin:=Vector3(side*0.354,-0.276,-0.672)
 		city.cylinder(dash,0.093,0.093,0.041,origin,silver,36).rotation.x=PI/2
 		city.cylinder(dash,0.086,0.086,0.045,origin,black,36).rotation.x=PI/2
 		for i in 17:
@@ -33,7 +33,7 @@ func build(city:Node3D)->void:
 			city.box(needle,Vector3(0.005,0.069,0.004),Vector3.UP*0.034,Color("ff521f"))
 	city.bake_parts(dash,10)
 	add_child(readout)
-	readout.position=Vector3(0.125,-0.277,-0.642)
+	readout.position=Vector3(0.354,-0.277,-0.642)
 	readout.font_size=42
 	readout.pixel_size=0.00118
 	readout.modulate=Color("82ffdd")

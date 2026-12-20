@@ -188,5 +188,5 @@ func advance(dt:float) -> void:
 # Low-poly ellipsoids baked into the actor's rigid segments on spawn.
 func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:
 	var part:MeshInstance3D=city.oval(parent,p,r,tint)
-	part.mesh.radial_segments=9
-	part.mesh.rings=4
+	part.mesh.radial_segments=8
+	part.mesh.rings=3

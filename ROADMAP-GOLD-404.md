@@ -4,6 +4,8 @@
 
 Base recuperable `79a6d7108135b7149d978a33455fcbfe66a49fae`. [411 comprobaciones](premium-godot/QA-VESPRE.txt) en Godot 4.8. Se incorporan texturas CC0, 92 escaparates decorativos, articulaciones de peatones, salpicadero 3D compartido con limpiaparabrisas y deformación de las cinco carrocerías GLB según el desgaste registrado. Hay iluminación de crepúsculo y brillos sobre el pavimento mojado.
 
+El [recorrido automático](qa/journey-vespre.txt) completó 45 capítulos en 4613,9 segundos simulados y la [prueba de estabilidad](qa/endurance-vespre.txt) terminó con cuatro nodos adicionales dentro del margen de diez. Ambos corresponden a la revisión `5ed3c506723787263b0cb5cc3c4c8d34c41e322a`, previa al ajuste de los instrumentos y de la malla de peatones.
+
 Pendientes los habitáculos específicos por modelo, las normales tras deformación, las pruebas con GPU física y la duración de la campaña con jugadores.
 
 ## Historial · Alpha 0.9 · Mediterrani

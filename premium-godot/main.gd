@@ -500,6 +500,7 @@ func capture_qa()->void:
 			film.remaining=0
 			driving=true
 			camera_mode=2
+			steering=0.46
 			update_camera(0.1)
 			beam.visible=true
 			beam.transform=car.transform
@@ -510,6 +511,7 @@ func capture_qa()->void:
 		var view:=get_viewport().get_texture().get_image()
 		if view.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join(shot+".png"))!=OK:result=FAILED
 	cockpit.hide()
+	steering=0.0
 	beam.hide()
 	driving=false
 	camera_mode=0

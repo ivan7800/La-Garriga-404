@@ -16,9 +16,9 @@
     "human_duration": null,
     "physical_devices": [],
     "automated_seconds": 4613.9,
-    "automated_run": "qa/journey-mediterrani.txt",
-    "stress": "qa/stress-mediterrani.txt",
-    "journey_and_stress_commit": "3d450800a64ca088eb0b2e56469c6cd40ea17577",
+    "automated_run": "qa/journey-vespre.txt",
+    "stress": "qa/endurance-vespre.txt",
+    "journey_and_stress_commit": "5ed3c506723787263b0cb5cc3c4c8d34c41e322a",
     "body_meshes": 5,
     "shopfronts": 92
   },

@@ -104,7 +104,9 @@ func slot(i:int)->void:
 func toggle(key:String)->void:
 	match key:
 		"ca":c.ca=not c.ca
-		"fps":g.show_fps=not g.show_fps
+		"fps":
+			g.show_fps=not g.show_fps
+			g.hud.reset_metrics()
 		"audio":g.ambience.muted=not g.ambience.muted
 		"touch":g.touch=not g.touch
 		"radio":c.radio=not c.radio

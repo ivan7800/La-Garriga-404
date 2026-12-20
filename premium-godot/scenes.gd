@@ -38,6 +38,7 @@ var undo:=Transform3D.IDENTITY
 var player:=Transform3D.IDENTITY
 var old_fov:=75.0
 var skip:=false
+var restore_mesh:=true
 func begin(g:Node3D)->void:
 	index=g.campaign.chapter
 	remaining=12
@@ -45,6 +46,8 @@ func begin(g:Node3D)->void:
 	undo=g.cam.transform
 	old_fov=g.cam.fov
 	player=g.character.transform
+	restore_mesh=g.character_mesh.visible
+	g.character_mesh.show()
 	var person:Node3D=g.campaign.contact
 	anchor=person.position
 	var p:Vector3=g.active_position()
@@ -64,6 +67,8 @@ func advance(g:Node3D,dt:float)->void:
 		g.cam.transform=undo
 		g.cam.fov=old_fov
 		g.character.transform=player
+		g.character_mesh.visible=restore_mesh
+		g.campaign.contact.get_node("Right").rotation.x=0
 		g.campaign.contact.hide()
 		g.campaign.nameplate.show()
 		g.campaign.line_time=0
@@ -86,8 +91,9 @@ func advance(g:Node3D,dt:float)->void:
 	var wall:Dictionary=g.get_world_3d().direct_space_state.intersect_ray(ray)
 	if wall and focus.distance_to(wall.position)>0.5:eye=wall.position+wall.normal*0.2
 	g.cam.position=eye
-	g.cam.fov=55
+	g.cam.fov=49 if shot()==2 else 55
 	g.cam.look_at(focus)
+	g.campaign.contact.get_node("Right").rotation.x=(0.45+0.27*sin(remaining*4.2)) if shot()!=1 else 0.1
 	g.campaign.contact.rotation.z=sin(remaining*3.1)*0.018
 func draw(h:Control,c:Node3D)->void:
 	var t:Array=c.Story.CHAPTERS[index]

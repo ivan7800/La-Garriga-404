@@ -51,8 +51,37 @@ func actor(tint:Color)->Node3D:
 	city.portrait(root,Color("c68e6d"),tint.lightened(0.2))
 	for side in [-1,1]:
 		city.box(root,Vector3(0.18,0.86,0.25),Vector3(side*0.12,0.45,0),Color("2e3544"))
-		city.box(root,Vector3(0.14,0.62,0.21),Vector3(side*0.32,1.21,0),tint.darkened(0.17))
-	city.box(root,Vector3(0.5,0.68,0.29),Vector3(0,1.19,0),tint)
+		var arm:=Node3D.new()
+		root.add_child(arm)
+		arm.name="Left" if side<0 else "Right"
+		arm.position=Vector3(side*0.295,1.43,0)
+		city.cylinder(arm,0.094,0.07,0.5,Vector3(0,-0.22,0),tint.darkened(0.15)).name="Sleeve"
+		city.cylinder(arm,0.071,0.058,0.13,Vector3(0,-0.52,0),Color("c68e6d"))
+		city.cylinder(arm,0.075,0.075,0.044,Vector3(0,-0.445,0),Color("cda670"))
+		city.box(root,Vector3(0.2,0.12,0.34),Vector3(side*0.12,0.08,-0.05),Color("302f37"))
+	var coat:MeshInstance3D=city.cylinder(root,0.27,0.225,0.62,Vector3.UP*1.18,tint,16)
+	coat.scale.z=0.66
+	coat.name="Coat"
+	city.box(root,Vector3(0.016,0.56,0.025),Vector3(0,1.17,-0.17),Color("ecd1a3"))
+	for side in [-1,1]:
+		var lapel:Node3D=city.box(root,Vector3(0.076,0.205,0.039),Vector3(side*0.073,1.391,-0.17),Color("243846"))
+		lapel.rotation.z=-side*0.42
+		city.box(root,Vector3(0.124,0.036,0.032),Vector3(side*0.133,1.105,-0.142),Color("263744"))
+	var hair:=Node3D.new()
+	root.add_child(hair)
+	hair.name="Hair"
+	city.cylinder(hair,0.16,0.19,0.36,Vector3(0,1.7,0.092),Color("34201b"),12).scale.z=0.62
+	city.cylinder(hair,0.083,0.098,0.11,Vector3(0,1.953,0.086),Color("34201b"))
+	var specs:=Node3D.new()
+	root.add_child(specs)
+	specs.name="Specs"
+	for sign_x in [-1,1]:
+		var lens:MeshInstance3D=city.cylinder(specs,0.055,0.055,0.018,Vector3(sign_x*0.065,1.707,-0.156),Color("192b35"))
+		lens.rotation.x=PI/2
+		lens.material_override.roughness=0.1
+	city.box(specs,Vector3(0.058,0.012,0.024),Vector3(0,1.718,-0.15),Color("c29155"))
+	specs.hide()
+	hair.hide()
 	city.cylinder(root,0.15,0.14,0.32,Vector3.UP*1.7,Color("c68e6d"),12)
 	city.cylinder(root,0.17,0.18,0.12,Vector3.UP*1.86,Color("32251f"),12)
 	root.hide()
@@ -109,7 +138,13 @@ func sync()->void:
 	rival.visible=active() and phase==1 and task()[3]=="fight" and enemy_hp>0
 	if contact.visible and game.film.remaining<=0:
 		contact.position=location()+Vector3(1.8,0,0)
-		nameplate.text=Story.PEOPLE[task()[0]]
+		var who:int=task()[0]
+		nameplate.text=Story.PEOPLE[who]
+		var fabric:=Color(["267270","974837","405381","845234","a75365","477855","314862","93384c","4b6c81","494052","a06d33","4c443f"][who])
+		contact.get_node("Coat").material_override.albedo_color=fabric
+		for side in ["Left","Right"]:contact.get_node(side+"/Sleeve").material_override.albedo_color=fabric.darkened(0.18)
+		contact.get_node("Hair").visible=who in [0,2,5,7,10]
+		contact.get_node("Specs").visible=who in [1,3,7,8,11]
 	wing.visible=rival.visible
 	if rival.visible:
 		rival.position=location()
@@ -118,7 +153,7 @@ func sync()->void:
 		var node:=road.get_closest_point(rival.position)
 		var neighbors:=road.get_point_connections(node)
 		wing.position=road.get_point_position(neighbors[0]) if not neighbors.is_empty() else rival.position+Vector3.RIGHT
-		wing.get_child(0).material_override.albedo_color=Color("f7ad3a") if faction==0 else Color("42bfa6")
+		wing.get_node("Coat").material_override.albedo_color=Color("f7ad3a") if faction==0 else Color("42bfa6")
 	for i in pickups.size():pickups[i].visible=(secrets & (1<<i))==0
 
 func switch(value:int)->void:
@@ -154,7 +189,9 @@ func interact()->bool:
 		phase=1
 		timer=240
 		enemy_hp=100
-		if t[3]=="escape":game.patrol.start(game.car.position,2)
+		if t[3]=="escape":
+			game.patrol.start(game.car.position,2)
+			game.patrol.response=3.0
 		sync()
 		return true
 	if t[3]=="fight" and enemy_hp>0:return false

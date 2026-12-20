@@ -17,6 +17,9 @@ static func run(g:Node3D)->void:
 	g.require(c.buy(1) and not c.buy(1) and c.ammo==12,"sidearm inventory and unique purchase")
 	g.require(c.buy(4) and not c.buy(4) and c.money()==2900,"cafe purchase and balance")
 	c.switch(1)
+	for sample in 3000:g.hud.record(20.0)
+	g.require(g.hud.report.contains("50.0 FPS") and g.hud.report.contains("20.0 ms"),"synthetic frame time aggregation")
+	g.hud.reset_metrics()
 	g.require(g.city.landmarks==5 and g.city.setbacks>0,"landmark meshes and lane setbacks")
 	g.require(g.patrol.foot.get_point_count()>graph.get_point_count(),"pedestrian shortcuts on separate graph")
 	var foot:AStar3D=g.patrol.foot
@@ -37,7 +40,10 @@ static func run(g:Node3D)->void:
 	c.sync()
 	g.require(not g.dispatch(),"remote delivery blocked")
 	g.character.position=c.location()
+	g.venues.fuel=0
+	g.blue.set_meta("damage",100)
 	g.require(g.dispatch() and g.driving and g.parked(c.location()),"dispatch at driving contact")
+	g.require(g.venues.fuel>=55 and g.car.get_meta("damage")==0,"contact supplies roadworthy vehicle")
 	g.reset_position()
 	c.chapter=4
 	c.phase=1
@@ -65,6 +71,20 @@ static func run(g:Node3D)->void:
 	g.require(c.phase==0 and c.chapter==3,"timeout retries without credit")
 	c.chapter=0
 	c.sync()
+	var reachable:=true
+	for side in [false,true]:
+		var distance:=0.0
+		for i in (40 if side else 30):
+			var job:Array=s.job(i,side)
+			var a:Vector3=s.point(job[1])
+			var b:Vector3=s.point(job[2])
+			var roads:AStar3D=graph if job[3] in ["drive","timed","escape"] else foot
+			var track:=roads.get_point_path(roads.get_closest_point(a),roads.get_closest_point(b))
+			if track.is_empty():track=graph.get_point_path(graph.get_closest_point(a),graph.get_closest_point(b))
+			if track.size()<2 or track[0].distance_to(a)>4.5 or track[-1].distance_to(b)>4.5:reachable=false
+			for j in range(1,track.size()):distance+=track[j-1].distance_to(track[j])
+		print("LG404_ROUTE ", "contracts " if side else "story ", snappedf(distance/1000,0.01)," km")
+	g.require(reachable,"70 route pairs within interaction radius")
 	var endings:={}
 	for votes in 3:
 		c.truth=votes
@@ -85,7 +105,7 @@ static func run(g:Node3D)->void:
 			g.character.position=c.location()
 			if not c.interact() or c.phase!=1:break
 			if job[3]=="escape":
-				if not g.patrol.level:break
+				if not g.patrol.level or g.patrol.response!=3.0:break
 				g.patrol.stop()
 			g.character.position=c.location()+Vector3(0,0,0.5)
 			if motor:g.car.position=c.location()

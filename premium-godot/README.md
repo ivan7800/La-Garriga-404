@@ -6,7 +6,7 @@
 
 - Cada conversación de historia tiene tres planos de cámara en el propio escenario. Salta la escena con espacio, A o tocando el centro de la pantalla. La acción y los plazos se detienen durante la conversación.
 - El teléfono cuenta el tiempo de historia desde esta actualización, incluidas las escenas y los reintentos. Excluye pausas, prólogo y encargos. Activa FPS en Opciones para consultar el rendimiento durante la partida.
-- El mapa usa calles y caminos a pie. En una misión de conducción, acércate a menos de ocho metros del contacto a pie y selecciona **J → Pedir coche al contacto**. La entrega requiere espacio libre. El coche se orienta hacia el destino.
+- El mapa usa calles y caminos a pie. En una misión de conducción, acércate a menos de ocho metros del contacto a pie y selecciona **J → Pedir coche al contacto**. La entrega requiere espacio libre. El coche se entrega reparado, con al menos un 55 % de combustible y orientado hacia el destino.
 - Se han añadido torres a Sant Esteve y la Doma, rótulos en el Ayuntamiento, la biblioteca y la estación, y ajustes de fachada para dejar paso en calles estrechas. Son interpretaciones artísticas.
 - Los coches del garaje responden al ángulo del choque, al desplazamiento lateral y al pavimento mojado. Cada rueda tiene su propio muelle visual. El capó se deforma según el daño acumulado. El motor empieza a humear al 65 %.
 - Los peatones se detienen, consultan el teléfono o cambian de paso según la hora, las alertas y la lluvia. El tráfico intenta dejar espacio al cruzarse de frente.
@@ -62,7 +62,7 @@ Puedes comprar un piso con regreso rápido, una cafetería que aporta 120 CR a c
 
 El distrito mide 1180 × 1445 m. Incluye 1934 tramos de carretera, 1393 caminos, 1376 huellas de edificio, 26 tramos ferroviarios y 18 polígonos de agua. Cartografía © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Véase [ATTRIBUTION.md](../ATTRIBUTION.md). Desde la raíz, `python3 premium-godot/prepare_map.py` y `python3 premium-godot/prepare_routes.py` regeneran los datos desde src/map-data.mjs. Los identificadores industriales proceden de las etiquetas building=industrial de la captura OSM.
 
-El mapa es una interpretación de terreno plano. El río, el tren y las emergencias son visuales. Los 46 peatones siguen trayectos locales con variación nocturna. Hay cruces señalizados de muestra. La policía y el GPS usan la red en ambos sentidos, sin restricciones de giro. La patrulla necesita proximidad y contacto visual para detenerte. La segunda unidad calcula un punto de interceptación en la calzada. La suspensión visual, las extremidades articuladas y la cabina son aproximaciones. Se agrupan fachadas por celdas y se retira detalle a distancia. Las mallas base y colisiones permanecen cargadas.
+El mapa es una interpretación de terreno plano. El río, el tren y las emergencias son visuales. Los 46 peatones siguen trayectos locales con variación nocturna. Hay cruces señalizados de muestra. La policía y el GPS usan la red en ambos sentidos, sin restricciones de giro. En los encargos de fuga hay tres segundos de margen al salir. La patrulla necesita proximidad y contacto visual para detenerte. La segunda unidad calcula un punto de interceptación en la calzada. La suspensión visual, las extremidades articuladas y la cabina son aproximaciones. Se agrupan fachadas por celdas y se retira detalle a distancia. Las mallas base y colisiones permanecen cargadas.
 
 La historia y los menús principales incluyen español y catalán. Algunos avisos permanecen en español. La radio es un bucle musical original breve. La duración completa, la calidad de audio y los objetivos de FPS en equipos reales siguen pendientes de medición.
 
@@ -72,4 +72,20 @@ Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progre
 
 Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.7.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 70 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
-Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.6.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
+Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
+
+## Recorrido automatizado y rendimiento
+
+Desde la raíz, tras importar con Godot 4.8, ejecuta en Linux:
+
+```bash
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 20 --script res://journey.gd
+```
+
+El recorrido automatizado alcanzó el desenlace «La portada» en 2.301,6 segundos de simulación (38 min 21,6 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
+
+El ensayo de [historia](QA-JOURNEY-0.7.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 40 contratos. El registro de rutas de QA suma distancias de red entre los dos extremos de cada misión, sin desplazamientos entre encargos.
+
+Para medir el rendimiento en un dispositivo, activa **Opciones → FPS**. Cada minuto de partida, el panel muestra los FPS medios y el percentil 99 del tiempo entre fotogramas. Un p99 de 40 ms indica que el 99 % de los intervalos ha durado como máximo 40 ms. Las pausas quedan fuera del cálculo. Desactiva y activa el panel para reiniciar las muestras. El test unitario usa tiempos sintéticos para validar las operaciones.
+
+Para aceptar una plataforma, registra el modelo, sistema, resolución, calidad y tres muestras de un minuto en El Passeig, conduciendo bajo lluvia y con dos patrullas. Prueba también guardar, cerrar, reanudar, salir del coche y saltar una escena. En móvil comprueba movimiento simultáneo con giro y acción. En Steam Deck comprueba la navegación por mando y la reanudación tras suspender. No hay mediciones físicas certificadas.

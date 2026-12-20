@@ -302,6 +302,9 @@ func dispatch()->bool:
 	check.exclude=[character.get_rid(),car.get_rid(),blue.get_rid()]
 	if not get_world_3d().direct_space_state.intersect_shape(check,1).is_empty():return false
 	select_vehicle(blue)
+	# Mission loan includes roadside assistance to prevent stranding a profile.
+	car.set_meta("damage",0)
+	venues.fuel=maxf(55,venues.fuel)
 	car.transform=pose
 	car_speed=0
 	steering=0

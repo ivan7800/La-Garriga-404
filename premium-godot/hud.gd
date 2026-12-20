@@ -4,7 +4,30 @@ var map_origin := Vector2(1020,28)
 var map_size := Vector2(232,232)
 var streets:=PackedVector2Array()
 var font := ThemeDB.fallback_font
-func _process(_delta:float)->void:queue_redraw()
+var last_frame:=0
+var frame_ms:=PackedFloat32Array()
+var frame_sum:=0.0
+var report:=""
+func reset_metrics()->void:
+	last_frame=0
+	frame_ms.clear()
+	frame_sum=0
+	report=""
+func record(ms:float)->void:
+	frame_ms.append(ms)
+	frame_sum+=ms
+	if frame_sum>=60000:
+		frame_ms.sort()
+		report="60 s   ·   %.1f FPS   ·   p99 %.1f ms"%[frame_ms.size()*1000.0/frame_sum,frame_ms[ceili(frame_ms.size()*0.99)-1]]
+		frame_ms.clear()
+		frame_sum=0
+func _process(_delta:float)->void:
+	if is_instance_valid(game) and game.show_fps and not game.paused and is_visible_in_tree():
+		var now:=Time.get_ticks_usec()
+		if last_frame>0:record((now-last_frame)*0.001)
+		last_frame=now
+	else:last_frame=0
+	queue_redraw()
 func line_text(at:Vector2,s:String,size:int=18,col:Color=Color.WHITE)->void:
 	draw_string(font,at,s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,col)
 func map_point(p:Vector2)->Vector2:
@@ -32,7 +55,10 @@ func _draw()->void:
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
-	if game.show_fps:line_text(Vector2(423,137),"%d FPS"%Engine.get_frames_per_second(),16,accent)
+	if game.show_fps:
+		line_text(Vector2(423,137),"%d FPS"%Engine.get_frames_per_second(),16,accent)
+		draw_rect(Rect2(560,25,380,42),dark)
+		line_text(Vector2(578,53),report if report!="" else "%d / 60 s"%int(frame_sum/1000),17,accent)
 	line_text(Vector2(343,50),game.climate.status(),15)
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
@@ -90,7 +116,7 @@ func _draw()->void:
 		var alert:=Color("ff806c")
 		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
 		draw_rect(Rect2(24,207,520,59),dark)
-		line_text(Vector2(43,232),"POLICÍA   %d / 3   ·   %s   ·   %d m"%[police.level,("Patrulla" if police.sight else "Buscando"),police.gap],18,alert)
+		line_text(Vector2(43,232),"POLICÍA   %d / 3   ·   %s   ·   %d m"%[police.level,("Salida %ds"%ceili(police.response) if police.response>0 else ("Patrulla" if police.sight else "Buscando")),police.gap],18,alert)
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
 

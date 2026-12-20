@@ -37,8 +37,14 @@ var progress_time:=0.0
 var last_leg:=0.0
 var avoidance:=0.0
 var step:=0
+var retries:=0
+var step_chapter:=-1
 var keys:=["left","right","forward","back","jump_brake","run","interact","strike","heal"]
 func _initialize():
+	if not OS.get_environment("XDG_DATA_HOME").is_absolute_path() or DirAccess.get_files_at("user://").size()>0:
+		push_error("Use an empty, temporary XDG_DATA_HOME")
+		quit(2)
+		return
 	call_deferred("run")
 func steer(time:float):
 	var p:Vector3=g.active_position()
@@ -49,6 +55,9 @@ func steer(time:float):
 	if collect and p.distance_to(dest)<7.8 and g.dispatch():return
 	if collect and p.distance_to(dest)<7.8:dest=g.car.position
 	if dest!=goal or (g.driving and path.size()<2):
+		if c.chapter==step_chapter and c.phase==0:retries+=1
+		if c.chapter!=step_chapter:retries=0
+		step_chapter=c.chapter
 		goal=dest
 		last_leg=elapsed
 		attempts=0
@@ -147,16 +156,18 @@ func run():
 	prepare_paths()
 	c=g.campaign
 	c.switch(1)
-	while c.chapter<30 and elapsed<7200 and elapsed-last_leg<390:
+	while c.chapter<30 and retries<5 and elapsed<7200 and elapsed-last_leg<390:
 		await process_frame
 		step+=1
 		elapsed+=1.0/Engine.physics_ticks_per_second
 		for k in keys:Input.action_release(k)
 		if g.film.remaining>0:continue
+		if c.health<50 and c.kits<=0 and c.money()>=90:c.buy(0)
+		if c.health<50 and c.kits>0 and step%4==0:Input.action_press("heal")
 		if c.choice:
 			if g.menu.page=="choice":g.menu.first.pressed.emit()
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
-	print("JOURNEY ",c.chapter,"/30 in ",elapsed," seconds")
+	print("JOURNEY ",c.chapter,"/30 in ",snappedf(elapsed,0.1)," seconds, ending ",c.ending())
 	await g.drain_audio()
 	quit(0 if c.chapter==30 else 1)

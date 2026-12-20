@@ -90,6 +90,7 @@ PASS: scripted chapters and contacts
 PASS: all campaign sites connected to driving network
 PASS: sidearm inventory and unique purchase
 PASS: cafe purchase and balance
+PASS: synthetic frame time aggregation
 PASS: landmark meshes and lane setbacks
 PASS: pedestrian shortcuts on separate graph
 PASS: station crossing on foot
@@ -99,12 +100,16 @@ PASS: reverse shot
 PASS: skip restores camera
 PASS: remote delivery blocked
 PASS: dispatch at driving contact
+PASS: contact supplies roadworthy vehicle
 PASS: rival group deployed
 PASS: second enemy flanks
 PASS: cancellation clears opponents
 PASS: support unit predicts street intercept
 PASS: story clock persists
 PASS: timeout retries without credit
+LG404_ROUTE story 13.94 km
+LG404_ROUTE contracts 35.92 km
+PASS: 70 route pairs within interaction radius
 PASS: three distinct story outcomes
 Campaign fixtures 1 30/30
 PASS: all scripted objective transitions
@@ -141,4 +146,4 @@ PASS: menu store
 PASS: menu slots
 PASS: menu pause
 PASS: menu resumes gameplay
-LG404_QA 134/134 passed
+LG404_QA 137/137 passed

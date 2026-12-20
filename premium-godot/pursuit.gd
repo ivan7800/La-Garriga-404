@@ -16,6 +16,7 @@ var support_path:Array[Vector3]=[]
 var deployments:=0
 var last_seen:=Vector3.ZERO
 var intercept:=Vector3.ZERO
+var response:=0.0
 var lost:=0.0
 var sight:=true
 func sees(unit:Node3D,target:Vector3)->bool:
@@ -90,6 +91,7 @@ func build(city:Node3D)->void:
 
 func stop()->void:
 	level=0
+	response=0
 	backup.hide()
 	support_path.clear()
 	refresh=0
@@ -124,6 +126,10 @@ func advance(target:Vector3,dt:float)->String:
 	elapsed+=dt
 	lights[0].visible=fmod(elapsed,0.42)<0.21
 	lights[1].visible=not lights[0].visible
+	if response>0:
+		response=maxf(0,response-dt)
+		gap=position.distance_to(target)
+		return ""
 	if level>=2 and not backup.visible:
 		backup.position=network.get_point_position(network.get_closest_point(position+(position-target).normalized()*12))
 		backup.show()

@@ -1,10 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.8 · Ecos**
+**El precio del silencio · Godot 4.8 · Alpha 0.9 · Mediterrani**
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ECOS.txt)
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.9.txt)
 
-[Primer plano](https://ivan7800.github.io/La-Garriga-404/scene.png) · [Cafè de l’Estació](https://ivan7800.github.io/La-Garriga-404/room0.png) · [Arxiu del Nord](https://ivan7800.github.io/La-Garriga-404/room16.png) · [Sala Fosca](https://ivan7800.github.io/La-Garriga-404/room34.png)
+[Antes · Ecos](qa/ecos-before.jpg) · [El Passeig](https://ivan7800.github.io/La-Garriga-404/passeig.png) · [Primer plano](https://ivan7800.github.io/La-Garriga-404/scene.png) · [Cafè de l’Estació](https://ivan7800.github.io/La-Garriga-404/room0.png) · [Arxiu del Nord](https://ivan7800.github.io/La-Garriga-404/room16.png) · [Sala Fosca](https://ivan7800.github.io/La-Garriga-404/room34.png)
 
 Pulsa **J → Ecos** después de una decisión y sigue la pista del sobre. Entra con **H** y consulta Ecos dentro del local. Para probar los dos retos nuevos busca Ràdio Riu o Sala Fosca en el directorio. Al volante, abre **J** para revisar el desgaste del motor, la dirección, los frenos y los neumáticos.
 

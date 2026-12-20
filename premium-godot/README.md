@@ -1,6 +1,14 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.8 · Ecos · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.9 · Mediterrani · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Mediterrani
+
+En Gráficos, Web reduce la resolución 3D al 60 % y prescinde de sombras solares. Deck usa el 83 % con sombras cercanas. PC usa resolución completa, sombras de mayor alcance y MSAA 4×. Son perfiles orientativos pendientes de pruebas en equipos físicos.
+
+Los 25 vehículos del concesionario comparten cinco carrocerías originales. Para regenerarlas desde este directorio utiliza Blender 4.3 con `blender -b --python maker09.py` y vuelve a importar el proyecto en Godot. Las fachadas y el horizonte son interpretaciones artísticas.
+
+A Gràfics pots escollir Web, Deck o PC. Si la imatge va a salts, prova Web. Es mantenen els perfils i les partides.
 
 ## Ecos · Guía rápida
 
@@ -60,8 +68,8 @@ El teléfono muestra las estadísticas, permite gastar créditos, elegir el modo
 
 En navegador se requiere WebGL 2. Usa la pantalla horizontal para los botones táctiles. En escritorio extrae **todo** el ZIP. Mantén juntos LaGarriga.pck y el ejecutable. [Sumas de verificación](https://ivan7800.github.io/La-Garriga-404/downloads/SHA256.txt).
 
-- Windows x64. Abre LaGarriga.exe directamente. Instalar.cmd realiza una copia opcional en %LOCALAPPDATA%\\LaGarrigaVice404\\Alpha08 y arranca el juego.
-- Linux x64. Ejecuta `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Para instalar por usuario usa `bash instalar.sh`. El destino predeterminado es ~/.local/share/LaGarrigaVice404/Alpha08.
+- Windows x64. Abre LaGarriga.exe directamente. Instalar.cmd realiza una copia opcional en %LOCALAPPDATA%\\LaGarrigaVice404\\Alpha09 y arranca el juego.
+- Linux x64. Ejecuta `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Para instalar por usuario usa `bash instalar.sh`. El destino predeterminado es ~/.local/share/LaGarrigaVice404/Alpha09.
 - Los instaladores rechazan destinos existentes. Para actualizar, conserva una copia anterior, descarga el ZIP nuevo y extrae en otra carpeta. Las partidas se almacenan aparte. Los paquetes carecen de firma.
 - Desarrollo. Abre premium-godot/project.godot con Godot 4.8 o ejecuta `godot --path premium-godot` desde la raíz. La edición clásica es independiente y utiliza sus propios guardados.
 
@@ -107,7 +115,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ECOS.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.9.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 
@@ -148,7 +156,7 @@ chmod +x LaGarriga-x86_64.AppImage
 
 Si falta FUSE, ejecuta `./LaGarriga-x86_64.AppImage --appimage-extract-and-run`. Los cuatro archivos se pueden comprobar con SHA256.txt. Para reconstruirlos con export.sh instala también NSIS y librsvg2-bin en Linux. La compilación descarga appimagetool y el runtime de AppImage y comprueba sus huellas antes de usarlos.
 
-## Manual en català · Alpha 0.8
+## Manual en català · Alpha 0.9
 
 ### Instal·lació i partides
 

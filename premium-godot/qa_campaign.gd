@@ -3,6 +3,15 @@ extends RefCounted
 static func run(g:Node3D)->void:
 	var c=g.campaign
 	g.require(g.rig.get_bone_count()==15 and g.rig.get_bone_parent(g.rig.find_bone("KneeL"))==g.rig.find_bone("HipL"),"skeleton joint chain")
+	g.require(g.jacket.skin.get_bind_count()==15 and g.jacket.get_node(g.jacket.skeleton)==g.rig,"jacket bound to rest pose")
+	g.require(g.jacket.mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS].size()==32*9*4,"tailored jacket skin weights")
+	for model in 5:
+		var fixture:=Node3D.new()
+		var pivots:=preload("res://coach.gd").install(g.city,fixture,model,1.86,1.49,4.38,2.7,Color.RED,true)
+		var shell:=fixture.get_node("Coachwork") as MeshInstance3D
+		g.require(shell.mesh.get_surface_count()==6 and shell.has_meta("finish") and pivots.size()==4,"imported body "+str(model))
+		g.require(shell.get_surface_override_material(shell.get_meta("finish")).metallic>0.3,"metallic paint "+str(model))
+		fixture.free()
 	g.rig.animate(0.05,1,6)
 	g.require(g.rig.get_bone_pose_rotation(g.rig.find_bone("HipL"))!=Quaternion.IDENTITY,"stride drives skeleton")
 	g.require(g.city.ornaments>0 and g.scenery.park.crowns>600,"modernista portals and clustered foliage")

@@ -26,23 +26,23 @@ func advance(dt:float)->void:
 	intensity=smoothstep(-0.15,0.42,sin((hour-6)*PI/12))
 	var sunset:=1.0-absf(2*intensity-1)
 	var cloud:=0.0 if weather==0 else 0.55
-	var horizon:=Color("a4c7e4").lerp(Color("ff9960"),sunset).lerp(Color("96aab6"),cloud)
-	sky.sky_top_color=Color("081229").lerp(Color("4484b3").lerp(Color("788990"),cloud),intensity)
+	var horizon:=Color("b4d2ec").lerp(Color("ff9960"),sunset).lerp(Color("96aab6"),cloud)
+	sky.sky_top_color=Color("081229").lerp(Color("316898").lerp(Color("788990"),cloud),intensity)
 	sky.sky_horizon_color=Color("213250").lerp(horizon,intensity)
 	sky.ground_horizon_color=sky.sky_horizon_color
-	sky.sky_curve=0.25
+	sky.sky_curve=0.12
 	env.fog_light_color=sky.sky_horizon_color
 	env.fog_density=move_toward(env.fog_density,[0.0015,0.008,0.025,0.004][weather],dt*0.004)
-	env.ambient_light_energy=lerpf(0.23,0.46,intensity)
-	env.ambient_light_color=Color("819bcb").lerp(Color("fff3dc"),intensity)
+	env.ambient_light_energy=lerpf(0.27,0.52,intensity)
+	env.ambient_light_color=Color("819bcb").lerp(Color("dce8f8"),intensity)
 	sun.rotation_degrees=Vector3(-maxf(5,68*sin((hour-6)*PI/12)),(hour-12)*13,0)
 	flash=0.0
 	if weather==1 and wetness>0.8:
 		var storm:=fmod(elapsed,23.0)
 		flash=1.6*maxf(0,1.0-absf(storm-12.0)*6)
-	sun.light_energy=intensity*(0.96-cloud*0.75)+flash
+	sun.light_energy=intensity*(0.78-cloud*0.58)+flash
 	env.ambient_light_energy+=flash*0.28
-	sun.light_color=Color("fff0da").lerp(Color("ff9c62"),sunset)
+	sun.light_color=Color("ffe7c4").lerp(Color("ff9c62"),sunset)
 	for lamp in city.lamps:
 		lamp.visible=intensity<0.7
 		lamp.light_energy=(1-intensity)*3.2

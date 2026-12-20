@@ -8,7 +8,7 @@ void vertex(){
 	VERTEX.y += 0.03*wind*sin(w.x*3.7+TIME*2.0);
 }
 void fragment(){
-	ALBEDO=COLOR.rgb;
+	ALBEDO=COLOR.rgb*vec3(0.8,0.88,0.86);
 	ROUGHNESS=0.89;
-	BACKLIGHT=COLOR.rgb*0.32;
+	BACKLIGHT=COLOR.rgb*0.18;
 }

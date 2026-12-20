@@ -245,8 +245,8 @@ func note(message:String)->void:
 
 func repaint()->void:
 	var paint:=Color(campaign.PAINTS[campaign.paint])
-	for part in blue.get_children():
-		if part.has_meta("bodywork"):part.material_override.albedo_color=paint
+	var panel:=blue.get_node("Coachwork") as MeshInstance3D
+	panel.get_surface_override_material(panel.get_meta("finish")).albedo_color=paint
 	blue.get_node("Bonnet").material_override.albedo_color=paint.lightened(0.1)
 func build_fleet()->void:
 	create_car()
@@ -535,9 +535,8 @@ func create_car(paint:=Color("296a78"))->void:
 	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
 	var shape:=BoxShape3D.new();shape.size=Vector3(1.94,1.26,4.37);city.attach_shape(car,shape,Vector3(0,0.77,0))
 	car.set_meta("damage",0)
-	var black:=Color("18282e")
-	city.box(car,Vector3(1.86,0.53,4.25),Vector3(0,0.63,0),paint)
-	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1)).name="Bonnet"
+	wheels=preload("res://coach.gd").install(city,car,2,1.86,1.43,4.37,2.77,paint,true)
+	city.box(car,Vector3(1.16,0.048,1.28),Vector3(0,0.817,-1.23),paint.lightened(0.1)).name="Bonnet"
 	var smoke:=Node3D.new()
 	smoke.name="Smoke"
 	car.add_child(smoke)
@@ -546,35 +545,6 @@ func create_car(paint:=Color("296a78"))->void:
 		var puff:MeshInstance3D=city.cylinder(smoke,0.15+k*0.06,0.1+k*0.04,0.35,Vector3(0,0.32*k,0.12*k),Color(0.2,0.22,0.24,0.48-0.09*k),8)
 		puff.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	smoke.hide()
-	var glass:MeshInstance3D=city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),Color("273b49"))
-	glass.material_override.roughness=0.13
-	city.box(car,Vector3(1.77,0.1,0.14),Vector3(0,1.22,1.93),black)
-	city.box(car,Vector3(0.61,0.16,0.04),Vector3(0,0.68,2.14),Color("e5ddc8"))
-	for j in 9:
-		city.box(car,Vector3(0.024,0.13,0.042),Vector3((j-4)*0.065,0.68,2.15),black)
-	for i in 3:
-		city.box(car,Vector3(0.96,0.04,0.03),Vector3(0,0.57+i*0.075,-2.16),black)
-	city.box(car,Vector3(1.48,0.11,1.57),Vector3(0,1.48,0.28),paint)
-	city.box(car,Vector3(1.76,0.17,0.22),Vector3(0,0.43,-2.16),black)
-	city.box(car,Vector3(1.76,0.17,0.20),Vector3(0,0.43,2.16),black)
-	city.box(car,Vector3(1.62,0.09,0.52),Vector3(0,1.06,1.70),paint)
-	for side in [-1,1]:
-		city.box(car,Vector3(0.48,0.16,0.11),Vector3(side*0.59,0.80,-2.15),Color("e7f2ce"))
-		city.box(car,Vector3(0.49,0.14,0.11),Vector3(side*0.59,0.80,2.15),Color("d64d45"))
-		city.box(car,Vector3(0.16,0.12,0.26),Vector3(side*1.01,1.17,-0.50),paint)
-		city.box(car,Vector3(0.06,0.13,3.68),Vector3(side*0.95,0.37,0),black)
-		city.box(car,Vector3(0.08,0.58,0.085),Vector3(side*0.80,1.16,0.21),paint)
-		city.box(car,Vector3(0.04,0.06,0.26),Vector3(side*0.94,0.80,0.32),Color("bac6c9"))
-		for ax in [-1.34,1.43]:
-			var pivot:=Node3D.new();car.add_child(pivot);pivot.position=Vector3(side*0.85,0.38,ax);wheels.append(pivot)
-			var tire:MeshInstance3D=city.cylinder(pivot,0.36,0.36,0.28,Vector3.ZERO,Color("22262a"),24);tire.rotation.z=PI/2
-			var rim:MeshInstance3D=city.cylinder(pivot,0.23,0.23,0.30,Vector3.ZERO,Color("9aa2a6"),16);rim.rotation.z=PI/2
-			for i in range(5):
-				var spoke:Node3D=city.box(pivot,Vector3(0.025,0.40,0.032),Vector3(side*0.16,0,0),black)
-				spoke.rotation.x=i*PI/5
-	for part in car.get_children():
-		if part is MeshInstance3D and part.material_override and part.material_override.albedo_color.is_equal_approx(paint):
-			part.set_meta("bodywork",true)
 func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5

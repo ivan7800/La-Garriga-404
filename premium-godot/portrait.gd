@@ -43,7 +43,7 @@ func design(c:Node3D,who:int)->void:
 			var e:=vertex(row+1,i+1)
 			for v in [a,b,e,a,e,d]:
 				var flank:float=absf(v.x)*1.25
-				var shade:float=0.11 if row in [0,1,6,9] else 0.0
+				var shade:float=0.065 if row in [0,1,6,9] else 0.0
 				var warm:float=0.17 if row in [3,4] and v.z<0 else 0.0
 				s.set_color(skin.lerp(Color("bd6256"),warm).darkened(flank+shade))
 				s.add_vertex(v)
@@ -65,6 +65,7 @@ func design(c:Node3D,who:int)->void:
 		c.oval(eyes,Vector3(x,0,-0.125),Vector3(0.0047,0.006,0.002),ink)
 		c.oval(eyes,Vector3(x-0.002,0.003,-0.127),Vector3.ONE*0.0019,Color.WHITE)
 		c.oval(eyes,Vector3(x,0.008,-0.117),Vector3(0.027,0.0026,0.003),ink).rotation.y=-side*0.28
+		c.oval(details,Vector3(x,-0.012,-0.113),Vector3(0.026,0.003,0.005),skin.darkened(0.105)).rotation.y=-side*0.28
 		var brow:Node3D=c.oval(details,Vector3(x,0.032,-0.12),Vector3(0.034,0.0055,0.005),hair)
 		brow.rotation=Vector3(0,-side*0.26,side*(0.095-who%3*0.07))
 		c.oval(details,Vector3(side*0.013,-0.048,-0.133),Vector3(0.011,0.008,0.012),skin)
@@ -78,6 +79,10 @@ func design(c:Node3D,who:int)->void:
 	var long_hair:=who in [0,2,5,7,10,12,14]
 	c.oval(details,Vector3(0,0.112,0.035),Vector3(0.136,0.081,0.15),hair)
 	c.oval(details,Vector3(0,0.041,0.083),Vector3(0.135,0.12,0.109),hair)
+	for j in 17:
+		var az:float=0.16*(j-8)
+		var wisp:Node3D=c.oval(details,Vector3(0.119*sin(az),0.092+0.016*cos(az*3),-0.118*cos(az)),Vector3(0.017,0.064,0.029),hair.lightened(0.024*(j%4)))
+		wisp.rotation.z=0.55*sin(az+0.75)
 	for i in 14:
 		var t:float=(i-6.5)*0.198
 		var strand:Node3D=c.oval(details,Vector3(0.112*sin(t),0.112+0.013*cos(3*t+who),-0.101*cos(t)),Vector3(0.044,0.055,0.049),hair.lightened(0.018*(i%3)))

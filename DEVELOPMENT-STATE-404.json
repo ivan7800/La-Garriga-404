@@ -1,13 +1,13 @@
 {
-  "version": "0.8",
+  "version": "0.9",
   "stage": "alpha",
   "gold": false,
-  "baseline": "dbbc60299db031daf275b78fb3aff7883ed7a4a5",
-  "pull_request": 16,
+  "baseline": "73ecd85db1acca748aef616d38db9bb8dfc04c63",
+  "pull_request": 17,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 239,
-    "local": 385,
+    "baseline": 385,
+    "local": 397,
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
@@ -16,17 +16,18 @@
     "human_duration": null,
     "physical_devices": [],
     "automated_seconds": 4613.9,
-    "automated_run": "qa/journey-ecos.txt",
-    "stress": "qa/stress-ecos.txt",
-    "journey_and_stress_commit": "dc53c2f49ba408e115ae6c943d715d92c52e9128"
+    "automated_run": "qa/journey-mediterrani.txt",
+    "stress": "qa/stress-mediterrani.txt",
+    "journey_and_stress_commit": "3d450800a64ca088eb0b2e56469c6cd40ea17577",
+    "body_meshes": 5
   },
   "roadmap": "ROADMAP-GOLD-404.md",
-  "next": "Revisar el despliegue más reciente, validar audio, mando y GPU en hardware físico. Continuar con personajes, edificios y narrativa.",
+  "next": "Medir en GPU física, validar mando, animaciones, duración real y continuidad de las partidas.",
   "verify_before_resume": [
     "commits/main",
-    "pulls/16",
+    "pulls/17",
     "actions/runs?branch=main",
     "premium-godot/README.md"
   ],
-  "edition": "Ecos"
+  "edition": "Mediterrani"
 }

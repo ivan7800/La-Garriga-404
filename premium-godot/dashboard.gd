@@ -178,7 +178,7 @@ func open(id:String)->void:
 			text_at(t("Elige un perfil vacío para empezar de cero. Cada perfil conserva dos copias.","Tria un perfil buit per començar de zero. Cada perfil conserva dues còpies."),500,200,600,110,23,TEAL)
 		"settings":
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
-			btn(t("Gráficos","Gràfics")+"   ·   "+[t("Bajos","Baixos"),"Normal",t("Altos","Alts")][g.quality],toggle.bind("quality"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC"][g.quality],toggle.bind("quality"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))

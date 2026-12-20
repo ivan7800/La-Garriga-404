@@ -117,7 +117,7 @@ jobs:
         run: |
           Expand-Archive Windows.zip game
           $setup = Start-Process -FilePath .\LaGarriga-Setup-x64.exe -ArgumentList '/S' -Wait -PassThru
-          $dest = Join-Path $env:LOCALAPPDATA 'Programs\LaGarrigaVice404\Alpha08'
+          $dest = Join-Path $env:LOCALAPPDATA 'Programs\LaGarrigaVice404\Alpha09'
           if ($setup.ExitCode -ne 0) {throw 'installer'}
           foreach ($file in @('LaGarriga.exe','LaGarriga.pck')) {
             if ((Get-FileHash (Join-Path $dest $file)).Hash -ne (Get-FileHash (Join-Path 'game' $file)).Hash) {throw 'mismatch'}

@@ -30,6 +30,7 @@ func build() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	clear_lanes()
+	ridge()
 	rng.seed = 404
 	surfaces.shader=preload("res://district.gdshader")
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -176,6 +177,8 @@ func building(b:Dictionary) -> void:
 		quad(windows,a+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*h,a+offset+Vector3.UP*h,shade.lightened(0.12),normal)
 		var close_view:=absf(a.x)<52 and absf(a.z)<165
 		if close_view:
+			if d.length()>3 and b.style!="industrial":
+				passeig_eaves(a+d*0.5+Vector3.UP*h,axis,normal,d.length())
 			ledge(a+d*0.5+Vector3.UP*(h-0.18),axis,normal,d.length()*0.5,0.32,0.18,Color("c69f73"))
 			for f in range(1,int(h/3.0)):
 				ledge(a+d*0.5+Vector3.UP*(f*2.9+0.31),axis,normal,d.length()*0.5,0.11,0.075,Color("e9cf9f"))
@@ -228,6 +231,7 @@ func building(b:Dictionary) -> void:
 						var v:=axis*cos(t)+Vector3.UP*sin(t)
 						var w:=axis*cos(arc_end)+Vector3.UP*sin(arc_end)
 						quad(windows,centre+v*0.51,centre+w*0.51,centre+w*0.66,centre+v*0.66,Color("eac58c") if voussoir%2 else Color("49887a"),normal)
+					if close_view and int(floor(c.x+c.z))%3==0:ironwork(c,axis,normal)
 					var foot:=c+normal*0.38
 					for j in 9:
 						var rail:=foot+axis*(j-4)*0.16
@@ -278,17 +282,42 @@ func landmark(b:Dictionary)->void:
 			face.rotation.y=i*PI/2
 			box(face,Vector3(1.42,2.18,0.1),Vector3(0,h-2,2.23),dark)
 			cylinder(face,0.23,0.56,0.86,Vector3(0,h-2.25,2.36),Color("ad8245"))
+			for side in [-1,1]:
+				box(face,Vector3(0.28,h,0.24),Vector3(side*1.93,h/2,2.2),trim)
+				box(face,Vector3(0.18,2.22,0.18),Vector3(side*0.81,h-2,2.28),trim)
+			for j in 13:
+				var a:=PI*j/12
+				box(face,Vector3(0.24,0.25,0.23),Vector3(cos(a)*0.81,h-0.91+sin(a)*0.81,2.28),trim).rotation.z=a
 			if h>10:
+				for j in 12:
+					var a:=TAU*j/12
+					box(face,Vector3(0.066,0.16,0.04),Vector3(-sin(a)*0.85,h-6+cos(a)*0.85,2.32),dark).rotation.z=a
 				cylinder(face,1,1,0.1,Vector3(0,h-6,2.23),trim,24).rotation.x=PI/2
 				box(face,Vector3(0.09,0.77,0.08),Vector3(0,h-5.62,2.32),dark)
 				box(face,Vector3(0.61,0.1,0.08),Vector3(0.3,h-6,2.32),dark)
-		cylinder(roof,0.14,3.55,3.6,Vector3.UP*(h+1.94),Color("51665c"),8)
+		cylinder(roof,0.14,3.55,3.6,Vector3.UP*(h+1.94),Color("51665c") if h>10 else Color("b45734"),8 if h>10 else 4)
 		box(roof,Vector3(0.12,1.6,0.12),Vector3.UP*(h+4),dark)
 		box(roof,Vector3(0.9,0.12,0.12),Vector3.UP*(h+4.25),dark)
 	else:
 		var tint:=Color("a55139") if name_tag=="la Garriga" else Color("36776d")
 		for side in [-1,1]:
 			box(roof,Vector3(10,0.22,3.5),Vector3(0,0.61,side*1.5),tint).rotation.x=side*0.34
+			if name_tag=="la Garriga":
+				for i in range(-4,5,2):
+					box(roof,Vector3(0.108,1.86,0.11),Vector3(i,0.72,side*2.85),Color("266357"))
+					box(roof,Vector3(0.12,0.13,2.49),Vector3(i,1,side*2.12),trim).rotation.x=side*0.31
+				cylinder(roof,0.69,0.69,0.14,Vector3(0,2.09,side*3.13),trim,24).rotation.x=PI/2
+				box(roof,Vector3(0.064,0.51,0.22),Vector3(0,2.33,side*3.13),dark)
+				box(roof,Vector3(0.39,0.061,0.22),Vector3(0.17,2.09,side*3.13),dark)
+			elif name_tag.begins_with("Biblioteca"):
+				box(roof,Vector3(8.9,1.65,0.2),Vector3(0,1.86,side*1.6),Color("325566"))
+				for j in range(-10,11):
+					box(roof,Vector3(0.104,1.83,0.51),Vector3(j*0.43,1.94,side*1.75),Color("c58750")).rotation.y=0.46
+				box(roof,Vector3(9.6,0.17,4.55),Vector3(0,2.92,0),trim)
+			else:
+				for j in range(-4,5):
+					cylinder(roof,0.11,0.16,0.94,Vector3(j,1.62,side*3),stone)
+				box(roof,Vector3(9.45,0.21,0.42),Vector3(0,2.12,side*3),trim)
 			var board:=box(roof,Vector3(9,1.25,0.16),Vector3(0,0.77,side*3.19),dark)
 			var signpost:=Label3D.new()
 			board.add_child(signpost)
@@ -301,6 +330,12 @@ func landmark(b:Dictionary)->void:
 			cylinder(roof,0.05,0.06,5.5,Vector3.UP*2.75,dark)
 			for i in 9:box(roof,Vector3(2.4,0.14,0.04),Vector3(1.2,5.42-i*0.14,0),Color("ffcc49") if i%2==0 else Color("c23b31"))
 
+
+	for child in roof.get_children():
+		if child is MeshInstance3D:
+			for tag in child.get_children():tag.reparent(roof)
+		elif child.get_child_count()>0:bake_parts(child,410)
+	bake_parts(roof,510)
 
 # Keep the simplified footprints out of the playable carriageway.
 var setbacks:=0
@@ -428,3 +463,56 @@ func bay(p:Vector3,x:Vector3,n:Vector3,balcony:bool)->void:
 		for s in [-1,1]:
 			for j in 9:
 				ledge(p+x*(s*0.637)+y*(0.1+j*0.145)+n*0.047,x,n,0.10,0.038,0.033,Color("3a7d6a"))
+
+# Non-colliding details are merged once into the existing facade cells.
+func passeig_eaves(p:Vector3,x:Vector3,n:Vector3,width:float)->void:
+	var y:=Vector3.UP
+	var brick:=Color("ad5937")
+	var ochre:=Color("db9059")
+	var count:=ceili(width/0.28)
+	for i in count:
+		var a:=p+x*(width*i/count-width*0.5)
+		var b:=a+x*width/count
+		var m:=a.lerp(b,0.5)+y*0.066
+		var drop:=n*0.42-y*0.166
+		quad(windows,a,m,m+drop,a+drop,brick,y)
+		quad(windows,m,b,b+drop,m+drop,ochre,y)
+		triangle(windows,a+drop,m+drop,b+drop,brick,n)
+		if i%4==0:
+			triangle(windows,a-y*0.62,a+drop-y*0.06,a-y*0.1,Color("764733"),x)
+	var band:=p-y*0.51+n*0.04
+	ledge(band,x,n,width*0.5,0.058,0.13,Color("276961"))
+	for i in range(1,count,2):
+		var mid:=band+x*(width*i/count-width*0.5)+n*0.09
+		quad(windows,mid-x*0.11,mid+y*0.076,mid+x*0.11,mid-y*0.076,Color("ffcc78"),n)
+
+func ironwork(p:Vector3,x:Vector3,n:Vector3)->void:
+	var y:=Vector3.UP
+	var front:=p+n*0.43+y*0.48
+	ledge(front,x,n,0.48,0.16,0.16,Color("ac4b2d"))
+	for i in 12:
+		var root:=front+x*(i-5.5)*0.073
+		var bud:=root+y*(0.19+0.07*sin(i*7))+n*(0.08*cos(4*i))
+		triangle(windows,root-x*0.093,bud,root+x*0.091,Color("42612e"),n)
+		quad(windows,bud-x*0.053,bud+y*0.06,bud+x*0.053,bud-y*0.054,Color("c73043") if i%3 else Color("fff0af"),n)
+
+func ridge()->void:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for layer in 2:
+		var edge:Array[Vector3]=[]
+		for i in 257:
+			var a:=TAU*i/256
+			var h:=0.137-0.049*layer+0.045*sin(a*5+layer)+0.021*sin(a*13)+0.009*cos(a*31+layer)+0.004*sin(a*99)
+			edge.append(Vector3(cos(a),h,sin(a))*(219-25*layer))
+		for i in 256:
+			var tint:=Color("889cac") if layer==0 else Color("637f82")
+			quad(st,edge[i],edge[i+1],edge[i+1]-Vector3.UP*70,edge[i]-Vector3.UP*70,tint,Vector3.UP)
+	var hills:=MeshInstance3D.new()
+	hills.mesh=st.commit()
+	var mat:=ShaderMaterial.new()
+	mat.shader=preload("res://ridge.gdshader")
+	hills.material_override=mat
+	hills.extra_cull_margin=1800
+	hills.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(hills)

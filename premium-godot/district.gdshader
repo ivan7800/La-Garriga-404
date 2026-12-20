@@ -27,9 +27,19 @@ void fragment(){
 		}else{
 			if (detail){
 				float n=grain(floor(pos.xz*32.0));
-				c*=1.0+(n-0.5)*0.12*dist_fade;
+				float patchy=grain(floor(pos.xz*3.0));
+				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
+				if(abs(pos.y-0.045)<0.0008){
+					float track=abs(abs(pos.x-0.058*pos.z)-1.09);
+					float lane=1.0-smoothstep(0.08,0.4,track);
+					c*=1.0-lane*dist_fade*0.105;
+					matte=0.79+0.12*n;
+				}
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
-					vec2 f=fract(pos.xz*1.6);
+					vec2 grid=pos.xz*vec2(1.6,2.4);
+					grid.x+=mod(floor(grid.y),2.0)*0.5;
+					vec2 f=fract(grid);
+					c*=0.86+0.092*grain(floor(grid));
 					c*=1.0-0.24*dist_fade*(1.0-smoothstep(0.0,0.04,min(f.x,f.y)));
 				}
 			}
@@ -41,7 +51,7 @@ void fragment(){
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
 		if (detail){
-			c*=0.96+0.08*grain(floor(uv*32.0))*dist_fade;
+			c*=0.89+0.136*grain(floor(uv*32.0))*dist_fade;
 			c*=mix(0.6,1.0,smoothstep(0.0,1.4,pos.y));
 			if(c.r>0.48 && c.g>0.35){
 				float row=floor(uv.y*4.0);
@@ -54,7 +64,7 @@ void fragment(){
 			light=dusk*step(0.48,grain(floor(uv/vec2(3.0,2.9))));
 		}
 	}
-	ALBEDO=c;
+	ALBEDO=c*vec3(0.913,0.931,0.958);
 	ROUGHNESS=matte;
 	EMISSION=vec3(1.0,0.58,0.2)*light*0.76;
 }

@@ -81,8 +81,8 @@ func actor(tint:Color)->Node3D:
 	var root:=Node3D.new()
 	add_child(root)
 	var city:Node3D=game.city
-	city.cylinder(root,0.084,0.097,0.23,Vector3.UP*1.535,Color("bc805b"))
-	city.cylinder(root,0.107,0.134,0.067,Vector3.UP*1.48,tint.lightened(0.1))
+	city.cylinder(root,0.068,0.076,0.23,Vector3.UP*1.535,Color("bc805b"))
+	city.cylinder(root,0.087,0.101,0.054,Vector3.UP*1.48,tint.lightened(0.1))
 	var portrait=preload("res://portrait.gd").new()
 	root.add_child(portrait)
 	portrait.name="Portrait"
@@ -91,6 +91,8 @@ func actor(tint:Color)->Node3D:
 	for side in [-1,1]:
 		city.box(root,Vector3(0.18,0.86,0.25),Vector3(side*0.12,0.45,0),Color("2e3544"))
 		var arm:=Node3D.new()
+		city.oval(root,Vector3(side*0.228,1.38,0),Vector3(0.093,0.097,0.106),tint.darkened(0.05))
+		city.oval(root,Vector3(side*0.087,1.451,-0.092),Vector3(0.123,0.042,0.053),tint.lightened(0.12)).rotation.z=side*0.07
 		root.add_child(arm)
 		arm.name="Left" if side<0 else "Right"
 		arm.position=Vector3(side*0.247,1.396,0)

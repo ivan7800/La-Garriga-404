@@ -8,15 +8,16 @@ var meshes:Array[Mesh]=[]
 func foliage()->Mesh:
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 145:
+	for i in 104:
 		var y:=rng.randf_range(-1,1)
 		var az:=rng.randf()*TAU
 		var n:=Vector3(sqrt(1-y*y)*cos(az),y,sqrt(1-y*y)*sin(az))
 		var p:=n*rng.randf_range(0.52,1.0)
-		var x:=Vector3(-sin(az),0,cos(az))*rng.randf_range(0.14,0.31)
-		var z:=x.cross(n)*rng.randf_range(0.63,1.24)
+		var x:=Vector3(-sin(az),0,cos(az))*rng.randf_range(0.073,0.172)
+		var z:=x.cross(n)*rng.randf_range(0.98,1.83)
 		var col:=Color("2e4a32").lerp(Color("acc35c"),clampf(0.33+0.38*y+rng.randf_range(-0.2,0.26),0,1))
 		city.quad(st,p-x,p+z,p+x,p-z,col,n)
+		city.triangle(st,p-x*0.43,p+x*0.43,p+z*0.67+0.14*n,col.lightened(0.064),n)
 	return st.commit()
 func build(c:Node3D)->void:
 	city=c
@@ -32,8 +33,16 @@ func build(c:Node3D)->void:
 	var core:=SphereMesh.new()
 	core.radial_segments=10
 	core.rings=5
-	core.material=c.material(Color("436231"))
-	meshes=[bark,core,leaf]
+	var model:=core.surface_get_arrays(0)
+	var vertices:PackedVector3Array=model[Mesh.ARRAY_VERTEX]
+	for idx in vertices.size():
+		var v:=vertices[idx]
+		vertices[idx]=v*(1.0+0.19*sin(v.x*12+v.y*7)*cos(v.z*17))
+	model[Mesh.ARRAY_VERTEX]=vertices
+	var canopy:=ArrayMesh.new()
+	canopy.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,model)
+	canopy.surface_set_material(0,c.material(Color("435f38")))
+	meshes=[bark,canopy,leaf]
 	var sections:={}
 	var sites:Array=c.data.trees.duplicate()
 	for z in range(-92,116,13):
@@ -46,7 +55,7 @@ func build(c:Node3D)->void:
 		var h:=float(t[2])
 		var is_pine:=h>8
 		var trunk:=h*0.48
-		list[0].append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.24,trunk,0.24)),p+Vector3.UP*trunk/2))
+		list[0].append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.19,trunk,0.19)),p+Vector3.UP*trunk/2))
 		for k in 6:
 			var a:=k*2.4+rng.randf_range(-0.35,0.35)
 			var bottom:=p+Vector3.UP*trunk*rng.randf_range(0.55,0.88)
@@ -56,7 +65,7 @@ func build(c:Node3D)->void:
 			list[0].append(Transform3D(rot*Basis.IDENTITY.scaled(Vector3(0.106,bottom.distance_to(tip),0.106)),bottom.lerp(tip,0.5)))
 			var r:=h*rng.randf_range(0.17,0.24)
 			var stretch:=Vector3(r,r*0.79,r)
-			list[1].append(Transform3D(Basis.IDENTITY.scaled(stretch*Vector3(1.48,0.74,1.48)),tip))
+			list[1].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch*Vector3(1.51,0.77,1.51)),tip))
 			list[2].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch),tip))
 			crowns+=1
 	for z in range(-85,99,26):
@@ -72,7 +81,15 @@ func build(c:Node3D)->void:
 			for side in [-1,1]:
 				c.box(base,Vector3(0.08,0.45,0.34),Vector3(side*0.71,0.2,0),Color("223431"))
 				c.box(base,Vector3(0.074,0.55,0.064),Vector3(side*0.71,0.66,0.31),Color("223431"))
-			c.bake_parts(base,66)
+			for side in [-1,1]:
+				var pot:=Vector3(side*1.41,0.22,0)
+				c.cylinder(base,0.328,0.219,0.44,pot,Color("b65838"))
+				c.cylinder(base,0.351,0.351,0.086,pot+Vector3.UP*0.187,Color("e09667"))
+				for k in 9:
+					var v:=pot+Vector3(0.211*sin(2.4*k),0.286+0.052*sin(k),0.202*cos(2.4*k))
+					c.cylinder(base,0.033,0.11,0.29,v,Color("507938"),5).rotation.z=sin(k)*0.82
+					c.cylinder(base,0.072,0.021,0.154,v+Vector3.UP*0.154,Color("9d79a5"),5)
+			c.bake_parts(base,80)
 	for parts in sections.values():
 		for i in 3:
 			var layer:=MultiMeshInstance3D.new()

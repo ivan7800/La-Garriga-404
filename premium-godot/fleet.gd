@@ -42,51 +42,10 @@ static func build(city:Node3D,body:Node3D,index:int,moving:bool)->Array[Node3D]:
 	var l:float=model[2]
 	var w:float=model[3]
 	var h:float=model[4]
-	var belt:=h*0.42+0.29
 	var color:=Color(model[9])
-	var dark:=Color("1a2330")
-	var metal:=Color("c9c6ba")
-	var glass:=Color("314d59")
 	var shell:=Node3D.new()
 	body.add_child(shell)
 	var collision:=BoxShape3D.new()
 	collision.size=Vector3(w,h-0.18,l)
 	city.attach_shape(body,collision,Vector3.UP*(h*0.5+0.09))
-	city.box(shell,Vector3(w, belt-0.38,l),Vector3.UP*(belt+0.38)*0.5,color)
-	city.box(shell,Vector3(w*0.97,0.11,l*1.01),Vector3.UP*0.365,dark)
-	var cabin:float=l*[0.61,0.49,0.41,0.67,0.36][style]
-	var z:float=l*[0.143,0.033,0.089,0.112,-0.099][style]
-	city.box(shell,Vector3(w*0.87,h-belt,cabin),Vector3(0,(h+belt)*0.5,z),glass)
-	city.box(shell,Vector3(w*0.91,0.08,cabin+0.04),Vector3(0,h-0.04,z),color)
-	var slope:float=[0.49,0.62,0.78,0.31,0.38][style]
-	city.box(shell,Vector3(w*0.86,(h-belt)/cos(slope),0.065),Vector3(0,(belt+h)*0.5,z-cabin*0.5-(h-belt)*tan(slope)*0.5),glass).rotation.x=slope
-	city.box(shell,Vector3(w*0.46,0.19,0.045),Vector3(0,0.55,-l*0.5),dark)
-	if style==4:
-		city.box(shell,Vector3(w*0.89,0.03,l*0.38),Vector3(0,belt+0.01,l*0.28),dark)
-		city.box(shell,Vector3(w,0.22,0.09),Vector3(0,belt+0.09,l*0.48),color)
-	if style==2:city.box(shell,Vector3(w,0.06,0.27),Vector3(0,belt+0.16,l*0.44),dark)
-	var wheels:Array[Node3D]=[]
-	for side in [-1,1]:
-		var x:float=side*w*0.46
-		if style==4:city.box(shell,Vector3(0.1,0.2,l*0.4),Vector3(x,belt+0.09,l*0.28),color)
-		if style==3:city.box(shell,Vector3(0.08,0.11,cabin),Vector3(x*0.76,h+0.045,z),dark)
-		if style==2:city.box(shell,Vector3(0.055,0.17,0.13),Vector3(x*0.72,belt+0.08,l*0.44),dark)
-		for pillar in [-1,0,1]:
-			city.box(shell,Vector3(0.08,h-belt,0.085),Vector3(x*0.94,(h+belt)*0.5,z+pillar*cabin*0.48),color if pillar else dark)
-		city.box(shell,Vector3(0.21,0.104,0.16),Vector3(x*1.1,belt+0.088,z-cabin*0.43),color)
-		for axle in [-1,1]:
-			city.box(shell,Vector3(w*0.207,0.135,0.04),Vector3(x*0.78,belt-0.132,axle*l*0.5),Color("fff3bf") if axle<0 else Color("be2028"))
-			var pivot:=Node3D.new()
-			body.add_child(pivot)
-			pivot.position=Vector3(x,0.38,axle*model[5]*0.5)
-			wheels.append(pivot)
-			city.cylinder(pivot,0.36,0.36,0.24,Vector3.ZERO,dark).rotation.z=PI/2
-			city.cylinder(pivot,0.209,0.209,0.25,Vector3.ZERO,metal,8).rotation.z=PI/2
-			if moving:city.bake_parts(pivot,160)
-			else:
-				for p in pivot.get_children():
-					p.position+=pivot.position
-					p.reparent(shell,false)
-				pivot.free()
-	city.bake_parts(shell,240)
-	return wheels if moving else []
+	return preload("res://coach.gd").install(city,shell,style,w,h,l,model[5],color,moving)

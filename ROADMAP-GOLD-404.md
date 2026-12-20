@@ -1,6 +1,12 @@
 # Road to GOLD 404
 
-## Alpha 0.8 · Ecos
+## Alpha 0.9 · Mediterrani
+
+Base de recuperación `73ecd85db1acca748aef616d38db9bb8dfc04c63`. [397 pruebas](premium-godot/QA-ALPHA-0.9.txt) en Godot 4.8. Cinco carrocerías GLB originales, chaqueta con pesos de piel, vegetación, teja, forja, jardineras, horizonte y detalles de cinco edificios. Los modelos estilizados no son réplicas arquitectónicas. [Encuadres de referencia](qa/ecos-before.jpg) de la versión anterior.
+
+Siguen pendientes las pruebas de rendimiento en GPU física de Windows, Linux, móviles y Steam Deck, la evaluación humana de la campaña y la mejora de los personajes secundarios. Los perfiles gráficos no garantizan una tasa de imágenes determinada.
+
+## Historial · Alpha 0.8 · Ecos
 
 Punto de recuperación de Congost en dbbc60299db031daf275b78fb3aff7883ed7a4a5. El registro de [385 comprobaciones de Godot](premium-godot/QA-ECOS.txt) incluye perfiles de versiones anteriores, integridad de las recompensas y daños direccionales.
 

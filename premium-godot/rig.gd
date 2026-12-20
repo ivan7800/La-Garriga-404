@@ -1,5 +1,5 @@
 extends Skeleton3D
-# Rigid bone attachments keep the rig portable to WebGL without a separate skin texture.
+# Hybrid rig with a skinned jacket and rigid accessories.
 var game:Node3D
 var bones:Dictionary={}
 var phase:=0.0
@@ -50,8 +50,7 @@ func setup(owner_game:Node3D)->void:
 	var hips:=joint("Pelvis","",Vector3.UP*0.93)
 	shape(hips,Vector3.ZERO,Vector3(0.198,0.135,0.13),jeans)
 	var spine:=joint("Spine","Pelvis",Vector3.UP*0.08)
-	game.jacket=cloth(spine,Vector3.UP*0.218,0.242,0.19,0.49,coat,0.63)
-	shape(spine,Vector3.UP*0.427,Vector3(0.243,0.09,0.14),coat).material_override=game.jacket.material_override
+	game.jacket=tailor(coat)
 	cloth(spine,Vector3.ZERO,0.2,0.202,0.055,charcoal,0.66)
 	game.city.box(spine,Vector3(0.012,0.43,0.029),Vector3(0,0.234,-0.139),sole)
 	cloth(spine,Vector3.UP*0.51,0.078,0.101,0.16,skin)
@@ -82,6 +81,10 @@ func setup(owner_game:Node3D)->void:
 		cloth(forearm,Vector3.DOWN*0.21,0.053,0.05,0.038,charcoal)
 		var hand:=joint("Wrist"+suffix,"Elbow"+suffix,Vector3.DOWN*0.24)
 		shape(hand,Vector3.DOWN*0.034,Vector3(0.045,0.077,0.056),skin)
+		game.city.box(spine,Vector3(0.025,0.285,0.019),Vector3(0.097*s,0.255,0.266),Color("462f26"))
+		game.city.box(spine,Vector3(0.041,0.038,0.022),Vector3(0.097*s,0.199,0.282),Color("b19a65"))
+	game.jacket.skin=create_skin_from_rest_transforms()
+
 func animate(dt:float,movement:float,speed:float)->void:
 	breath+=dt
 	blend=move_toward(blend,movement,dt*7)
@@ -110,3 +113,34 @@ func animate(dt:float,movement:float,speed:float)->void:
 		roll("Foot"+id,-hip-knee*0.75)
 		roll("Shoulder"+id,lerpf(-s*swing*0.52-0.16,1.2,recoil),0,s*(0.45 if air else 0.114))
 		roll("Elbow"+id,lerpf(0.36+stride*blend*0.73,0.21,recoil))
+
+# Elliptical sections in skeleton rest space with four weight slots per vertex.
+func tailor(tint:Color)->MeshInstance3D:
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cuts:=[[0.975,0.198,0.132],[1.025,0.204,0.136],[1.052,0.21,0.14],
+		[1.12,0.201,0.131],[1.27,0.223,0.148],[1.404,0.246,0.143],
+		[1.463,0.224,0.126],[1.494,0.126,0.11],[1.528,0.108,0.089]]
+	for row in cuts.size():
+		var cut:Array=cuts[row]
+		var f:=smoothstep(0.98,1.3,cut[0])
+		for i in 32:
+			var a:=TAU*i/32
+			var fold:=1.0+0.021*sin(a*7+cut[0]*9)
+			surface.set_bones(PackedInt32Array([bones.Pelvis,bones.Spine,0,0]))
+			surface.set_weights(PackedFloat32Array([1-f,f,0,0]))
+			surface.set_uv(Vector2(i/32.0,row/8.0))
+			surface.add_vertex(Vector3(cos(a)*cut[1]*fold,cut[0],sin(a)*cut[2]*fold))
+			if row>0:
+				var p:=(row-1)*32+i
+				var q:=(row-1)*32+(i+1)%32
+				for idx in [p,q,q+32,p,q+32,p+32]:surface.add_index(idx)
+	surface.generate_normals()
+	var jacket:=MeshInstance3D.new()
+	jacket.mesh=surface.commit()
+	jacket.material_override=game.city.material(tint)
+	jacket.material_override.roughness=0.93
+	jacket.name="Tramuntana"
+	add_child(jacket)
+	jacket.skeleton=NodePath("..")
+	return jacket

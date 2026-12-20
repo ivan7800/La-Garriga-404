@@ -28,6 +28,7 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 func build() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
+	clear_lanes()
 	rng.seed = 404
 	surfaces.shader=preload("res://district.gdshader")
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -165,6 +166,7 @@ func building(b:Dictionary) -> void:
 	var ids:=Geometry2D.triangulate_polygon(poly)
 	if ids.is_empty():return
 	building_polygons+=1
+	landmark(b)
 	polygon(solid,p,h,Color("97735e") if b.roof else Color("a39b8d"))
 	var cw:=Geometry2D.is_polygon_clockwise(poly)
 	for i in range(p.size()):
@@ -240,3 +242,90 @@ func box(parent:Node3D,size:Vector3,pos:Vector3,col:Color)->MeshInstance3D:
 	var node:=MeshInstance3D.new();var mesh:=BoxMesh.new();mesh.size=size;node.mesh=mesh;node.material_override=material(col);parent.add_child(node);node.position=pos;return node
 func cylinder(parent:Node3D,top:float,bottom:float,height:float,pos:Vector3,col:Color,segments:int=12)->MeshInstance3D:
 	var node:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=top;mesh.bottom_radius=bottom;mesh.height=height;mesh.radial_segments=segments;node.mesh=mesh;node.material_override=material(col);parent.add_child(node);node.position=pos;return node
+
+var landmarks:=0
+func landmark(b:Dictionary)->void:
+	var name_tag:=str(b.name)
+	if name_tag not in ["Església de Sant Esteve","Església de la Doma","Ajuntament de la Garriga","la Garriga","Biblioteca Núria Albó"]:return
+	var centre:=Vector3.ZERO
+	for v in b.p:centre+=point(v)
+	centre/=float(b.p.size())
+	var roof:=Node3D.new()
+	add_child(roof)
+	roof.position=centre+Vector3.UP*maxf(3,b.h)
+	landmarks+=1
+	var stone:=Color("d4ae83")
+	var trim:=Color("fae3b2")
+	var dark:=Color("343639")
+	if name_tag.begins_with("Església"):
+		var h:=12.5 if name_tag.ends_with("Esteve") else 6.5
+		box(roof,Vector3(4.4,h,4.4),Vector3.UP*h/2,stone)
+		for y in [0.2,h-4,h]:box(roof,Vector3(4.9,0.28,4.9),Vector3.UP*y,trim)
+		for i in 4:
+			var face:=Node3D.new()
+			roof.add_child(face)
+			face.rotation.y=i*PI/2
+			box(face,Vector3(1.42,2.18,0.1),Vector3(0,h-2,2.23),dark)
+			cylinder(face,0.23,0.56,0.86,Vector3(0,h-2.25,2.36),Color("ad8245"))
+			if h>10:
+				cylinder(face,1,1,0.1,Vector3(0,h-6,2.23),trim,24).rotation.x=PI/2
+				box(face,Vector3(0.09,0.77,0.08),Vector3(0,h-5.62,2.32),dark)
+				box(face,Vector3(0.61,0.1,0.08),Vector3(0.3,h-6,2.32),dark)
+		cylinder(roof,0.14,3.55,3.6,Vector3.UP*(h+1.94),Color("51665c"),8)
+		box(roof,Vector3(0.12,1.6,0.12),Vector3.UP*(h+4),dark)
+		box(roof,Vector3(0.9,0.12,0.12),Vector3.UP*(h+4.25),dark)
+	else:
+		var tint:=Color("a55139") if name_tag=="la Garriga" else Color("36776d")
+		for side in [-1,1]:
+			box(roof,Vector3(10,0.22,3.5),Vector3(0,0.61,side*1.5),tint).rotation.x=side*0.34
+			var board:=box(roof,Vector3(9,1.25,0.16),Vector3(0,0.77,side*3.19),dark)
+			var signpost:=Label3D.new()
+			board.add_child(signpost)
+			signpost.position.z=side*0.11
+			signpost.rotation.y=PI if side<0 else 0
+			signpost.text=name_tag.to_upper()
+			signpost.pixel_size=0.019
+			signpost.visibility_range_end=120
+		if name_tag.begins_with("Ajuntament"):
+			cylinder(roof,0.05,0.06,5.5,Vector3.UP*2.75,dark)
+			for i in 9:box(roof,Vector3(2.4,0.14,0.04),Vector3(1.2,5.42-i*0.14,0),Color("ffcc49") if i%2==0 else Color("c23b31"))
+
+func portrait(root:Node3D,skin:Color,accent:Color)->void:
+	var ink:=Color("352828")
+	cylinder(root,0.10,0.12,0.2,Vector3.UP*1.53,skin)
+	cylinder(root,0.158,0.205,0.1,Vector3.UP*1.53,accent)
+	box(root,Vector3(0.27,0.1,0.14),Vector3(0,1.78,0.093),ink)
+	box(root,Vector3(0.043,0.054,0.046),Vector3(0,1.67,-0.139),skin)
+	box(root,Vector3(0.082,0.013,0.025),Vector3(0,1.61,-0.137),ink)
+	for side in [-1,1]:
+		box(root,Vector3(0.04,0.021,0.025),Vector3(side*0.058,1.71,-0.135),ink)
+		box(root,Vector3(0.067,0.014,0.021),Vector3(side*0.058,1.749,-0.135),ink).rotation.z=side*0.12
+		box(root,Vector3(0.034,0.064,0.046),Vector3(side*0.145,1.68,0),skin)
+		box(root,Vector3(0.047,0.15,0.06),Vector3(side*0.125,1.79,0.035),ink)
+
+# Keep the simplified footprints out of the playable carriageway.
+var setbacks:=0
+func clear_lanes()->void:
+	var grid:={}
+	for r in data.roads:
+		var a:=Vector2(r[0][0],r[0][1])
+		var b:=Vector2(r[1][0],r[1][1])
+		var span:=Rect2(a,b-a).abs().grow(3.0)
+		var width:=minf(2.65,float(r[2])*0.47)
+		for x in range(floori(span.position.x/16),floori(span.end.x/16)+1):
+			for y in range(floori(span.position.y/16),floori(span.end.y/16)+1):
+				var key:=Vector2i(x,y)
+				if not grid.has(key):grid[key]=[]
+				grid[key].append([a,b,width])
+	for b in data.buildings:
+		for v in b.p:
+			var p:=Vector2(v[0],v[1])
+			var key:=Vector2i((p/16).floor())
+			if not grid.has(key):continue
+			for road in grid[key]:
+				var q:=Geometry2D.get_closest_point_to_segment(p,road[0],road[1])
+				if p.distance_to(q)<road[2] and p.distance_to(q)>0.001:
+					p=q+q.direction_to(p)*float(road[2])
+					v[0]=p.x
+					v[1]=p.y
+					setbacks+=1

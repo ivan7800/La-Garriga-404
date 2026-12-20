@@ -17,6 +17,53 @@ static func run(g:Node3D)->void:
 	g.require(c.buy(1) and not c.buy(1) and c.ammo==12,"sidearm inventory and unique purchase")
 	g.require(c.buy(4) and not c.buy(4) and c.money()==2900,"cafe purchase and balance")
 	c.switch(1)
+	for sample in 3000:g.hud.record(20.0)
+	g.require(g.hud.report.contains("50.0 FPS") and g.hud.report.contains("20.0 ms"),"synthetic frame time aggregation")
+	g.hud.reset_metrics()
+	g.require(g.city.landmarks==5 and g.city.setbacks>0,"landmark meshes and lane setbacks")
+	g.require(g.patrol.foot.get_point_count()>graph.get_point_count(),"pedestrian shortcuts on separate graph")
+	var foot:AStar3D=g.patrol.foot
+	var short_path:=foot.get_point_path(foot.get_closest_point(s.point(1)),foot.get_closest_point(s.point(16)))
+	g.require(short_path.size()>1 and short_path.size()<100,"station crossing on foot")
+	var film=g.film
+	g.require(film.DIALOGUE.size()==30 and film.DIALOGUE.all(func(lines):return lines.size()==4 and not lines.has("")),"bilingual exchanges for all chapters")
+	var pose:Transform3D=g.cam.transform
+	film.begin(g)
+	film.advance(g,4.2)
+	g.require(film.shot()==1 and g.cam.transform!=pose,"second shot frames protagonist")
+	film.advance(g,4.2)
+	g.require(film.shot()==2,"reverse shot")
+	film.skip=true
+	film.advance(g,0.02)
+	g.require(film.remaining==0 and g.cam.transform==pose and g.cam.fov==75,"skip restores camera")
+	c.chapter=2
+	c.sync()
+	g.require(not g.dispatch(),"remote delivery blocked")
+	g.character.position=c.location()
+	g.venues.fuel=0
+	g.blue.set_meta("damage",100)
+	g.require(g.dispatch() and g.driving and g.parked(c.location()),"dispatch at driving contact")
+	g.require(g.venues.fuel>=55 and g.car.get_meta("damage")==0,"contact supplies roadworthy vehicle")
+	g.reset_position()
+	c.chapter=4
+	c.phase=1
+	c.sync()
+	g.require(c.rival.visible and c.wing.visible,"rival group deployed")
+	g.character.position=c.location()+Vector3.RIGHT*1.6
+	var before_wing:Vector3=c.wing.position
+	c.tick(0.1)
+	g.require(c.wing.position!=before_wing,"second enemy flanks")
+	c.cancel()
+	g.require(not c.wing.visible,"cancellation clears opponents")
+	g.reset_position()
+	var predict:Vector3=g.patrol.forecast(g.START,Vector3.FORWARD*12)
+	g.require(predict.distance_to(g.START)>6 and predict.distance_to(g.START)<28,"support unit predicts street intercept")
+	c.play_seconds=188.4
+	c.save()
+	c.play_seconds=0
+	c.serial=0
+	c.restore()
+	g.require(absf(c.play_seconds-188.4)<0.01,"story clock persists")
 	c.chapter=3
 	c.phase=1
 	c.timer=0.1
@@ -24,6 +71,20 @@ static func run(g:Node3D)->void:
 	g.require(c.phase==0 and c.chapter==3,"timeout retries without credit")
 	c.chapter=0
 	c.sync()
+	var reachable:=true
+	for side in [false,true]:
+		var distance:=0.0
+		for i in (40 if side else 30):
+			var job:Array=s.job(i,side)
+			var a:Vector3=s.point(job[1])
+			var b:Vector3=s.point(job[2])
+			var roads:AStar3D=graph if job[3] in ["drive","timed","escape"] else foot
+			var track:=roads.get_point_path(roads.get_closest_point(a),roads.get_closest_point(b))
+			if track.is_empty():track=graph.get_point_path(graph.get_closest_point(a),graph.get_closest_point(b))
+			if track.size()<2 or track[0].distance_to(a)>4.5 or track[-1].distance_to(b)>4.5:reachable=false
+			for j in range(1,track.size()):distance+=track[j-1].distance_to(track[j])
+		print("LG404_ROUTE ", "contracts " if side else "story ", snappedf(distance/1000,0.01)," km")
+	g.require(reachable,"70 route pairs within interaction radius")
 	var endings:={}
 	for votes in 3:
 		c.truth=votes
@@ -44,7 +105,7 @@ static func run(g:Node3D)->void:
 			g.character.position=c.location()
 			if not c.interact() or c.phase!=1:break
 			if job[3]=="escape":
-				if not g.patrol.level:break
+				if not g.patrol.level or g.patrol.response!=3.0:break
 				g.patrol.stop()
 			g.character.position=c.location()+Vector3(0,0,0.5)
 			if motor:g.car.position=c.location()

@@ -28,7 +28,7 @@ func exercise():
 	await process_frame
 	await process_frame
 	var last=Performance.get_monitor(Performance.OBJECT_NODE_COUNT)
-	print("LG06_STRESS node count ",base," to ",last)
+	print("LG07_STRESS node count ",base," to ",last)
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(node.campaign.prefix+str(i)+".cfg"))
 	await node.drain_audio()
 	quit(0 if last<=base+10 else 1)

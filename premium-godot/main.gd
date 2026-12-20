@@ -5,6 +5,7 @@ const START := Vector3(0,0,4)
 const CAR_START := Vector3(-0.35,0,-6)
 const PARK := Vector3(-2.7,0,-43)
 const DELIVERY := Vector3(-5.1,0,-59)
+var scenery=preload("res://scenery.gd").new()
 var city:Node3D
 var character:CharacterBody3D
 var car:CharacterBody3D
@@ -254,6 +255,8 @@ func _ready()->void:
 	if not test_mode:load_progress()
 	setup_input()
 	city=City.new();add_child(city);city.build()
+	add_child(scenery)
+	scenery.setup(city)
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	venues.setup(self)
@@ -263,7 +266,7 @@ func _ready()->void:
 	population.populate(self)
 	character.collision_mask=3
 	car.collision_mask=3
-	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=680;add_child(cam);cam.current=true
+	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=2600;add_child(cam);cam.current=true
 	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
 	update_marker();update_camera(1.0)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -290,7 +293,7 @@ func capture_qa()->void:
 	hud.hide()
 	marker.hide()
 	set_physics_process(false)
-	cam.position=Vector3(3.2,1.65,-0.5)
+	cam.position=Vector3(2.9,1.48,-0.35)
 	cam.look_at(Vector3(-2.2,1.15,-7),Vector3.UP)
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -418,6 +421,9 @@ func _physics_process(dt:float)->void:
 		for sound in [ambience.engine,ambience.rain,ambience.siren]:sound.volume_db=-80
 		return
 	climate.advance(dt)
+	scenery.advance(dt)
+	city.surfaces.set_shader_parameter("wet",climate.wetness)
+	city.surfaces.set_shader_parameter("dusk",1.0-climate.intensity)
 	ambience.mix(self)
 	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:

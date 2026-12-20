@@ -2,6 +2,7 @@ extends Node3D
 ## Native geometry from the existing OSM snapshot. All architecture details are original approximations.
 var data: Dictionary
 var lamps:Array[OmniLight3D]=[]
+var surfaces:=ShaderMaterial.new()
 var geo := SurfaceTool.new()
 var solid := SurfaceTool.new()
 var windows := SurfaceTool.new()
@@ -13,6 +14,7 @@ func build() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	rng.seed = 404
+	surfaces.shader=preload("res://district.gdshader")
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
 	solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -195,7 +197,8 @@ func building(b:Dictionary) -> void:
 						quad(windows,line-axis*0.68,line+axis*0.68,line+axis*0.68+Vector3.UP*0.07,line-axis*0.68+Vector3.UP*0.07,Color("265c52"),normal)
 func finish(st:SurfaceTool,collision:bool) -> void:
 	var mesh:=st.commit();var mi:=MeshInstance3D.new();mi.mesh=mesh
-	var mat:=StandardMaterial3D.new();mat.vertex_color_use_as_albedo=true;mat.cull_mode=BaseMaterial3D.CULL_DISABLED;mat.roughness=0.88;mi.material_override=mat;add_child(mi)
+	mi.material_override=surfaces
+	add_child(mi)
 	if collision:
 		var body:=StaticBody3D.new();add_child(body)
 		var shape:=mesh.create_trimesh_shape();shape.backface_collision=true;attach_shape(body,shape,Vector3.ZERO)

@@ -27,7 +27,7 @@ void fragment(){
 		}else{
 			if (detail){
 				float n=grain(floor(pos.xz*32.0));
-				c*=1.0+(n-0.5)*0.25*dist_fade;
+				c*=1.0+(n-0.5)*0.12*dist_fade;
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
 					vec2 f=fract(pos.xz*1.6);
 					c*=1.0-0.24*dist_fade*(1.0-smoothstep(0.0,0.04,min(f.x,f.y)));

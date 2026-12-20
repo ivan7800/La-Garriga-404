@@ -1,0 +1,276 @@
+extends Node3D
+const Story=preload("res://story.gd")
+const GOODS:=["Botiquín","Pistola deportiva","Munición × 12","Piso en Banys","Cafetería","Furgoneta","Bicicleta","Moto"]
+const COST:=[90,600,100,1800,2300,1600,220,950]
+const GOODS_CA:=["Farmaciola","Pistola esportiva","Munició × 12","Pis als Banys","Cafeteria","Furgoneta","Bicicleta","Moto"]
+var game:Node3D
+var chapter:=0
+var errands:=0
+var truth:=0
+var mode:=0
+var phase:=0
+var cash:=0
+var health:=100
+var energy:=100.0
+var ammo:=0
+var kits:=1
+var bag:=0
+var ca:=false
+var radio:=false
+var rival:Node3D
+var contact:Node3D
+var nameplate:Label3D
+var enemy_hp:=100
+var combat_clock:=0.0
+var reload_time:=0.0
+var timer:=0.0
+var cover:=false
+var choice:=false
+var lines:=""
+var line_time:=0.0
+var secrets:=0
+var pickups:Array[Node3D]=[]
+var serial:=0
+var last_slot:=-1
+var auto_time:=0.0
+var incident:=""
+var prefix:=""
+var kills:=0
+var started:=false
+
+func tr2(es:String,cat:String)->String:return cat if ca else es
+func actor(tint:Color)->Node3D:
+	var root:=Node3D.new()
+	add_child(root)
+	var city:Node3D=game.city
+	for side in [-1,1]:
+		city.box(root,Vector3(0.18,0.86,0.25),Vector3(side*0.12,0.45,0),Color("2e3544"))
+		city.box(root,Vector3(0.14,0.62,0.21),Vector3(side*0.32,1.21,0),tint.darkened(0.17))
+	city.box(root,Vector3(0.5,0.68,0.29),Vector3(0,1.19,0),tint)
+	city.cylinder(root,0.15,0.14,0.32,Vector3.UP*1.7,Color("c68e6d"),12)
+	city.cylinder(root,0.17,0.18,0.12,Vector3.UP*1.86,Color("32251f"),12)
+	root.hide()
+	return root
+
+func setup(owner_game:Node3D)->void:
+	game=owner_game
+	prefix=game.progress.prefix+"-life-"
+	rival=actor(Color("af3438"))
+	contact=actor(Color("239b9a"))
+	nameplate=Label3D.new()
+	contact.add_child(nameplate)
+	nameplate.position.y=2.15
+	nameplate.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	nameplate.visibility_range_end=45
+	for i in 10:
+		var obj:Node3D=game.city.box(self,Vector3(0.46,0.32,0.15),Story.point(i+4)+Vector3(1.7,0.86,0),Color("eac045"))
+		pickups.append(obj)
+	if not game.test_mode:restore()
+	if game.stage==11 and not started:mode=1
+	sync()
+
+func owned(i:int)->bool:return (bag & (1<<i))!=0
+func money()->int:return game.credits+cash
+func active()->bool:return (mode==1 and chapter<30) or (mode==2 and errands<40)
+func task()->Array:return Story.job(errands if mode==2 else chapter,mode==2) if active() else []
+func location()->Vector3:return Story.point(task()[1+phase]) if active() else Vector3.ZERO
+func title()->String:
+	if not active():return ending() if chapter==30 else tr2("Exploración libre","Exploració lliure")
+	return task()[6 if ca else 4]
+func ending()->String:
+	var index:=0 if truth>=2 else (1 if truth==1 else 2)
+	return Story.FI[index] if ca else Story.ENDS[index]
+func label()->String:
+	if not active():return tr2("Exploración libre · J teléfono","Exploració lliure · J telèfon")
+	var t:=task()
+	var action:String=tr2("Busca a ","Busca ")+Story.PEOPLE[t[0]] if phase==0 else tr2("Entrega a pie","Lliura a peu")
+	if phase==1:
+		match t[3]:
+			"drive":action=tr2("Aparca","Aparca")
+			"escape":action=tr2("Huye y aparca","Fuig i aparca")
+			"fight":action=tr2("A pie · Reduce al rival","A peu · Redueix el rival") if enemy_hp>0 else tr2("Recoge la prueba","Recull la prova")
+			"timed":action=tr2("Aparca","Aparca")+" %d s"%ceili(timer)
+			"foot":action=tr2("Solo a pie","Només a peu")
+			"choice":action=tr2("Decide a pie","Decideix a peu")
+	if phase==0 and t[3] in ["drive","escape","timed"]:action=tr2("Aparca con ","Aparca amb ")+Story.PEOPLE[t[0]]
+	return action+" · "+Story.SITES[t[1+phase]]
+func tell(text:String)->void:
+	lines=text
+	line_time=7
+func sync()->void:
+	contact.visible=active() and phase==0
+	rival.visible=active() and phase==1 and task()[3]=="fight" and enemy_hp>0
+	if contact.visible:
+		contact.position=location()+Vector3(1.8,0,0)
+		nameplate.text=Story.PEOPLE[task()[0]]
+	if rival.visible:rival.position=location()
+	for i in pickups.size():pickups[i].visible=(secrets & (1<<i))==0
+
+func switch(value:int)->void:
+	if game.patrol.level>0 or game.stolen or game.cargo or choice:return
+	mode=value
+	started=true
+	cancel()
+	save()
+func cancel()->void:
+	phase=0
+	choice=false
+	timer=0
+	enemy_hp=100
+	cover=false
+	sync()
+func ready_at_site()->bool:
+	if not active() or game.venues.inside>=0 or game.patrol.level:return false
+	if task()[3] in ["drive","escape","timed"]:return game.parked(location())
+	return not game.driving and game.character.position.distance_to(location())<4.8
+func nearby_prompt()->String:
+	if not active():return ""
+	if rival.visible and game.active_position().distance_to(location())<18:return tr2("Q golpear · T disparar · Z cubrirse","Q colpejar · T disparar · Z cobrir-se")
+	if not ready_at_site():return ""
+	return "E / Y   ·   "+(tr2("Hablar","Parlar") if phase==0 else tr2("Completar","Completar"))
+func interact()->bool:
+	if not ready_at_site():return false
+	var t:=task()
+	if phase==0:
+		tell(Story.PEOPLE[t[0]]+"   /   "+t[7 if ca else 5])
+		phase=1
+		timer=240
+		enemy_hp=100
+		if t[3]=="escape":game.patrol.start(game.car.position,2)
+		sync()
+		return true
+	if t[3]=="fight" and enemy_hp>0:return false
+	if t[3]=="choice":
+		choice=true
+		return true
+	finish()
+	return true
+func decide(publicize:bool)->void:
+	if not choice:return
+	if publicize:truth+=1
+	else:cash+=500
+	finish()
+func finish()->void:
+	var reward:=350+25*chapter if mode==1 else 240+errands*5
+	if owned(4):reward+=120
+	if mode==1:chapter+=1
+	else:errands+=1
+	cash+=reward
+	tell(ending() if mode==1 and chapter==30 else tr2("Encargo completado","Encàrrec completat")+"   +%d CR"%reward)
+	cancel()
+	save()
+
+func buy(i:int)->bool:
+	if i<0 or i>=COST.size() or money()<COST[i] or (owned(i) and i not in [0,2]):return false
+	if i==2 and not owned(1):return false
+	cash-=COST[i]
+	bag|=1<<i
+	if i==0:kits+=1
+	if i in [1,2]:ammo+=12
+	save()
+	return true
+func hit(ranged:bool)->bool:
+	if not rival.visible or game.driving or reload_time>0:return false
+	var p:Vector3=game.active_position()
+	var d:=p.distance_to(rival.position)
+	if d>(24 if ranged else 2.8):return false
+	if ranged and (ammo<=0 or not owned(1)):return false
+	if not ranged and energy<12:return false
+	var ray:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,rival.position+Vector3.UP,1,[game.character.get_rid()])
+	if not game.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():return false
+	if ranged:ammo-=1
+	else:energy-=12
+	reload_time=0.36
+	enemy_hp-=55 if ranged else 35
+	if enemy_hp<=0:
+		kills+=1
+		sync()
+	return true
+func tick(dt:float)->void:
+	line_time=maxf(0,line_time-dt)
+	reload_time=maxf(0,reload_time-dt)
+	cover=not game.driving and Input.is_action_pressed("cover")
+	if Input.is_action_just_pressed("heal") and kits>0 and health<100:
+		kits-=1
+		health=mini(100,health+55)
+	if Input.is_action_just_pressed("strike"):hit(false)
+	if Input.is_action_just_pressed("fire"):hit(true)
+	if not game.driving and Input.is_action_pressed("run") and game.character.velocity.length()>3.5:energy=maxf(0,energy-13*dt)
+	else:energy=minf(100,energy+8*dt)
+	if active() and phase==1:
+		if task()[3]=="timed":
+			timer-=dt
+			if timer<=0:
+				cancel()
+				tell(tr2("Se agotó el tiempo. Vuelve al contacto.","Temps exhaurit. Torna al contacte."))
+		elif task()[3]=="foot" and game.driving:
+			cancel()
+			tell(tr2("Te han visto. Vuelve a pie.","T’han vist. Torna a peu."))
+	if rival.visible and not game.driving:
+		var d:float=rival.position.distance_to(game.character.position)
+		if d<11 and d>0.2:
+			rival.look_at(Vector3(game.character.position.x,0,game.character.position.z))
+			combat_clock+=dt
+			if combat_clock>=1.55:
+				combat_clock=0
+				health-=3 if cover else 14
+	if health<=0:
+		game.reset_position()
+		health=100
+		cash-=mini(money(),150)
+		game.character.position=Story.point(8)
+		tell(tr2("Urgencias · Alta médica","Urgències · Alta mèdica"))
+		save()
+	for i in pickups.size():
+		var obj:=pickups[i]
+		if obj.visible:
+			obj.rotate_y(dt)
+			if not game.driving and game.character.position.distance_to(obj.position)<1.9:
+				secrets|=1<<i
+				cash+=125
+				sync()
+				tell(tr2("Documento oculto","Document ocult")+" +125 CR")
+				save()
+	auto_time+=dt
+	if auto_time>=30 and not game.test_mode:
+		auto_time=0
+		save()
+func save()->bool:
+	# Two independent snapshots. Previous campaign credits remain in the legacy file.
+	var cfg:=ConfigFile.new()
+	var values:={"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	for key in values:cfg.set_value("life",key,values[key])
+	var slot:=0 if last_slot==1 else 1
+	var path:=prefix+str(slot)+".cfg"
+	if cfg.save(path)!=OK or ConfigFile.new().load(path)!=OK:
+		game.note("Error al guardar")
+		return false
+	serial+=1
+	last_slot=slot
+	return true
+func restore()->void:
+	var best:ConfigFile
+	for i in 2:
+		var cfg:=ConfigFile.new()
+		if cfg.load(prefix+str(i)+".cfg")!=OK:continue
+		var n:int=cfg.get_value("life","n",0)
+		if n<=serial or not cfg.has_section_key("life","chapter"):continue
+		best=cfg
+		last_slot=i
+		serial=n
+	if not best:return
+	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
+		set(key,best.get_value("life",key,get(key)))
+	chapter=clampi(chapter,0,30)
+	errands=clampi(errands,0,40)
+	cash=maxi(-game.credits,cash)
+	game.venues.fuel=best.get_value("life","fuel",100.0)
+	game.venues.coat=clampi(best.get_value("life","coat",0),0,2)
+	game.jacket.material_override.albedo_color=Color(["384f54","b73c2a","264177"][game.venues.coat])
+	game.climate.hour=best.get_value("life","hour",16.0)
+	game.climate.weather=clampi(best.get_value("life","weather",0),0,3)
+	game.blue.set_meta("damage",best.get_value("life","blue",0))
+	game.red.set_meta("damage",best.get_value("life","red",0))
+	game.ambience.muted=best.get_value("life","mute",false)
+	game.quality=best.get_value("life","quality",1)
+	game.touch=best.get_value("life","touch",game.touch)

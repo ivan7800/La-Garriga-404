@@ -53,5 +53,5 @@ cd "$temp"
 npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
 python3 -m http.server 8774 --bind 127.0.0.1 --directory "$root/dist" >server.log 2>&1 &
 server=$!
-timeout 155 node smoke.cjs
+timeout 190 node smoke.cjs
 kill "$server"

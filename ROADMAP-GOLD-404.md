@@ -10,6 +10,20 @@ La base recuperable es d14b91fbab25cf01978ec4cd517e64af87fa6ef8. El [registro](p
 - **Interiores**. Distribuciones, decoración y dos actividades con ocho premios por perfil. Falta independizar las plantas y ampliar las actividades.
 - **Publicación**. Revisar la última ejecución de main, comprobar SHA256 y repetir el recorrido en dispositivos físicos. El objetivo GOLD sigue pendiente.
 
+### Verificación de Congost
+
+El [segundo recorrido](qa/journey-congost-final.txt) de la compilación 7e843a3 llegó a «Puertas abiertas» tras 4.231,1 segundos simulados. La [simulación de estabilidad](qa/stress-congost.txt) mantuvo 2.016 nodos al principio y al final de 43.200 pasos. La prueba de juego publicada utiliza un perfil nuevo y no acredita duración humana ni todos los desenlaces.
+
+[GitHub Actions](https://github.com/ivan7800/La-Garriga-404/actions/runs/50651863056) ejecutó cinco minutos en Linux con llvmpipe y salida de 1280 × 720. Se comparan dos ejecuciones en máquinas virtuales con distinta configuración del perfil normal, que ahora usa escala 3D del 83 %, menor distancia de detalle y sombras más sencillas. No permite atribuir el cambio a una sola causa. Faltan medidas con GPU real. Los [resultados](qa/render-linux-congost.json) siguen por debajo de 30 FPS.
+
+| Escena | FPS anteriores | FPS Congost | Pico anterior de llamadas de dibujo | Pico Congost |
+|---|---:|---:|---:|---:|
+| Passeig | 0,57 | 5,54 | 1303 | 495 |
+| Tráfico | 0,90 | 8,10 | 1039 | 457 |
+| Lluvia | 0,84 | 7,86 | 1048 | 471 |
+| Persecución | 0,82 | 7,94 | 1154 | 488 |
+| Noche | 0,82 | 7,94 | 1801 | 591 |
+
 ## Historial y objetivos de partida · El Passeig y las voces del Congost
 
 El punto de recuperación es el commit 12a1a32f0ff4944f0bb96d1b3079a1225cbbc31e de la Alpha 0.7. La auditoría encontró Godot 4.8, una escena raíz con módulos GDScript, datos OSM y exportación por Actions. No se encontró AGENTS.md en main. El mapa mantiene la atribución ODbL. La edición clásica queda separada. REA se consultó como referencia. Las pruebas usan Godot directamente.

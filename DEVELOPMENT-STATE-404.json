@@ -11,13 +11,18 @@
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
-    "automated_seconds": 4278,
+    "automated_seconds": 4231.1,
     "human_duration": null,
     "physical_devices": [],
     "classic": 43,
-    "automated_run": "primera prueba de las pistas",
+    "automated_run": "qa/journey-congost-final.txt",
     "baseline_run": 50647857290,
-    "baseline_render": "qa/render-linux-software-08.json"
+    "baseline_render": "qa/render-linux-software-08.json",
+    "first_run_seconds": 4278,
+    "software_render": "qa/render-linux-congost.json",
+    "stress": "qa/stress-congost.txt",
+    "run": 50651863056,
+    "source_commit": "7e843a35dec754133abb7b800d0b79a623c24046"
   },
   "roadmap": "ROADMAP-GOLD-404.md",
   "next": "Ampliar historia jugable, arte y física. Validar las cinco rutas y medir con GPU física.",
@@ -25,7 +30,9 @@
     "commits/main",
     "pulls/13",
     "actions/runs?branch=main",
-    "premium-godot/README.md"
+    "premium-godot/README.md",
+    "pulls/14"
   ],
-  "edition": "Congost"
+  "edition": "Congost",
+  "game_commit": "40aa8d1da82046043e7339db340559e747594232"
 }

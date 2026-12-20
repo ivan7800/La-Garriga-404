@@ -1,0 +1,81 @@
+{
+  "display": "X11",
+  "gpu": "llvmpipe (LLVM 22.1.2, 256 bits)",
+  "platform": "Linux",
+  "quality": 1,
+  "resolution": "(1280, 720)",
+  "scale_3d": 0.829999983310699,
+  "short": false,
+  "stages": [
+    {
+      "avg_fps": 5.53891644356588,
+      "frames": 333,
+      "low_0_1": 0.188950228431379,
+      "low_1": 0.502094676227386,
+      "max_draws": 495,
+      "max_objects": 4682,
+      "mean_ms": 180.540726726727,
+      "min_fps": 0.188950228431379,
+      "p99_ms": 233.297,
+      "peak_static_bytes": 0,
+      "seconds": 60.120062,
+      "stage": "passeig"
+    },
+    {
+      "avg_fps": 8.09843102460701,
+      "frames": 487,
+      "low_0_1": 5.94078228221092,
+      "low_1": 6.15873524213068,
+      "max_draws": 457,
+      "max_objects": 4640,
+      "mean_ms": 123.480708418891,
+      "min_fps": 5.94078228221092,
+      "p99_ms": 154.955,
+      "peak_static_bytes": 0,
+      "seconds": 60.135105,
+      "stage": "traffic"
+    },
+    {
+      "avg_fps": 7.85590891592901,
+      "frames": 472,
+      "low_0_1": 6.28859625954294,
+      "low_1": 6.35020625469915,
+      "max_draws": 471,
+      "max_objects": 4649,
+      "mean_ms": 127.292718220339,
+      "min_fps": 6.28859625954294,
+      "p99_ms": 155.566,
+      "peak_static_bytes": 0,
+      "seconds": 60.082163,
+      "stage": "rain"
+    },
+    {
+      "avg_fps": 7.93728579104371,
+      "frames": 477,
+      "low_0_1": 5.56337518845933,
+      "low_1": 5.70527464051065,
+      "max_draws": 488,
+      "max_objects": 4708,
+      "mean_ms": 125.987651991614,
+      "min_fps": 5.56337518845933,
+      "p99_ms": 171.207,
+      "peak_static_bytes": 0,
+      "seconds": 60.09611,
+      "stage": "pursuit"
+    },
+    {
+      "avg_fps": 7.93744639935633,
+      "frames": 477,
+      "low_0_1": 5.60874515544637,
+      "low_1": 5.73453682146093,
+      "max_draws": 591,
+      "max_objects": 4774,
+      "mean_ms": 125.985102725367,
+      "min_fps": 5.60874515544637,
+      "p99_ms": 172.16,
+      "peak_static_bytes": 0,
+      "seconds": 60.094894,
+      "stage": "night"
+    }
+  ]
+}

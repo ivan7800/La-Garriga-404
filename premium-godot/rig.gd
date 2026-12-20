@@ -4,7 +4,7 @@ var game:Node3D
 var bones:Dictionary={}
 var phase:=0.0
 var breath:=0.0
-var blink:Node3D
+var portrait=preload('res://portrait.gd').new()
 var blend:=0.0
 var crouch:=0.0
 var stride:=0.0
@@ -60,18 +60,11 @@ func setup(owner_game:Node3D)->void:
 	shape(spine,Vector3(0,0.15,0.248),Vector3(0.143,0.105,0.054),Color("713a2a"))
 	game.city.box(spine,Vector3(0.07,0.046,0.014),Vector3(0,0.326,0.278),Color("d3b479"))
 	var head:=joint("Head","Spine",Vector3.UP*0.565)
-	shape(head,Vector3(0,0.106,-0.01),Vector3(0.122,0.166,0.139),skin)
-	shape(head,Vector3(0,0.174,0.019),Vector3(0.133,0.129,0.143),charcoal)
-	shape(head,Vector3(0,0.068,-0.147),Vector3(0.019,0.031,0.021),skin)
-	shape(head,Vector3(0,0.019,-0.129),Vector3(0.037,0.007,0.007),Color("773c32"))
-	blink=Node3D.new()
-	head.add_child(blink)
-	blink.position.y=0.105
+	head.add_child(portrait)
+	portrait.position.y=0.104
+	portrait.design(game.city,9)
 	for s in [-1,1]:
 		var suffix:="L" if s<0 else "R"
-		shape(head,Vector3(0.117*s,0.087,0),Vector3(0.022,0.034,0.021),skin)
-		shape(blink,Vector3(0.049*s,0,-0.14),Vector3(0.022,0.01,0.009),charcoal)
-		shape(head,Vector3(0.048*s,0.13,-0.135),Vector3(0.037,0.008,0.008),charcoal)
 		game.city.box(spine,Vector3(0.036,0.41,0.032),Vector3(0.135*s,0.27,-0.12),Color("633829")).rotation.z=-s*0.14
 		var thigh:=joint("Hip"+suffix,"Pelvis",Vector3(s*0.105,0,0))
 		cloth(thigh,Vector3.DOWN*0.206,0.104,0.081,0.424,jeans,1.08)
@@ -101,7 +94,7 @@ func animate(dt:float,movement:float,speed:float)->void:
 	landing=move_toward(landing,0,dt*4.6)
 	recoil=move_toward(recoil,1.0 if game.campaign.reload_time>0 else 0.0,dt*9.0)
 	var swing:=sin(phase)*blend
-	blink.scale.y=0.05 if fmod(breath,3.8)<0.12 else 1.0
+	portrait.animate(breath,false)
 	set_bone_pose_position(0,Vector3(0,0.93-0.085*landing-0.18*crouch+absf(swing)*0.041+0.006*sin(3*breath),0))
 	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.108*swing,0.033*swing)
 	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.09*swing)

@@ -59,6 +59,7 @@ jobs:
             dist/passeig.png
             dist/scene.png
             dist/fleet.png
+            dist/room*.png
             menu.png
             play.png
           retention-days: 3

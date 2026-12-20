@@ -38,7 +38,7 @@ func _draw()->void:
 	if game.film.remaining>0:
 		game.film.draw(self,game.campaign)
 		return
-	if game.climate.wetness>0.01:
+	if game.venues.inside<0 and game.climate.wetness>0.01:
 		var drops:=PackedVector2Array()
 		for i in int(330*game.climate.wetness):
 			var top:=Vector2(fposmod(i*113.17-game.climate.elapsed*104,size.x),fposmod(i*93.71+game.climate.elapsed*(560+i%4*70),size.y))
@@ -109,6 +109,14 @@ func _draw()->void:
 	if game.driving:
 		draw_rect(Rect2(size.x-214,size.y-164,185,34),dark)
 		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else ("GT" if game.car==game.blue else "Urbano"),game.car.get_meta("damage")],16,accent)
+		var wear:Vector4i=game.condition.parts(game.car)
+		if wear!=Vector4i.ZERO:
+			draw_rect(Rect2(size.x-214,size.y-238,185,72),dark)
+			for i in 4:
+				var gauge:=Vector2(size.x-205,size.y-225+16*i)
+				line_text(gauge,["Motor","Direcció" if game.campaign.ca else "Dirección","Frens" if game.campaign.ca else "Frenos","Grip"][i],13)
+				draw_rect(Rect2(gauge+Vector2(76,-9),Vector2(88,7)),Color("35444d"))
+				draw_rect(Rect2(gauge+Vector2(76,-9),Vector2(0.88*(100-wear[i]),7)),Color("f98862") if wear[i]>50 else Color("70dbba"))
 	var police=game.patrol
 	if police.level:
 		

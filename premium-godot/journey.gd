@@ -156,7 +156,7 @@ func run():
 	prepare_paths()
 	c=g.campaign
 	c.switch(1)
-	while c.chapter<30 and retries<5 and elapsed<7200 and elapsed-last_leg<390:
+	while c.chapter<45 and retries<5 and elapsed<7200 and elapsed-last_leg<390:
 		await process_frame
 		step+=1
 		elapsed+=1.0/Engine.physics_ticks_per_second
@@ -168,6 +168,6 @@ func run():
 			if g.menu.page=="choice":g.menu.first.pressed.emit()
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
-	print("JOURNEY ",c.chapter,"/30 in ",snappedf(elapsed,0.1)," seconds, ending ",c.ending())
+	print("JOURNEY ",c.chapter,"/45 in ",snappedf(elapsed,0.1)," seconds, ending ",c.ending())
 	await g.drain_audio()
-	quit(0 if c.chapter==30 else 1)
+	quit(0 if c.chapter==45 else 1)

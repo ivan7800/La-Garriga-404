@@ -1,0 +1,19 @@
+# Road to GOLD 404
+
+## Alpha 0.8 · El Passeig y las voces del Congost
+
+El punto de recuperación es el commit 12a1a32f0ff4944f0bb96d1b3079a1225cbbc31e de la Alpha 0.7. La auditoría encontró Godot 4.8, una escena raíz con módulos GDScript, datos OSM y exportación por Actions. No se encontró AGENTS.md en main. El mapa mantiene la atribución ODbL. La edición clásica queda separada. REA se consultó como referencia. Las pruebas usan Godot directamente.
+
+La base pasó 137 pruebas. Esta entrega pasa 157 localmente. La campaña automatizada registra 45 capítulos y un desenlace en 3042,5 s simulados a 20 Hz. Los 80 encargos se prueban mediante posiciones preparadas. El total de 165 tramos comprueba conectividad en el grafo. No garantiza ausencia de obstáculos. Las pruebas humanas y el objetivo de duración siguen pendientes.
+
+[Guía y procedimientos](premium-godot/README.md) · [Pruebas](premium-godot/QA-ALPHA-0.8.txt) · [Recorrido](premium-godot/QA-JOURNEY-0.8.txt) · [Estado](DEVELOPMENT-STATE-404.json) · [CI y publicación](https://github.com/ivan7800/La-Garriga-404/actions)
+
+## Trabajo posterior
+
+1. **Arte**. Ampliar el esqueleto procedural del protagonista a los demás personajes, crear mallas deformables, integrar mezcla de animaciones, IK, acciones de escalada y natación. Completar flora mediterránea, relieve e iluminación.
+2. **Conducción**. Ampliar el parque hasta 30 modelos distintos y sus interiores. Añadir transmisión, daños por componente, neumáticos, vuelcos, compraventa y fotografía.
+3. **Ciudad**. Hay 24 coches y 46 peatones, dos bandas y cinco intensidades de búsqueda. Faltan testigos, despachos coordinados, horarios completos, transporte público y tres facciones.
+4. **Historia**. Hay 45 capítulos cortos y 80 contratos por plantillas. Profundizar la variedad de objetivos, añadir consecuencias y acontecimientos y medir 8–12 h de campaña y 20–30 h totales con jugadores.
+5. **Actividad y mundo**. Los 35 accesos comparten una sala con módulos. Crear interiores independientes, negocios, alquileres, 20 actividades diferenciadas y la ampliación geográfica. Quedan los objetivos completos de secretos, misterios y coleccionables.
+6. **Interfaz y audio**. Completar aplicaciones del teléfono, accesibilidad, navegación y traducción, mezcla espacial, voces y programación musical más allá de los seis bucles.
+7. **Rendimiento y distribución**. Medir GPU y CPU reales en Windows, Linux, móviles y Steam Deck. Probar mandos y sesiones largas. Preparar instalador nativo, AppImage, APK y validación de Safari. No certificar GOLD hasta acreditar las pruebas de juego, hardware, licencias y recuperación.

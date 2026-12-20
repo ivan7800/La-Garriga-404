@@ -1,7 +1,7 @@
 extends Node3D
 # Small instanced rooms outside the district, accessed through marked street entrances.
-const SITES:=[Vector3(57,0,-120),Vector3(-420,0,-183),Vector3(-546,0,644)]
-const NAMES:=["Cafè de l'Estació","Botiga del Congost","Servei del Polígon"]
+const SITES:=[Vector3(57,0,-120),Vector3(-420,0,-183),Vector3(-546,0,644),Vector3(-9.55,0,-62.19),Vector3(-140.19,0,47.53),Vector3(-293.86,0,396.51),Vector3(19.5,0,-51.12),Vector3(-113.11,0,-314.18),Vector3(-60.63,0,-146.05),Vector3(-221.28,0,-9.2),Vector3(-90.25,0,172.86),Vector3(-3.91,0,39.01),Vector3(-47.82,0,-237.1),Vector3(-270.64,0,169.66),Vector3(-372.08,0,403.09),Vector3(-128.9,0,-198.97),Vector3(-211.89,0,-400.24),Vector3(-388.35,0,-168.92),Vector3(-56.65,0,306.58),Vector3(-68.8,0,43.49),Vector3(-191.5,0,-234.71),Vector3(-161.24,0,402.32),Vector3(-400.75,0,124.35),Vector3(-70.59,0,-28.95),Vector3(-126.92,0,-263.12),Vector3(-260.57,0,-188.24),Vector3(-279.62,0,272.77),Vector3(-51.85,0,156.73),Vector3(-188.55,0,-270.71),Vector3(-235.52,0,118.06),Vector3(-51.39,0,398.41),Vector3(-131.54,0,112.95),Vector3(-218.71,0,-428.49),Vector3(-432.28,0,394.4),Vector3(-102.34,0,-351.56)]
+const NAMES:=["Cafè de l'Estació","Botiga del Congost","Servei del Polígon","Forn del Silenci", "Can Mel", "La Figuera", "La Tassa Blava", "Farmàcia del Nord", "La Creu Verda", "Dispensari del Riu", "Consultori Sud", "Hostal dels Pins", "Pensió Marina", "Les Voltes", "Casa del Pont", "Sala de Lectura", "Arxiu del Nord", "Ateneu", "Llibreria de la Riera", "Gimnàs Roca", "Club Atlètic", "Centre Esportiu", "Sala Cims", "Discos de Vinil", "Estudi del Vallès", "Ràdio Riu", "El Tocadiscos", "Caixa de la Plaça", "Caixa Calàbria", "Caixa del Centre", "Caixa Sud", "Estudi de Banys", "Taller del Vidre", "Obrador de Paper", "Sala Fosca"]
 const SERVICES:=["Café · Esprint mejorado durante 2 min","Cambiar chaqueta","Repostar y reparar"]
 const ROOM:=Vector3(500,0,500)
 var game:Node3D
@@ -16,7 +16,7 @@ var fuel:=100.0
 var sets:Array[Node3D]=[]
 const HOURS:=[[6,23],[9,21],[0,24]]
 func is_open(i:int)->bool:
-	return game.climate.hour>=HOURS[i][0] and game.climate.hour<HOURS[i][1]
+	return i>=3 or (game.climate.hour>=HOURS[i][0] and game.climate.hour<HOURS[i][1])
 func furnish()->void:
 	for i in 3:
 		var set_root:=Node3D.new()
@@ -61,7 +61,8 @@ func block(where:Vector3,dimensions:Vector3,tint:Color)->void:
 func setup(owner_game:Node3D)->void:
 	game=owner_game
 	furnish()
-	for i in 3:
+	sets.resize(SITES.size())
+	for i in SITES.size():
 		panels.append(label(SITES[i]+Vector3.UP*2.7,NAMES[i]+"  /  H"))
 		game.city.cylinder(self,0.65,0.65,0.04,SITES[i]+Vector3.UP*0.09,Color("53dfcb"))
 	var pump:Vector3=SITES[2]+Vector3.RIGHT*2
@@ -87,13 +88,16 @@ func setup(owner_game:Node3D)->void:
 	light.light_color=Color("ffe3bc")
 
 func nearby()->int:
-	for i in 3:
+	for i in SITES.size():
 		if game.active_position().distance_to(SITES[i])<6:return i
 	return -1
 
 func leave()->void:
 	if inside<0:return
 	sets[inside].hide()
+	if inside>=3:
+		sets[inside].queue_free()
+		sets[inside]=null
 	inside=-1
 	game.character.position=last
 	game.character.velocity=Vector3.ZERO
@@ -114,16 +118,20 @@ func visit()->void:
 		else:game.note("Baja del coche para entrar")
 		return
 	inside=i
+	if i>=3:decorate(i)
 	sets[i].show()
 	last=game.character.position
 	heading=game.yaw
 	game.character.position=ROOM+Vector3(0,0,1)
 	game.character.velocity=Vector3.ZERO
 	game.yaw=0
-	title.text=NAMES[i]+"\n"+SERVICES[i]
+	title.text=NAMES[i]+"\n"+description(i)
 	game.update_camera(1)
 
 func service(i:int)->void:
+	if i>=3:
+		use_extra(i)
+		return
 	if i==0:boost=120
 	elif i==1:
 		coat=(coat+1)%3
@@ -136,3 +144,96 @@ func service(i:int)->void:
 func tick(dt:float)->void:
 	boost=maxf(0,boost-dt)
 	if game.driving and game.vehicle_kind!=6:fuel=maxf(0,fuel-absf(game.car_speed)*dt/80)
+
+const EXTRA:=["Merienda · 15 CR","Curas · 45 CR","Dormir 6 horas · 65 CR","Leer el archivo","Entrenar · 25 CR","Escuchar emisora","Cuenta bancaria","Buscar negativo"]
+const EXTRA_CA:=["Berenar · 15 CR","Cures · 45 CR","Dormir 6 hores · 65 CR","Llegir l’arxiu","Entrenar · 25 CR","Escoltar emissora","Compte bancari","Buscar negatiu"]
+const FILES:=["Las campanas sonaron bajo el agua. La foto está en Banys.","El reflejo carece de torre. Mira el cristal de Calàbria.","En la orilla faltan cuatro sombras. Busca en el obrador.","La última copia se revela a oscuras. Ve a Sala Fosca."]
+const FILES_CA:=["Les campanes van sonar sota l’aigua. La foto és a Banys.","Al reflex hi falta la torre. Mira el vidre de Calàbria.","A la riba falten quatre ombres. Busca a l’obrador.","La darrera còpia es revela a les fosques. Ves a Sala Fosca."]
+func description(i:int)->String:
+	if i<3:return SERVICES[i]
+	return (EXTRA_CA if game.campaign.ca else EXTRA)[(i-3)/4]
+func decorate(i:int)->void:
+	var root:=Node3D.new()
+	add_child(root)
+	sets[i]=root
+	root.position=ROOM
+	var kind:=(i-3)/4
+	var color:=Color.from_hsv(fmod(i*0.19,1),0.49,0.77)
+	var wood:=Color("614634")
+	var cream:=Color("f7e7c7")
+	var dark:=Color("222837")
+	var c:Node3D=game.city
+	c.box(root,Vector3(10,0.016,10),Vector3.UP*0.01,color.darkened(0.52))
+	for side in [-1,1]:
+		var p:=Vector3(side*3.65,0,1.1)
+		var rack:=StaticBody3D.new()
+		root.add_child(rack)
+		rack.position=p
+		var shape:=BoxShape3D.new()
+		shape.size=Vector3(1.5,1.3,4)
+		c.attach_shape(rack,shape,Vector3.UP*0.65)
+		match kind:
+			0,3:
+				c.box(root,Vector3(1.5,0.85,4),p+Vector3.UP*0.45,wood)
+				for k in 6:
+					var item:=p+Vector3(0,0.95,k*0.6-1.45)
+					if kind==0:c.cylinder(root,0.23,0.29,0.16,item,Color("d89b55"))
+					else:c.box(root,Vector3(0.56,0.13,0.39),item,color.lightened(k*0.08))
+			1,2:
+				c.box(root,Vector3(1.6,0.58,3.8),p+Vector3.UP*0.31,cream)
+				c.box(root,Vector3(1.62,0.14,2.4),p+Vector3(0,0.66,0.6),color)
+				c.box(root,Vector3(1.12,0.24,0.65),p+Vector3(0,0.71,-1.34),cream)
+				if kind==1:
+					for size in [Vector3(1.2,0.32,0.22),Vector3(0.32,1.2,0.22)]:c.box(root,size,p+Vector3(0,1.55,-1.92),Color("cc4d4a"))
+			4,5:
+				for k in [-1,1]:
+					var item:=p+Vector3(0,0.77,k*1.17)
+					c.box(root,Vector3(1.1,1.55,1.08),item,dark)
+					for h in [-0.29,0.29]:
+						var disc:Node3D=c.cylinder(root,0.27,0.27,0.14,item+Vector3(-side*0.56,h,0),color)
+						disc.rotation.z=PI/2
+					if kind==4:c.cylinder(root,0.05,0.05,1.5,item+Vector3.UP*0.89,cream).rotation.z=PI/2
+			6,7:
+				c.box(root,Vector3(1.5,1.03,4),p+Vector3.UP*0.52,wood)
+				for k in [-1,1]:
+					var desk:=p+Vector3(0,1.59,k)
+					c.box(root,Vector3(0.15,0.96,1.45),desk,dark)
+					c.box(root,Vector3(0.18,0.79,1.32),desk,color if kind==6 else Color("8c3433"))
+func use_extra(i:int)->void:
+	var c=game.campaign
+	var kind:=(i-3)/4
+	var price:int=[15,45,65,0,25,0,0,0][kind]
+	if c.money()<price:
+		game.note(c.tr2("Saldo insuficiente","Saldo insuficient"))
+		return
+	c.cash-=price
+	match kind:
+		0:boost=175
+		1:c.health=100
+		2:
+			game.climate.hour=fposmod(game.climate.hour+6,24)
+			c.health=100
+			c.energy=100
+		3:
+			c.tell((FILES_CA if c.ca else FILES)[i-15])
+			return
+		4:
+			c.energy=100
+			boost=250
+		5:
+			c.station=(c.station+1)%6
+			c.radio=true
+			game.ambience.select_station(c.station)
+		6:
+			game.menu.open("services")
+			return
+		7:
+			var bit:=1<<(i-31)
+			if c.negatives & bit:
+				c.tell(c.tr2("Ya tienes este negativo.","Ja tens aquest negatiu."))
+				return
+			c.negatives|=bit
+			c.cash+=800 if c.negatives==15 else 80
+			c.tell(c.tr2("El quinto reflejo era el tuyo. +800 CR","El cinquè reflex era el teu. +800 CR") if c.negatives==15 else c.tr2("Negativo recuperado · +80 CR","Negatiu recuperat · +80 CR"))
+	c.save()
+	game.note(description(i))

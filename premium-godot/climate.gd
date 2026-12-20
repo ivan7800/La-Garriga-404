@@ -8,6 +8,7 @@ var city:Node3D
 var sky:ProceduralSkyMaterial
 var wetness:=0.0
 var intensity:=1.0
+var flash:=0.0
 const NAMES:=["Despejado","Lluvia","Niebla","Nubes"]
 func setup(district:Node3D,world:Environment,light:DirectionalLight3D)->void:
 	city=district
@@ -35,7 +36,12 @@ func advance(dt:float)->void:
 	env.ambient_light_energy=lerpf(0.23,0.46,intensity)
 	env.ambient_light_color=Color("819bcb").lerp(Color("fff3dc"),intensity)
 	sun.rotation_degrees=Vector3(-maxf(5,68*sin((hour-6)*PI/12)),(hour-12)*13,0)
-	sun.light_energy=intensity*(0.96-cloud*0.75)
+	flash=0.0
+	if weather==1 and wetness>0.8:
+		var storm:=fmod(elapsed,23.0)
+		flash=1.6*maxf(0,1.0-absf(storm-12.0)*6)
+	sun.light_energy=intensity*(0.96-cloud*0.75)+flash
+	env.ambient_light_energy+=flash*0.28
 	sun.light_color=Color("fff0da").lerp(Color("ff9c62"),sunset)
 	for lamp in city.lamps:
 		lamp.visible=intensity<0.7

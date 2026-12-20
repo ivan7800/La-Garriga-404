@@ -10,8 +10,6 @@ var city:Node3D
 var character:CharacterBody3D
 var car:CharacterBody3D
 var character_mesh:Node3D
-var legs:Array[Node3D]=[]
-var arms:Array[Node3D]=[]
 var wheels:Array[Node3D]=[]
 var cam:Camera3D
 var marker:Node3D
@@ -27,7 +25,6 @@ var stage:=0
 var credits:=0
 var street:="El Passeig"
 var clock:=0.0
-var animation:=0.0
 var test_mode:=false
 const Progress=preload("res://progress.gd")
 var progress:Progress
@@ -48,6 +45,7 @@ var last_speed:=0.0
 func profile_path(i:int)->String:
 	return "user://progress" if i==1 else "user://slot"+str(i)+"-"
 func apply_quality()->void:
+	scenery.park.quality(quality)
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
@@ -229,12 +227,17 @@ func take_motor(actor:Dictionary)->void:
 	wheels=[]
 	car_speed=0
 	steering=0
-	patrol.start(car.position,mini(3,patrol.level+1))
+	patrol.start(car.position,mini(5,patrol.level+1))
 
 func note(message:String)->void:
 	save_notice=message
 	notice_seconds=3.5
 
+func repaint()->void:
+	var paint:=Color(campaign.PAINTS[campaign.paint])
+	for part in blue.get_children():
+		if part.has_meta("bodywork"):part.material_override.albedo_color=paint
+	blue.get_node("Bonnet").material_override.albedo_color=paint.lightened(0.1)
 func build_fleet()->void:
 	create_car()
 	blue=car
@@ -291,7 +294,7 @@ func dispatch()->bool:
 	if campaign.task()[3] not in ["drive","escape","timed"] or character.position.distance_to(campaign.location())>8:return false
 	var graph:AStar3D=patrol.network
 	var start:int=graph.get_closest_point(campaign.location())
-	var end:int=graph.get_closest_point(campaign.Story.point(campaign.task()[2]))
+	var end:int=graph.get_closest_point(campaign.Story.point(campaign.task()[8 if campaign.task().size()>8 else 2]))
 	var trip:=graph.get_point_path(start,end)
 	if trip.size()<2:return false
 	var pose:=Transform3D(Basis.looking_at(trip[1]-trip[0]),trip[0])
@@ -341,7 +344,7 @@ func impact(speed:float)->void:
 	if speed>13:campaign.health-=roundi(speed*0.6)
 	cooldown=0.7
 	car.set_meta("damage",mini(100,int(car.get_meta("damage"))+roundi(speed*2)))
-	if patrol.level:patrol.level=mini(3,patrol.level+1)
+	if patrol.level:patrol.level=mini(5,patrol.level+1)
 
 func jobs(dt:float)->void:
 	cooldown=maxf(0,cooldown-dt)
@@ -370,7 +373,9 @@ func jobs(dt:float)->void:
 		credits+=1400
 
 func _ready()->void:
-	test_mode="--self-test" in OS.get_cmdline_user_args()
+	var args:=OS.get_cmdline_user_args()
+	var bench:="--benchmark" in args or "--benchmark-short" in args
+	test_mode=bench or "--self-test" in args
 	get_tree().auto_accept_quit=OS.has_feature("web")
 	profile=Engine.get_meta("lg_profile",1)
 	touch=DisplayServer.is_touchscreen_available()
@@ -398,11 +403,15 @@ func _ready()->void:
 	apply_quality()
 	update_marker();update_camera(1.0)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-	if test_mode:call_deferred("self_test")
+	if bench:call_deferred("run_bench","--benchmark-short" in args)
+	elif test_mode:call_deferred("self_test")
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
 	else:
 		menu.open("home")
 		if OS.has_feature("web"):print("LG404_READY")
+func run_bench(short:bool)->void:
+	var tester=preload("res://benchmark.gd").new()
+	await tester.run(self,short)
 var closing:=false
 func _notification(what:int)->void:
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
@@ -470,41 +479,13 @@ func setup_light()->void:
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
 	add_child(climate)
 	climate.setup(city,env,sun)
-var knees:Array[Node3D]=[]
-var elbows:Array[Node3D]=[]
+var rig=preload("res://rig.gd").new()
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
 	character_mesh=Node3D.new();character.add_child(character_mesh)
-	city.portrait(character_mesh,Color("bc8769"),Color("c69044"))
-	city.box(character_mesh,Vector3(0.34,0.40,0.14),Vector3(0,1.26,0.19),Color("9b6039"))
-	city.box(character_mesh,Vector3(0.30,0.15,0.06),Vector3(0,1.19,0.28),Color("764830"))
-	for side in [-1,1]:
-		city.box(character_mesh,Vector3(0.045,0.49,0.31),Vector3(side*0.145,1.31,0),Color("483934"))
-	jacket=city.box(character_mesh,Vector3(0.46,0.53,0.27),Vector3(0,1.25,0),Color("384f54"))
-	city.box(character_mesh,Vector3(0.37,0.19,0.27),Vector3(0,0.9,0),Color("343943"))
-	city.cylinder(character_mesh,0.13,0.14,0.30,Vector3(0,1.69,0),Color("bc8769"),12)
-	city.cylinder(character_mesh,0.14,0.14,0.095,Vector3(0,1.84,0),Color("3a3029"),12)
-	for side in [-1,1]:
-		var leg:=Node3D.new();character_mesh.add_child(leg);leg.position=Vector3(side*0.12,0.95,0);legs.append(leg)
-		city.box(leg,Vector3(0.18,0.4,0.21),Vector3(0,-0.2,0),Color("343943"))
-		var knee:=Node3D.new()
-		leg.add_child(knee)
-		knee.position.y=-0.4
-		knees.append(knee)
-		city.box(knee,Vector3(0.16,0.39,0.19),Vector3(0,-0.19,0),Color("343943"))
-		city.box(knee,Vector3(0.19,0.15,0.32),Vector3(0,-0.43,-0.06),Color("24282a"))
-		var arm:=Node3D.new()
-		character_mesh.add_child(arm)
-		arm.position=Vector3(side*0.29,1.45,0)
-		arms.append(arm)
-		city.box(arm,Vector3(0.15,0.3,0.18),Vector3(0,-0.15,0),Color("384f54"))
-		var elbow:=Node3D.new()
-		arm.add_child(elbow)
-		elbow.position.y=-0.3
-		elbows.append(elbow)
-		city.box(elbow,Vector3(0.13,0.24,0.15),Vector3(0,-0.12,0),Color("384f54"))
-		city.box(elbow,Vector3(0.13,0.15,0.15),Vector3(0,-0.29,0),Color("bc8769"))
+	character_mesh.add_child(rig)
+	rig.setup(self)
 
 func create_car(paint:=Color("296a78"))->void:
 	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
@@ -547,6 +528,9 @@ func create_car(paint:=Color("296a78"))->void:
 			for i in range(5):
 				var spoke:Node3D=city.box(pivot,Vector3(0.025,0.40,0.032),Vector3(side*0.16,0,0),black)
 				spoke.rotation.x=i*PI/5
+	for part in car.get_children():
+		if part is MeshInstance3D and part.material_override and part.material_override.albedo_color.is_equal_approx(paint):
+			part.set_meta("bodywork",true)
 func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
@@ -555,7 +539,9 @@ func create_marker()->void:
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
 	if campaign.active():return campaign.location()
-	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:return campaign.Story.point(menu.pinned)
+	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
+		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
+		return campaign.Story.point(menu.pinned)
 	if stage>=8 and stage<11:return venues.SITES[stage-8]
 	if stage==6:return GARAGE if stolen else RED_START
 	if stage==7:return PARK if cargo else DEPOT
@@ -566,7 +552,8 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
-	if patrol.level:return campaign.tr2("Huida · Mantén más de 16 m durante 1,5 s","Fugida · Mantén més de 16 m durant 1,5 s")
+	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
 	if campaign.ca:
 		if stage==6:return "Fúria · Aparca al garatge" if stolen else "Fúria · Roba el cotxe vermell a peu"
@@ -625,6 +612,7 @@ func _physics_process(dt:float)->void:
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
 		return
 	climate.advance(dt)
+	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
 	scenery.urban_tick(self,dt)
 	city.surfaces.set_shader_parameter("wet",climate.wetness)
@@ -642,7 +630,7 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("interact"):
 		interact()
 		if film.remaining>0:return
-	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%3
+	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%(6 if driving else 3)
 	if Input.is_action_just_pressed("reset"):reset_position()
 	if Input.is_action_just_pressed("repair"):repair()
 	if Input.is_action_just_pressed("swap"):swap()
@@ -687,32 +675,20 @@ func walk(dt:float)->void:
 	else:character.velocity.y=0.0
 	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
 	character.move_and_slide()
-	animation+=dt*lerpf(9.4,14.4,clampf((speed-3.4)/2.6,0,1))*movement.length()
-	character_mesh.rotation.x=lerpf(character_mesh.rotation.x,-0.022*speed*movement.length()-0.15*float(campaign.cover),dt*8)
-	character_mesh.rotation.z=0.036*sin(animation)*movement.length()
-	character_mesh.rotation.y=0.066*cos(animation)*movement.length()
-	for i in range(2):
-		var swing:=sin(animation+i*PI)*movement.length()*0.55
-		legs[i].rotation.x=swing
-		arms[i].rotation.x=-swing*0.75
-		knees[i].rotation.x=-maxf(0,cos(animation+i*PI))*movement.length()*0.8
-		elbows[i].rotation.x=0.35+movement.length()*0.43
-		if campaign.reload_time>0:
-			arms[i].rotation.x=1.28 if i==0 else 0.65
-			elbows[i].rotation.x=0.12
-		if not character.is_on_floor():
-			legs[i].rotation.x=0.52 if i==0 else -0.34
-			arms[i].rotation.x=-0.65
-	character_mesh.position.y=(-0.24 if campaign.cover else 0.0)+absf(sin(animation))*movement.length()*0.045
+	rig.animate(dt,movement.length(),speed)
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
 	if vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
+	if car==blue:limit+=campaign.engine_level*1.35
 	if venues.fuel<=0 and vehicle_kind!=6:limit=7
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
 	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0-3.5*climate.wetness
+	if car==blue:
+		if Input.is_action_pressed("jump_brake"):rate+=campaign.brake_level*1.7
+		elif absf(target)>absf(car_speed):rate+=campaign.engine_level*0.68
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
@@ -808,6 +784,13 @@ func update_marker()->void:
 func update_camera(dt:float)->void:
 	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
 	var heading:=car.rotation.y if driving else yaw
+	if not driving and camera_mode>2:camera_mode=0
+	if driving and camera_mode==3:
+		cam.position=origin+car.basis*Vector3(0,0.42,-1.47)
+		cam.rotation=Vector3(-0.09,heading,0)
+		return
+	if driving and camera_mode==4:heading+=PI
+	if driving and camera_mode==5:heading+=sin(climate.elapsed*0.48)*1.12
 	character_mesh.visible=camera_mode!=2
 	if camera_mode==2:
 		cam.position=origin+Vector3(0,0.52 if driving else 0.22,-0.91 if driving else 0.0).rotated(Vector3.UP,heading)

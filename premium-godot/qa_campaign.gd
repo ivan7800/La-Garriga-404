@@ -2,12 +2,16 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.rig.get_bone_count()==15 and g.rig.get_bone_parent(g.rig.find_bone("KneeL"))==g.rig.find_bone("HipL"),"skeleton joint chain")
+	g.rig.animate(0.05,1,6)
+	g.require(g.rig.get_bone_pose_rotation(g.rig.find_bone("HipL"))!=Quaternion.IDENTITY,"stride drives skeleton")
+	g.require(g.city.ornaments>0 and g.scenery.park.crowns>600,"modernista portals and clustered foliage")
 	var s=preload("res://story.gd")
 	g.reset_position()
 	g.stage=11
 	g.credits=5800
 	g.require(c.prefix.contains("qa-"),"profile QA isolation")
-	g.require(s.CHAPTERS.size()==30 and s.PEOPLE.size()==12,"scripted chapters and contacts")
+	g.require(s.CHAPTERS.size()==45 and s.PEOPLE.size()==15,"scripted chapters and contacts")
 	var graph:AStar3D=g.patrol.network
 	var connected:=true
 	for i in 20:
@@ -26,7 +30,7 @@ static func run(g:Node3D)->void:
 	var short_path:=foot.get_point_path(foot.get_closest_point(s.point(1)),foot.get_closest_point(s.point(16)))
 	g.require(short_path.size()>1 and short_path.size()<100,"station crossing on foot")
 	var film=g.film
-	g.require(film.DIALOGUE.size()==30 and film.DIALOGUE.all(func(lines):return lines.size()==4 and not lines.has("")),"bilingual exchanges for all chapters")
+	g.require(film.DIALOGUE.size()==45 and film.DIALOGUE.all(func(lines):return lines.size()==4 and not lines.has("")),"bilingual exchanges for all chapters")
 	var pose:Transform3D=g.cam.transform
 	film.begin(g)
 	film.advance(g,4.2)
@@ -74,26 +78,30 @@ static func run(g:Node3D)->void:
 	var reachable:=true
 	for side in [false,true]:
 		var distance:=0.0
-		for i in (40 if side else 30):
+		for i in (80 if side else 45):
 			var job:Array=s.job(i,side)
 			var a:Vector3=s.point(job[1])
-			var b:Vector3=s.point(job[2])
 			var roads:AStar3D=graph if job[3] in ["drive","timed","escape"] else foot
-			var track:=roads.get_point_path(roads.get_closest_point(a),roads.get_closest_point(b))
-			if track.is_empty():track=graph.get_point_path(graph.get_closest_point(a),graph.get_closest_point(b))
-			if track.size()<2 or track[0].distance_to(a)>4.5 or track[-1].distance_to(b)>4.5:reachable=false
-			for j in range(1,track.size()):distance+=track[j-1].distance_to(track[j])
+			for n in ([job[8],job[2]] if job.size()>8 else [job[2]]):
+				var b:Vector3=s.point(n)
+				var track:=roads.get_point_path(roads.get_closest_point(a),roads.get_closest_point(b))
+				if track.is_empty():track=graph.get_point_path(graph.get_closest_point(a),graph.get_closest_point(b))
+				if track.size()<2 or track[0].distance_to(a)>4.5 or track[-1].distance_to(b)>4.5:
+					reachable=false
+					print("Unreachable ",job[4]," ",n)
+				for j in range(1,track.size()):distance+=track[j-1].distance_to(track[j])
+				a=b
 		print("LG404_ROUTE ", "contracts " if side else "story ", snappedf(distance/1000,0.01)," km")
-	g.require(reachable,"70 route pairs within interaction radius")
+	g.require(reachable,"165 route legs within interaction radius")
 	var endings:={}
-	for votes in 3:
+	for votes in 6:
 		c.truth=votes
 		endings[c.ending()]=true
-	g.require(endings.size()==3,"three distinct story outcomes")
+	g.require(endings.size()==5,"five distinct story outcomes")
 	c.truth=0
 	for mode in [1,2]:
 		c.switch(mode)
-		var total:=30 if mode==1 else 40
+		var total:=45 if mode==1 else 80
 		var verified:=0
 		for i in total:
 			var job:Array=c.task()
@@ -107,6 +115,10 @@ static func run(g:Node3D)->void:
 			if job[3]=="escape":
 				if not g.patrol.level or g.patrol.response!=3.0:break
 				g.patrol.stop()
+			if job.size()>8:
+				if motor:g.car.position=c.location()
+				else:g.character.position=c.location()
+				if not c.interact() or not c.midway or c.phase!=1:break
 			g.character.position=c.location()+Vector3(0,0,0.5)
 			if motor:g.car.position=c.location()
 			if job[3]=="fight":
@@ -123,7 +135,7 @@ static func run(g:Node3D)->void:
 			verified+=1
 		print("Campaign fixtures ",mode," ",verified,"/",total)
 		g.require(verified==total,"all scripted objective transitions" if mode==1 else "all contract transitions")
-	g.require(c.truth==3 and c.kills==12,"branch votes and encounters retained")
+	g.require(c.truth==5 and c.kills==13,"branch votes and encounters retained")
 	g.require(not c.interact(),"no repeated final payout")
 	g.reset_position()
 	for id in [5,6,7]:
@@ -137,13 +149,13 @@ static func run(g:Node3D)->void:
 	c.cash=0
 	c.serial=0
 	c.restore()
-	g.require(c.chapter==30 and c.errands==40 and c.money()==saved,"story and bank restore")
+	g.require(c.chapter==45 and c.errands==80 and c.money()==saved,"story and bank restore")
 	var slot:=FileAccess.open(c.prefix+str(c.last_slot)+".cfg",FileAccess.WRITE)
 	slot.store_string("[life]\nn=0\n")
 	slot.close()
 	c.serial=0
 	c.restore()
-	g.require(c.serial>0 and c.chapter==30,"secondary profile checkpoint recovery")
+	g.require(c.serial>0 and c.chapter==45,"secondary profile checkpoint recovery")
 	g.climate.hour=3
 	g.require(not g.venues.is_open(0) and g.venues.is_open(2),"night hours and 24h service")
 	g.climate.hour=12
@@ -183,7 +195,55 @@ static func run(g:Node3D)->void:
 	g.quality=2
 	g.apply_quality()
 	g.require(g.climate.sun.shadow_enabled,"high detail preset")
-	for page in ["home","settings","help","phone","map","store","slots","pause"]:
+	g.reset_position()
+	c.switch(3)
+	var before_bank:int=c.money()
+	g.require(c.exchange(500) and c.bank==500 and c.money()==before_bank-500 and not c.exchange(-501),"bank enforces funds")
+	g.require(c.exchange(-500) and c.money()==before_bank and c.bank==0,"bank withdrawal conserves balance")
+	g.car.position=g.SHOP
+	g.driving=true
+	c.upgrade(0)
+	c.upgrade(1)
+	c.upgrade(2)
+	g.require(c.paint==1 and c.engine_level==1 and c.brake_level==1 and c.money()==before_bank-1220,"garage upgrade price and stats")
+	for view in 6:
+		g.camera_mode=view
+		g.update_camera(0.1)
+		g.require(g.cam.transform.is_finite(),"camera "+str(view))
+	g.camera_mode=0
+	g.reset_position()
+	g.patrol.start(g.START,3)
+	for level in [4,5,5]:
+		g.cooldown=0
+		g.impact(6)
+		g.require(g.patrol.level==level,"pressure capped at five")
+	g.reset_position()
+	var locals_ok:=true
+	for i in 35:
+		g.climate.hour=12
+		g.character.position=g.venues.SITES[i]
+		g.venues.visit()
+		if g.venues.inside!=i or not g.venues.sets[i].visible:locals_ok=false
+		if i>=3:
+			g.venues.service(i)
+			if g.paused:g.menu.close()
+		g.venues.leave()
+		if g.venues.inside!=-1 or g.character.position.distance_to(g.venues.SITES[i])>0.1:locals_ok=false
+		await g.get_tree().process_frame
+	g.require(locals_ok and c.negatives==15,"35 venue entrances, service interactions, return and mystery")
+	var unique:={}
+	for j in 6:
+		g.ambience.select_station(j)
+		unique[g.ambience.music.stream.loop_end]=true
+	g.require(unique.size()==6,"six distinct radio tempos")
+	c.exchange(500)
+	c.serial=0
+	c.bank=0
+	c.engine_level=0
+	c.negatives=0
+	c.restore()
+	g.require(c.bank==500 and c.engine_level==1 and c.negatives==15,"new fields survive reload")
+	for page in ["directory","services","home","settings","help","phone","map","store","slots","pause"]:
 		g.menu.open(page)
 		await g.get_tree().process_frame
 		g.require(g.paused and g.menu.first.is_visible_in_tree(),"menu "+page)

@@ -30,7 +30,22 @@ const DIALOGUE:=[
 ["La sala está vacía.","Arriba, en la cabina. Han atrancado la escalera.","La sala és buida.","A dalt, a la cabina. Han barrat l’escala."],
 ["¿Qué hago si ya ha salido el tren?","Espera al siguiente. Siempre deja pasar uno.","Què faig si el tren ja ha sortit?","Espera el següent. Sempre en deixa passar un."],
 ["¿Por qué has esperado diez años?","Porque anoche me llegó a mí la factura de la consigna.","Per què has esperat deu anys?","Perquè ahir em va arribar a mi la factura de la consigna."],
-["¿Qué hago con la llave?","Quédatela. Mañana tendremos que volver a abrir.","Què faig amb la clau?","Queda-te-la. Demà haurem de tornar a obrir."]]
+["¿Qué hago con la llave?","Quédatela. Mañana tendremos que volver a abrir.","Què faig amb la clau?","Queda-te-la. Demà haurem de tornar a obrir."],
+["¿Otra factura?", "Una citación. Tu madre figura como demandante.", "Una altra factura?", "Una citació. La teva mare hi consta com a demandant."],
+["¿Adónde iban sus cartas?", "Al Figueral. Alguien me esperaba los jueves.", "On anaven les cartes?", "Al Figueral. Algú m’esperava els dijous."],
+["¿La de abajo es de mi padre?", "Es la tuya. Tenías siete años.", "La de sota és del pare?", "És la teva. Tenies set anys."],
+["Había otros niños.", "Tapa los apellidos antes de decidir.", "Hi havia altres nens.", "Tapa els cognoms abans de decidir."],
+["¿Qué buscáis en la cinta?", "Quién recogía a los niños cuando se cerraba el telón.", "Què hi busqueu a la cinta?", "Qui recollia els nens quan es tancava el teló."],
+["Faltan doce cuadros.", "Los corté yo. En uno salía mi hermano.", "Falten dotze fotogrames.", "Els vaig tallar jo. En un hi sortia el meu germà."],
+["¿En cuál llamo?", "En ninguno. Espera a que salga la mujer del abrigo azul.", "A quin truco?", "A cap. Espera que surti la dona de l’abric blau."],
+["¿Cuántas familias?", "Todas las que recibieron una llave de latón.", "Quantes famílies?", "Totes les que van rebre una clau de llautó."],
+["¿Todavía usan ese libro?", "Hoy han firmado tres personas que murieron ayer.", "Encara fan servir aquell llibre?", "Avui hi han signat tres persones que van morir ahir."],
+["Falta el mío.", "Espera a que se seque la esquina.", "Hi falta el meu.", "Espera que s’assequi la cantonada."],
+["No recuerdo sus caras.", "Ellos sí se acuerdan de ti.", "No recordo les seves cares.", "Ells sí que es recorden de tu."],
+["Hay un segundo patio.", "Y una puerta donde nosotros veíamos una pared.", "Hi ha un segon pati.", "I una porta on nosaltres vèiem una paret."],
+["¿Ha venido sola?", "La acompaña tu madre.", "Ha vingut sola?", "L’acompanya la teva mare."],
+["¿Podré cambiarlo mañana?", "A medianoche se cierra el registro.", "Ho podré canviar demà?", "A mitjanit es tanca el registre."],
+["¿Han puesto los nombres?", "Han dejado hueco para quienes aún quieran firmar.", "Hi han posat els noms?", "Han deixat espai per a qui encara vulgui signar."]]
 var remaining:=0.0
 var index:=0
 var anchor:=Vector3.ZERO

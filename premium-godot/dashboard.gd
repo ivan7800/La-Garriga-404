@@ -8,6 +8,7 @@ var row:=0
 var first:Button
 var message:=""
 var pinned:=-1
+var directory:=0
 var fingers:={}
 var credits_label:Label
 const GOLD:=Color("f8be68")
@@ -115,6 +116,18 @@ func toggle(key:String)->void:
 			g.apply_quality()
 	c.save()
 	open("settings")
+func dial()->void:
+	c.station=(c.station+1)%6
+	g.ambience.select_station(c.station)
+	c.radio=true
+	c.save()
+	open("services")
+func tune(i:int)->void:
+	message=c.upgrade(i)
+	open("services")
+func transfer(amount:int)->void:
+	message=t("Movimiento registrado","Moviment registrat") if c.exchange(amount) else t("Operación rechazada","Operació rebutjada")
+	open("services")
 func purchase(i:int)->void:
 	if i>=5 and c.owned(i):
 		message=g.request_vehicle(i)
@@ -168,10 +181,10 @@ func open(id:String)->void:
 			btn(t("Táctil","Tàctil")+"   ·   "+("ON" if g.touch else "OFF"),toggle.bind("touch"))
 			btn(t("Volver","Torna"),open.bind("pause"))
 		"phone":
-			btn(t("Historia","Història")+"  ·  %d / 30"%c.chapter,choose_mode.bind(1))
-			btn(t("Encargos","Encàrrecs")+"  ·  %d / 40"%c.errands,choose_mode.bind(2))
+			btn(t("Historia","Història")+"  ·  %d / 45"%c.chapter,choose_mode.bind(1))
+			btn(t("Encargos","Encàrrecs")+"  ·  %d / 80"%c.errands,choose_mode.bind(2))
 			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
-			btn(t("Mercado e inventario","Mercat i inventari"),open.bind("store"))
+			btn(t("Mercado, banco y radio","Mercat, banc i ràdio"),open.bind("services"))
 			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
 			btn(t("Pedir coche al contacto","Demana cotxe al contacte"),func():
 				close()
@@ -182,7 +195,18 @@ func open(id:String)->void:
 			text_at(c.title(),500,190,665,130,27,GOLD)
 			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
 			text_at(t("Salud %d   ·   Botiquines %d   ·   Munición %d","Salut %d   ·   Farmacioles %d   ·   Munició %d")%[c.health,c.kits,c.ammo],500,410,660,60,20,TEAL)
-			text_at(t("Logros","Fites")+"    "+("+" if c.chapter>=30 else "-")+" Final   "+("+" if c.errands==40 else "-")+" 40/40   "+("+" if c.secrets==1023 else "-")+" Arxiu",500,490,630,65,21)
+			text_at(t("Logros","Fites")+"    "+("+" if c.chapter>=45 else "-")+" Final   "+("+" if c.errands==80 else "-")+" 80/80   "+("+" if c.secrets==1023 else "-")+" Arxiu",500,490,630,65,21)
+		"services":
+			btn(t("Mercado e inventario","Mercat i inventari"),open.bind("store"))
+			btn(t("Ingresar 500 CR","Ingressa 500 CR"),transfer.bind(500))
+			btn(t("Retirar 500 CR","Retira 500 CR"),transfer.bind(-500))
+			btn(t("Motor","Motor")+"  %d/3    650 CR"%c.engine_level,tune.bind(0))
+			btn(t("Frenos","Frens")+"  %d/3    450 CR"%c.brake_level,tune.bind(1))
+			btn(t("Repintar","Repinta")+"    120 CR",tune.bind(2))
+			btn(t("Emisora","Emissora")+"   /   "+g.ambience.DIAL[c.station],dial)
+			btn(t("Volver","Torna"),open.bind("phone"))
+			text_at(t("Disponible   %d CR     Banco   %d CR","Disponible   %d CR     Banc   %d CR")%[c.money(),c.bank],486,201,708,75,24,GOLD)
+			text_at(t("El taller T instala las mejoras en el Turó GT estacionado. Cambiar de emisora activa la radio del vehículo.","El taller T instal·la les millores al Turó GT aparcat. Canviar d’emissora activa la ràdio del vehicle."),486,300,635,210,22,TEAL)
 		"store":
 			for i in 8:
 				var name_item:String=(c.GOODS_CA if c.ca else c.GOODS)[i]
@@ -197,9 +221,10 @@ func open(id:String)->void:
 			btn(t("Publicar la prueba","Publica la prova"),func():c.decide(true);close())
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
+			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
 			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;close())
 			btn(t("Volver","Torna"),open.bind("phone"))
-			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,342,350,180,19)
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,390,350,180,19)
 			var map:=Control.new()
 			layer.add_child(map)
 			map.position=Vector2(482,145)
@@ -216,6 +241,13 @@ func open(id:String)->void:
 				b.tooltip_text=c.Story.SITES[i]
 				b.position=coords(c.Story.POINTS[i])-Vector2(14,14)
 				b.pressed.connect(pin.bind(i))
+		"directory":
+			for i in range(directory*6,mini(35,directory*6+6)):
+				btn(g.venues.NAMES[i],venue_pin.bind(i))
+				text_at(g.venues.description(i)+"   ·   %d m"%g.active_position().distance_to(g.venues.SITES[i]),480,187+(i%6)*57,710,42,19,TEAL)
+			btn(t("Siguiente","Següent")+"  %d/6"%(directory+1),browse.bind((directory+1)%6))
+			btn(t("Volver","Torna"),open.bind("map"))
+			text_at(t("Elegir un local activa exploración libre. H para entrar a pie.","Triar un local activa exploració lliure. H per entrar a peu."),480,548,690,82,20,GOLD)
 		"help":
 			btn(t("Volver","Torna"),open.bind("pause"))
 			text_at("WASD / Stick L   ·   "+t("Mover","Mou")+"\nE / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\nQ / LT   ·   "+t("Golpe","Cop")+"     T / RT   ·   "+t("Disparo","Tret")+"\nZ   ·   "+t("Cubrirse","Cobrir-se")+"     B   ·   "+t("Botiquín","Farmaciola")+"\nH / Arriba   ·   Local     C / X   ·   "+t("Cámara","Càmera")+"\nF / B   ·   "+t("Taller","Taller")+"     G / RB   ·   "+t("Garaje","Garatge")+"\nR / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
@@ -223,6 +255,17 @@ func open(id:String)->void:
 	message=""
 	if first:first.call_deferred("grab_focus")
 func coords(p:Array)->Vector2:return Vector2((p[0]+850)/1180.0*660,(p[1]+620)/1445.0*485)
+func browse(i:int)->void:
+	directory=i
+	open("directory")
+func venue_pin(i:int)->void:
+	if g.patrol.level or g.stolen or g.cargo or c.phase!=0 or g.venues.inside>=0:
+		message=t("Termina el tramo y sal del local.","Acaba el tram i surt del local.")
+		open("directory")
+		return
+	c.switch(3)
+	pinned=20+i
+	close()
 func pin(i:int)->void:
 	pinned=i
 	g.note(c.Story.SITES[i])

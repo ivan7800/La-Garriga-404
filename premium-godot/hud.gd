@@ -116,9 +116,9 @@ func _draw()->void:
 		var alert:=Color("ff806c")
 		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
 		draw_rect(Rect2(24,207,520,59),dark)
-		line_text(Vector2(43,232),"POLICÍA   %d / 3   ·   %s   ·   %d m"%[police.level,("Salida %ds"%ceili(police.response) if police.response>0 else ("Patrulla" if police.sight else "Buscando")),police.gap],18,alert)
+		line_text(Vector2(43,232),"POLICÍA   %d / 5   ·   %s   ·   %d m"%[police.level,("Salida %ds"%ceili(police.response) if police.response>0 else ("Patrulla" if police.sight else "Buscando")),police.gap],18,alert)
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
-		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
+		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/(1.5+0.36*(police.level-1))),6),alert if police.close_time>0 else Color("69ffce"))
 
 	var cpn=game.campaign
 	draw_rect(Rect2(24,277,242,56),dark)

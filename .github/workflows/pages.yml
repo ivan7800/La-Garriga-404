@@ -34,13 +34,37 @@ jobs:
           name: godot-preview
           path: dist/passeig.png
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable
+          path: dist/downloads/Windows.zip
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
           path: dist
+  windows:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-portable
+      - name: Run packaged Windows tests
+        shell: pwsh
+        run: |
+          Expand-Archive Windows.zip game
+          Set-Location game
+          if (!(Test-Path LaGarriga.pck)) { throw "Missing game data" }
+          $log = Join-Path (Get-Location) 'qa.log'
+          $p = Start-Process -FilePath .\LaGarriga.exe -ArgumentList @('--headless','--log-file',$log,'--fixed-fps','60','--','--self-test') -Wait -PassThru
+          $report = Get-Content -Raw $log
+          Write-Host $report
+          if ($p.ExitCode -ne 0 -or $report -notmatch 'LG404_QA (\d+)/\1 passed' -or $report -match 'ERROR:|FAIL:|ObjectDB instances were leaked') { throw "Windows acceptance failed" }
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: test
+    needs: [test, windows]
     runs-on: ubuntu-latest
     permissions:
       contents: read

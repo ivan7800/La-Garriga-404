@@ -1,6 +1,7 @@
 ; LA GARRIGA VICE — 404, original open-world native preview
 config_version=5
 [application]
+run/disable_stdout=false
 config/name="LA GARRIGA VICE — 404 | Premium Alpha 0.6"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="LaGarrigaVice404-Premium"

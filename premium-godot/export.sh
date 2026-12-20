@@ -34,8 +34,9 @@ chmod +x "$temp/linux/LaGarriga.x86_64"
 timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/linux-qa"
 grep -q LG404_QA "$temp/linux-qa"
 ! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
-cp README.md ../ATTRIBUTION.md "$temp/win/"
-cp README.md ../ATTRIBUTION.md "$temp/linux/"
+cp README.md ../ATTRIBUTION.md Instalar.cmd "$temp/win/"
+cp README.md ../ATTRIBUTION.md instalar.sh "$temp/linux/"
+(cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha06/LaGarriga.pck")
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)
 (cd "$temp/linux" && zip -q "$root/dist/downloads/Linux.zip" *)
 cp ../ATTRIBUTION.md "$root/dist/premium/"

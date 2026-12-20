@@ -13,7 +13,10 @@
     "route_legs": 165,
     "automated_seconds": 3042.5,
     "human_duration": null,
-    "physical_devices": []
+    "physical_devices": [],
+    "software_render": "qa/render-linux-software-08.json",
+    "run": 50647857290,
+    "classic": 43
   },
   "roadmap": "ROADMAP-GOLD-404.md",
   "next": "Completar animación y arte, ampliar conducción y comprobar los recorridos con jugadores.",
@@ -21,6 +24,8 @@
     "commits/main",
     "pulls/11",
     "actions/runs?branch=main",
-    "premium-godot/README.md"
-  ]
+    "premium-godot/README.md",
+    "pulls/12"
+  ],
+  "game_commit": "e2c9ebf0ed9e2f157794ef32bc75236793b754bc"
 }

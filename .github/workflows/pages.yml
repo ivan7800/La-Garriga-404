@@ -13,8 +13,22 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      benchmark: ${{ steps.scope.outputs.benchmark }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: scope
+        name: Select render test for game changes or manual QA
+        run: |
+          bench=false
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            bench=true
+          elif [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            if ! git diff --quiet HEAD^1 HEAD -- premium-godot ':!premium-godot/*.md' ':!premium-godot/export.sh' ':!premium-godot/portal.html' ':!premium-godot/smoke.cjs'; then bench=true; fi
+          fi
+          echo "benchmark=$bench" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -25,10 +39,12 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html ATTRIBUTION.md .nojekyll dist/
+      - name: Install NSIS
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nsis librsvg2-bin
       - name: Validate and export Godot
         run: bash premium-godot/export.sh
       - name: Save Linux build for benchmark
-        if: github.event_name == 'pull_request'
+        if: steps.scope.outputs.benchmark == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: linux-benchmark
@@ -48,7 +64,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows-portable
-          path: dist/downloads/Windows.zip
+          path: |
+            dist/downloads/Windows.zip
+            dist/downloads/LaGarriga-Setup-x64.exe
           retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
@@ -56,7 +74,7 @@ jobs:
           path: dist
   render-benchmark:
     needs: test
-    if: github.event_name == 'pull_request'
+    if: needs.test.outputs.benchmark == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -96,6 +114,19 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive Windows.zip game
+          $setup = Start-Process -FilePath .\LaGarriga-Setup-x64.exe -ArgumentList '/S' -Wait -PassThru
+          $dest = Join-Path $env:LOCALAPPDATA 'Programs\LaGarrigaVice404\Alpha08'
+          if ($setup.ExitCode -ne 0) {throw 'installer'}
+          foreach ($file in @('LaGarriga.exe','LaGarriga.pck')) {
+            if ((Get-FileHash (Join-Path $dest $file)).Hash -ne (Get-FileHash (Join-Path 'game' $file)).Hash) {throw 'mismatch'}
+          }
+          $check = Join-Path $env:RUNNER_TEMP 'installed.log'
+          $installed = Start-Process -FilePath (Join-Path $dest 'LaGarriga.exe') -ArgumentList @('--headless','--log-file',$check,'--fixed-fps','60','--','--self-test') -Wait -PassThru
+          $data = Get-Content -Raw $check
+          if ($installed.ExitCode -ne 0 -or $data -notmatch 'LG404_QA (\d+)/\1 passed' -or $data -match 'ERROR:|FAIL:') {throw 'installed QA'}
+          $un = Start-Process -FilePath (Join-Path $dest 'Uninstall.exe') -ArgumentList '/S' -Wait -PassThru
+          if ($un.ExitCode -ne 0 -or (Test-Path (Join-Path $dest 'LaGarriga.exe'))) {throw 'uninstall'}
+          Write-Host "Installer, game data, installed QA and uninstall passed."
           Set-Location game
           if (!(Test-Path LaGarriga.pck)) { throw "Missing game data" }
           $log = Join-Path (Get-Location) 'qa.log'

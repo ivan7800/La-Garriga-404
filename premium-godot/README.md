@@ -106,3 +106,39 @@ Ejecuta desde la carpeta descomprimida en una terminal. En Windows usa `LaGarrig
 La prueba usa una reproducción programada con cámara sobre el paseo, conducción en tráfico, lluvia, persecución y noche. Cada tramo dura al menos 60 segundos en el modo completo. Utiliza el perfil gráfico normal, sin leer ni modificar la partida. Genera JSON y CSV con prefijo benchmark-404 en la carpeta de datos LaGarrigaVice404-Premium de cada usuario. Consulta el registro LG404_REPORT para la ruta exacta.
 
 La media divide fotogramas por tiempo. Los índices low_1 y low_0_1 invierten el tiempo medio del 1 % y el 0,1 % de cuadros más lentos. El pico de memoria estática corresponde a Godot, no a la memoria de vídeo. Las ejecuciones sin interfaz solo comprueban la lógica. Las ejecuciones con renderizado por software no sustituyen las pruebas en GPU física.
+
+## Paquetes de escritorio x64
+
+El instalador de Windows sin firma instala para el usuario actual, crea un acceso en Inicio y permite desinstalar desde Aplicaciones. Conserva las partidas en los datos de usuario de Godot. Como alternativa, descomprime el ZIP en una carpeta y ejecuta LaGarriga.exe junto a su PCK.
+
+Para Linux descarga la AppImage y ejecuta desde su carpeta
+
+```bash
+chmod +x LaGarriga-x86_64.AppImage
+./LaGarriga-x86_64.AppImage
+```
+
+Si falta FUSE, ejecuta `./LaGarriga-x86_64.AppImage --appimage-extract-and-run`. Los cuatro archivos se pueden comprobar con SHA256.txt. Para reconstruirlos con export.sh instala también NSIS en Linux. La compilación descarga appimagetool y el runtime de AppImage y comprueba sus huellas antes de usarlos.
+
+## Manual en català · Alpha 0.8
+
+### Instal·lació i partides
+
+Al navegador cal WebGL 2. Al mòbil, gira la pantalla en horitzontal. Per jugar sense connexió, extreu tot el ZIP. A Windows obre LaGarriga.exe. A Linux executa `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Mantén el fitxer LaGarriga.pck al costat de l’executable. Si falta, torna a extreure el paquet sencer.
+
+A Windows també pots fer servir l’instal·lador sense signatura. El joc apareix al menú Inici i el pots desinstal·lar des d’Aplicacions. A Linux pots donar permís d’execució a l’AppImage i obrir-la directament. Si falla FUSE, afegeix `--appimage-extract-and-run`. Per desinstal·lar la versió portàtil elimina només la carpeta extreta o l’AppImage. Conserva les dades d’usuari de Godot. L’edició clàssica té partides pròpies.
+
+### Primers passos
+
+Comença al Passeig. Acosta’t al cotxe blau, prem **E** i segueix les marques grogues fins a la plaça del Silenci. Frena amb la barra espaiadora, baixa amb **E** i fes el lliurament a peu. Per començar directament la campanya, tria Història al telèfon. En acabar els primers 30 capítols, la investigació continua amb 15 capítols nous.
+
+| Tecla | Comandament | Acció |
+|---|---|---|
+| WASD o fletxes | Palanca esquerra | Caminar, conduir i fer marxa enrere |
+| Ratolí | Palanca dreta | Mirar a peu |
+| E | Y | Parlar, lliurar, pujar al vehicle i baixar-ne |
+| J | Creu esquerra | Obrir el telèfon i consultar el mapa |
+| P | Start | Pausa i opcions |
+| H | Creu amunt | Entrar i sortir dels locals o fer benzina amb el cotxe aturat |
+
+Prem **C** per canviar de càmera al cotxe. Si l’objectiu demana aparcar, atura’t del tot sense baixar. En els encàrrecs 41 a 80 cal passar pels dos punts en ordre. **R** recupera el personatge i el cotxe però cancel·la l’objectiu actual. Canviar de mode també reinicia el tram. Per trobar els negatius, visita les biblioteques i els estudis del directori.

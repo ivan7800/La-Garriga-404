@@ -1,0 +1,220 @@
+extends Control
+var g:Node3D
+var c:Node3D
+var layer:Control
+var pad:Control
+var page:=""
+var row:=0
+var first:Button
+var message:=""
+var pinned:=-1
+var fingers:={}
+var credits_label:Label
+const GOLD:=Color("f8be68")
+const TEAL:=Color("75e4c4")
+func setup(game:Node3D)->void:
+	g=game
+	c=g.campaign
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter=Control.MOUSE_FILTER_IGNORE
+	pad=Control.new()
+	add_child(pad)
+	pad.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	for d in [["left","<",20,537],["right",">",202,537],["forward","^",111,449],["back","v",111,625],["interact","E",1178,622],["jump_brake","A",1088,622],["run","Run",998,622],["strike","Q",1178,534],["fire","T",1088,534],["cover","Z",998,534],["visit","H",1178,446],["camera","C",1088,446],["repair","F",998,446],["swap","G",908,446],["phone","J",1178,358],["pause_game","II",1088,358],["heal","+",998,358]]:
+		var b:=TouchScreenButton.new()
+		pad.add_child(b)
+		var tex:=GradientTexture2D.new()
+		tex.width=82
+		tex.height=80
+		tex.gradient=Gradient.new()
+		tex.gradient.colors=PackedColorArray([Color("153640dd"),Color("081c27aa")])
+		b.texture_normal=tex
+		b.action=d[0]
+		b.position=Vector2(d[2],d[3])
+		var label:=Label.new()
+		label.size=Vector2(82,80)
+		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		label.text=d[1]
+		label.add_theme_font_size_override("font_size",26)
+		label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		b.add_child(label)
+	pad.visible=g.touch
+func _input(event:InputEvent)->void:
+	if page!="" or not g.touch:return
+	if event is InputEventScreenTouch:
+		if event.pressed and event.position.x>290 and event.position.x<900:fingers[event.index]=true
+		elif not event.pressed:fingers.erase(event.index)
+	if event is InputEventScreenDrag and fingers.has(event.index) and not g.driving:
+		g.yaw-=event.relative.x*0.006
+		g.pitch=clampf(g.pitch+event.relative.y*0.003,0.1,0.75)
+func t(es:String,ca:String)->String:return c.tr2(es,ca)
+func text_at(s:String,x:int,y:int,w:int,h:int,sz:int,tint:=Color.WHITE)->Label:
+	var label:=Label.new()
+	layer.add_child(label)
+	label.position=Vector2(x,y)
+	label.size=Vector2(w,h)
+	label.text=s
+	label.modulate=tint
+	label.add_theme_font_size_override("font_size",sz)
+	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	return label
+func btn(s:String,fn:Callable)->void:
+	var b:=Button.new()
+	layer.add_child(b)
+	b.position=Vector2(70+((row/8)*365),174+(row%8)*57)
+	b.size=Vector2(350,48)
+	b.text="  "+s
+	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size",18)
+	for state in ["normal","hover","focus","pressed"]:
+		var style:=StyleBoxFlat.new()
+		style.bg_color=Color("17323b") if state=="normal" else Color("28685d")
+		style.border_width_left=4
+		style.border_color=TEAL if state=="normal" else GOLD
+		b.add_theme_stylebox_override(state,style)
+	b.pressed.connect(fn)
+	if row==0:first=b
+	row+=1
+func close()->void:
+	if layer:layer.queue_free()
+	layer=null
+	page=""
+	g.paused=false
+	g.hud.show()
+	pad.visible=g.touch
+	g.input_guard=2
+	if not g.test_mode and not g.touch:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	if OS.has_feature("web"):print("LG404_PLAY")
+func choose_mode(i:int)->void:
+	if g.patrol.level or g.stolen or g.cargo:
+		message=t("Termina la huida o el encargo actual.","Acaba la fugida o l’encàrrec actual.")
+		open("phone")
+		return
+	if i!=c.mode:c.switch(i)
+	close()
+func slot(i:int)->void:
+	if i==g.profile:
+		close()
+		return
+	c.save()
+	Engine.set_meta("lg_profile",i)
+	g.get_tree().call_deferred("reload_current_scene")
+func toggle(key:String)->void:
+	match key:
+		"ca":c.ca=not c.ca
+		"audio":g.ambience.muted=not g.ambience.muted
+		"touch":g.touch=not g.touch
+		"radio":c.radio=not c.radio
+		"quality":
+			g.quality=(g.quality+1)%3
+			g.apply_quality()
+	c.save()
+	open("settings")
+func purchase(i:int)->void:
+	if i>=5 and c.owned(i):
+		message=g.request_vehicle(i)
+		if message=="":close();return
+	else:message=t("Compra guardada","Compra desada") if c.buy(i) else t("Revisa saldo e inventario","Revisa saldo i inventari")
+	open("store")
+func open(id:String)->void:
+	if layer:layer.queue_free()
+	page=id
+	g.paused=true
+	g.hud.hide()
+	pad.hide()
+	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	layer=Control.new()
+	add_child(layer)
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var background:=ColorRect.new()
+	layer.add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.color=Color("08151ef2") if id!="home" else Color("051923bd")
+	text_at("404   /   LA GARRIGA      +      VALLÈS ORIENTAL",70,36,820,34,16,TEAL)
+	text_at("EL PREU DEL SILENCI" if c.ca else "EL PRECIO DEL SILENCIO",68,73,1090,78,43,GOLD)
+	text_at("CR %d  ·  %s %d"%[c.money(),t("Perfil","Perfil"),g.profile],990,39,280,32,18)
+	row=0
+	match id:
+		"home","pause":
+			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
+			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))
+			btn(t("Nueva partida / Cargar","Partida nova / Carrega"),open.bind("slots"))
+			btn(t("Opciones","Opcions"),open.bind("settings"))
+			btn(t("Controles","Controls"),open.bind("help"))
+			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())
+			if not OS.has_feature("web"):btn(t("Salir","Surt"),func():g._notification(NOTIFICATION_WM_CLOSE_REQUEST))
+			text_at(t("Vuelve a El Passeig. Tu padre ha dejado una llave de consigna y diez años de recibos.","Torna al Passeig. El pare ha deixat una clau de consigna i deu anys de rebuts."),520,222,595,180,28)
+			text_at(t("Prólogo · Sigue el anillo dorado. Para entrar directamente en la historia, abre el teléfono.","Pròleg · Segueix l’anell daurat. Per entrar directament a la història, obre el telèfon."),520,425,570,125,20,TEAL)
+		"slots":
+			for i in range(1,4):
+				var root:String=g.profile_path(i)
+				var used:=false
+				for j in 2:used=used or FileAccess.file_exists(root+str(j)+".json") or FileAccess.file_exists(root+"-life-"+str(j)+".cfg")
+				btn("0%d    %s"%[i,t("Cargar","Carrega") if used else t("Nueva partida","Partida nova")],slot.bind(i))
+			btn(t("Volver","Torna"),open.bind("pause"))
+			text_at(t("Elige un perfil vacío para empezar de cero. Cada perfil conserva dos copias.","Tria un perfil buit per començar de zero. Cada perfil conserva dues còpies."),500,200,600,110,23,TEAL)
+		"settings":
+			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+[t("Bajos","Baixos"),"Normal",t("Altos","Alts")][g.quality],toggle.bind("quality"))
+			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
+			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
+			btn(t("Táctil","Tàctil")+"   ·   "+("ON" if g.touch else "OFF"),toggle.bind("touch"))
+			btn(t("Volver","Torna"),open.bind("pause"))
+		"phone":
+			btn(t("Historia","Història")+"  ·  %d / 30"%c.chapter,choose_mode.bind(1))
+			btn(t("Encargos","Encàrrecs")+"  ·  %d / 40"%c.errands,choose_mode.bind(2))
+			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
+			btn(t("Mercado e inventario","Mercat i inventari"),open.bind("store"))
+			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
+			btn(t("Recuperar vehículo","Recupera vehicle"),func():g.reset_position();close())
+			btn(t("Volver al juego","Torna al joc"),close)
+			text_at(c.title(),500,190,665,130,27,GOLD)
+			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
+			text_at(t("Salud %d   ·   Botiquines %d   ·   Munición %d","Salut %d   ·   Farmacioles %d   ·   Munició %d")%[c.health,c.kits,c.ammo],500,410,660,60,20,TEAL)
+			text_at(t("Logros","Fites")+"    "+("+" if c.chapter>=30 else "-")+" Final   "+("+" if c.errands==40 else "-")+" 40/40   "+("+" if c.secrets==1023 else "-")+" Arxiu",500,490,630,65,21)
+		"store":
+			for i in 8:
+				var name_item:String=(c.GOODS_CA if c.ca else c.GOODS)[i]
+				btn(name_item+"  ·  "+((t("Pedir","Demana") if i>=5 else "OK") if c.owned(i) and i not in [0,2] else str(c.COST[i])+" CR"),purchase.bind(i))
+			btn(t("Volver","Torna"),open.bind("phone"))
+			text_at(t("El piso permite volver a Banys. La cafetería genera 120 CR por encargo. Pide los vehículos a pie junto al garaje G.","El pis permet tornar a Banys. La cafeteria genera 120 CR per encàrrec. Demana vehicles a peu al garatge G."),460,265,580,220,22,TEAL)
+			if c.owned(3) and not g.patrol.level and c.phase==0:
+				row=14
+				btn(t("Ir al piso","Ves al pis"),func():g.reset_position();g.character.position=c.Story.point(4);close())
+		"choice":
+			text_at(c.task()[7 if c.ca else 5],505,184,640,220,25)
+			btn(t("Publicar la prueba","Publica la prova"),func():c.decide(true);close())
+			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
+		"map":
+			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;close())
+			btn(t("Volver","Torna"),open.bind("phone"))
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,342,350,180,19)
+			var map:=Control.new()
+			layer.add_child(map)
+			map.position=Vector2(482,145)
+			map.size=Vector2(700,500)
+			map.draw.connect(func():
+				for r in g.city.data.roads:map.draw_line(coords(r[0]),coords(r[1]),Color("567680"),1)
+				var pos:Vector3=g.active_position()
+				map.draw_circle(coords([pos.x,pos.z]),6,Color.WHITE)
+			)
+			for i in 20:
+				var b:=Button.new()
+				map.add_child(b)
+				b.text=str(i+1)
+				b.tooltip_text=c.Story.SITES[i]
+				b.position=coords(c.Story.POINTS[i])-Vector2(14,14)
+				b.pressed.connect(pin.bind(i))
+		"help":
+			btn(t("Volver","Torna"),open.bind("pause"))
+			text_at("WASD / Stick L   ·   "+t("Mover","Mou")+"\nE / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\nQ / LT   ·   "+t("Golpe","Cop")+"     T / RT   ·   "+t("Disparo","Tret")+"\nZ   ·   "+t("Cubrirse","Cobrir-se")+"     B   ·   "+t("Botiquín","Farmaciola")+"\nH / Arriba   ·   Local     C / X   ·   "+t("Cámara","Càmera")+"\nF / B   ·   "+t("Taller","Taller")+"     G / RB   ·   "+t("Garaje","Garatge")+"\nR / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
+	text_at(message,70,646,1100,60,18,GOLD)
+	message=""
+	if first:first.call_deferred("grab_focus")
+func coords(p:Array)->Vector2:return Vector2((p[0]+850)/1180.0*660,(p[1]+620)/1445.0*485)
+func pin(i:int)->void:
+	pinned=i
+	g.note(c.Story.SITES[i])
+	close()

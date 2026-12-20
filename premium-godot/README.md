@@ -1,53 +1,66 @@
-# La Garriga Vice 404 · Living City Alpha 0.5
+# La Garriga Vice 404 · El precio del silencio
 
-[Portada](https://ivan7800.github.io/La-Garriga-404/) · [Godot Web](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.6 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-## Empezar
+## Primeros cinco minutos
 
-En navegador se requiere WebGL 2. Haz clic en el juego para capturar el ratón y activar el audio. En escritorio extrae el ZIP entero y ejecuta LaGarriga.exe o LaGarriga.x86_64 junto a su archivo PCK. En Linux usa `chmod +x LaGarriga.x86_64` si hace falta. Los paquetes son de prueba y carecen de firma. La edición clásica conserva la interfaz táctil y su propia partida.
+Pulsa **Jugar** para empezar el prólogo en El Passeig. Camina hasta el coche azul y pulsa E. Sigue las guías amarillas hasta Plaça del Silenci. Frena con espacio y baja del coche con E para completar la primera entrega a pie. El prólogo continúa con el sobre, el robo de Fúria, el alijo y las tres paradas del Vallès. Al terminar el prólogo se activa Historia.
 
-Para trabajar con las fuentes abre project.godot con Godot 4.8 y pulsa F5, o ejecuta `godot --path premium-godot` desde la raíz del repositorio.
+Para entrar directamente en la trama pulsa **Historia y teléfono → Historia** en el menú inicial. También puedes abrir el teléfono con J durante una partida. Elige Historia o Encargos y sigue la marca dorada. Pulsa E junto al contacto para recibir la misión y E de nuevo en el destino. Cuando el mensaje diga “Aparca”, hazlo al volante y totalmente parado. Los trayectos a pie se hacen sin entrar en un coche. Si el coche queda lejos, R recupera al personaje y el vehículo y cancela el objetivo en curso.
+
+El teléfono muestra las estadísticas, permite gastar créditos, elegir el modo y consultar el mapa. El destino de misión tiene prioridad sobre los puntos manuales. Un cambio de modo reinicia el tramo en curso. El selector de perfiles permite cargar otra partida o iniciar una en un perfil libre. El perfil 1 conserva las partidas de la Alpha 0.5.
+
+## Instalación
+
+En navegador se requiere WebGL 2. Usa la pantalla horizontal para los botones táctiles. En escritorio extrae **todo** el ZIP. Mantén juntos LaGarriga.pck y el ejecutable. [Sumas de verificación](https://ivan7800.github.io/La-Garriga-404/downloads/SHA256.txt).
+
+- Windows x64. Abre LaGarriga.exe directamente. Instalar.cmd realiza una copia opcional en %LOCALAPPDATA%\\LaGarrigaVice404\\Alpha06 y arranca el juego.
+- Linux x64. Ejecuta `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Para instalar por usuario usa `bash instalar.sh`. El destino predeterminado es ~/.local/share/LaGarrigaVice404/Alpha06.
+- Los instaladores rechazan destinos existentes. Para actualizar, conserva una copia anterior, descarga el ZIP nuevo y extrae en otra carpeta. Las partidas se almacenan aparte. Los paquetes carecen de firma.
+- Desarrollo. Abre premium-godot/project.godot con Godot 4.8 o ejecuta `godot --path premium-godot` desde la raíz. La edición clásica es independiente y utiliza sus propios guardados.
+
+## Controles
 
 | Teclado | Mando | Acción |
 |---|---|---|
-| WASD o flechas | Stick izquierdo | Andar, acelerar, dar marcha atrás y girar |
+| WASD o flechas | Stick izquierdo | Andar, acelerar, marcha atrás y dirección |
 | Ratón | Stick derecho | Mirar a pie |
-| E | Y | Entrar, salir o utilizar el servicio interior |
+| E | Y | Hablar, entregar, entrar, salir o utilizar el servicio interior |
+| J | Cruceta izquierda | Teléfono, historia, encargos, mercado y mapa |
+| P | Start | Pausa y opciones |
 | H | Cruceta arriba | Entrar y salir de un local, repostar parado |
 | Shift | LB | Correr |
 | Espacio | A | Saltar o frenar |
-| F | B | Reparar en T |
-| G | RB | Cambiar de coche en G tras completar Fúria |
-| C | X | Cambiar distancia de cámara |
-| R | Back | Volver a El Passeig y cancelar la huida |
-| P | Start | Pausar y reanudar |
+| Q / T | LT / RT | Golpe o disparo contra el rival de misión |
+| Z / B | Stick derecho pulsado / cruceta derecha | Cubrirse o usar botiquín |
+| F / G | B / RB | Reparar en T o cambiar de modelo de campaña en G tras Fúria |
+| C | X | Cámara próxima, lejana o primera persona |
+| R | Back | Volver a El Passeig y cancelar el tramo actual |
 | M | Cruceta abajo | Silenciar o activar sonido |
 | Esc | — | Soltar o capturar ratón |
 
-## Recorrido
+En táctil usa el bloque izquierdo para conducir o caminar. Desliza en el centro para mirar. A frena o salta. E interactúa y J abre el teléfono. El signo + consume un botiquín. El resto de botones reproduce las acciones indicadas. Puedes activar o desactivar la interfaz táctil en Opciones.
 
-1. Sube al Turó GT. Conduce a Plaça del Silenci, detente, baja y haz la entrega a pie. Cobras 450 CR.
-2. Recoge el sobre en El Passeig (+100 CR) y aparca en Carrer de Caselles (+650 CR).
-3. **Fúria**. Sube al deportivo rojo de El Passeig, despista a la patrulla y aparca en G. Cobras 900 CR y desbloqueas el Fúria RS.
-4. **Alijo**. Orienta el coche al norte antes de parar en el depósito. Lleva la carga a Plaça del Silenci tras escapar. Cobras 1400 CR.
-5. **Ruta del Vallès**. Aparca en las tres paradas indicadas, junto a la estación, el Congost y el polígono. Recibes 500, 700 y 1100 CR. El café mejora el esprint durante dos minutos, la tienda cambia la chaqueta y la estación de servicio repara y reposta. Son servicios gratuitos. Los tres interiores comparten una sala instanciada.
+## Historia, actividades y economía
 
-Sigue el anillo dorado. Para entregar detén el coche a menos de 4,5 m del destino. La ruta amarilla es orientativa. A pie puedes abordar los 12 vehículos del tráfico a menos de 3,7 m salvo durante el robo de misión o el traslado del alijo. Solo se controla uno a la vez. Al cambiarlo o recuperar la posición, vuelve al circuito. El garaje conserva los dos modelos de campaña.
+La historia original sigue los documentos que dejó un conductor tras el incendio de una finca. Los personajes y negocios son ficticios. Los 30 capítulos breves se reparten entre 12 contactos. Tres decisiones sobre las pruebas llevan a tres desenlaces. Los 40 encargos secundarios combinan ocho rutas por modalidad en recados, taxi, urgencias, fuga y escolta. Las tareas comparten mecánicas. Se recogen diez documentos dorados a pie. El teléfono registra el final, el archivo y los encargos.
 
-Los golpes fuertes causan daños y elevan la alerta durante una persecución. Hay tres niveles y una segunda patrulla desde el nivel dos. Mantén más de 16 m durante 1,5 s para escapar. Si una patrulla permanece a menos de 5 m durante 1,8 s te detiene. La lluvia alarga la frenada. Con el depósito agotado se puede seguir a velocidad reducida. Un día dura 12 minutos y el tiempo cambia cada 90 segundos.
+Los enfrentamientos se limitan a un rival en los objetivos correspondientes. Las armas requieren compra y munición. Hay selección automática de objetivo, comprobación de visibilidad y cobertura simplificada. Al perder la salud vuelves a la zona de urgencias con una penalización de hasta 150 CR. Tras una detención reapareces en el punto policial. Mantén a ambas patrullas a más de 16 metros durante 1,5 segundos para escapar.
 
-## Guardado
-
-Cada cobro alterna entre user://progress0.json y user://progress1.json en LaGarrigaVice404-Premium. Se recupera el último punto válido, incluidos los guardados de las alfas 0.3 y 0.4. Vuelves a El Passeig. Daños, combustible, ropa, hora y trayectos parciales solo duran la sesión. Las ediciones de navegador y escritorio no sincronizan guardados. Para empezar de cero en escritorio, cierra el juego y mueve ambos archivos a una carpeta de respaldo.
+Puedes comprar un piso con regreso rápido, una cafetería que aporta 120 CR a cada encargo y tres vehículos. Tras comprarlos vuelve al mercado a pie junto a G y selecciona Pedir. Los 24 coches del tráfico se pueden tomar de uno en uno fuera de los transportes especiales. El depósito vacío reduce la velocidad. La bicicleta no consume combustible. El café abre de 6 a 23, la tienda de 9 a 21 y la estación de servicio a todas horas. Los servicios básicos son gratuitos. La radio se activa en Opciones.
 
 ## Datos y limitaciones
 
-El distrito mide 1180 × 1445 m. Incluye 1934 tramos de carretera, 1393 caminos, 1376 huellas de edificio, 26 tramos ferroviarios y 18 polígonos de agua. Cartografía © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Véase [ATTRIBUTION.md](../ATTRIBUTION.md). Desde la raíz, `python3 premium-godot/prepare_map.py` y `python3 premium-godot/prepare_routes.py` regeneran los datos desde src/map-data.mjs. Los identificadores industriales proceden de las etiquetas building=industrial de la captura OSM. Las fachadas, el andén y los negocios son interpretaciones originales.
+El distrito mide 1180 × 1445 m. Incluye 1934 tramos de carretera, 1393 caminos, 1376 huellas de edificio, 26 tramos ferroviarios y 18 polígonos de agua. Cartografía © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Véase [ATTRIBUTION.md](../ATTRIBUTION.md). Desde la raíz, `python3 premium-godot/prepare_map.py` y `python3 premium-godot/prepare_routes.py` regeneran los datos desde src/map-data.mjs. Los identificadores industriales proceden de las etiquetas building=industrial de la captura OSM.
 
-El terreno es plano, el río es visual y la estación es decorativa. Las 12 rutas de tráfico y los 22 peatones se concentran en el centro. La policía y la guía de conducción utilizan la red de calles en ambos sentidos, sin restricciones de giro ni semáforos. La captura usa proximidad y no hay colisión física con las patrullas. Las ruedas carecen de suspensión simulada.
+El mapa es una interpretación de terreno plano. El río, el tren y las emergencias son visuales. Los 46 peatones siguen trayectos locales con variación nocturna. Hay cruces señalizados de muestra. La policía y el GPS usan la red en ambos sentidos, sin restricciones de giro. Las patrullas capturan por proximidad. La suspensión visual, las extremidades articuladas y la cabina son aproximaciones. Se agrupan fachadas por celdas y se retira detalle a distancia. Las mallas base y colisiones permanecen cargadas.
 
-## Verificación
+La historia y los menús principales incluyen español y catalán. Algunos avisos permanecen en español. La radio es un bucle musical original breve. La duración completa, la calidad de audio y los objetivos de FPS en equipos reales siguen pendientes de medición.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. El registro QA-ALPHA-0.5.txt documenta las comprobaciones locales. El primer encargo se recorre con entradas físicas simuladas. El segundo y las paradas del Vallès se comprueban en posiciones preparadas. Fúria y Alijo se conducen con entradas simuladas desde puntos de prueba. Se comprueba la conectividad de la red hacia cada parada. Las pruebas utilizan archivos de guardado separados.
+## Guardado y validación
 
-El flujo de Pages ejecuta export.sh con Godot 4.8 y plantillas oficiales verificadas. Prueba las fuentes, el paquete Linux, una captura con renderizado por software y la carga del juego web. La ejecución en Windows, el mando físico, el audio real y el rendimiento en equipos de usuario requieren comprobación adicional. Inspección directa de las fuentes, sin ejecutar REA.
+Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
+
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.6.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 70 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+
+Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.6.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.

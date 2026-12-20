@@ -13,6 +13,30 @@ var coat:=0
 var panels:Array[Label3D]=[]
 var title:Label3D
 var fuel:=100.0
+var sets:Array[Node3D]=[]
+const HOURS:=[[6,23],[9,21],[0,24]]
+func is_open(i:int)->bool:
+	return game.climate.hour>=HOURS[i][0] and game.climate.hour<HOURS[i][1]
+func furnish()->void:
+	for i in 3:
+		var set_root:=Node3D.new()
+		add_child(set_root)
+		set_root.position=ROOM
+		sets.append(set_root)
+		set_root.hide()
+		for side in [-1,1]:
+			for j in 3:
+				var p:=Vector3(3.35*side,0,2.4*j-1.6)
+				if i==0:
+					game.city.cylinder(set_root,0.64,0.64,0.12,p+Vector3.UP*0.86,Color("d69357"))
+					game.city.cylinder(set_root,0.09,0.14,0.85,p+Vector3.UP*0.42,Color("312733"))
+					game.city.cylinder(set_root,0.09,0.07,0.19,p+Vector3.UP*1.03,Color("ffefdd"))
+				elif i==1:
+					game.city.cylinder(set_root,0.22,0.26,1.05,p+Vector3.UP*0.52,Color("312937"))
+					game.city.box(set_root,Vector3(0.65,0.85,0.33),p+Vector3.UP*1.37,Color(["355770","b75c39","758345"][j]))
+				else:
+					for k in range(j+1):game.city.cylinder(set_root,0.48,0.48,0.27,p+Vector3.UP*(0.14+k*0.3),Color("202226"))
+
 
 func label(where:Vector3,message:String)->Label3D:
 	var text:=Label3D.new()
@@ -36,6 +60,7 @@ func block(where:Vector3,dimensions:Vector3,tint:Color)->void:
 
 func setup(owner_game:Node3D)->void:
 	game=owner_game
+	furnish()
 	for i in 3:
 		panels.append(label(SITES[i]+Vector3.UP*2.7,NAMES[i]+"  /  H"))
 		game.city.cylinder(self,0.65,0.65,0.04,SITES[i]+Vector3.UP*0.09,Color("53dfcb"))
@@ -68,6 +93,7 @@ func nearby()->int:
 
 func leave()->void:
 	if inside<0:return
+	sets[inside].hide()
 	inside=-1
 	game.character.position=last
 	game.character.velocity=Vector3.ZERO
@@ -80,11 +106,15 @@ func visit()->void:
 		return
 	var i:=nearby()
 	if i<0 or game.patrol.level:return
+	if not is_open(i):
+		game.note(game.campaign.tr2("Cerrado","Tancat")+"  ·  %02d–%02d"%HOURS[i])
+		return
 	if game.driving:
 		if i==2 and absf(game.car_speed)<0.6:service(i)
 		else:game.note("Baja del coche para entrar")
 		return
 	inside=i
+	sets[i].show()
 	last=game.character.position
 	heading=game.yaw
 	game.character.position=ROOM+Vector3(0,0,1)
@@ -105,4 +135,4 @@ func service(i:int)->void:
 
 func tick(dt:float)->void:
 	boost=maxf(0,boost-dt)
-	if game.driving:fuel=maxf(0,fuel-absf(game.car_speed)*dt/80)
+	if game.driving and game.vehicle_kind!=6:fuel=maxf(0,fuel-absf(game.car_speed)*dt/80)

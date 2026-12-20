@@ -20,7 +20,11 @@ func populate(owner_game: Node3D) -> void:
 				a = city.point(road[0])
 				b = city.point(road[1])
 				if a.distance_to(b)<32: continue
-				if maxf(absf(a.x),absf(b.x))>207 or maxf(absf(a.z),absf(b.z))>206: continue
+				if count<22:
+					if maxf(absf(a.x),absf(b.x))>207 or maxf(absf(a.z),absf(b.z))>206:continue
+				else:
+					if a.x< -825 or a.z< -600 or a.x>310 or a.z>805:continue
+					if actors.any(func(o):return not o.motor and o.a.distance_to(a)<125):continue
 				var axis := a.direction_to(b)
 				a += axis*1.5
 				b -= axis*1.5
@@ -78,7 +82,7 @@ func populate(owner_game: Node3D) -> void:
 				body.look_at(b)
 			actors.append(actor)
 			count += 1
-			if count >= (12 if motor else 22): break
+			if count >= (24 if motor else 46): break
 
 func make_loop(points:Array) -> Curve3D:
 	var curve := Curve3D.new()
@@ -101,7 +105,14 @@ func make_loop(points:Array) -> Curve3D:
 func advance(dt:float) -> void:
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
-		if not body.visible:continue
+		if not body.visible:
+			if actor.motor or game.climate.hour<6:continue
+			body.show()
+			body.collision_layer=2
+		if not actor.motor and game.climate.hour<6 and actor.speed<1.3:
+			body.visible=false
+			body.collision_layer=0
+			continue
 		var goal: Vector3 = actor.b
 		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_to(game.active_position())<22
 		if panic and goal.distance_to(game.active_position())<actor.a.distance_to(game.active_position()):
@@ -111,7 +122,7 @@ func advance(dt:float) -> void:
 		if actor.motor:
 			goal = actor.curve.sample_baked(fposmod(actor.distance+2.6,actor.length))
 		var heading := body.position.direction_to(goal)
-		var blocked := false
+		var blocked:bool=actor.motor and game.scenery.must_stop(body.position,heading)
 		for obstacle in [game.car,game.red,game.character]:
 			if not obstacle.visible: continue
 			if obstacle == game.character and game.driving: continue

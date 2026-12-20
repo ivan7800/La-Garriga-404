@@ -5,6 +5,7 @@ const START := Vector3(0,0,4)
 const CAR_START := Vector3(-0.35,0,-6)
 const PARK := Vector3(-2.7,0,-43)
 const DELIVERY := Vector3(-5.1,0,-59)
+var scenery=preload("res://scenery.gd").new()
 var city:Node3D
 var character:CharacterBody3D
 var car:CharacterBody3D
@@ -29,6 +30,80 @@ const Progress=preload("res://progress.gd")
 var progress:Progress
 var save_notice:=""
 var notice_seconds:=0.0
+var campaign=preload("res://campaign.gd").new()
+var menu=preload("res://dashboard.gd").new()
+var profile:=1
+var quality:=1
+var touch:=false
+var input_guard:=0
+var hired:CharacterBody3D
+var vehicle_kind:=-1
+var suspension:=0.0
+var heave:=0.0
+var last_speed:=0.0
+func profile_path(i:int)->String:
+	return "user://progress" if i==1 else "user://slot"+str(i)+"-"
+func apply_quality()->void:
+	climate.sun.shadow_enabled=quality>0
+	city.surfaces.set_shader_parameter("detail",quality>0)
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
+	cam.far=[450,1800,2600][quality]
+func has_target()->bool:
+	return campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
+func clear_hire()->void:
+	if is_instance_valid(hired):
+		hired.hide()
+		hired.collision_layer=0
+		hired.queue_free()
+		hired=null
+	vehicle_kind=-1
+func request_vehicle(i:int)->String:
+	if not campaign.owned(i) or driving or patrol.level or character.position.distance_to(GARAGE)>7 or stolen or cargo:
+		return campaign.tr2("Acércate a G a pie sin alerta ni carga.","Acosta’t a G a peu sense alerta ni càrrega.")
+	clear_hire()
+	return_motor()
+	hired=CharacterBody3D.new()
+	add_child(hired)
+	hired.position=GARAGE+Vector3.UP*0.02
+	hired.rotation.y=0.06
+	hired.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
+	hired.set_meta("damage",0)
+	hired.collision_mask=3
+	var shape:=BoxShape3D.new()
+	shape.size=Vector3(1.95,2.1,4.7) if i==5 else Vector3(0.7,1.3,1.95)
+	city.attach_shape(hired,shape,Vector3.UP*(shape.size.y*0.5+0.12))
+	var dark:=Color("192939")
+	if i==5:
+		city.box(hired,Vector3(1.95,1.86,4.5),Vector3.UP*1.35,Color("d4c897"))
+		city.box(hired,Vector3(1.98,0.78,1.34),Vector3(0,1.68,-1.62),dark)
+		city.box(hired,Vector3(1.98,0.24,4.55),Vector3.UP*0.92,Color("cc5738"))
+		for side in [-1,1]:
+			for axle in [-1.4,1.4]:city.cylinder(hired,0.42,0.42,0.3,Vector3(0.89*side,0.43,axle),dark).rotation.z=PI/2
+	else:
+		for axle in [-0.74,0.74]:
+			city.cylinder(hired,0.35,0.35,0.12 if i==6 else 0.24,Vector3(0,0.36,axle),dark).rotation.z=PI/2
+			city.box(hired,Vector3(0.09,0.76,0.09),Vector3(0,0.65,axle*0.74),Color("d6a049")).rotation.x=-axle*0.7
+		city.box(hired,Vector3(0.15 if i==6 else 0.45,0.12 if i==6 else 0.48,1.1),Vector3.UP*0.72,Color("e27b36"))
+		city.box(hired,Vector3(0.78,0.08,0.09),Vector3(0,1.1,-0.5),dark)
+		city.box(hired,Vector3(0.29,0.08,0.42),Vector3(0,1,0.22),dark)
+		var rider:Node3D=campaign.actor(Color("326874"))
+		rider.reparent(hired,false)
+		rider.name="Rider"
+		rider.scale=Vector3(0.93,0.85,0.93)
+		rider.position=Vector3(0,0.27,0.14)
+		rider.rotation.x=-0.16
+	blue.hide()
+	red.hide()
+	blue.collision_layer=0
+	red.collision_layer=0
+	car=hired
+	wheels=[]
+	vehicle_kind=i
+	character.position=GARAGE+Vector3.RIGHT*2.35
+	car_speed=0
+	steering=0
+	interact()
+	return ""
 func load_progress()->void:
 	var d:=progress.restore()
 	if not d.is_empty():
@@ -85,7 +160,7 @@ func setup_guide()->void:
 func route()->void:
 	guide.clear()
 	for arrow in arrows:arrow.hide()
-	if not driving or stage>=11 or venues.inside>=0 or stage in [2,3]:return
+	if not driving or not has_target() or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
 	var graph:AStar3D=patrol.network
 	guide=graph.get_point_path(graph.get_closest_point(car.position),graph.get_closest_point(target_position()))
 	for i in mini(arrows.size(),guide.size()-1):
@@ -124,6 +199,7 @@ func return_motor()->void:
 	borrowed={}
 
 func take_motor(actor:Dictionary)->void:
+	clear_hire()
 	return_motor()
 	borrowed=actor
 	var body:AnimatableBody3D=actor.body
@@ -176,6 +252,7 @@ func build_fleet()->void:
 	reset_fleet()
 
 func select_vehicle(next:CharacterBody3D)->void:
+	clear_hire()
 	return_motor()
 	car=next
 	wheels=red_wheels if car==red else blue_wheels
@@ -194,7 +271,7 @@ func reset_fleet()->void:
 	select_vehicle(blue)
 
 func can_steal()->bool:
-	return stage==6 and not stolen and not driving and character.position.distance_to(red.position)<3.7
+	return campaign.mode==0 and stage==6 and not stolen and not driving and character.position.distance_to(red.position)<3.7
 
 func parked(where:Vector3)->bool:
 	return driving and absf(car_speed)<0.6 and car.position.distance_to(where)<4.5
@@ -219,6 +296,7 @@ func swap()->void:
 
 func impact(speed:float)->void:
 	if speed<5 or cooldown>0:return
+	if speed>13:campaign.health-=roundi(speed*0.6)
 	cooldown=0.7
 	car.set_meta("damage",mini(100,int(car.get_meta("damage"))+roundi(speed*2)))
 	if patrol.level:patrol.level=mini(3,patrol.level+1)
@@ -228,10 +306,12 @@ func jobs(dt:float)->void:
 	var result:String=patrol.advance(active_position(),dt)
 	if result=="caught":
 		reset_position()
+		character.position=campaign.Story.point(7)
 		note("Detenido · Reintenta el encargo")
 		return
 	if result=="escaped":note("Patrulla despistada · Entrega disponible")
 	if patrol.level:return
+	if campaign.mode!=0:return
 	if stage>=8 and stage<11 and parked(venues.SITES[stage-8]):
 		credits+=[500,700,1100][stage-8]
 		stage+=1
@@ -250,10 +330,14 @@ func jobs(dt:float)->void:
 func _ready()->void:
 	test_mode="--self-test" in OS.get_cmdline_user_args()
 	get_tree().auto_accept_quit=OS.has_feature("web")
-	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new()
+	profile=Engine.get_meta("lg_profile",1)
+	touch=DisplayServer.is_touchscreen_available()
+	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new(profile_path(profile))
 	if not test_mode:load_progress()
 	setup_input()
 	city=City.new();add_child(city);city.build()
+	add_child(scenery)
+	scenery.setup(city)
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	venues.setup(self)
@@ -263,16 +347,24 @@ func _ready()->void:
 	population.populate(self)
 	character.collision_mask=3
 	car.collision_mask=3
-	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=680;add_child(cam);cam.current=true
+	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=2600;add_child(cam);cam.current=true
 	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
+	add_child(campaign)
+	campaign.setup(self)
+	ui.add_child(menu)
+	menu.setup(self)
+	apply_quality()
 	update_marker();update_camera(1.0)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if test_mode:call_deferred("self_test")
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
-	elif OS.has_feature("web"):print("LG404_READY")
+	else:
+		menu.open("home")
+		if OS.has_feature("web"):print("LG404_READY")
 var closing:=false
 func _notification(what:int)->void:
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
+		if not test_mode:campaign.save()
 		await drain_audio()
 		get_tree().quit()
 
@@ -290,7 +382,7 @@ func capture_qa()->void:
 	hud.hide()
 	marker.hide()
 	set_physics_process(false)
-	cam.position=Vector3(3.2,1.65,-0.5)
+	cam.position=Vector3(2.9,1.48,-0.35)
 	cam.look_at(Vector3(-2.2,1.15,-7),Vector3.UP)
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -305,14 +397,17 @@ func capture_qa()->void:
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
 
 func setup_input()->void:
-	for row in [["pause_game",KEY_P,KEY_P,-1,0],["mute",KEY_M,KEY_M,-1,0],["visit",KEY_H,KEY_H,-1,0],["repair",KEY_F,KEY_F,-1,0],["swap",KEY_G,KEY_G,-1,0],["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
-		var action:String=row[0];InputMap.add_action(action,0.18)
+	for row in [["phone",KEY_J,KEY_J,-1,0],["strike",KEY_Q,KEY_Q,JOY_AXIS_TRIGGER_LEFT,1],["fire",KEY_T,KEY_T,JOY_AXIS_TRIGGER_RIGHT,1],["cover",KEY_Z,KEY_Z,-1,0],["heal",KEY_B,KEY_B,-1,0],["pause_game",KEY_P,KEY_P,-1,0],["mute",KEY_M,KEY_M,-1,0],["visit",KEY_H,KEY_H,-1,0],["repair",KEY_F,KEY_F,-1,0],["swap",KEY_G,KEY_G,-1,0],["forward",KEY_W,KEY_UP,JOY_AXIS_LEFT_Y,-1],["back",KEY_S,KEY_DOWN,JOY_AXIS_LEFT_Y,1],["left",KEY_A,KEY_LEFT,JOY_AXIS_LEFT_X,-1],["right",KEY_D,KEY_RIGHT,JOY_AXIS_LEFT_X,1],["run",KEY_SHIFT,KEY_SHIFT,-1,0],["interact",KEY_E,KEY_ENTER,-1,0],["jump_brake",KEY_SPACE,KEY_SPACE,-1,0],["camera",KEY_C,KEY_C,-1,0],["reset",KEY_R,KEY_R,-1,0]]:
+		var action:String=row[0]
+		if InputMap.has_action(action):continue
+		InputMap.add_action(action,0.18)
 		for k in [row[1],row[2]]:
 			var e:=InputEventKey.new();e.physical_keycode=k;InputMap.action_add_event(action,e)
 		if row[3]>=0:
 			var joy:=InputEventJoypadMotion.new();joy.axis=row[3];joy.axis_value=row[4];InputMap.action_add_event(action,joy)
-	for row in [["pause_game",JOY_BUTTON_START],["mute",JOY_BUTTON_DPAD_DOWN],["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
-		var e:=InputEventJoypadButton.new();e.button_index=row[1];InputMap.action_add_event(row[0],e)
+	for row in [["phone",JOY_BUTTON_DPAD_LEFT],["cover",JOY_BUTTON_RIGHT_STICK],["heal",JOY_BUTTON_DPAD_RIGHT],["pause_game",JOY_BUTTON_START],["mute",JOY_BUTTON_DPAD_DOWN],["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
+		var e:=InputEventJoypadButton.new();e.button_index=row[1]
+		if not InputMap.action_has_event(row[0],e):InputMap.action_add_event(row[0],e)
 func setup_light()->void:
 	var env:=Environment.new();env.background_mode=Environment.BG_SKY
 	var sky:=Sky.new();var sm:=ProceduralSkyMaterial.new();sm.sky_top_color=Color("4883aa");sm.sky_horizon_color=Color("d2d3bb");sm.ground_horizon_color=Color("d7c7a6");sm.ground_bottom_color=Color("777e76");sky.sky_material=sm;env.sky=sky
@@ -322,6 +417,8 @@ func setup_light()->void:
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
 	add_child(climate)
 	climate.setup(city,env,sun)
+var knees:Array[Node3D]=[]
+var elbows:Array[Node3D]=[]
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
@@ -336,9 +433,25 @@ func create_character()->void:
 	city.cylinder(character_mesh,0.14,0.14,0.095,Vector3(0,1.84,0),Color("3a3029"),12)
 	for side in [-1,1]:
 		var leg:=Node3D.new();character_mesh.add_child(leg);leg.position=Vector3(side*0.12,0.95,0);legs.append(leg)
-		city.box(leg,Vector3(0.18,0.78,0.21),Vector3(0,-0.39,0),Color("343943"));city.box(leg,Vector3(0.19,0.15,0.32),Vector3(0,-0.80,-0.06),Color("24282a"))
-		var arm:=Node3D.new();character_mesh.add_child(arm);arm.position=Vector3(side*0.29,1.45,0);arms.append(arm)
-		city.box(arm,Vector3(0.15,0.43,0.18),Vector3(0,-0.22,0),Color("384f54"));city.box(arm,Vector3(0.13,0.15,0.15),Vector3(0,-0.50,0),Color("bc8769"))
+		city.box(leg,Vector3(0.18,0.4,0.21),Vector3(0,-0.2,0),Color("343943"))
+		var knee:=Node3D.new()
+		leg.add_child(knee)
+		knee.position.y=-0.4
+		knees.append(knee)
+		city.box(knee,Vector3(0.16,0.39,0.19),Vector3(0,-0.19,0),Color("343943"))
+		city.box(knee,Vector3(0.19,0.15,0.32),Vector3(0,-0.43,-0.06),Color("24282a"))
+		var arm:=Node3D.new()
+		character_mesh.add_child(arm)
+		arm.position=Vector3(side*0.29,1.45,0)
+		arms.append(arm)
+		city.box(arm,Vector3(0.15,0.3,0.18),Vector3(0,-0.15,0),Color("384f54"))
+		var elbow:=Node3D.new()
+		arm.add_child(elbow)
+		elbow.position.y=-0.3
+		elbows.append(elbow)
+		city.box(elbow,Vector3(0.13,0.24,0.15),Vector3(0,-0.12,0),Color("384f54"))
+		city.box(elbow,Vector3(0.13,0.15,0.15),Vector3(0,-0.29,0),Color("bc8769"))
+
 func create_car(paint:=Color("296a78"))->void:
 	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
 	var shape:=BoxShape3D.new();shape.size=Vector3(1.94,1.26,4.37);city.attach_shape(car,shape,Vector3(0,0.77,0))
@@ -346,7 +459,14 @@ func create_car(paint:=Color("296a78"))->void:
 	var black:=Color("18282e")
 	city.box(car,Vector3(1.86,0.53,4.25),Vector3(0,0.63,0),paint)
 	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1))
-	city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),black)
+	var glass:MeshInstance3D=city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),Color("273b49"))
+	glass.material_override.roughness=0.13
+	city.box(car,Vector3(1.77,0.1,0.14),Vector3(0,1.22,1.93),black)
+	city.box(car,Vector3(0.61,0.16,0.04),Vector3(0,0.68,2.14),Color("e5ddc8"))
+	for j in 9:
+		city.box(car,Vector3(0.024,0.13,0.042),Vector3((j-4)*0.065,0.68,2.15),black)
+	for i in 3:
+		city.box(car,Vector3(0.96,0.04,0.03),Vector3(0,0.57+i*0.075,-2.16),black)
 	city.box(car,Vector3(1.48,0.11,1.57),Vector3(0,1.48,0.28),paint)
 	city.box(car,Vector3(1.76,0.17,0.22),Vector3(0,0.43,-2.16),black)
 	city.box(car,Vector3(1.76,0.17,0.20),Vector3(0,0.43,2.16),black)
@@ -369,9 +489,11 @@ func create_marker()->void:
 	marker=Node3D.new();add_child(marker)
 	var mesh:=TorusMesh.new();mesh.inner_radius=2.2;mesh.outer_radius=2.5
 	var inst:=MeshInstance3D.new();inst.mesh=mesh;var mat:=StandardMaterial3D.new();mat.albedo_color=Color("e5bd67");mat.emission_enabled=true;mat.emission=Color("e5bd67");inst.material_override=mat;marker.add_child(inst);inst.position.y=0.15
-	var loc:=Label3D.new();loc.text="DESTINO";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
+	var loc:=Label3D.new();loc.text="+";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
+	if campaign.active():return campaign.location()
+	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:return campaign.Story.point(menu.pinned)
 	if stage>=8 and stage<11:return venues.SITES[stage-8]
 	if stage==6:return GARAGE if stolen else RED_START
 	if stage==7:return PARK if cargo else DEPOT
@@ -382,17 +504,25 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
-	if patrol.level:return "Huida · Mantén más de 16 m durante 1,5 s"
+	if patrol.level:return campaign.tr2("Huida · Mantén más de 16 m durante 1,5 s","Fugida · Mantén més de 16 m durant 1,5 s")
+	if campaign.mode!=0:return campaign.label()
+	if campaign.ca:
+		if stage==6:return "Fúria · Aparca al garatge" if stolen else "Fúria · Roba el cotxe vermell a peu"
+		if stage==7:return "Paquet · Aparca a la plaça del Silenci" if cargo else "Paquet · Atura’t al dipòsit del Passeig"
+		if stage>=11:return "Exploració lliure · Ruta completada"
+		if stage>=8:return "Ruta · Aparca a "+venues.NAMES[stage-8]
+		return ["Acosta’t a l’esportiu","Condueix a la plaça del Silenci","Lliurament a peu","Recull el sobre al Passeig","Torna al cotxe","Aparca al carrer de Caselles"][stage]
 	if stage==6:return "Fúria · Aparca en el garaje" if stolen else "Fúria · Roba el deportivo rojo a pie"
 	if stage==7:return "Alijo · Aparca en Plaça del Silenci" if cargo else "Alijo · Para en el depósito de El Passeig"
 	if stage>=11:return "Exploración libre · Ruta del Vallès completada"
 	if stage>=8:return "Ruta · Aparca en "+venues.NAMES[stage-8]
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
-	if venues.inside>=0:return "E / Y  ·  Usar servicio      H / ↑ mando  ·  Salir"
+	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
+	if venues.inside>=0:return "E / Y  ·  Usar servicio      H / Arriba mando  ·  Salir"
 	if venues.nearby()>=0 and not patrol.level:
-		if driving and venues.nearby()==2:return "H / ↑ mando  ·  Repostar parado     E / Y  ·  Salir"
-		if not driving:return "H / ↑ mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
+		if driving and venues.nearby()==2:return "H / Arriba mando  ·  Repostar parado     E / Y  ·  Salir"
+		if not driving:return "H / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
 	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return "E / Y  ·  Tomar coche del tráfico"
 	if can_steal():return "E / Y  ·  Robar el Fúria RS"
 	if parked(SHOP):return "F / B  ·  Reparar gratis     E / Y  ·  Salir"
@@ -403,6 +533,7 @@ func prompt()->String:
 	if character.position.distance_to(car.position)<3.7:return "E / Y  ·  Entrar al vehículo"
 	return ""
 func _unhandled_input(event:InputEvent)->void:
+	if paused or touch:return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -413,11 +544,22 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("mute"):
 		ambience.muted=not ambience.muted
 		note("Audio desactivado" if ambience.muted else "Audio activado")
-	if Input.is_action_just_pressed("pause_game"):paused=not paused
+	if input_guard>0:
+		input_guard-=1
+		return
+	if campaign.choice:
+		if menu.page!="choice":menu.open("choice")
+	elif Input.is_action_just_pressed("pause_game") or Input.is_action_just_pressed("phone"):
+		if paused:menu.close()
+		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
 	if paused:
-		for sound in [ambience.engine,ambience.rain,ambience.siren]:sound.volume_db=-80
+		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
 		return
 	climate.advance(dt)
+	scenery.advance(dt)
+	scenery.urban_tick(self,dt)
+	city.surfaces.set_shader_parameter("wet",climate.wetness)
+	city.surfaces.set_shader_parameter("dusk",1.0-climate.intensity)
 	ambience.mix(self)
 	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:
@@ -429,28 +571,34 @@ func _physics_process(dt:float)->void:
 	notice_seconds=maxf(0,notice_seconds-dt)
 	var old_credits:=credits
 	if Input.is_action_just_pressed("interact"):interact()
-	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%2
+	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%3
 	if Input.is_action_just_pressed("reset"):reset_position()
 	if Input.is_action_just_pressed("repair"):repair()
 	if Input.is_action_just_pressed("swap"):swap()
 	population.advance(dt)
 	if driving:drive(dt)
 	else:walk(dt)
-	if not patrol.level and stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
-	if not patrol.level and stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
-	if not patrol.level and stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
+	if campaign.mode==0 and not patrol.level and stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
+	if campaign.mode==0 and not patrol.level and stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
+	if campaign.mode==0 and not patrol.level and stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
 		stage=4
 		credits+=100
-	if not patrol.level and stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
+	if campaign.mode==0 and not patrol.level and stage==5 and driving and car.position.distance_to(CASELLES)<5 and absf(car_speed)<0.6:
 		stage=6
 		credits+=650
 		red.show()
 		red.collision_layer=1
 	jobs(dt)
-	if credits!=old_credits:checkpoint()
+	if credits!=old_credits:
+		checkpoint()
+		if stage==11 and not test_mode:
+			campaign.switch(1)
+			campaign.tell("El precio del silencio · J / Teléfono")
+	campaign.tick(dt)
+	if vehicle_kind in [6,7]:car.get_node("Rider").visible=driving
 	update_marker();update_camera(dt)
 	clock+=dt
-	if clock>0.4:clock=0;update_street();route()
+	if clock>0.4:clock=0;update_street();route();city.refresh_detail(active_position(),quality)
 func walk(dt:float)->void:
 	var pads:=Input.get_connected_joypads()
 	if not pads.is_empty():
@@ -460,7 +608,8 @@ func walk(dt:float)->void:
 		if absf(vertical)>0.18:pitch=clampf(pitch+vertical*dt,0.10,0.75)
 	var movement:=Input.get_vector("left","right","forward","back")
 	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
-	var speed:=(8.0 if venues.boost>0 else 6.0) if Input.is_action_pressed("run") else 3.4
+	var speed:=(8.0 if venues.boost>0 else 6.0) if Input.is_action_pressed("run") and campaign.energy>2 else 3.4
+	if campaign.cover:speed=1.6
 	character.velocity.x=direction.x*speed;character.velocity.z=direction.z*speed
 	if not character.is_on_floor():character.velocity.y-=17*dt
 	elif Input.is_action_just_pressed("jump_brake"):character.velocity.y=5.0
@@ -469,15 +618,23 @@ func walk(dt:float)->void:
 	character.move_and_slide()
 	animation+=dt*13*movement.length()
 	for i in range(2):
-		var swing:=sin(animation+i*PI)*movement.length()*0.55;legs[i].rotation.x=swing;arms[i].rotation.x=-swing*0.75
+		var swing:=sin(animation+i*PI)*movement.length()*0.55
+		legs[i].rotation.x=swing
+		arms[i].rotation.x=-swing*0.75
+		knees[i].rotation.x=-maxf(0,cos(animation+i*PI))*movement.length()*0.8
+		elbows[i].rotation.x=0.35+movement.length()*0.43
+		if campaign.reload_time>0:
+			arms[i].rotation.x=1.28 if i==0 else 0.65
+			elbows[i].rotation.x=0.12
 		if not character.is_on_floor():
 			legs[i].rotation.x=0.52 if i==0 else -0.34
 			arms[i].rotation.x=-0.65
-	character_mesh.position.y=absf(sin(animation))*movement.length()*0.045
+	character_mesh.position.y=(-0.24 if campaign.cover else 0.0)+absf(sin(animation))*movement.length()*0.045
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
-	if venues.fuel<=0:limit=7
+	if vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
+	if venues.fuel<=0 and vehicle_kind!=6:limit=7
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
@@ -491,11 +648,23 @@ func drive(dt:float)->void:
 		wheels[index].rotation.y=-angle
 	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
 	if car.get_slide_collision_count()>0:
+		heave=clampf(-car_speed*0.05,-1,1)
 		impact(absf(car_speed))
 		car_speed*=0.45
-	for w in wheels:w.rotation.x-=car_speed*dt/0.36
+	# Damped visual spring and load transfer for the two garage cars.
+	var acceleration:=clampf((car_speed-last_speed)/dt,-19,19)
+	last_speed=car_speed
+	heave+=(-suspension*145.0-heave*13.0)*dt
+	suspension=clampf(suspension+heave*dt,-0.05,0.05)
+	for w in wheels:
+		w.rotation.x-=car_speed*dt/0.36
+		w.position.y=0.38+suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*steering*speed_ratio*0.03
 	yaw=car.rotation.y
 func interact()->bool:
+	if campaign.interact():return true
+	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:
+		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))
+		return false
 	if venues.inside>=0:
 		venues.service(venues.inside)
 		return true
@@ -516,10 +685,11 @@ func interact()->bool:
 		if candidate.is_empty():return false
 		take_motor(candidate)
 	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
-	if stage==0:stage=1
-	elif stage==4:stage=5
+	if campaign.mode==0 and stage==0:stage=1
+	elif campaign.mode==0 and stage==4:stage=5
 	return true
 func reset_position()->void:
+	campaign.cancel()
 	venues.leave()
 	reset_fleet()
 	car.position=CAR_START;car.rotation.y=0.06;car_speed=0;character.position=START;character.velocity=Vector3.ZERO;character.show();character.collision_layer=1;character.collision_mask=3;driving=false;yaw=0.06
@@ -527,10 +697,17 @@ func reset_position()->void:
 	if stage<3:stage=0
 	elif stage==5:stage=4
 func update_marker()->void:
-	marker.visible=stage<11 and venues.inside<0;marker.position=target_position()
+	marker.visible=has_target() and venues.inside<0;marker.position=target_position()
 func update_camera(dt:float)->void:
 	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
 	var heading:=car.rotation.y if driving else yaw
+	character_mesh.visible=camera_mode!=2
+	if camera_mode==2:
+		cam.position=origin+Vector3(0,0.52 if driving else 0.22,-0.91 if driving else 0.0).rotated(Vector3.UP,heading)
+		if vehicle_kind==5:cam.position.y=2.49
+		elif driving and vehicle_kind<5:cam.position+=Vector3(0,0,-0.16).rotated(Vector3.UP,heading)
+		cam.rotation=Vector3(-0.09 if driving else 0.24-pitch,heading,0)
+		return
 	var dist:= (7.5 if camera_mode==0 else 12.0) if driving else (5.0 if camera_mode==0 else 8.5)
 	var elevation:= (3.0 if camera_mode==0 else 6.8) if driving else (1.35+pitch*dist if camera_mode==0 else 4.8)
 	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
@@ -571,7 +748,7 @@ func self_test()->void:
 	require(not interact(),"distant car entry refused")
 	var motors:Array=population.actors.filter(func(a):return a.motor)
 	var walkers:Array=population.actors.filter(func(a):return not a.motor)
-	require(motors.size()>=8 and walkers.size()>=12,"urban population loaded")
+	require(motors.size()==24 and walkers.size()>=35,"urban population loaded")
 	var traffic_start:Vector3=motors[0].body.position
 	var ped_start:Vector3=walkers[0].body.position
 	var before:=character.position
@@ -736,7 +913,7 @@ func self_test()->void:
 			acquired+=1
 		reset_position()
 		restored=restored and motor.body.visible and motor.body.collision_layer==2 and temporary==null
-	require(acquired==12,"all traffic cars can be taken")
+	require(acquired==motors.size() and acquired==24,"all traffic cars can be taken")
 	require(restored and car==blue,"all traffic actors return after reset")
 	var sample:Dictionary=motors[0]
 	character.position=sample.body.position+sample.body.basis.x*1.65
@@ -788,6 +965,7 @@ func self_test()->void:
 		require(guide.size()>1 and guide[-1].distance_to(venues.SITES[i])<4,"mapped route to district "+str(i))
 		car.position=venues.SITES[i]
 	require(ambience.engine.stream.data.size()==44100 and ambience.rain.playing,"generated engine and weather audio")
+	await preload("res://qa_campaign.gd").run(self)
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
 	await drain_audio()
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)

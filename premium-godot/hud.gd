@@ -19,13 +19,20 @@ func _draw()->void:
 			drops.append(top)
 			drops.append(top+Vector2(-2,13))
 		if drops.size()>0:draw_multiline(drops,Color(0.7,0.85,1.0,0.38))
+	if game.camera_mode==2 and game.driving and game.vehicle_kind<6:
+		draw_polygon(PackedVector2Array([Vector2(0,536),Vector2(340,507),Vector2(915,507),Vector2(1280,538),Vector2(1280,720),Vector2(0,720)]),PackedColorArray([Color("182129")]))
+		draw_arc(Vector2(640,674),137,0,TAU,50,Color("080f15"),22,true)
+		var bar:=Vector2(125,0).rotated(game.steering*1.05)
+		draw_line(Vector2(640,674)-bar,Vector2(640,674)+bar,Color("2d404a"),19)
+		draw_circle(Vector2(640,674),39,Color("46535a"))
+		line_text(Vector2(606,581),"%03d"%int(absf(game.car_speed)*3.6),32,Color("a8efdf"))
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
 	line_text(Vector2(343,50),game.climate.status(),15)
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
-	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.credits,"CONDUCCIÓN" if game.driving else "A PIE"],18)
+	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.campaign.money(),"CONDUCCIÓN" if game.driving else "A PIE"],18)
 	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
 	if streets.is_empty():
 		for r in game.city.data.roads:
@@ -44,12 +51,12 @@ func _draw()->void:
 		var at:=map_point(Vector2(site.x,site.z))
 		draw_circle(at,3.8,Color("63ebc6"))
 		line_text(at+Vector2(7,5),["R3","Riu","Gas"][i],13)
-	if game.stage<11:
+	if game.has_target():
 		var target:Vector3=game.target_position();draw_circle(map_point(Vector2(target.x,target.z)),5.2,accent)
 	draw_circle(p,4.0,Color.WHITE)
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
 	draw_line(p,p+Vector2(-sin(heading),-cos(heading))*11,Color.WHITE,2.0,true)
-	line_text(map_origin+Vector2(2,252),"N ↑   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	line_text(map_origin+Vector2(2,252),"Norte   ·   © OpenStreetMap",14,Color("d4d7d0"))
 	if game.notice_seconds>0:
 		draw_rect(Rect2(24,166,520,34),dark)
 		line_text(Vector2(43,190),game.save_notice,17,accent)
@@ -62,7 +69,9 @@ func _draw()->void:
 		line_text(Vector2(size.x-194,size.y-79),"%03d"%int(absf(game.car_speed)*3.6),39)
 		line_text(Vector2(size.x-196,size.y-50),"Fuel %d%%"%game.venues.fuel,14)
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
-	line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · M sonido",16)
+	if not game.touch:
+		draw_rect(Rect2(18,size.y-52,986,34),dark)
+		line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · J teléfono",16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)
@@ -80,10 +89,17 @@ func _draw()->void:
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
 
-	if game.paused:
-		draw_rect(Rect2(Vector2.ZERO,size),Color(0.02,0.05,0.08,0.84))
-		line_text(Vector2(350,265),"LA GARRIGA   /   PAUSA",38,accent)
-		line_text(Vector2(350,321),game.objective(),22)
-		line_text(Vector2(350,376),"P / Start   ·   Volver a la partida",20)
-		line_text(Vector2(350,413),"M / ↓   ·   Sonido "+("desactivado" if game.ambience.muted else "activado"),20)
-		line_text(Vector2(350,458),"H / ↑   ·   Comercios     F / B   ·   Taller     G / RB   ·   Garaje",17,accent)
+	var cpn=game.campaign
+	draw_rect(Rect2(24,277,242,56),dark)
+	line_text(Vector2(36,298),"HP %d  ·  Kit %d  ·  Mun. %d"%[cpn.health,cpn.kits,cpn.ammo],15)
+	draw_rect(Rect2(36,305,cpn.health*2.1,6),Color("e37964"))
+	draw_rect(Rect2(36,317,cpn.energy*2.1,5),Color("70e3c3"))
+	if game.scenery.incident.visible:
+		var event:Vector3=game.scenery.incident.position
+		draw_circle(map_point(Vector2(event.x,event.z)),4,Color("ffa336"))
+	if cpn.active():
+		draw_rect(Rect2(24,341,410,35),dark)
+		line_text(Vector2(38,365),cpn.title(),17,accent)
+	if cpn.line_time>0:
+		draw_rect(Rect2(125,504,1030,52),dark)
+		line_text(Vector2(146,537),cpn.lines,17,accent)

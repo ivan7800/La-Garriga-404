@@ -1,8 +1,22 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.8 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.8 · Ecos · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-## Alpha 0.8 · Congost
+## Ecos · Guía rápida
+
+- Pulsa **J → Mapa y GPS → Directorio de locales** entre misiones. Elige un destino y entra a pie con **H**. Se carga únicamente ese interior. Usa **E** para el servicio y **H** para volver a la calle.
+- En **Discos de Vinil**, **Estudi del Vallès**, **Ràdio Riu** y **El Tocadiscos** elige **J → Reto / Melodía**. Repite las notas cuando aparezca «Tu turno». También puedes guiarte por los nombres de las notas sin sonido.
+- En los cuatro estudios de fotografía, entre **Estudi de Banys** y **Sala Fosca**, abre **J → Reto / Revelado**. Ajusta la exposición para mover juntos los niveles de luces y sombras. El contraste los mueve en direcciones opuestas. Revela la placa cuando ambos marquen cero. Cada uno de los 16 retos del mapa paga 220 CR una vez por perfil.
+- Tras las decisiones de los capítulos 7, 17, 24, 34 y 44 abre **J → Ecos**. Marca el destino entre misiones y recoge la carta dentro del establecimiento desde el mismo menú. Publicar permite conseguir dos botiquines por carta y un extra de 75 CR por encargo. Callar da acceso a 320 CR por carta y al descuento del 25 % en merienda, curas, alojamiento y gimnasio, con redondeo. Los beneficios recurrentes de cada tipo se activan al recoger el primer sobre correspondiente y no se acumulan. Las partidas anteriores conservan sus votos. Solo las decisiones nuevas generan cartas.
+- Los impactos frontales afectan al motor, los traseros a los frenos y los laterales a la dirección y los neumáticos. Consulta el desgaste en **J** al conducir. Las barras indican la capacidad restante. Para reparar, aparca sin alerta en **T** y pulsa **F**. Los daños de los vehículos propios se conservan al guardar. Las entregas del contacto incluyen asistencia.
+
+### Guia ràpida d’Ecos
+
+Obre **J → Mapa i GPS → Directori de locals** entre missions. Entra i surt amb **H**. Prem **E** per fer servir el servei del local. A les botigues de música, obre **J → Repte / Melodia** i repeteix les notes quan vegis «Et toca». Als estudis, obre **J → Repte / Revelatge** i ajusta l’exposició i el contrast fins a tenir les llums i les ombres a zero. Cada repte paga 220 CR un sol cop.
+
+Després de decidir, consulta **J → Ecos** i recull el sobre dins del local indicat. Publicar permet aconseguir dues farmacioles i un suplement de 75 CR per encàrrec. Callar permet aconseguir 320 CR i un descompte del 25 % als serveis de pagament. Els avantatges recurrents de cada tipus no se sumen. Consulta el desgast amb **J** i repara el vehicle aturat a **T** amb **F** quan no hi hagi cap alerta.
+
+## Historial · Alpha 0.8 · Congost
 
 Abre **J → Mercado, banco y radio → Concesionario**. Las cinco páginas ofrecen 25 variantes paramétricas nuevas entre urbanos, berlinas, GT, todoterrenos y camionetas. Compra un modelo y vuelve a pulsar su nombre a pie en G para conducirlo. Cada variante tiene dimensiones, batalla, masa, potencia y velocidad propias. El agarre en mojado reduce la aceleración y aumenta el deslizamiento lateral. Los cinco vehículos anteriores se mantienen. El tráfico usa 24 de las carrocerías nuevas, con física simplificada al tomar prestado un vehículo.
 
@@ -93,7 +107,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-CONGOST.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ECOS.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 
@@ -105,7 +119,7 @@ Desde la raíz, tras importar con Godot 4.8, ejecuta en Linux:
 XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 20 --script res://journey.gd
 ```
 
-El recorrido automatizado alcanzó el desenlace «Puertas abiertas» en 4.278 segundos de simulación en la primera prueba de Congost (71 min 18 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
+En Congost, el recorrido automatizado alcanzó el desenlace «Puertas abiertas» en 4.278 segundos de simulación en la primera prueba de Congost (71 min 18 s). El objetivo de 8 a 12 horas sigue sin acreditarse.
 
 El ensayo de [historia](QA-JOURNEY-CONGOST.txt) usa el modo Historia desde un perfil vacío, fuera del prólogo. El piloto genera entradas de movimiento y freno. Para hablar, luchar, comprar, pedir coche y elegir en el menú, invoca las acciones del juego directamente. La ruta a pie se calcula en una cuadrícula de prueba. El piloto conduce con el grafo de calles, usa las entregas del contacto y reintenta tras las detenciones. No escribe posiciones, salud, fases ni capítulos. El tiempo es de simulación a 20 pasos por segundo. El juego normal usa 60. La prueba elige publicar las evidencias y no recorre los 80 contratos. El registro de rutas de QA suma distancias de red de cada tramo, incluidas las paradas intermedias, sin desplazamientos entre encargos.
 

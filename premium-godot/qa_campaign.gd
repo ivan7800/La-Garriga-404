@@ -237,12 +237,21 @@ static func run(g:Node3D)->void:
 	g.patrol.stop()
 	g.require(not g.patrol.roadblock.visible and g.patrol.blocking_path.is_empty(),"perimeter stands down")
 	g.reset_position()
+	var rooms:={}
 	var locals_ok:=true
 	for i in 35:
 		g.climate.hour=12
 		g.character.position=g.venues.SITES[i]
 		g.venues.visit()
 		if g.venues.inside!=i or not g.venues.sets[i].visible:locals_ok=false
+		var interior=g.venues.sets[i]
+		rooms[interior.position]=true
+		g.require(interior.solids>=9 and interior.furniture.get_child_count()==interior.solids and g.character.position.distance_to(interior.position)<2,"room collision shell "+str(i))
+		await g.get_tree().physics_frame
+		var point:Vector3=interior.position
+		var check:=PhysicsRayQueryParameters3D.create(point+Vector3.UP,point-Vector3.UP,1,[g.character.get_rid()])
+		var floor_hit:Dictionary=g.get_world_3d().direct_space_state.intersect_ray(check)
+		g.require(floor_hit.get("collider")==interior.furniture,"room owns floor "+str(i))
 		if i==15:
 			var funds:int=c.money()
 			for repeat in 2:
@@ -260,8 +269,9 @@ static func run(g:Node3D)->void:
 			g.venues.service(i)
 			if g.paused:g.menu.close()
 		g.venues.leave()
-		if g.venues.inside!=-1 or g.character.position.distance_to(g.venues.SITES[i])>0.1:locals_ok=false
+		if is_instance_valid(interior) or g.venues.inside!=-1 or g.character.position.distance_to(g.venues.SITES[i])>0.1:locals_ok=false
 		await g.get_tree().process_frame
+	g.require(rooms.size()==35,"independent addresses")
 	g.require(locals_ok and c.negatives==15,"35 venue entrances, service interactions, return and mystery")
 	var unique:={}
 	for j in 6:
@@ -277,7 +287,89 @@ static func run(g:Node3D)->void:
 	c.restore()
 	g.require(c.medals==17,"medal rewards persist")
 	g.require(c.bank==500 and c.engine_level==1 and c.negatives==15,"new fields survive reload")
-	for page in ["collection","directory","services","home","settings","help","phone","map","store","slots","pause"]:
+	# Verify damage direction in vehicle coordinates and independent garage slots.
+	var damage=g.condition
+	damage.repair(g.blue)
+	damage.repair(g.red)
+	damage.hit(g.blue,g.blue.global_basis.z,15)
+	g.require(damage.parts(g.blue)==Vector4i(30,0,0,5),"frontal collision loads engine and wheels")
+	damage.hit(g.red,-g.red.global_basis.z,12)
+	g.require(damage.parts(g.red)==Vector4i(0,0,24,4),"rear collision isolates brake damage")
+	damage.hit(g.blue,g.blue.global_basis.x,14)
+	g.require(damage.parts(g.blue).y==28 and damage.parts(g.blue).w==27,"lateral impact damages steering and grip")
+	g.require(c.save(),"component snapshot")
+	damage.repair(g.blue)
+	c.serial=0
+	c.restore()
+	g.require(damage.parts(g.blue).x==30 and damage.parts(g.red).z==24,"separate car records restore")
+	damage.repair(g.blue)
+	g.require(damage.parts(g.blue)==Vector4i.ZERO and damage.parts(g.red).z==24,"workshop isolates repairs")
+	damage.repair(g.red)
+	g.require(g.city.bays>0,"projecting stone window assemblies")
+	g.require(c.echoes.known==31 and c.echoes.printed==31,"all five decisions have a saved route")
+	var destinations:={}
+	for side in [0,31]:
+		c.echoes.restore(31,side,0)
+		for index in 5:
+			var record:Array=c.echoes.route(index)
+			var site:int=record[0]
+			destinations[site]=true
+			g.require(not c.echoes.claim(c,index),"no remote envelope "+str(site))
+			g.character.position=g.venues.SITES[site]
+			g.venues.visit()
+			g.menu.read_letter(index)
+			var funds:int=c.money()
+			var count:int=c.kits
+			g.menu.collect_letter()
+			g.require(not g.paused and not c.echoes.claim(c,index) and c.money()==funds+(0 if side else 320) and c.kits==count+(2 if side else 0),"one reward per letter "+str(site))
+			g.venues.leave()
+		g.require(g.venues.fee(2)==(65 if side else 49),"route dependent accommodation price "+str(side))
+	g.require(destinations.size()==10,"ten different story destinations")
+	c.echoes.restore(0,0,0)
+	c.serial=0
+	c.restore()
+	g.require(c.echoes.resolved==31 and c.echoes.printed==31,"collected envelopes survive reload")
+	for site in [23,24,25,26,31,32,33,34]:
+		g.character.position=g.venues.SITES[site]
+		g.venues.visit()
+		var funds:int=c.money()
+		for trial in 2:
+			g.menu.start_activity()
+			if site<27:
+				g.menu.press_key(0)
+				g.require(g.menu.note_cursor==0,"playback blocks taps "+str(site))
+				g.menu.advance_tune(10000)
+				g.menu.press_key((g.menu.score_notes[0]+1)%4)
+				g.require(g.menu.replay_index==-1,"incorrect note restarts cue "+str(site))
+				g.menu.advance_tune(10000)
+				for key in g.menu.score_notes:g.menu.press_key(key)
+			else:
+				g.menu.submit_photo()
+				g.require(g.paused and g.menu.page=="photo","unbalanced photo rejected "+str(site))
+				g.menu.adjust_photo((g.menu.light_goal+g.menu.shade_goal)/2,(g.menu.light_goal-g.menu.shade_goal)/2)
+				g.menu.submit_photo()
+			g.require(not g.paused and c.money()==funds+220,"single award "+str(site)+" run "+str(trial))
+		g.venues.leave()
+		await g.get_tree().process_frame
+	c.serial=0
+	c.medals=0
+	c.restore()
+	g.require(c.medals==65297,"sixteen-bit award ledger")
+	var snapshot:=ConfigFile.new()
+	var path:String=c.prefix+str(c.last_slot)+".cfg"
+	var migrated:bool=snapshot.load(path)==OK
+	for field in ["garage","known","printed","resolved"]:snapshot.erase_section_key("life",field)
+	var chapter_before:int=c.chapter
+	var total_before:int=c.truth
+	c.serial=0
+	if snapshot.save(path)!=OK:migrated=false
+	c.restore()
+	g.require(migrated and c.truth==total_before and c.chapter==chapter_before and c.echoes.known==0 and g.condition.garage.is_empty(),"old slot keeps vote count without fabricating routes")
+	g.driving=true
+	g.menu.open("phone")
+	g.menu.close()
+	g.driving=false
+	for page in ["echoes","collection","directory","services","home","settings","help","phone","map","store","slots","pause"]:
 		g.menu.open(page)
 		await g.get_tree().process_frame
 		g.require(g.paused and g.menu.first.is_visible_in_tree(),"menu "+page)

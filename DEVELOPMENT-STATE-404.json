@@ -2,37 +2,30 @@
   "version": "0.8",
   "stage": "alpha",
   "gold": false,
-  "baseline": "d14b91fbab25cf01978ec4cd517e64af87fa6ef8",
-  "pull_request": 13,
+  "baseline": "dbbc60299db031daf275b78fb3aff7883ed7a4a5",
+  "pull_request": 16,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 157,
-    "local": 239,
+    "baseline": 239,
+    "local": 385,
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
-    "automated_seconds": 4231.1,
+    "rooms": 35,
+    "letter_routes": 10,
     "human_duration": null,
     "physical_devices": [],
-    "classic": 43,
-    "automated_run": "qa/journey-congost-final.txt",
-    "baseline_run": 50647857290,
-    "baseline_render": "qa/render-linux-software-08.json",
-    "first_run_seconds": 4278,
-    "software_render": "qa/render-linux-congost.json",
-    "stress": "qa/stress-congost.txt",
-    "run": 50651863056,
-    "source_commit": "7e843a35dec754133abb7b800d0b79a623c24046"
+    "automated_seconds": 4613.9,
+    "automated_run": "qa/journey-ecos.txt",
+    "stress": "qa/stress-ecos.txt"
   },
   "roadmap": "ROADMAP-GOLD-404.md",
-  "next": "Ampliar historia jugable, arte y física. Validar las cinco rutas y medir con GPU física.",
+  "next": "Revisar el despliegue más reciente, validar audio, mando y GPU en hardware físico. Continuar con personajes, edificios y narrativa.",
   "verify_before_resume": [
     "commits/main",
-    "pulls/13",
+    "pulls/16",
     "actions/runs?branch=main",
-    "premium-godot/README.md",
-    "pulls/14"
+    "premium-godot/README.md"
   ],
-  "edition": "Congost",
-  "game_commit": "40aa8d1da82046043e7339db340559e747594232"
+  "edition": "Ecos"
 }

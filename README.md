@@ -1,8 +1,12 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.8 · Congost**
+**El precio del silencio · Godot 4.8 · Alpha 0.8 · Ecos**
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-CONGOST.txt)
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ECOS.txt)
+
+[Primer plano](https://ivan7800.github.io/La-Garriga-404/scene.png) · [Cafè de l’Estació](https://ivan7800.github.io/La-Garriga-404/room0.png) · [Arxiu del Nord](https://ivan7800.github.io/La-Garriga-404/room16.png) · [Sala Fosca](https://ivan7800.github.io/La-Garriga-404/room34.png)
+
+Pulsa **J → Ecos** después de una decisión y sigue la pista del sobre. Entra con **H** y consulta Ecos dentro del local. Para probar los dos retos nuevos busca Ràdio Riu o Sala Fosca en el directorio. Al volante, abre **J** para revisar el desgaste del motor, la dirección, los frenos y los neumáticos.
 
 [Vehículos](https://ivan7800.github.io/La-Garriga-404/fleet.png) · J → Mercado, banco y radio → Concesionario. Compra y pide el vehículo a pie junto al garaje G. Visita las bibliotecas y los gimnasios para acceder a los retos desde el teléfono.
 

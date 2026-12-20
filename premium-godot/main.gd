@@ -16,6 +16,7 @@ var marker:Node3D
 var driving:=false
 var skid:=Vector3.ZERO
 var body_roll:=0.0
+var condition=preload("res://condition.gd").new()
 var car_speed:=0.0
 var yaw:=0.06
 var pitch:=0.24
@@ -74,6 +75,7 @@ func request_vehicle(i:int)->String:
 	hired.rotation.y=0.06
 	hired.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
 	hired.set_meta("damage",0)
+	condition.register(hired,i)
 	hired.collision_mask=3
 	wheels=[]
 	var shape:=BoxShape3D.new()
@@ -250,10 +252,12 @@ func build_fleet()->void:
 	create_car()
 	blue=car
 	blue_wheels=wheels
+	condition.register(blue,0)
 	wheels=[]
 	create_car(Color("c63a32"))
 	red=car
 	red_wheels=wheels
+	condition.register(red,1)
 	city.box(red,Vector3(1.88,0.09,0.36),Vector3(0,1.28,1.85),Color("1d222b"))
 	for side in [-1,1]:
 		city.box(red,Vector3(0.09,0.32,0.14),Vector3(side*0.62,1.13,1.85),Color("252d38"))
@@ -286,7 +290,7 @@ func select_vehicle(next:CharacterBody3D)->void:
 		body.collision_mask=3 if body.visible else 0
 
 func reset_fleet()->void:
-	if stolen:red.set_meta("damage",0)
+	if stolen:condition.repair(red)
 	stolen=false
 	cargo=false
 	patrol.stop()
@@ -314,7 +318,7 @@ func dispatch()->bool:
 	if not get_world_3d().direct_space_state.intersect_shape(check,1).is_empty():return false
 	select_vehicle(blue)
 	# Mission loan includes roadside assistance to prevent stranding a profile.
-	car.set_meta("damage",0)
+	condition.repair(car)
 	venues.fuel=maxf(55,venues.fuel)
 	car.transform=pose
 	car_speed=0
@@ -333,7 +337,8 @@ func repair()->void:
 	if not parked(SHOP) or patrol.level:
 		note("Taller · Detente en T sin alerta")
 		return
-	car.set_meta("damage",0)
+	condition.repair(car)
+	campaign.save()
 	note("Reparación completa · Sin coste")
 
 func swap()->void:
@@ -347,11 +352,11 @@ func swap()->void:
 	steering=0
 	note("Garaje · "+("Fúria RS" if car==red else "Turó GT"))
 
-func impact(speed:float)->void:
+func impact(speed:float,normal:=Vector3.ZERO)->void:
 	if speed<5 or cooldown>0:return
 	if speed>13:campaign.health-=roundi(speed*0.6)
 	cooldown=0.7
-	car.set_meta("damage",mini(100,int(car.get_meta("damage"))+roundi(speed*2)))
+	condition.hit(car,normal,speed)
 	if patrol.level:patrol.level=mini(5,patrol.level+1)
 
 func jobs(dt:float)->void:
@@ -479,6 +484,20 @@ func capture_qa()->void:
 	await RenderingServer.frame_post_draw
 	var gallery:=get_viewport().get_texture().get_image()
 	if gallery.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("fleet.png"))!=OK:result=FAILED
+	for i in [0,16,34]:
+		climate.hour=12
+		character.position=venues.SITES[i]
+		venues.visit()
+		venues.title.hide()
+		var centre:Vector3=venues.address(i)
+		cam.fov=71
+		cam.position=centre+Vector3(0.65,1.77,5.7)
+		cam.look_at(centre+Vector3(-0.3,1.53,-2))
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var room_image:=get_viewport().get_texture().get_image()
+		if room_image.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("room%d.png"%i))!=OK:result=FAILED
+		venues.leave()
 	await drain_audio()
 	print("LG404_RENDER ",image.get_size()," colors ",colors.size())
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
@@ -593,7 +612,11 @@ func objective()->String:
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
-	if venues.inside>=0:return "E / Y  ·  Usar servicio      H / Arriba mando  ·  Salir"
+	if venues.inside>=0:
+		var action:=campaign.tr2("E / Y   Servicio     H   Salir","E / Y   Servei     H   Surt")
+		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
+		if venues.inside in range(15,27) or venues.inside>=31:return action+campaign.tr2("     J   Reto","     J   Repte")
+		return action
 	if venues.nearby()>=0 and not patrol.level:
 		if driving and venues.nearby()==2:return "H / Arriba mando  ·  Repostar parado     E / Y  ·  Salir"
 		if not driving:return "H / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
@@ -709,7 +732,8 @@ func drive(dt:float)->void:
 	elif vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
 	if car==blue:limit+=campaign.engine_level*1.35
 	if venues.fuel<=0 and vehicle_kind!=6:limit=7
-	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
+	var wear:Vector4i=condition.parts(car)
+	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.004-0.002*wear.x)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if not model.is_empty() and absf(target)>absf(car_speed):rate=Fleet.acceleration(model,car_speed,climate.wetness)
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
@@ -718,20 +742,22 @@ func drive(dt:float)->void:
 	if car==blue:
 		if Input.is_action_pressed("jump_brake"):rate+=campaign.brake_level*1.7
 		elif absf(target)>absf(car_speed):rate+=campaign.engine_level*0.68
+	if Input.is_action_pressed("jump_brake") or throttle*car_speed<0:rate*=1.0-wear.z*0.0045-wear.w*0.001
+	elif absf(target)>absf(car_speed):rate*=1.0-wear.x*0.004
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
-	var angle:=steering*lerpf(0.54,0.15,speed_ratio)
+	var angle:=steering*(1.0-wear.y*0.0038)*lerpf(0.54,0.15,speed_ratio)
 	var wheelbase:float=model[5] if not model.is_empty() else 2.77
 	car.rotation.y-=car_speed*tan(angle)/wheelbase*dt
 	if not model.is_empty():
 		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
-		var slip:=maxf(0,absf(lateral)-(9.8-climate.wetness*3.4))
+		var slip:=maxf(0,absf(lateral)-(9.8-climate.wetness*3.4-wear.w*0.045))
 		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
 	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
 	var forward:Vector3=-car.global_transform.basis.z
-	skid=skid.move_toward(Vector3.ZERO,dt*(9.0-4.0*climate.wetness))
+	skid=skid.move_toward(Vector3.ZERO,dt*(9.0-4.0*climate.wetness)*(1.0-wear.w*0.006))
 	var incoming:=forward*car_speed+skid
 	car.velocity=incoming
 	car.move_and_slide()
@@ -746,7 +772,7 @@ func drive(dt:float)->void:
 				force=closing
 				normal=hit.get_normal()
 		heave=-minf(force*0.064,1.3)
-		impact(force)
+		impact(force,normal)
 		var recoil:=incoming+normal*force*1.12
 		car_speed=clampf(recoil.dot(forward),-6,limit)
 		skid=(recoil-forward*car_speed).limit_length(4.0)
@@ -766,9 +792,10 @@ func drive(dt:float)->void:
 		spring=clampf(spring+velocity*dt,-0.064,0.058)
 		w.set_meta("compression",spring)
 		w.set_meta("spring_v",velocity)
-		w.position.y=0.38+spring
+		w.position.y=0.38+spring-0.00055*wear.w
+		w.scale=Vector3(1,1-wear.w*0.0015,1-wear.w*0.0015)
 	if car.has_node("Bonnet"):
-		var dent:=float(car.get_meta("damage"))*0.01
+		var dent:=wear.x*0.01
 		var bonnet:=car.get_node("Bonnet") as MeshInstance3D
 		bonnet.rotation.x=dent*0.16
 		bonnet.scale.z=1.0-dent*0.18
@@ -830,12 +857,15 @@ func update_camera(dt:float)->void:
 	if camera_mode==2:
 		cam.position=origin+Vector3(0,0.52 if driving else 0.22,-0.91 if driving else 0.0).rotated(Vector3.UP,heading)
 		if vehicle_kind>=8 and driving:cam.position.y=Fleet.MODELS[vehicle_kind-8][4]+0.18
-		elif vehicle_kind==5:cam.position.y=2.49
+		elif vehicle_kind==5 and driving:cam.position.y=2.49
 		elif driving and vehicle_kind<5:cam.position+=Vector3(0,0,-0.16).rotated(Vector3.UP,heading)
 		cam.rotation=Vector3(-0.09 if driving else 0.24-pitch,heading,0)
 		return
 	var dist:= (7.5 if camera_mode==0 else 12.0) if driving else (5.0 if camera_mode==0 else 8.5)
 	var elevation:= (3.0 if camera_mode==0 else 6.8) if driving else (1.35+pitch*dist if camera_mode==0 else 4.8)
+	if venues.inside>=0:
+		dist=minf(dist,3.55)
+		elevation=minf(elevation,1.52)
 	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
 	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
@@ -1077,7 +1107,7 @@ func self_test()->void:
 		character.position=venues.SITES[i]
 		venues.visit()
 		await frames(3)
-		require(venues.inside==i and character.position.distance_to(venues.ROOM)<3,"enter room "+str(i))
+		require(venues.inside==i and character.position.distance_to(venues.address(i))<3,"enter room "+str(i))
 		interact()
 		venues.visit()
 		require(venues.inside<0 and character.position.distance_to(venues.SITES[i])<1,"leave room "+str(i))

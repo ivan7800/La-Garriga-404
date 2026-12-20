@@ -8,6 +8,7 @@ var play_seconds:=0.0
 var chapter:=0
 var errands:=0
 var truth:=0
+var echoes=preload("res://echoes.gd").new()
 var mode:=0
 var phase:=0
 var cash:=0
@@ -80,7 +81,13 @@ func actor(tint:Color)->Node3D:
 	var root:=Node3D.new()
 	add_child(root)
 	var city:Node3D=game.city
-	city.portrait(root,Color("c68e6d"),tint.lightened(0.2))
+	city.cylinder(root,0.084,0.097,0.23,Vector3.UP*1.535,Color("bc805b"))
+	city.cylinder(root,0.113,0.148,0.12,Vector3.UP*1.508,tint.lightened(0.1))
+	var portrait=preload("res://portrait.gd").new()
+	root.add_child(portrait)
+	portrait.name="Portrait"
+	portrait.position.y=1.708
+	portrait.design(city,3)
 	for side in [-1,1]:
 		city.box(root,Vector3(0.18,0.86,0.25),Vector3(side*0.12,0.45,0),Color("2e3544"))
 		var arm:=Node3D.new()
@@ -99,27 +106,8 @@ func actor(tint:Color)->Node3D:
 		var lapel:Node3D=city.box(root,Vector3(0.076,0.205,0.039),Vector3(side*0.073,1.391,-0.17),Color("243846"))
 		lapel.rotation.z=-side*0.42
 		city.box(root,Vector3(0.124,0.036,0.032),Vector3(side*0.133,1.105,-0.142),Color("263744"))
-	var hair:=Node3D.new()
-	root.add_child(hair)
-	hair.name="Hair"
-	city.cylinder(hair,0.16,0.19,0.36,Vector3(0,1.7,0.092),Color("34201b"),12).scale.z=0.62
-	city.cylinder(hair,0.083,0.098,0.11,Vector3(0,1.953,0.086),Color("34201b"))
-	var specs:=Node3D.new()
-	root.add_child(specs)
-	specs.name="Specs"
-	for sign_x in [-1,1]:
-		var lens:MeshInstance3D=city.cylinder(specs,0.055,0.055,0.018,Vector3(sign_x*0.065,1.707,-0.156),Color("192b35"))
-		lens.rotation.x=PI/2
-		lens.material_override.roughness=0.1
-	city.box(specs,Vector3(0.058,0.012,0.024),Vector3(0,1.718,-0.15),Color("c29155"))
-	specs.hide()
-	hair.hide()
-	city.oval(root,Vector3.UP*1.70,Vector3(0.155,0.195,0.147),Color("c68e6d"))
-	city.oval(root,Vector3(0,1.824,0.014),Vector3(0.168,0.103,0.165),Color("32251f"))
 	for side in [-1,1]:
-		city.oval(root,Vector3(0.054*side,1.707,-0.133),Vector3(0.026,0.014,0.01),Color("eee1c8"))
-		city.oval(root,Vector3(0.054*side,1.707,-0.144),Vector3(0.011,0.012,0.006),Color("372b24"))
-		city.oval(root,Vector3(0.284*side,1.411,0),Vector3(0.106,0.112,0.112),tint)
+		city.oval(root,Vector3(0.258*side,1.411,0),Vector3(0.116,0.105,0.112),tint).name="Shoulder"+str(side)
 	root.hide()
 	return root
 
@@ -183,8 +171,8 @@ func sync()->void:
 		var fabric:=Color(["267270","974837","405381","845234","a75365","477855","314862","93384c","4b6c81","494052","a06d33","4c443f","704975","587264","c59252"][who])
 		contact.get_node("Coat").material_override.albedo_color=fabric
 		for side in ["Left","Right"]:contact.get_node(side+"/Sleeve").material_override.albedo_color=fabric.darkened(0.18)
-		contact.get_node("Hair").visible=who in [0,2,5,7,10]
-		contact.get_node("Specs").visible=who in [1,3,7,8,11]
+		contact.get_node("Portrait").design(game.city,who)
+		for side in [-1,1]:contact.get_node("Shoulder"+str(side)).material_override.albedo_color=fabric
 	wing.visible=rival.visible
 	if rival.visible:
 		rival.position=location()
@@ -249,12 +237,15 @@ func interact()->bool:
 	return true
 func decide(publicize:bool)->void:
 	if not choice:return
+	echoes.decide(chapter,publicize)
 	if publicize:truth+=1
 	else:cash+=500
 	finish()
+	tell(tr2("Nuevo mensaje · J → Ecos","Missatge nou · J → Ecos"))
 func finish()->void:
 	var reward:=350+25*chapter if mode==1 else 240+errands*5
 	if owned(4):reward+=120
+	if mode==2 and (echoes.resolved & echoes.printed):reward+=75
 	if mode==1:chapter+=1
 	else:errands+=1
 	cash+=reward
@@ -368,7 +359,7 @@ func tick(dt:float)->void:
 func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
-	var values:={"medals":medals,"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	var values:={"known":echoes.known,"printed":echoes.printed,"resolved":echoes.resolved,"garage":game.condition.garage,"medals":medals,"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -402,7 +393,8 @@ func restore()->void:
 	if not best:return
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
-	medals=read_int(best,"medals",255)
+	echoes.restore(read_int(best,"known",31),read_int(best,"printed",31),read_int(best,"resolved",31))
+	medals=read_int(best,"medals",65535)
 	negatives=read_int(best,"negatives",15)
 	bank=read_int(best,"bank",100000000)
 	engine_level=read_int(best,"motor",3)
@@ -423,6 +415,9 @@ func restore()->void:
 	game.climate.weather=clampi(best.get_value("life","weather",0),0,3)
 	game.blue.set_meta("damage",best.get_value("life","blue",0))
 	game.red.set_meta("damage",best.get_value("life","red",0))
+	game.condition.restore(best.get_value("life","garage",{}))
+	game.condition.register(game.blue,0)
+	game.condition.register(game.red,1)
 	game.ambience.muted=best.get_value("life","mute",false)
 	game.quality=clampi(best.get_value("life","quality",1),0,2)
 	game.touch=best.get_value("life","touch",game.touch)

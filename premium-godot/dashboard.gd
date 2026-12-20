@@ -190,6 +190,26 @@ func open(id:String)->void:
 			text_at(t("Cada botón suma uno a dos ruedas. Después del 3 viene el 0.","Cada botó suma un a dues rodes. Després del 3 ve el 0.")+"   ·   %d"%turns,482,420,600,145,22)
 			for k in 3:btn("%d + %d"%[k+1,(k+1)%3+1],dial_lock.bind(k))
 			btn(t("Salir","Surt"),close)
+		"melody":
+			for i in 4:btn(KEYS[i],press_key.bind(i))
+			btn(t("Repetir","Repeteix"),start_replay)
+			btn(t("Salir","Surt"),close)
+			text_at(t("Cabina de radio · Repite la melodía al ver «Tu turno».","Cabina de ràdio · Repeteix la melodia quan vegis «Et toca»."),480,184,640,130,26,GOLD)
+			cue=text_at("",480,330,665,110,43,TEAL)
+		"photo":
+			btn(t("Más exposición","Més exposició"),adjust_photo.bind(1,0))
+			btn(t("Menos exposición","Menys exposició"),adjust_photo.bind(-1,0))
+			btn(t("Más contraste","Més contrast"),adjust_photo.bind(0,1))
+			btn(t("Menos contraste","Menys contrast"),adjust_photo.bind(0,-1))
+			btn(t("Revelar","Revela"),submit_photo)
+			btn(t("Salir","Surt"),close)
+			var plate:=Control.new()
+			layer.add_child(plate)
+			plate.position=Vector2(480,183)
+			plate.size=Vector2(610,204)
+			plate.draw.connect(print_plate.bind(plate))
+			text_at(t("Luces  %+d    /    Sombras  %+d","Llums  %+d    /    Ombres  %+d")%[exposure+grade-light_goal,exposure-grade-shade_goal],480,401,680,68,26,TEAL)
+			text_at(t("Lleva los dos valores a cero. La exposición mueve ambos a la vez. El contraste los separa.","Porta els dos valors a zero. L’exposició mou tots dos alhora. El contrast els separa."),480,483,645,135,22)
 		"training":
 			text_at(t("Golpea en la zona verde. Acierta tres de cinco.","Pica a la zona verda. Encerta tres de cinc."),490,195,620,128,26,GOLD)
 			for interval in [[490,560,Color("263a44")],[624+74,144,Color("287f60")],[490,6,Color.WHITE]]:
@@ -202,19 +222,24 @@ func open(id:String)->void:
 			btn(t("Golpear","Pica"),punch)
 			btn(t("Salir","Surt"),close)
 		"phone":
-			if g.venues.inside in range(15,23):btn(t("Reto del local","Repte del local"),start_activity)
+			if g.venues.inside in range(15,27) or g.venues.inside>=31:
+				var game_name:String=[t("Archivo","Arxiu"),t("Ritmo","Ritme"),t("Melodía","Melodia"),"",t("Revelado","Revelatge")][(g.venues.inside-15)/4]
+				btn(t("Reto","Repte")+"   /   "+game_name,start_activity)
 			btn(t("Historia","Història")+"  ·  %d / 45"%c.chapter,choose_mode.bind(1))
 			btn(t("Encargos","Encàrrecs")+"  ·  %d / 80"%c.errands,choose_mode.bind(2))
 			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
 			btn(t("Mercado, banco y radio","Mercat, banc i ràdio"),open.bind("services"))
 			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
-			btn(t("Pedir coche al contacto","Demana cotxe al contacte"),func():
+			if g.venues.inside<0:btn(t("Pedir coche al contacto","Demana cotxe al contacte"),func():
 				close()
 				if not g.dispatch():g.note(t("Ve a pie al contacto de conducción y deja libre la calzada.","Ves a peu al contacte de conducció i deixa lliure el carrer.")))
 			btn(t("Recuperar vehículo","Recupera vehicle"),func():g.reset_position();close())
-			if row<8:btn(t("Volver al juego","Torna al joc"),close)
+			btn("Ecos   ·   "+t("Correspondencia","Correspondència"),open.bind("echoes"))
 			text_at(t("Historia","Història")+"   %02d h %02d min"%[int(c.play_seconds/3600),int(c.play_seconds/60)%60],500,570,600,45,20,TEAL)
-			text_at(c.title(),500,190,665,130,27,GOLD)
+			if g.driving:
+				var wear:Vector4i=g.condition.parts(g.car)
+				text_at(t("Desgaste","Desgast")+"   /   Motor %d%%   ·   "%wear.x+t("Dirección","Direcció")+" %d%%\n"%wear.y+t("Frenos","Frens")+" %d%%   ·   "%wear.z+t("Neumáticos","Pneumàtics")+" %d%%"%wear.w,500,174,690,82,20,TEAL)
+			text_at(c.title(),500,248 if g.driving else 190,665,64 if g.driving else 130,27,GOLD)
 			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
 			text_at(t("Salud %d   ·   Botiquines %d   ·   Munición %d","Salut %d   ·   Farmacioles %d   ·   Munició %d")%[c.health,c.kits,c.ammo],500,410,660,60,20,TEAL)
 			text_at(t("Logros","Fites")+"    "+("+" if c.chapter>=45 else "-")+" Final   "+("+" if c.errands==80 else "-")+" 80/80   "+("+" if c.secrets==1023 else "-")+" Arxiu",500,490,630,65,21)
@@ -251,8 +276,27 @@ func open(id:String)->void:
 			if c.owned(3) and not g.patrol.level and c.phase==0:
 				row=14
 				btn(t("Ir al piso","Ves al pis"),func():g.reset_position();g.character.position=c.Story.point(4);close())
+		"echoes":
+			for i in 5:
+				var entry:Array=c.echoes.route(i)
+				if entry.is_empty():continue
+				btn(("✓  " if c.echoes.resolved & (1<<i) else "")+entry[2 if c.ca else 1],read_letter.bind(i))
+			btn(t("Volver","Torna"),open.bind("phone"))
+			text_at(t("Después de cada decisión, alguien te escribe. Sigue su pista y entra en el local con H. Abre Ecos allí para recoger el sobre.","Després de cada decisió, algú t’escriu. Segueix la pista i entra al local amb H. Obre Ecos allà per recollir el sobre."),490,194,648,200,23)
+			text_at(t("Los perfiles anteriores conservan el desenlace. Solo se muestran decisiones registradas desde esta versión.","Els perfils anteriors conserven el desenllaç. Només es mostren decisions registrades des d’aquesta versió."),490,435,640,154,19,TEAL)
+		"letter":
+			var entry:Array=c.echoes.route(letter_id)
+			var site:int=entry[0]
+			text_at(entry[2 if c.ca else 1],480,180,662,74,30,GOLD)
+			text_at(entry[4 if c.ca else 3],480,254,662,188,23)
+			text_at(g.venues.NAMES[site]+"   /   "+("2 "+t("botiquines y +75 CR por encargo","farmacioles i +75 CR per encàrrec") if c.echoes.printed & (1<<letter_id) else t("320 CR y 25 % de descuento en servicios","320 CR i 25 % de descompte en serveis")),480,456,660,130,21,TEAL)
+			if c.echoes.at(site)==letter_id:
+				if g.venues.inside==site:btn(t("Recoger sobre","Recull el sobre"),collect_letter)
+				else:btn(t("Marcar en exploración libre","Marca en exploració lliure"),venue_pin.bind(site))
+			btn(t("Volver","Torna"),open.bind("echoes"))
 		"choice":
 			text_at(c.task()[7 if c.ca else 5],505,184,640,220,25)
+			text_at(t("Publicar abre una vía de ayuda vecinal. Guardar silencio abre una vía privada. Consulta Ecos después.","Publicar obre una via d’ajuda veïnal. Callar obre una via privada. Consulta Ecos després."),505,418,640,145,20,TEAL)
 			btn(t("Publicar la prueba","Publica la prova"),func():c.decide(true);close())
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
@@ -266,7 +310,7 @@ func open(id:String)->void:
 			map.size=Vector2(700,500)
 			map.draw.connect(func():
 				for r in g.city.data.roads:map.draw_line(coords(r[0]),coords(r[1]),Color("567680"),1)
-				var pos:Vector3=g.active_position()
+				var pos:Vector3=g.active_position() if g.venues.inside<0 else g.venues.last
 				map.draw_circle(coords([pos.x,pos.z]),6,Color.WHITE)
 			)
 			for i in 20:
@@ -327,6 +371,18 @@ func start_activity()->void:
 		hits=0
 		beat_start=Time.get_ticks_msec()
 		open("training")
+	elif site in range(23,27):
+		score_notes.clear()
+		for i in range(4+site-23):score_notes.append((site+i*i+i*2+site*i)%4)
+		start_replay()
+	elif site in range(31,35):
+		exposure=0
+		grade=0
+		var e:int=[2,-2,3,-3][site-31]
+		var k:int=[1,3,-2,-1][site-31]
+		light_goal=e+k
+		shade_goal=e-k
+		open("photo")
 func rotate_pair(i:int)->void:
 	for index in [i,(i+1)%3]:locks[index]=(locks[index]+1)%4
 func dial_lock(i:int)->void:
@@ -338,6 +394,7 @@ func dial_lock(i:int)->void:
 func beat_position()->float:
 	return pingpong((Time.get_ticks_msec()-beat_start)*0.001*(0.68+0.12*beats),1.0)
 func _process(_dt:float)->void:
+	if page=="melody" and is_instance_valid(cue):advance_tune(Time.get_ticks_msec()-beat_start)
 	if page=="training" and is_instance_valid(meter):meter.position.x=492+550*beat_position()
 func punch()->void:
 	if page!="training":return
@@ -351,11 +408,108 @@ func punch()->void:
 	else:open("training")
 func award()->void:
 	var site:int=g.venues.inside
-	if site<15 or site>22:return
-	var bit:=1<<(site-15)
+	if site not in range(15,27) and site not in range(31,35):return
+	var bit:=1<<(site-15 if site<27 else site-19)
 	var amount:=0 if c.medals & bit else 220
 	c.medals|=bit
 	c.cash+=amount
-	c.save()
+	if not c.save() and amount:
+		c.cash-=amount
+		c.medals &= ~bit
+		close()
+		g.note(t("No se pudo guardar.","No s’ha pogut desar."))
+		return
 	close()
 	g.note(t("Superado","Superat")+"   ·   +%d CR"%amount)
+
+var letter_id:=0
+func read_letter(i:int)->void:
+	letter_id=i
+	open("letter")
+func collect_letter()->void:
+	if page!="letter":return
+	if c.echoes.claim(c,letter_id):
+		close()
+		g.venues.title.text=g.venues.NAMES[g.venues.inside]+"\n"+g.venues.description(g.venues.inside)
+		g.note(t("Sobre recogido","Sobre recollit"))
+	else:
+		message=t("No se pudo guardar.","No s’ha pogut desar.")
+		open("letter")
+
+var score_notes:Array[int]=[]
+var replay_index:=-1
+var note_cursor:=0
+var cue:Label
+var key_audio:AudioStreamPlayer
+const KEYS:=["DO","MI","SOL","LA"]
+var exposure:=0
+var grade:=0
+var light_goal:=0
+var shade_goal:=0
+func play_key(index:int)->void:
+	if g.ambience.muted or g.test_mode:return
+	if not key_audio:
+		key_audio=AudioStreamPlayer.new()
+		add_child(key_audio)
+		var clip:=AudioStreamWAV.new()
+		clip.mix_rate=22050
+		clip.format=AudioStreamWAV.FORMAT_16_BITS
+		var pcm:=PackedByteArray()
+		pcm.resize(17640)
+		for frame in 8820:
+			var t:=float(frame)/22050.0
+			var wave:=sin(TAU*261.63*t)+0.21*sin(TAU*523.26*t)
+			pcm.encode_s16(frame*2,int(12000*wave*minf(1,frame/160.0)*exp(-9*t)))
+		clip.data=pcm
+		key_audio.stream=clip
+	key_audio.pitch_scale=[1.0,1.25992,1.49831,1.68179][index]
+	key_audio.play()
+func start_replay()->void:
+	note_cursor=0
+	replay_index=-1
+	beat_start=Time.get_ticks_msec()
+	open("melody")
+func advance_tune(ms:int)->void:
+	var index:=mini(ms/680,score_notes.size())
+	if index==replay_index:return
+	replay_index=index
+	if index==score_notes.size():
+		cue.text=t("Tu turno","Et toca")
+		return
+	play_key(score_notes[index])
+	cue.text="%d    /    %s"%[index+1,KEYS[score_notes[index]]]
+func press_key(note:int)->void:
+	if page!="melody" or replay_index<score_notes.size():return
+	play_key(note)
+	if score_notes[note_cursor]!=note:
+		message=t("Escucha de nuevo.","Torna a escoltar.")
+		start_replay()
+		return
+	note_cursor+=1
+	cue.text="%d / %d    ·    %s"%[note_cursor,score_notes.size(),KEYS[note]]
+	if note_cursor==score_notes.size():award()
+func adjust_photo(light:int,contrast:int)->void:
+	exposure=clampi(exposure+light,-6,6)
+	grade=clampi(grade+contrast,-6,6)
+	open("photo")
+func submit_photo()->void:
+	if page!="photo":return
+	if exposure+grade==light_goal and exposure-grade==shade_goal:award()
+	else:
+		message=t("Quedan zonas quemadas o sin detalle.","Queden zones cremades o sense detall.")
+		open("photo")
+func print_plate(panel:Control)->void:
+	var low:=clampf(0.23+0.094*(exposure-grade-shade_goal),0,1)
+	var high:=clampf(0.81+0.094*(exposure+grade-light_goal),0,1)
+	panel.draw_rect(Rect2(0,0,610,204),Color(high,high,high*0.91))
+	panel.draw_circle(Vector2(452,55),35,Color.WHITE)
+	for j in 17:
+		var y:=92+30*sin(j*0.71)
+		panel.draw_rect(Rect2(36*j,y,36,204-y),Color(low,low,low))
+		for k in 3:
+			panel.draw_rect(Rect2(j*36+11,y+9+k*24,9,15),Color(high,high,high))
+	panel.draw_rect(Rect2(220,48,53,156),Color(low,low,low))
+	panel.draw_colored_polygon(PackedVector2Array([Vector2(208,48),Vector2(246,6),Vector2(285,48)]),Color(low,low,low))
+	panel.draw_circle(Vector2(246,73),14,Color(high,high,high))
+	panel.draw_line(Vector2(246,61),Vector2(246,73),Color.BLACK,2)
+	panel.draw_line(Vector2(246,73),Vector2(253,79),Color.BLACK,2)

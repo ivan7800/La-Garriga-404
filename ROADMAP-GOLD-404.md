@@ -1,6 +1,18 @@
 # Road to GOLD 404
 
-## Alpha 0.8 · Congost
+## Alpha 0.8 · Ecos
+
+Punto de recuperación de Congost en dbbc60299db031daf275b78fb3aff7883ed7a4a5. El registro de [385 comprobaciones de Godot](premium-godot/QA-ECOS.txt) incluye perfiles de versiones anteriores, integridad de las recompensas y daños direccionales.
+
+- **Arte**. El personaje y los interlocutores principales usan una malla facial con perfiles, iris, párpados animados mediante escala, movimiento de boca, gafas y peinados. Se añaden cornisas, ménsulas, dinteles y balcones cerca del Passeig. La estética continúa siendo estilizada. Faltan el detalle realista, más variedad de cuerpos y animación facial sincronizada con voz.
+- **Interiores**. Los 35 locales se instancian por separado. Tienen su propio suelo, paredes, cuerpos de colisión, iluminación y mobiliario. Comparten once familias de decoración y se descarga el interior al salir. No hay transición continua entre calle e interior.
+- **Mecánica**. Daños por componentes en los vehículos y registro por vehículo propio al guardar. Frenada, dirección, potencia y adherencia responden al desgaste. Quedan deformación completa, vuelcos y equilibrado con mando.
+- **Actividades y consecuencias**. Retos adicionales de melodía y revelado en ocho locales. Cinco decisiones abren diez posibles cartas en español y catalán. La ayuda vecinal y los descuentos se activan al recoger sobres. Las decisiones antiguas sin registro individual mantienen los votos originales.
+- **Pruebas**. Las 35 plantas se verifican con una consulta física sobre el suelo. Se prueban las diez rutas de correo con posiciones preparadas. La melodía se comprueba por secuencias de notas y su reproducción sonora queda pendiente de escucha en equipos físicos.
+
+La [partida automatizada](qa/journey-ecos.txt) de 45 capítulos eligió publicar y llegó a «Puertas abiertas» en 4613,9 segundos simulados. Falta medir la duración con jugadores. La [prueba de 43.200 pasos](qa/stress-ecos.txt) terminó con 1.811 nodos, los mismos que al inicio.
+
+## Historial · Alpha 0.8 · Congost
 
 La base recuperable es d14b91fbab25cf01978ec4cd517e64af87fa6ef8. El [registro](premium-godot/QA-CONGOST.txt) recoge 239 pruebas locales, incluyendo compra, aceleración y frenada de cada vehículo nuevo. Se midieron 23,43 km de campaña en el grafo y 98,42 km de encargos, con 177 tramos. La [primera partida automática](premium-godot/QA-JOURNEY-CONGOST.txt) con las nuevas pistas completó 45 capítulos en 4.278 segundos simulados. Falta medir con personas, validar todos los desenlaces jugando y ampliar la campaña hasta 8–12 horas.
 

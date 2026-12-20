@@ -174,6 +174,11 @@ func building(b:Dictionary) -> void:
 		var offset:=normal*0.025
 		quad(windows,a+offset,end+offset,end+offset+Vector3.UP*0.45,a+offset+Vector3.UP*0.45,shade.darkened(0.22),normal)
 		quad(windows,a+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*h,a+offset+Vector3.UP*h,shade.lightened(0.12),normal)
+		var close_view:=absf(a.x)<52 and absf(a.z)<165
+		if close_view:
+			ledge(a+d*0.5+Vector3.UP*(h-0.18),axis,normal,d.length()*0.5,0.32,0.18,Color("c69f73"))
+			for f in range(1,int(h/3.0)):
+				ledge(a+d*0.5+Vector3.UP*(f*2.9+0.31),axis,normal,d.length()*0.5,0.11,0.075,Color("e9cf9f"))
 		if d.length()<2.4:continue
 		if b.style=="industrial":
 			var gate:=a+d*0.5+normal*0.055
@@ -205,6 +210,7 @@ func building(b:Dictionary) -> void:
 					var pane:=door+Vector3.UP*1.12+normal*0.02
 					quad(windows,pane-axis*0.46,pane+axis*0.46,pane+axis*0.46+Vector3.UP*0.96,pane-axis*0.46+Vector3.UP*0.96,Color("26434b"),normal)
 					continue
+				if close_view:bay(c,axis,normal,floor_i>0)
 				var half:=axis*0.53
 				quad(windows,c-half,c+half,c+half+Vector3.UP*1.45,c-half+Vector3.UP*1.45,Color("74695b"),normal)
 				var glass:=c+normal*0.025+Vector3.UP*0.12; var inner:=axis*0.39
@@ -295,18 +301,6 @@ func landmark(b:Dictionary)->void:
 			cylinder(roof,0.05,0.06,5.5,Vector3.UP*2.75,dark)
 			for i in 9:box(roof,Vector3(2.4,0.14,0.04),Vector3(1.2,5.42-i*0.14,0),Color("ffcc49") if i%2==0 else Color("c23b31"))
 
-func portrait(root:Node3D,skin:Color,accent:Color)->void:
-	var ink:=Color("352828")
-	cylinder(root,0.10,0.12,0.2,Vector3.UP*1.53,skin)
-	cylinder(root,0.158,0.205,0.1,Vector3.UP*1.53,accent)
-	box(root,Vector3(0.27,0.1,0.14),Vector3(0,1.78,0.093),ink)
-	box(root,Vector3(0.043,0.054,0.046),Vector3(0,1.67,-0.139),skin)
-	box(root,Vector3(0.082,0.013,0.025),Vector3(0,1.61,-0.137),ink)
-	for side in [-1,1]:
-		oval(root,Vector3(side*0.14,1.68,0),Vector3(0.027,0.045,0.025),skin)
-		box(root,Vector3(0.067,0.014,0.021),Vector3(side*0.058,1.749,-0.135),ink).rotation.z=side*0.12
-		oval(root,Vector3(side*0.085,1.845,-0.071),Vector3(0.074,0.063,0.069),ink)
-		box(root,Vector3(0.047,0.15,0.06),Vector3(side*0.125,1.79,0.035),ink)
 
 # Keep the simplified footprints out of the playable carriageway.
 var setbacks:=0
@@ -394,3 +388,43 @@ func oval(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->MeshInstance3D:
 	m.scale=Vector3(2*r.x,r.y,2*r.z)
 	m.material_override=material(tint)
 	return m
+
+# Model deep returns, a balcony with corbels and a projecting band without adding nodes.
+var bays:=0
+func ledge(p:Vector3,x:Vector3,n:Vector3,half:float,depth:float,rise:float,tint:Color)->void:
+	var a:=p-x*half
+	var b:=p+x*half
+	var c:=b+n*depth
+	var d:=a+n*depth
+	var h:=Vector3.UP*rise
+	quad(windows,a+h,b+h,c+h,d+h,tint.lightened(0.13),Vector3.UP)
+	quad(windows,d,c,c+h,d+h,tint,n)
+	quad(windows,a,d,d+h,a+h,tint.darkened(0.07),-x)
+	quad(windows,c,b,b+h,c+h,tint.darkened(0.07),x)
+	quad(windows,a,b,c,d,tint.darkened(0.34),Vector3.DOWN)
+
+func bay(p:Vector3,x:Vector3,n:Vector3,balcony:bool)->void:
+	bays+=1
+	var y:=Vector3.UP
+	var stone:=Color("d4b989")
+	var metal:=Color("293e38")
+	var glass:=p+n*0.058+y*0.12
+	ledge(p-y*0.078,x,n,0.82 if balcony else 0.63,0.57 if balcony else 0.22,0.115,stone)
+	ledge(glass,x,n,0.018,0.042,1.15,metal)
+	ledge(glass+y*0.79,x,n,0.395,0.042,0.034,metal)
+	for side in [-1,1]:
+		var edge:Vector3=p+x*(side*0.477)
+		ledge(edge,x,n,0.057,0.112,1.46,stone)
+		if balcony:
+			var anchor:=edge-y*0.077
+			triangle(windows,anchor,anchor+n*0.41,anchor-y*0.31,stone.darkened(0.21),x*side)
+			var rail:Vector3=p+x*(side*0.68)
+			ledge(rail+y*0.642,x,n,0.025,0.42,0.044,metal)
+			for k in range(1,4):
+				var r:=rail+n*(k*0.1)
+				quad(windows,r,r+n*0.02,r+n*0.02+y*0.66,r+y*0.66,metal,x*side)
+	if not balcony:
+		ledge(p+y*1.45,x,n,0.68,0.19,0.09,stone)
+		for s in [-1,1]:
+			for j in 9:
+				ledge(p+x*(s*0.637)+y*(0.1+j*0.145)+n*0.047,x,n,0.10,0.038,0.033,Color("3a7d6a"))

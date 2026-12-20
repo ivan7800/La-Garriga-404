@@ -1,0 +1,80 @@
+{
+  "display": "X11",
+  "gpu": "llvmpipe (LLVM 22.1.2, 256 bits)",
+  "platform": "Linux",
+  "quality": 1,
+  "resolution": "(1280, 720)",
+  "short": false,
+  "stages": [
+    {
+      "avg_fps": 0.57399943288856,
+      "frames": 35,
+      "low_0_1": 0.174369102074103,
+      "low_1": 0.174369102074103,
+      "max_draws": 1303,
+      "max_objects": 5490,
+      "mean_ms": 1742.162,
+      "min_fps": 0.174369102074103,
+      "p99_ms": 5734.961,
+      "peak_static_bytes": 0,
+      "seconds": 60.97567,
+      "stage": "passeig"
+    },
+    {
+      "avg_fps": 0.904246732303033,
+      "frames": 55,
+      "low_0_1": 0.544630568915646,
+      "low_1": 0.544630568915646,
+      "max_draws": 1039,
+      "max_objects": 5222,
+      "mean_ms": 1105.89285454545,
+      "min_fps": 0.544630568915646,
+      "p99_ms": 1836.107,
+      "peak_static_bytes": 0,
+      "seconds": 60.824107,
+      "stage": "traffic"
+    },
+    {
+      "avg_fps": 0.837273594858313,
+      "frames": 51,
+      "low_0_1": 0.628040501075833,
+      "low_1": 0.628040501075833,
+      "max_draws": 1048,
+      "max_objects": 5226,
+      "mean_ms": 1194.3527254902,
+      "min_fps": 0.628040501075833,
+      "p99_ms": 1592.254,
+      "peak_static_bytes": 0,
+      "seconds": 60.911989,
+      "stage": "rain"
+    },
+    {
+      "avg_fps": 0.815162216865257,
+      "frames": 49,
+      "low_0_1": 0.543008440523199,
+      "low_1": 0.543008440523199,
+      "max_draws": 1154,
+      "max_objects": 5374,
+      "mean_ms": 1226.74969387755,
+      "min_fps": 0.543008440523199,
+      "p99_ms": 1841.592,
+      "peak_static_bytes": 0,
+      "seconds": 60.110735,
+      "stage": "pursuit"
+    },
+    {
+      "avg_fps": 0.820414485211898,
+      "frames": 50,
+      "low_0_1": 0.559255965863016,
+      "low_1": 0.559255965863016,
+      "max_draws": 1801,
+      "max_objects": 5984,
+      "mean_ms": 1218.89608,
+      "min_fps": 0.559255965863016,
+      "p99_ms": 1788.09,
+      "peak_static_bytes": 0,
+      "seconds": 60.944804,
+      "stage": "night"
+    }
+  ]
+}

@@ -16,4 +16,12 @@ La base pasó 137 pruebas. Esta entrega pasa 157 localmente. La campaña automat
 4. **Historia**. Hay 45 capítulos cortos y 80 contratos por plantillas. Profundizar la variedad de objetivos, añadir consecuencias y acontecimientos y medir 8–12 h de campaña y 20–30 h totales con jugadores.
 5. **Actividad y mundo**. Los 35 accesos comparten una sala con módulos. Crear interiores independientes, negocios, alquileres, 20 actividades diferenciadas y la ampliación geográfica. Quedan los objetivos completos de secretos, misterios y coleccionables.
 6. **Interfaz y audio**. Completar aplicaciones del teléfono, accesibilidad, navegación y traducción, mezcla espacial, voces y programación musical más allá de los seis bucles.
-7. **Rendimiento y distribución**. Medir GPU y CPU reales en Windows, Linux, móviles y Steam Deck. Probar mandos y sesiones largas. Preparar instalador nativo, AppImage, APK y validación de Safari. No certificar GOLD hasta acreditar las pruebas de juego, hardware, licencias y recuperación.
+7. **Rendimiento y distribución**. Medir GPU y CPU reales en Windows, Linux, móviles y Steam Deck. Probar mandos y sesiones largas. Validar instalador y AppImage en hardware real. Preparar APK, paquete Deck y validación en Safari. No certificar GOLD hasta acreditar las pruebas de juego, hardware, licencias y recuperación.
+
+## Prueba gráfica en Linux y distribución
+
+[PR 11](https://github.com/ivan7800/La-Garriga-404/pull/11) integrada en e2c9ebf0ed9e2f157794ef32bc75236793b754bc. Se superaron las pruebas del navegador, 43 pruebas de la edición clásica y 157 comprobaciones de Godot en los ejecutables de Windows y Linux. La prueba de 43.200 pasos sin pantalla pasó de 2.550 a 2.554 nodos.
+
+[Informe de cinco minutos](qa/render-linux-software-08.json) de [Actions](https://github.com/ivan7800/La-Garriga-404/actions/runs/50647857290). El renderizador de CPU llvmpipe a 1280 × 720 dio medias de 0,57 a 0,90 FPS por escenario. La prueba valida que se generan frames e informes. El rendimiento medido es insuficiente para jugar. Los ceros de memoria son datos no disponibles en esta exportación. Hace falta perfilar las llamadas de dibujo, con un máximo de 1.801 de noche, y medir con GPU física.
+
+Los paquetes adicionales se generan en packaging/desktop.sh. La integración comprueba las huellas de los componentes del AppImage, ejecuta las pruebas con extracción temporal y compara el ejecutable y los datos instalados por NSIS con el ZIP de Windows. Consultar el último flujo de main para el resultado de distribución. Las partidas se guardan fuera del directorio de instalación.

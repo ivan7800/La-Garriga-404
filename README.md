@@ -2,7 +2,7 @@
 
 **El precio del silencio · Godot 4.8 · Alpha 0.8**
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Guía de Godot](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.8.txt)
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.8.txt)
 
 Abre **Historia y teléfono → Historia** para iniciar la campaña de 45 capítulos breves. Pulsa **J** durante la partida para acceder al mercado y a los 80 encargos. Consulta la [hoja de ruta](ROADMAP-GOLD-404.md).
 

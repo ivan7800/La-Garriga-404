@@ -40,6 +40,7 @@ cp README.md ../ATTRIBUTION.md instalar.sh "$temp/linux/"
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)
 (cd "$temp/linux" && zip -q "$root/dist/downloads/Linux.zip" *)
 cp ../ATTRIBUTION.md "$root/dist/premium/"
+bash "$root/packaging/desktop.sh" "$root/dist/downloads" "$temp" "$root/packaging"
 export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
@@ -48,7 +49,7 @@ mv "$root/dist/index.html" "$root/dist/classic/index.html"
 sed -i 's/RC4\.1/RC4.2/g' "$root/dist/classic/index.html"
 cp ../ATTRIBUTION.md "$root/dist/classic/"
 cp portal.html "$root/dist/index.html"
-(cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip > SHA256.txt)
+(cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip LaGarriga-Setup-x64.exe LaGarriga-x86_64.AppImage > SHA256.txt)
 cp smoke.cjs "$temp/"
 cd "$temp"
 npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1

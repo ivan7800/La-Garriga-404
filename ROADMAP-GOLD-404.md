@@ -1,6 +1,12 @@
 # Road to GOLD 404
 
-## Alpha 0.9 · Mediterrani
+## Alpha 0.9.1 · Vespre
+
+Base recuperable `79a6d7108135b7149d978a33455fcbfe66a49fae`. [411 comprobaciones](premium-godot/QA-VESPRE.txt) en Godot 4.8. Se incorporan texturas CC0, 92 escaparates decorativos, articulaciones de peatones, salpicadero 3D compartido con limpiaparabrisas y deformación de las cinco carrocerías GLB según el desgaste registrado. Hay iluminación de crepúsculo y brillos sobre el pavimento mojado.
+
+Pendientes los habitáculos específicos por modelo, las normales tras deformación, las pruebas con GPU física y la duración de la campaña con jugadores.
+
+## Historial · Alpha 0.9 · Mediterrani
 
 Base de recuperación `73ecd85db1acca748aef616d38db9bb8dfc04c63`. [397 pruebas](premium-godot/QA-ALPHA-0.9.txt) en Godot 4.8. Cinco carrocerías GLB originales, chaqueta con pesos de piel, vegetación, teja, forja, jardineras, horizonte y detalles de cinco edificios. Los modelos estilizados no son réplicas arquitectónicas. [Encuadres de referencia](qa/ecos-before.jpg) de la versión anterior.
 

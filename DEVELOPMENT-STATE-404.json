@@ -1,13 +1,13 @@
 {
-  "version": "0.9",
+  "version": "0.9.1",
   "stage": "alpha",
   "gold": false,
-  "baseline": "73ecd85db1acca748aef616d38db9bb8dfc04c63",
-  "pull_request": 17,
+  "baseline": "79a6d7108135b7149d978a33455fcbfe66a49fae",
+  "pull_request": 18,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 385,
-    "local": 397,
+    "baseline": 397,
+    "local": 411,
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
@@ -19,15 +19,16 @@
     "automated_run": "qa/journey-mediterrani.txt",
     "stress": "qa/stress-mediterrani.txt",
     "journey_and_stress_commit": "3d450800a64ca088eb0b2e56469c6cd40ea17577",
-    "body_meshes": 5
+    "body_meshes": 5,
+    "shopfronts": 92
   },
   "roadmap": "ROADMAP-GOLD-404.md",
   "next": "Medir en GPU física, validar mando, animaciones, duración real y continuidad de las partidas.",
   "verify_before_resume": [
     "commits/main",
-    "pulls/17",
+    "pulls/18",
     "actions/runs?branch=main",
     "premium-godot/README.md"
   ],
-  "edition": "Mediterrani"
+  "edition": "Vespre"
 }

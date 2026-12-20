@@ -25,10 +25,11 @@ func advance(dt:float)->void:
 	wetness=move_toward(wetness,1.0 if weather==1 else 0.0,dt*0.25)
 	intensity=smoothstep(-0.15,0.42,sin((hour-6)*PI/12))
 	var sunset:=1.0-absf(2*intensity-1)
+	var twilight:=1.0-smoothstep(0.0,1.45,minf(absf(hour-6.0),absf(hour-18.0)))
 	var cloud:=0.0 if weather==0 else 0.55
 	var horizon:=Color("b4d2ec").lerp(Color("ff9960"),sunset).lerp(Color("96aab6"),cloud)
-	sky.sky_top_color=Color("081229").lerp(Color("316898").lerp(Color("788990"),cloud),intensity)
-	sky.sky_horizon_color=Color("213250").lerp(horizon,intensity)
+	sky.sky_top_color=Color("070e21").lerp(Color("316898").lerp(Color("788990"),cloud),intensity)
+	sky.sky_horizon_color=Color("142340").lerp(horizon,intensity).lerp(Color("f7815c"),twilight*0.43*(1-cloud))
 	sky.ground_horizon_color=sky.sky_horizon_color
 	sky.sky_curve=0.12
 	env.fog_light_color=sky.sky_horizon_color
@@ -45,6 +46,8 @@ func advance(dt:float)->void:
 	sun.light_color=Color("ffe7c4").lerp(Color("ff9c62"),sunset)
 	for lamp in city.lamps:
 		lamp.visible=intensity<0.7
-		lamp.light_energy=(1-intensity)*3.2
+		lamp.light_color=Color("ffb564")
+		lamp.omni_range=9.4
+		lamp.light_energy=(1-intensity)*(4.15+wetness*0.95)
 func status()->String:
 	return "%02d:%02d   ·   %s"%[int(hour),int(hour*60)%60,NAMES[weather]]

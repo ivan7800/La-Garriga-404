@@ -45,13 +45,6 @@ func _draw()->void:
 			drops.append(top)
 			drops.append(top+Vector2(-2,13))
 		if drops.size()>0:draw_multiline(drops,Color(0.7,0.85,1.0,0.38))
-	if game.camera_mode==2 and game.driving and game.vehicle_kind not in [6,7]:
-		draw_polygon(PackedVector2Array([Vector2(0,536),Vector2(340,507),Vector2(915,507),Vector2(1280,538),Vector2(1280,720),Vector2(0,720)]),PackedColorArray([Color("182129")]))
-		draw_arc(Vector2(640,674),137,0,TAU,50,Color("080f15"),22,true)
-		var bar:=Vector2(125,0).rotated(game.steering*1.05)
-		draw_line(Vector2(640,674)-bar,Vector2(640,674)+bar,Color("2d404a"),19)
-		draw_circle(Vector2(640,674),39,Color("46535a"))
-		line_text(Vector2(606,581),"%03d"%int(absf(game.car_speed)*3.6),32,Color("a8efdf"))
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)

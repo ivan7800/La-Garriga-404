@@ -42,17 +42,32 @@ func populate(owner_game: Node3D) -> void:
 				capsule.height = 1.8
 				capsule.radius = 0.30
 				city.attach_shape(body,capsule,Vector3.UP*0.91)
-				city.cylinder(body,0.22,0.19,0.63,Vector3.UP*1.21,color)
-				city.cylinder(body,0.13,0.14,0.29,Vector3.UP*1.66,Color("be8b6a"))
-				city.cylinder(body,0.13,0.15,0.10,Vector3.UP*1.80,Color("392f2a"))
+				city.cylinder(body,0.224,0.162,0.56,Vector3.UP*1.207,color).scale.z=0.7
+				limb_shape(body,Vector3.UP*1.405,Vector3(0.253,0.101,0.149),color)
+				limb_shape(body,Vector3.UP*0.942,Vector3(0.183,0.112,0.137),Color("263344"))
+				var skin:=Color(["cb8e63","99624a","e3b18d","bd8668"][count%4])
+				city.cylinder(body,0.074,0.089,0.189,Vector3.UP*1.519,skin)
+				limb_shape(body,Vector3.UP*1.678,Vector3(0.113,0.149,0.125),skin)
+				limb_shape(body,Vector3(0,1.754,0.025),Vector3(0.121,0.096,0.126),Color("352622"))
+				for s in [-1,1]:
+					limb_shape(body,Vector3(s*0.049,1.681,-0.115),Vector3(0.014,0.009,0.006),Color("2a2621"))
 				for side in [-1,1]:
 					for leg in [true,false]:
 						var pivot := Node3D.new()
 						body.add_child(pivot)
 						pivot.position = Vector3(side*(0.11 if leg else 0.26),0.93 if leg else 1.42,0)
 						parts.append(pivot)
-						city.box(pivot,Vector3(0.15,0.80,0.18) if leg else Vector3(0.12,0.56,0.14),Vector3.DOWN*(0.40 if leg else 0.28),Color("263344") if leg else color)
-						if leg: city.box(pivot,Vector3(0.17,0.12,0.26),Vector3(0,-0.81,-0.04),Color("302e31"))
+						var joint:=Node3D.new()
+						pivot.add_child(joint)
+						joint.name="Hinge"
+						joint.position.y=-0.414 if leg else -0.286
+						var fabric:=Color("263344") if leg else color
+						city.cylinder(pivot,0.1 if leg else 0.078,0.073,-joint.position.y,0.5*joint.position,fabric,8)
+						limb_shape(joint,Vector3.ZERO,Vector3.ONE*0.074,fabric)
+						city.cylinder(joint,0.073,0.049,0.399 if leg else 0.229,Vector3.DOWN*(0.195 if leg else 0.112),fabric if leg else skin,8)
+						if leg:limb_shape(joint,Vector3(0,-0.39,-0.049),Vector3(0.086,0.073,0.148),Color("302e31"))
+						else:limb_shape(joint,Vector3.DOWN*0.261,Vector3(0.044,0.062,0.052),skin)
+						city.bake_parts(joint,100)
 				city.bake_parts(body,100)
 				for limb in parts:city.bake_parts(limb,100)
 			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"phase":0.0,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
@@ -146,7 +161,10 @@ func advance(dt:float) -> void:
 		if panic:actor.wait=0.0
 		if actor.wait>0 or blocked:
 			actor.wait=maxf(0,actor.wait-dt)
-			for part in actor.parts:part.rotation.x=lerpf(part.rotation.x,0,dt*6)
+			for part in actor.parts:
+				part.rotation.x=lerpf(part.rotation.x,0,dt*6)
+				var joint:Node3D=part.get_node("Hinge")
+				joint.rotation.x=lerpf(joint.rotation.x,0,dt*6)
 			if not blocked and actor.routine==1:actor.parts[1].rotation.x=1.1
 			continue
 		if body.position.distance_to(goal)<0.12:
@@ -160,6 +178,15 @@ func advance(dt:float) -> void:
 			continue
 		body.look_at(goal)
 		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else (1.45 if game.climate.wetness>0.5 or (actor.routine==0 and game.climate.hour<9) else 1.0)))
-		actor.phase+=dt*actor.speed*5
+		actor.phase+=dt*actor.speed*(8.1 if panic else 5.0)
 		for i in actor.parts.size():
-			actor.parts[i].rotation.x=sin(actor.phase)*0.45*(1 if i in [0,3] else -1)
+			var beat:float=actor.phase+(PI if i>=2 else 0.0)
+			var leg:bool=i%2==0
+			actor.parts[i].rotation.x=sin(beat)*(0.65 if panic else 0.39)*(1 if leg else -1)
+			actor.parts[i].get_node("Hinge").rotation.x=-maxf(0,cos(beat))*(1.14 if panic else 0.63) if leg else (1.08 if panic else 0.28+0.12*cos(beat))
+
+# Low-poly ellipsoids baked into the actor's rigid segments on spawn.
+func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:
+	var part:MeshInstance3D=city.oval(parent,p,r,tint)
+	part.mesh.radial_segments=9
+	part.mesh.rings=4

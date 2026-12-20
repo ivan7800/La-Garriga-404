@@ -99,6 +99,7 @@ func animate(dt:float,movement:float,speed:float)->void:
 	var swing:=sin(phase)*blend
 	portrait.animate(breath,false)
 	set_bone_pose_position(0,Vector3(0,0.93-0.085*landing-0.18*crouch+absf(swing)*0.041+0.006*sin(3*breath),0))
+	roll("Pelvis",0,0.078*swing,-0.038*swing)
 	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.108*swing,0.033*swing)
 	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.09*swing)
 	for s in [-1,1]:
@@ -110,7 +111,8 @@ func animate(dt:float,movement:float,speed:float)->void:
 			knee=-0.68
 		roll("Hip"+id,hip)
 		roll("Knee"+id,knee)
-		roll("Foot"+id,-hip-knee*0.75)
+		roll("Foot"+id,-hip-knee*0.75+0.158*blend*maxf(0,-s*cos(phase)))
+		roll("Wrist"+id,0.063*sin(phase+0.22)*s*blend,0,s*0.067)
 		roll("Shoulder"+id,lerpf(-s*swing*0.52-0.16,1.2,recoil),0,s*(0.45 if air else 0.114))
 		roll("Elbow"+id,lerpf(0.36+stride*blend*0.73,0.21,recoil))
 

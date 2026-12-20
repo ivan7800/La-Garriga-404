@@ -59,6 +59,7 @@ func begin(g:Node3D)->void:
 	remaining=12
 	skip=false
 	undo=g.cam.transform
+	g.cockpit.hide()
 	old_fov=g.cam.fov
 	player=g.character.transform
 	restore_mesh=g.character_mesh.visible

@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cycle 0 nodes 2513.0 peak 192190348
+cycle 1 nodes 2516.0 peak 192369654
+cycle 2 nodes 2513.0 peak 192677542
+cycle 3 nodes 2512.0 peak 192677542
+cycle 4 nodes 2516.0 peak 192685506
+cycle 5 nodes 2516.0 peak 192697554
+cycle 6 nodes 2516.0 peak 192699486
+cycle 7 nodes 2517.0 peak 192736516
+cycle 8 nodes 2519.0 peak 192736516
+cycle 9 nodes 2505.0 peak 192736516
+cycle 10 nodes 2514.0 peak 192736516
+cycle 11 nodes 2517.0 peak 192736516
+LG06_STRESS node count 2513.0 to 2517.0

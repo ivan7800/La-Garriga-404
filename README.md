@@ -1,8 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**Living City · Godot 4.8 · Alpha 0.5**
+**El precio del silencio · Godot 4.8 · Alpha 0.6**
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Guía de Godot](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.5.txt)
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Guía de Godot](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.6.txt)
+
+Abre **Historia y teléfono → Historia** para iniciar la campaña de 30 capítulos breves. Pulsa **J** durante la partida para acceder al mercado y a los 40 encargos.
 
 El desarrollo principal está en `premium-godot/`. La compilación de Pages incluye el juego Godot, los paquetes de escritorio y la edición clásica con sus controles táctiles. Cada edición usa sus propios guardados.
 

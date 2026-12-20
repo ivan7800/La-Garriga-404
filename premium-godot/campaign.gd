@@ -45,10 +45,12 @@ var health:=100
 var energy:=100.0
 var ammo:=0
 var kits:=1
+var medals:=0
 var bag:=0
 var ca:=false
 var radio:=false
 var wing:Node3D
+const CREWS:=["Cendra","Els del Pont","La Pedrera","Set Claus","Els del Vapor"]
 var faction:=0
 var flank_time:=0.0
 var rival:Node3D
@@ -112,8 +114,12 @@ func actor(tint:Color)->Node3D:
 	city.box(specs,Vector3(0.058,0.012,0.024),Vector3(0,1.718,-0.15),Color("c29155"))
 	specs.hide()
 	hair.hide()
-	city.cylinder(root,0.15,0.14,0.32,Vector3.UP*1.7,Color("c68e6d"),12)
-	city.cylinder(root,0.17,0.18,0.12,Vector3.UP*1.86,Color("32251f"),12)
+	city.oval(root,Vector3.UP*1.70,Vector3(0.155,0.195,0.147),Color("c68e6d"))
+	city.oval(root,Vector3(0,1.824,0.014),Vector3(0.168,0.103,0.165),Color("32251f"))
+	for side in [-1,1]:
+		city.oval(root,Vector3(0.054*side,1.707,-0.133),Vector3(0.026,0.014,0.01),Color("eee1c8"))
+		city.oval(root,Vector3(0.054*side,1.707,-0.144),Vector3(0.011,0.012,0.006),Color("372b24"))
+		city.oval(root,Vector3(0.284*side,1.411,0),Vector3(0.106,0.112,0.112),tint)
 	root.hide()
 	return root
 
@@ -182,12 +188,12 @@ func sync()->void:
 	wing.visible=rival.visible
 	if rival.visible:
 		rival.position=location()
-		faction=(chapter/4 if mode==1 else errands)%2
+		faction=(chapter/4 if mode==1 else errands)%5
 		var road:AStar3D=game.patrol.network
 		var node:=road.get_closest_point(rival.position)
 		var neighbors:=road.get_point_connections(node)
 		wing.position=road.get_point_position(neighbors[0]) if not neighbors.is_empty() else rival.position+Vector3.RIGHT
-		wing.get_node("Coat").material_override.albedo_color=Color("f7ad3a") if faction==0 else Color("42bfa6")
+		wing.get_node("Coat").material_override.albedo_color=Color(["f7ad3a","42bfa6","b03c46","6189c2","aa75b6"][faction])
 	for i in pickups.size():pickups[i].visible=(secrets & (1<<i))==0
 
 func switch(value:int)->void:
@@ -231,7 +237,9 @@ func interact()->bool:
 		return true
 	if leg()==8:
 		midway=true
-		tell(tr2("Primera parada completada","Primera parada completada")+" · "+Story.SITES[t[2]])
+		if mode==1:
+			tell(Story.EVIDENCE[chapter][2 if ca else 1])
+		else:tell(tr2("Primera parada completada","Primera parada completada")+" · "+Story.SITES[t[2]])
 		return true
 	if t[3]=="fight" and enemy_hp>0:return false
 	if t[3]=="choice":
@@ -255,9 +263,11 @@ func finish()->void:
 	save()
 
 func buy(i:int)->bool:
-	if i<0 or i>=COST.size() or money()<COST[i] or (owned(i) and i not in [0,2]):return false
+	if i<0 or i>=8+game.Fleet.MODELS.size():return false
+	var cost:int=COST[i] if i<8 else game.Fleet.price(i)
+	if money()<cost or (owned(i) and i not in [0,2]):return false
 	if i==2 and not owned(1):return false
-	cash-=COST[i]
+	cash-=cost
 	bag|=1<<i
 	if i==0:kits+=1
 	if i in [1,2]:ammo+=12
@@ -307,14 +317,17 @@ func tick(dt:float)->void:
 		flank_time+=dt
 		var point:Vector3=game.character.position
 		point.y=0
-		var offset:=rival.position.direction_to(point).cross(Vector3.UP)*(3.0 if faction==0 else -2.0)
+		var reach:float=[3.0,-2.0,1.3,-3.3,2.4][faction]
+		if faction==3 and flank_time>1.3:reach=-reach
+		if faction==4 and cover:reach*=0.35
+		var offset:=rival.position.direction_to(point).cross(Vector3.UP)*reach
 		var dest:=point+offset
 		var ray:=PhysicsRayQueryParameters3D.create(wing.position+Vector3.UP,dest+Vector3.UP,1,[game.character.get_rid()])
 		var space:=get_world_3d().direct_space_state
 		for candidate in [dest,point-offset,point]:
 			ray.to=candidate+Vector3.UP
 			if space.intersect_ray(ray).is_empty():
-				wing.position=wing.position.move_toward(candidate,dt*(1.9 if faction==0 else 2.8))
+				wing.position=wing.position.move_toward(candidate,dt*[1.9,2.8,1.55,2.4,2.15][faction])
 				break
 		if point.distance_to(wing.position)>0.1:wing.look_at(point)
 		if flank_time>2.6 and wing.position.distance_to(point)<4:
@@ -328,7 +341,7 @@ func tick(dt:float)->void:
 			var blocked:=not game.get_world_3d().direct_space_state.intersect_ray(check).is_empty()
 			rival.look_at(Vector3(game.character.position.x,0,game.character.position.z))
 			combat_clock+=dt
-			if combat_clock>=1.55 and not blocked:
+			if combat_clock>=[1.55,1.55,1.85,1.42,1.7][faction] and not blocked:
 				combat_clock=0
 				health-=3 if cover else 14
 	if health<=0:
@@ -355,7 +368,7 @@ func tick(dt:float)->void:
 func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
-	var values:={"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	var values:={"medals":medals,"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -389,6 +402,7 @@ func restore()->void:
 	if not best:return
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
+	medals=read_int(best,"medals",255)
 	negatives=read_int(best,"negatives",15)
 	bank=read_int(best,"bank",100000000)
 	engine_level=read_int(best,"motor",3)

@@ -72,7 +72,7 @@ func build(c:Node3D)->void:
 			for side in [-1,1]:
 				c.box(base,Vector3(0.08,0.45,0.34),Vector3(side*0.71,0.2,0),Color("223431"))
 				c.box(base,Vector3(0.074,0.55,0.064),Vector3(side*0.71,0.66,0.31),Color("223431"))
-			for part in base.get_children():part.visibility_range_end=66
+			c.bake_parts(base,66)
 	for parts in sections.values():
 		for i in 3:
 			var layer:=MultiMeshInstance3D.new()

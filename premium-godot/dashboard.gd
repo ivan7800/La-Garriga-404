@@ -128,12 +128,16 @@ func tune(i:int)->void:
 func transfer(amount:int)->void:
 	message=t("Movimiento registrado","Moviment registrat") if c.exchange(amount) else t("Operación rechazada","Operació rebutjada")
 	open("services")
+var collection:=0
+func garage_page(index:int)->void:
+	collection=posmod(index,5)
+	open("collection")
 func purchase(i:int)->void:
 	if i>=5 and c.owned(i):
 		message=g.request_vehicle(i)
 		if message=="":close();return
 	else:message=t("Compra guardada","Compra desada") if c.buy(i) else t("Revisa saldo e inventario","Revisa saldo i inventari")
-	open("store")
+	open("collection" if i>=8 else "store")
 func open(id:String)->void:
 	if layer:layer.queue_free()
 	page=id
@@ -180,7 +184,25 @@ func open(id:String)->void:
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))
 			btn(t("Táctil","Tàctil")+"   ·   "+("ON" if g.touch else "OFF"),toggle.bind("touch"))
 			btn(t("Volver","Torna"),open.bind("pause"))
+		"archive":
+			text_at(t("Archivo · Abre el cajón 123","Arxiu · Obre el calaix 123"),482,200,650,80,30,GOLD)
+			text_at("%d     %d     %d"%locks,482,298,600,94,58,TEAL)
+			text_at(t("Cada botón suma uno a dos ruedas. Después del 3 viene el 0.","Cada botó suma un a dues rodes. Després del 3 ve el 0.")+"   ·   %d"%turns,482,420,600,145,22)
+			for k in 3:btn("%d + %d"%[k+1,(k+1)%3+1],dial_lock.bind(k))
+			btn(t("Salir","Surt"),close)
+		"training":
+			text_at(t("Golpea en la zona verde. Acierta tres de cinco.","Pica a la zona verda. Encerta tres de cinc."),490,195,620,128,26,GOLD)
+			for interval in [[490,560,Color("263a44")],[624+74,144,Color("287f60")],[490,6,Color.WHITE]]:
+				meter=ColorRect.new()
+				layer.add_child(meter)
+				meter.position=Vector2(interval[0],344)
+				meter.size=Vector2(interval[1],50)
+				meter.color=interval[2]
+			text_at(t("Aciertos %d    Intentos %d / 5","Encerts %d    Intents %d / 5")%[hits,beats],490,437,600,70,25,TEAL)
+			btn(t("Golpear","Pica"),punch)
+			btn(t("Salir","Surt"),close)
 		"phone":
+			if g.venues.inside in range(15,23):btn(t("Reto del local","Repte del local"),start_activity)
 			btn(t("Historia","Història")+"  ·  %d / 45"%c.chapter,choose_mode.bind(1))
 			btn(t("Encargos","Encàrrecs")+"  ·  %d / 80"%c.errands,choose_mode.bind(2))
 			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
@@ -190,7 +212,7 @@ func open(id:String)->void:
 				close()
 				if not g.dispatch():g.note(t("Ve a pie al contacto de conducción y deja libre la calzada.","Ves a peu al contacte de conducció i deixa lliure el carrer.")))
 			btn(t("Recuperar vehículo","Recupera vehicle"),func():g.reset_position();close())
-			btn(t("Volver al juego","Torna al joc"),close)
+			if row<8:btn(t("Volver al juego","Torna al joc"),close)
 			text_at(t("Historia","Història")+"   %02d h %02d min"%[int(c.play_seconds/3600),int(c.play_seconds/60)%60],500,570,600,45,20,TEAL)
 			text_at(c.title(),500,190,665,130,27,GOLD)
 			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
@@ -207,6 +229,19 @@ func open(id:String)->void:
 			btn(t("Volver","Torna"),open.bind("phone"))
 			text_at(t("Disponible   %d CR     Banco   %d CR","Disponible   %d CR     Banc   %d CR")%[c.money(),c.bank],486,201,708,75,24,GOLD)
 			text_at(t("El taller T instala las mejoras en el Turó GT estacionado. Cambiar de emisora activa la radio del vehículo.","El taller T instal·la les millores al Turó GT aparcat. Canviar d’emissora activa la ràdio del vehicle."),486,300,635,210,22,TEAL)
+			btn(t("Concesionario","Concessionari")+"  ·  25",garage_page.bind(0))
+		"collection":
+			text_at(["Urbans","Berlina","GT","4×4","Pick-up"][collection]+"    /    %d · 5"%(collection+1),475,185,680,56,28,GOLD)
+			for k in 5:
+				var index:=collection*5+k
+				var m:Array=g.Fleet.MODELS[index]
+				var cost:String=t("Pedir","Demana") if c.owned(index+8) else str(g.Fleet.price(index+8))+" CR"
+				btn(m[1]+"   ·   "+cost,purchase.bind(index+8))
+				text_at("%s     %d kg    %d kW    %d km/h"%[m[1],m[6],m[7],roundi(m[8]*3.6)],475,254+48*k,696,44,21)
+			btn("‹   "+t("Anterior","Anterior"),garage_page.bind(collection-1))
+			btn(t("Siguiente","Següent")+"   ›",garage_page.bind(collection+1))
+			btn(t("Volver","Torna"),open.bind("services"))
+			text_at(t("Compra y luego pide tu coche a pie junto al garaje G.","Compra i després demana el cotxe a peu al garatge G."),475,534,620,92,21,TEAL)
 		"store":
 			for i in 8:
 				var name_item:String=(c.GOODS_CA if c.ca else c.GOODS)[i]
@@ -270,3 +305,57 @@ func pin(i:int)->void:
 	pinned=i
 	g.note(c.Story.SITES[i])
 	close()
+
+# Two repeatable activities. Each venue pays only for the first successful round.
+var locks:=[0,0,0]
+var turns:=0
+var hits:=0
+var beats:=0
+var beat_start:=0
+var meter:ColorRect
+func start_activity()->void:
+	var site:int=g.venues.inside
+	if site in range(15,19):
+		locks=[1,2,3]
+		turns=0
+		# Scramble by legal rotations so every board is solvable.
+		for j in range(4+site%4):rotate_pair((site+j*j)%3)
+		if locks==[1,2,3]:rotate_pair(0)
+		open("archive")
+	elif site in range(19,23):
+		beats=0
+		hits=0
+		beat_start=Time.get_ticks_msec()
+		open("training")
+func rotate_pair(i:int)->void:
+	for index in [i,(i+1)%3]:locks[index]=(locks[index]+1)%4
+func dial_lock(i:int)->void:
+	if page!="archive":return
+	rotate_pair(i)
+	turns+=1
+	if locks==[1,2,3]:award()
+	else:open("archive")
+func beat_position()->float:
+	return pingpong((Time.get_ticks_msec()-beat_start)*0.001*(0.68+0.12*beats),1.0)
+func _process(_dt:float)->void:
+	if page=="training" and is_instance_valid(meter):meter.position.x=492+550*beat_position()
+func punch()->void:
+	if page!="training":return
+	if absf(beat_position()-0.5)<=0.13:hits+=1
+	beats+=1
+	beat_start=Time.get_ticks_msec()
+	if hits>=3:award()
+	elif beats>=5:
+		close()
+		g.note(t("Fuera de ritmo. Vuelve a probar con J.","Fora de ritme. Torna-ho a provar amb J."))
+	else:open("training")
+func award()->void:
+	var site:int=g.venues.inside
+	if site<15 or site>22:return
+	var bit:=1<<(site-15)
+	var amount:=0 if c.medals & bit else 220
+	c.medals|=bit
+	c.cash+=amount
+	c.save()
+	close()
+	g.note(t("Superado","Superat")+"   ·   +%d CR"%amount)

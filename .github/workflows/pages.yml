@@ -58,6 +58,7 @@ jobs:
           path: |
             dist/passeig.png
             dist/scene.png
+            dist/fleet.png
             menu.png
             play.png
           retention-days: 3

@@ -1,6 +1,16 @@
 # Road to GOLD 404
 
-## Alpha 0.8 · El Passeig y las voces del Congost
+## Alpha 0.8 · Congost
+
+La base recuperable es d14b91fbab25cf01978ec4cd517e64af87fa6ef8. El [registro](premium-godot/QA-CONGOST.txt) recoge 239 pruebas locales, incluyendo compra, aceleración y frenada de cada vehículo nuevo. Se midieron 23,43 km de campaña en el grafo y 98,42 km de encargos, con 177 tramos. La [primera partida automática](premium-godot/QA-JOURNEY-CONGOST.txt) con las nuevas pistas completó 45 capítulos en 4.278 segundos simulados. Falta medir con personas, validar todos los desenlaces jugando y ampliar la campaña hasta 8–12 horas.
+
+- **Arte y rendimiento**. Se añaden arcos bicolores, caras redondeadas, transición de golpe y aterrizaje. Se agrupan piezas rígidas del tráfico, peatones y bancos. La calidad normal reduce resolución interna, sombras y distancia de detalle. Ver informe de la PR en Actions. Faltan modelado realista, interiores de vehículos y validación física.
+- **Vehículos**. Hay 25 variantes paramétricas de cinco familias y cinco vehículos anteriores. Falta elaborar modelos específicos, daños por componentes y vuelcos. La potencia, masa, batalla y adherencia influyen en las variantes del concesionario.
+- **Ciudad**. Hay cinco grupos con distintas tácticas, un refuerzo de interceptación en cruces a partir del nivel cuatro y cambios de rutina por horario. Quedan la reputación por facción, testigos y horarios con destinos propios.
+- **Interiores**. Distribuciones, decoración y dos actividades con ocho premios por perfil. Falta independizar las plantas y ampliar las actividades.
+- **Publicación**. Revisar la última ejecución de main, comprobar SHA256 y repetir el recorrido en dispositivos físicos. El objetivo GOLD sigue pendiente.
+
+## Historial y objetivos de partida · El Passeig y las voces del Congost
 
 El punto de recuperación es el commit 12a1a32f0ff4944f0bb96d1b3079a1225cbbc31e de la Alpha 0.7. La auditoría encontró Godot 4.8, una escena raíz con módulos GDScript, datos OSM y exportación por Actions. No se encontró AGENTS.md en main. El mapa mantiene la atribución ODbL. La edición clásica queda separada. REA se consultó como referencia. Las pruebas usan Godot directamente.
 

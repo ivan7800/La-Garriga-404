@@ -12,12 +12,13 @@ var rng := RandomNumberGenerator.new()
 
 var chunks:Array[Dictionary]=[]
 func refresh_detail(pos:Vector3,quality:int)->void:
-	var radius:float=[185,285,415][quality]
+	var radius:float=[135,205,415][quality]
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
 		if distance<radius and cell.node==null:
 			var mi:=MeshInstance3D.new()
 			mi.mesh=cell.mesh
+			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.material_override=surfaces
 			add_child(mi)
 			cell.node=mi
@@ -213,7 +214,14 @@ func building(b:Dictionary) -> void:
 						var slat:Vector3=c+axis*side*0.6+normal*0.045
 						var strip:=axis*0.13
 						quad(windows,slat-strip,slat+strip,slat+strip+Vector3.UP*1.45,slat-strip+Vector3.UP*1.45,Color("28665f"),normal)
-				if b.style=="villa":
+				if (b.style=="villa" or (absf(c.x)<42 and absf(c.z)<145)) and floor_i>0:
+					var centre:=c+normal*0.10+Vector3.UP*1.44
+					for voussoir in 8:
+						var t:=PI*voussoir/8.0
+						var arc_end:=PI*(voussoir+1)/8.0
+						var v:=axis*cos(t)+Vector3.UP*sin(t)
+						var w:=axis*cos(arc_end)+Vector3.UP*sin(arc_end)
+						quad(windows,centre+v*0.51,centre+w*0.51,centre+w*0.66,centre+v*0.66,Color("eac58c") if voussoir%2 else Color("49887a"),normal)
 					var foot:=c+normal*0.38
 					for j in 9:
 						var rail:=foot+axis*(j-4)*0.16
@@ -225,6 +233,7 @@ func finish(st:SurfaceTool,collision:bool) -> void:
 	var mesh:=st.commit()
 	if not mesh or mesh.get_surface_count()==0:return
 	var mi:=MeshInstance3D.new();mi.mesh=mesh
+	if not collision:mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.material_override=surfaces
 	add_child(mi)
 	if collision:
@@ -294,9 +303,9 @@ func portrait(root:Node3D,skin:Color,accent:Color)->void:
 	box(root,Vector3(0.043,0.054,0.046),Vector3(0,1.67,-0.139),skin)
 	box(root,Vector3(0.082,0.013,0.025),Vector3(0,1.61,-0.137),ink)
 	for side in [-1,1]:
-		box(root,Vector3(0.04,0.021,0.025),Vector3(side*0.058,1.71,-0.135),ink)
+		oval(root,Vector3(side*0.14,1.68,0),Vector3(0.027,0.045,0.025),skin)
 		box(root,Vector3(0.067,0.014,0.021),Vector3(side*0.058,1.749,-0.135),ink).rotation.z=side*0.12
-		box(root,Vector3(0.034,0.064,0.046),Vector3(side*0.145,1.68,0),skin)
+		oval(root,Vector3(side*0.085,1.845,-0.071),Vector3(0.074,0.063,0.069),ink)
 		box(root,Vector3(0.047,0.15,0.06),Vector3(side*0.125,1.79,0.035),ink)
 
 # Keep the simplified footprints out of the playable carriageway.
@@ -349,3 +358,39 @@ func modernisme(door:Vector3,x:Vector3,n:Vector3)->void:
 	var rim:=apex+n*0.8-y*0.19
 	quad(windows,apex-x,apex+x,rim+x,rim-x,teal,y)
 	quad(windows,rim-x,rim+x,rim+x-y*0.08,rim-x-y*0.08,ivory,n)
+
+# Only for rigid, opaque parts without an independent animation or material.
+func bake_parts(parent:Node3D,cutoff:float)->void:
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for part in parent.get_children():
+		if not part is MeshInstance3D:continue
+		var tint:Color=part.material_override.albedo_color
+		var data_arrays:Array=part.mesh.surface_get_arrays(0)
+		var transform_part:Transform3D=part.transform
+		var normals:=transform_part.basis.inverse().transposed()
+		for idx in data_arrays[Mesh.ARRAY_INDEX]:
+			surface.set_color(tint)
+			surface.set_normal((normals*data_arrays[Mesh.ARRAY_NORMAL][idx]).normalized())
+			surface.add_vertex(transform_part*data_arrays[Mesh.ARRAY_VERTEX][idx])
+		part.free()
+	var result:=MeshInstance3D.new()
+	var paint:=StandardMaterial3D.new()
+	paint.vertex_color_use_as_albedo=true
+	paint.vertex_color_is_srgb=true
+	result.mesh=surface.commit()
+	result.material_override=paint
+	result.visibility_range_end=cutoff
+	parent.add_child(result)
+
+func oval(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->MeshInstance3D:
+	var mesh:=SphereMesh.new()
+	mesh.radial_segments=18
+	mesh.rings=11
+	var m:=MeshInstance3D.new()
+	m.mesh=mesh
+	parent.add_child(m)
+	m.position=p
+	m.scale=Vector3(2*r.x,r.y,2*r.z)
+	m.material_override=material(tint)
+	return m

@@ -8,6 +8,9 @@ var blink:Node3D
 var blend:=0.0
 var crouch:=0.0
 var stride:=0.0
+var recoil:=0.0
+var landing:=0.0
+var was_air:=false
 func joint(id:String,parent_id:String,offset:Vector3)->BoneAttachment3D:
 	var i:=get_bone_count()
 	add_bone(id)
@@ -93,21 +96,24 @@ func animate(dt:float,movement:float,speed:float)->void:
 	stride=move_toward(stride,clampf((speed-3.4)/2.6,0,1),dt*4)
 	phase+=dt*lerpf(9.4,14.4,stride)*blend
 	var air:bool=not game.character.is_on_floor()
+	if was_air and not air:landing=1.0
+	was_air=air
+	landing=move_toward(landing,0,dt*4.6)
+	recoil=move_toward(recoil,1.0 if game.campaign.reload_time>0 else 0.0,dt*9.0)
 	var swing:=sin(phase)*blend
 	blink.scale.y=0.05 if fmod(breath,3.8)<0.12 else 1.0
-	set_bone_pose_position(0,Vector3(0,0.93-0.18*crouch+absf(swing)*0.041+0.006*sin(3*breath),0))
-	roll("Spine",-0.12*blend-0.24*crouch,-0.108*swing,0.033*swing)
+	set_bone_pose_position(0,Vector3(0,0.93-0.085*landing-0.18*crouch+absf(swing)*0.041+0.006*sin(3*breath),0))
+	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.108*swing,0.033*swing)
 	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.09*swing)
 	for s in [-1,1]:
 		var id:="L" if s<0 else "R"
-		var hip:float=s*swing*(0.43+0.26*stride)+crouch*0.69
-		var knee:=-maxf(0,cos(phase)*s)*blend*(0.72+0.53*stride)-1.34*crouch
+		var hip:float=s*swing*(0.43+0.26*stride)+crouch*0.69+landing*0.26
+		var knee:=-maxf(0,cos(phase)*s)*blend*(0.72+0.53*stride)-1.34*crouch-landing*0.52
 		if air:
 			hip=0.54 if s<0 else -0.29
 			knee=-0.68
 		roll("Hip"+id,hip)
 		roll("Knee"+id,knee)
 		roll("Foot"+id,-hip-knee*0.75)
-		var strike:bool=game.campaign.reload_time>0
-		roll("Shoulder"+id,1.2 if strike else -s*swing*0.52-0.16,0,s*(0.45 if air else 0.114))
-		roll("Elbow"+id,0.21 if strike else 0.36+stride*blend*0.73)
+		roll("Shoulder"+id,lerpf(-s*swing*0.52-0.16,1.2,recoil),0,s*(0.45 if air else 0.114))
+		roll("Elbow"+id,lerpf(0.36+stride*blend*0.73,0.21,recoil))

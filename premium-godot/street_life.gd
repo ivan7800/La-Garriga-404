@@ -36,18 +36,7 @@ func populate(owner_game: Node3D) -> void:
 			var parts := []
 			var color := Color(PALETTE[count%PALETTE.size()])
 			if motor:
-				var shape := BoxShape3D.new()
-				shape.size = Vector3(1.76,1.35,3.98)
-				city.attach_shape(body,shape,Vector3.UP*0.8)
-				city.box(body,Vector3(1.76,0.64,3.98),Vector3.UP*0.68,color)
-				city.box(body,Vector3(1.55,0.55,2.1),Vector3(0,1.23,0.24),Color("233642"))
-				city.box(body,Vector3(1.58,0.10,2.12),Vector3(0,1.54,0.24),color)
-				for side in [-1,1]:
-					for axle in [-1.25,1.25]:
-						var tire: Node3D = city.cylinder(body,0.34,0.34,0.24,Vector3(side*0.82,0.38,axle),Color("20242a"))
-						tire.rotation.z = PI/2
-					for sign_z in [-1,1]:
-						city.box(body,Vector3(0.42,0.16,0.06),Vector3(side*0.58,0.80,sign_z*2.0),Color("ffefb5" if sign_z<0 else "bc3031"))
+				preload("res://fleet.gd").build(city,body,count,false)
 			else:
 				var capsule := CapsuleShape3D.new()
 				capsule.height = 1.8
@@ -64,6 +53,8 @@ func populate(owner_game: Node3D) -> void:
 						parts.append(pivot)
 						city.box(pivot,Vector3(0.15,0.80,0.18) if leg else Vector3(0.12,0.56,0.14),Vector3.DOWN*(0.40 if leg else 0.28),Color("263344") if leg else color)
 						if leg: city.box(pivot,Vector3(0.17,0.12,0.26),Vector3(0,-0.81,-0.04),Color("302e31"))
+				city.bake_parts(body,100)
+				for limb in parts:city.bake_parts(limb,100)
 			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"phase":0.0,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
 			if motor:
 				var curve := make_loop(road.points)
@@ -107,13 +98,18 @@ func advance(dt:float) -> void:
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
 		if not body.visible:
-			if actor.motor or game.climate.hour<6:continue
+			if actor.motor or (game.climate.hour<6 and actor.routine!=2):continue
 			body.show()
 			body.collision_layer=2
-		if not actor.motor and game.climate.hour<6 and actor.speed<1.3:
+		if not actor.motor and game.climate.hour<6 and actor.routine!=2:
 			body.visible=false
 			body.collision_layer=0
 			continue
+		if not actor.motor:
+			var hour:float=game.climate.hour
+			var shift:bool=(hour>=7 and hour<9) or (hour>=17 and hour<19)
+			var lunch:bool=hour>=13 and hour<15
+			actor.speed=[1.72 if shift else 1.12,1.52 if lunch else 1.26,1.66 if hour<10 else 1.38][actor.routine]
 		var goal: Vector3 = actor.b
 		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_to(game.active_position())<22
 		if panic and goal.distance_to(game.active_position())<actor.a.distance_to(game.active_position()):
@@ -157,6 +153,8 @@ func advance(dt:float) -> void:
 			if not panic:
 				var work:bool=game.climate.hour>=8 and game.climate.hour<18
 				actor.wait=[0.6,3.8,6.0][actor.routine] if work else [4.0,1.2,2.0][actor.routine]
+				if game.climate.hour>=13 and game.climate.hour<15 and actor.routine==1:actor.wait=14.0
+				if game.climate.wetness>0.5:actor.wait*=0.2
 			actor.b=actor.a
 			actor.a=goal
 			continue

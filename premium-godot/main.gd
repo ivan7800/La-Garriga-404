@@ -38,6 +38,7 @@ var quality:=1
 var touch:=false
 var input_guard:=0
 var hired:CharacterBody3D
+const Fleet=preload("res://fleet.gd")
 var vehicle_kind:=-1
 var suspension:=0.0
 var heave:=0.0
@@ -48,8 +49,11 @@ func apply_quality()->void:
 	scenery.park.quality(quality)
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
-	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
-	cam.far=[450,1800,2600][quality]
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_4X][quality]
+	cam.far=[255,560,1800][quality]
+	get_viewport().scaling_3d_scale=[0.6,0.83,1.0][quality]
+	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	climate.sun.directional_shadow_max_distance=58 if quality<2 else 110
 func has_target()->bool:
 	return campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
 func clear_hire()->void:
@@ -71,11 +75,14 @@ func request_vehicle(i:int)->String:
 	hired.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
 	hired.set_meta("damage",0)
 	hired.collision_mask=3
+	wheels=[]
 	var shape:=BoxShape3D.new()
 	shape.size=Vector3(1.95,2.1,4.7) if i==5 else Vector3(0.7,1.3,1.95)
-	city.attach_shape(hired,shape,Vector3.UP*(shape.size.y*0.5+0.12))
+	if i<8:city.attach_shape(hired,shape,Vector3.UP*(shape.size.y*0.5+0.12))
 	var dark:=Color("192939")
-	if i==5:
+	if i>=8:
+		wheels=Fleet.build(city,hired,i-8,true)
+	elif i==5:
 		city.box(hired,Vector3(1.95,1.86,4.5),Vector3.UP*1.35,Color("d4c897"))
 		city.box(hired,Vector3(1.98,0.78,1.34),Vector3(0,1.68,-1.62),dark)
 		city.box(hired,Vector3(1.98,0.24,4.55),Vector3.UP*0.92,Color("cc5738"))
@@ -99,7 +106,8 @@ func request_vehicle(i:int)->String:
 	blue.collision_layer=0
 	red.collision_layer=0
 	car=hired
-	wheels=[]
+	skid=Vector3.ZERO
+	last_speed=0
 	vehicle_kind=i
 	character.position=GARAGE+Vector3.RIGHT*2.35
 	car_speed=0
@@ -454,6 +462,23 @@ func capture_qa()->void:
 	var still:=get_viewport().get_texture().get_image()
 	var saved:=still.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("scene.png"))
 	if saved!=OK:result=saved
+	hud.hide()
+	campaign.contact.hide()
+	blue.hide()
+	character.hide()
+	for index in [12,16,24]:
+		var display:=Node3D.new()
+		add_child(display)
+		Fleet.build(city,display,index,false)
+		display.position=Vector3(0,0.04,-6-6*[12,16,24].find(index))
+		display.rotation.y=PI+0.28
+	cam.fov=52
+	cam.position=Vector3(3.55,1.53,-1.85)
+	cam.look_at(Vector3(-0.2,0.84,-7.3))
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var gallery:=get_viewport().get_texture().get_image()
+	if gallery.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("fleet.png"))!=OK:result=FAILED
 	await drain_audio()
 	print("LG404_RENDER ",image.get_size()," colors ",colors.size())
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
@@ -679,13 +704,17 @@ func walk(dt:float)->void:
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
-	if vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
+	var model:Array=Fleet.MODELS[vehicle_kind-8] if vehicle_kind>=8 else []
+	if not model.is_empty():limit=model[8]
+	elif vehicle_kind>=5:limit=[16.0,9.0,27.0][vehicle_kind-5]
 	if car==blue:limit+=campaign.engine_level*1.35
 	if venues.fuel<=0 and vehicle_kind!=6:limit=7
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.006)
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
+	if not model.is_empty() and absf(target)>absf(car_speed):rate=Fleet.acceleration(model,car_speed,climate.wetness)
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
 	if Input.is_action_pressed("jump_brake"):target=0;rate=19.0-3.5*climate.wetness
+	if not model.is_empty() and Input.is_action_pressed("jump_brake"):rate*=clampf(1500.0/model[6],0.7,1.14)
 	if car==blue:
 		if Input.is_action_pressed("jump_brake"):rate+=campaign.brake_level*1.7
 		elif absf(target)>absf(car_speed):rate+=campaign.engine_level*0.68
@@ -693,7 +722,12 @@ func drive(dt:float)->void:
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
 	var angle:=steering*lerpf(0.54,0.15,speed_ratio)
-	car.rotation.y-=car_speed*tan(angle)/2.77*dt
+	var wheelbase:float=model[5] if not model.is_empty() else 2.77
+	car.rotation.y-=car_speed*tan(angle)/wheelbase*dt
+	if not model.is_empty():
+		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
+		var slip:=maxf(0,absf(lateral)-(9.8-climate.wetness*3.4))
+		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
 	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
 	var forward:Vector3=-car.global_transform.basis.z
@@ -787,6 +821,7 @@ func update_camera(dt:float)->void:
 	if not driving and camera_mode>2:camera_mode=0
 	if driving and camera_mode==3:
 		cam.position=origin+car.basis*Vector3(0,0.42,-1.47)
+		if vehicle_kind>=8:cam.position.y=Fleet.MODELS[vehicle_kind-8][4]+0.12
 		cam.rotation=Vector3(-0.09,heading,0)
 		return
 	if driving and camera_mode==4:heading+=PI
@@ -794,7 +829,8 @@ func update_camera(dt:float)->void:
 	character_mesh.visible=camera_mode!=2
 	if camera_mode==2:
 		cam.position=origin+Vector3(0,0.52 if driving else 0.22,-0.91 if driving else 0.0).rotated(Vector3.UP,heading)
-		if vehicle_kind==5:cam.position.y=2.49
+		if vehicle_kind>=8 and driving:cam.position.y=Fleet.MODELS[vehicle_kind-8][4]+0.18
+		elif vehicle_kind==5:cam.position.y=2.49
 		elif driving and vehicle_kind<5:cam.position+=Vector3(0,0,-0.16).rotated(Vector3.UP,heading)
 		cam.rotation=Vector3(-0.09 if driving else 0.24-pitch,heading,0)
 		return

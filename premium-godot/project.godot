@@ -2,7 +2,7 @@
 config_version=5
 [application]
 run/disable_stdout=false
-config/name="LA GARRIGA VICE — 404 | Premium Alpha 0.8"
+config/name="LA GARRIGA VICE — 404 | Premium Alpha 0.8 · Congost"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="LaGarrigaVice404-Premium"
 run/main_scene="res://main.tscn"

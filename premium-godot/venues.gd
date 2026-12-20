@@ -126,6 +126,7 @@ func visit()->void:
 	game.character.velocity=Vector3.ZERO
 	game.yaw=0
 	title.text=NAMES[i]+"\n"+description(i)
+	if i in range(15,23):title.text+=game.campaign.tr2("  ·  J Reto","  ·  J Repte")
 	game.update_camera(1)
 
 func service(i:int)->void:
@@ -165,10 +166,24 @@ func decorate(i:int)->void:
 	var c:Node3D=game.city
 	c.box(root,Vector3(10,0.016,10),Vector3.UP*0.01,color.darkened(0.52))
 	for side in [-1,1]:
-		var p:=Vector3(side*3.65,0,1.1)
+		var p:=Vector3(side*(3.25+0.28*(kind%3)),0,0.2+0.52*((i+side+2)%4))
+		if kind in [0,2,5,7] and side==1:p.z=3.55
 		var rack:=StaticBody3D.new()
 		root.add_child(rack)
 		rack.position=p
+		if kind in [0,2,5,7] and side==1:rack.rotation.y=PI/2
+		elif kind in [1,6]:rack.rotation.y=side*0.22
+		var backing:=Vector3(side*3.95,2.4,-5.7)
+		c.box(root,Vector3(3.65,4.7,0.12),backing,color.darkened(0.35))
+		for q in 5:
+			var slat:=backing+Vector3((q-2)*0.62,0,0.16)
+			if kind in [2,3,7]:c.box(root,Vector3(0.13,4.55,0.17),slat,wood)
+			else:c.box(root,Vector3(0.46,0.94+0.54*sin(q+kind),0.17),slat,cream)
+		if kind==4:
+			c.cylinder(root,0.35,0.35,1.68,Vector3(side*2.35,1.55,4.1),Color("8b3229"))
+			c.cylinder(root,0.035,0.035,2.12,Vector3(side*2.35,3.43,4.1),dark)
+		if kind==2:
+			c.box(root,Vector3(2.15,0.48,2.9),Vector3(side*3.2,0.25,-0.98 if side==1 else 4.9),cream)
 		var shape:=BoxShape3D.new()
 		shape.size=Vector3(1.5,1.3,4)
 		c.attach_shape(rack,shape,Vector3.UP*0.65)

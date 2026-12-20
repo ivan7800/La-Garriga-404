@@ -2,30 +2,30 @@
   "version": "0.8",
   "stage": "alpha",
   "gold": false,
-  "baseline": "12a1a32f0ff4944f0bb96d1b3079a1225cbbc31e",
-  "pull_request": 11,
+  "baseline": "d14b91fbab25cf01978ec4cd517e64af87fa6ef8",
+  "pull_request": 13,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 137,
-    "local": 157,
+    "baseline": 157,
+    "local": 239,
     "chapters": 45,
     "contracts_fixtures": 80,
-    "route_legs": 165,
-    "automated_seconds": 3042.5,
+    "route_legs": 177,
+    "automated_seconds": 4278,
     "human_duration": null,
     "physical_devices": [],
-    "software_render": "qa/render-linux-software-08.json",
-    "run": 50647857290,
-    "classic": 43
+    "classic": 43,
+    "automated_run": "primera prueba de las pistas",
+    "baseline_run": 50647857290,
+    "baseline_render": "qa/render-linux-software-08.json"
   },
   "roadmap": "ROADMAP-GOLD-404.md",
-  "next": "Completar animación y arte, ampliar conducción y comprobar los recorridos con jugadores.",
+  "next": "Ampliar historia jugable, arte y física. Validar las cinco rutas y medir con GPU física.",
   "verify_before_resume": [
     "commits/main",
-    "pulls/11",
+    "pulls/13",
     "actions/runs?branch=main",
-    "premium-godot/README.md",
-    "pulls/12"
+    "premium-godot/README.md"
   ],
-  "game_commit": "e2c9ebf0ed9e2f157794ef32bc75236793b754bc"
+  "edition": "Congost"
 }

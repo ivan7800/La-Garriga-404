@@ -10,8 +10,6 @@ var city:Node3D
 var character:CharacterBody3D
 var car:CharacterBody3D
 var character_mesh:Node3D
-var legs:Array[Node3D]=[]
-var arms:Array[Node3D]=[]
 var wheels:Array[Node3D]=[]
 var cam:Camera3D
 var marker:Node3D
@@ -27,7 +25,6 @@ var stage:=0
 var credits:=0
 var street:="El Passeig"
 var clock:=0.0
-var animation:=0.0
 var test_mode:=false
 const Progress=preload("res://progress.gd")
 var progress:Progress
@@ -48,6 +45,7 @@ var last_speed:=0.0
 func profile_path(i:int)->String:
 	return "user://progress" if i==1 else "user://slot"+str(i)+"-"
 func apply_quality()->void:
+	scenery.park.quality(quality)
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
@@ -470,41 +468,13 @@ func setup_light()->void:
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
 	add_child(climate)
 	climate.setup(city,env,sun)
-var knees:Array[Node3D]=[]
-var elbows:Array[Node3D]=[]
+var rig=preload("res://rig.gd").new()
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
 	character_mesh=Node3D.new();character.add_child(character_mesh)
-	city.portrait(character_mesh,Color("bc8769"),Color("c69044"))
-	city.box(character_mesh,Vector3(0.34,0.40,0.14),Vector3(0,1.26,0.19),Color("9b6039"))
-	city.box(character_mesh,Vector3(0.30,0.15,0.06),Vector3(0,1.19,0.28),Color("764830"))
-	for side in [-1,1]:
-		city.box(character_mesh,Vector3(0.045,0.49,0.31),Vector3(side*0.145,1.31,0),Color("483934"))
-	jacket=city.box(character_mesh,Vector3(0.46,0.53,0.27),Vector3(0,1.25,0),Color("384f54"))
-	city.box(character_mesh,Vector3(0.37,0.19,0.27),Vector3(0,0.9,0),Color("343943"))
-	city.cylinder(character_mesh,0.13,0.14,0.30,Vector3(0,1.69,0),Color("bc8769"),12)
-	city.cylinder(character_mesh,0.14,0.14,0.095,Vector3(0,1.84,0),Color("3a3029"),12)
-	for side in [-1,1]:
-		var leg:=Node3D.new();character_mesh.add_child(leg);leg.position=Vector3(side*0.12,0.95,0);legs.append(leg)
-		city.box(leg,Vector3(0.18,0.4,0.21),Vector3(0,-0.2,0),Color("343943"))
-		var knee:=Node3D.new()
-		leg.add_child(knee)
-		knee.position.y=-0.4
-		knees.append(knee)
-		city.box(knee,Vector3(0.16,0.39,0.19),Vector3(0,-0.19,0),Color("343943"))
-		city.box(knee,Vector3(0.19,0.15,0.32),Vector3(0,-0.43,-0.06),Color("24282a"))
-		var arm:=Node3D.new()
-		character_mesh.add_child(arm)
-		arm.position=Vector3(side*0.29,1.45,0)
-		arms.append(arm)
-		city.box(arm,Vector3(0.15,0.3,0.18),Vector3(0,-0.15,0),Color("384f54"))
-		var elbow:=Node3D.new()
-		arm.add_child(elbow)
-		elbow.position.y=-0.3
-		elbows.append(elbow)
-		city.box(elbow,Vector3(0.13,0.24,0.15),Vector3(0,-0.12,0),Color("384f54"))
-		city.box(elbow,Vector3(0.13,0.15,0.15),Vector3(0,-0.29,0),Color("bc8769"))
+	character_mesh.add_child(rig)
+	rig.setup(self)
 
 func create_car(paint:=Color("296a78"))->void:
 	car=CharacterBody3D.new();add_child(car);car.position=CAR_START;car.rotation.y=yaw;car.motion_mode=CharacterBody3D.MOTION_MODE_FLOATING
@@ -625,6 +595,7 @@ func _physics_process(dt:float)->void:
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
 		return
 	climate.advance(dt)
+	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
 	scenery.urban_tick(self,dt)
 	city.surfaces.set_shader_parameter("wet",climate.wetness)
@@ -687,23 +658,7 @@ func walk(dt:float)->void:
 	else:character.velocity.y=0.0
 	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
 	character.move_and_slide()
-	animation+=dt*lerpf(9.4,14.4,clampf((speed-3.4)/2.6,0,1))*movement.length()
-	character_mesh.rotation.x=lerpf(character_mesh.rotation.x,-0.022*speed*movement.length()-0.15*float(campaign.cover),dt*8)
-	character_mesh.rotation.z=0.036*sin(animation)*movement.length()
-	character_mesh.rotation.y=0.066*cos(animation)*movement.length()
-	for i in range(2):
-		var swing:=sin(animation+i*PI)*movement.length()*0.55
-		legs[i].rotation.x=swing
-		arms[i].rotation.x=-swing*0.75
-		knees[i].rotation.x=-maxf(0,cos(animation+i*PI))*movement.length()*0.8
-		elbows[i].rotation.x=0.35+movement.length()*0.43
-		if campaign.reload_time>0:
-			arms[i].rotation.x=1.28 if i==0 else 0.65
-			elbows[i].rotation.x=0.12
-		if not character.is_on_floor():
-			legs[i].rotation.x=0.52 if i==0 else -0.34
-			arms[i].rotation.x=-0.65
-	character_mesh.position.y=(-0.24 if campaign.cover else 0.0)+absf(sin(animation))*movement.length()*0.045
+	rig.animate(dt,movement.length(),speed)
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)

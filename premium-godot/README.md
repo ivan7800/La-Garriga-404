@@ -1,6 +1,6 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.7 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.8 · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
 ## Novedades de la Alpha 0.7
 
@@ -23,8 +23,8 @@ El teléfono muestra las estadísticas, permite gastar créditos, elegir el modo
 
 En navegador se requiere WebGL 2. Usa la pantalla horizontal para los botones táctiles. En escritorio extrae **todo** el ZIP. Mantén juntos LaGarriga.pck y el ejecutable. [Sumas de verificación](https://ivan7800.github.io/La-Garriga-404/downloads/SHA256.txt).
 
-- Windows x64. Abre LaGarriga.exe directamente. Instalar.cmd realiza una copia opcional en %LOCALAPPDATA%\\LaGarrigaVice404\\Alpha07 y arranca el juego.
-- Linux x64. Ejecuta `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Para instalar por usuario usa `bash instalar.sh`. El destino predeterminado es ~/.local/share/LaGarrigaVice404/Alpha07.
+- Windows x64. Abre LaGarriga.exe directamente. Instalar.cmd realiza una copia opcional en %LOCALAPPDATA%\\LaGarrigaVice404\\Alpha08 y arranca el juego.
+- Linux x64. Ejecuta `chmod +x LaGarriga.x86_64 && ./LaGarriga.x86_64`. Para instalar por usuario usa `bash instalar.sh`. El destino predeterminado es ~/.local/share/LaGarrigaVice404/Alpha08.
 - Los instaladores rechazan destinos existentes. Para actualizar, conserva una copia anterior, descarga el ZIP nuevo y extrae en otra carpeta. Las partidas se almacenan aparte. Los paquetes carecen de firma.
 - Desarrollo. Abre premium-godot/project.godot con Godot 4.8 o ejecuta `godot --path premium-godot` desde la raíz. La edición clásica es independiente y utiliza sus propios guardados.
 

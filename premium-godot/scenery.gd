@@ -1,5 +1,6 @@
 extends Node3D
 var city:Node3D
+var park=preload("res://park.gd").new()
 var rail:=Curve3D.new()
 var train:Array[Node3D]=[]
 var lights:Array[MeshInstance3D]=[]
@@ -24,21 +25,8 @@ func setup(district:Node3D)->void:
 				city.quad(mountain,Vector3(prev.x,-8,prev.z),prev,p,Vector3(p.x,-8,p.z),col.lightened(rng.randf()*0.09),Vector3.UP)
 			prev=p
 	city.finish(mountain,false)
-	for z in range(-92,116,13):
-		for side in [-1,1]:
-			var base:=Vector3(z*0.058+side*5.45,0,z)
-			city.cylinder(self,0.15,0.24,4.6,base+Vector3.UP*2.3,Color("71553b"),8)
-			for i in 4:
-				var crown:=MeshInstance3D.new()
-				var mesh:=SphereMesh.new()
-				mesh.radial_segments=9
-				mesh.rings=5
-				crown.mesh=mesh
-				crown.position=base+Vector3(cos(i*2.1),4.4+i*0.5,sin(i*2.1))
-				crown.scale=Vector3(4.0,3.8,4.1)
-				crown.material_override=city.material(Color("476539").lightened(rng.randf()*0.21))
-				crown.visibility_range_end=230
-				add_child(crown)
+	add_child(park)
+	park.build(city)
 	for p in CROSSINGS:
 		for i in 7:city.box(self,Vector3(0.46,0.02,2.5),p+Vector3(i-3,0.068,-4),Color("e1dac6"))
 		var pole:Vector3=p+Vector3(4,0,-4)

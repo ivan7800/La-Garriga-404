@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "game=%LOCALAPPDATA%\LaGarrigaVice404\Alpha07"
+set "game=%LOCALAPPDATA%\LaGarrigaVice404\Alpha08"
 if not exist "%~dp0LaGarriga.exe" goto bad
 if not exist "%~dp0LaGarriga.pck" goto bad
 if exist "%game%" (

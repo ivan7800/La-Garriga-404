@@ -88,12 +88,6 @@ func build() -> void:
 		shape.size = edge[1]
 		attach_shape(wall,shape,Vector3.ZERO)
 		box(wall,edge[1],Vector3.ZERO,Color("7a776d"))
-	for t in data.trees:
-		var pos := Vector3(t[0],0,t[1]); var h := float(t[2])
-		var tree := Node3D.new(); add_child(tree); tree.position=pos
-		cylinder(tree,0.19,0.28,h*0.68,Vector3.UP*h*0.34,Color("77604b"))
-		cylinder(tree,0.7,1.9,h*0.63,Vector3.UP*h*0.72,Color("506846"),9)
-		cylinder(tree,0.15,1.4,h*0.48,Vector3.UP*h,Color("617d4c"),9)
 	# Planted avenue lamps along the initial playable street, offset from its centerline.
 	for i in range(-30,34,13):
 		for side in [-1,1]:
@@ -203,6 +197,8 @@ func building(b:Dictionary) -> void:
 				var c:=a+axis*u+Vector3.UP*y+normal*0.035
 				if floor_i==0 and k==1:
 					var door:=c-Vector3.UP*y
+					if b.style=="villa" or (absf(door.x)<78 and absf(door.z)<155):
+						modernisme(door,axis,normal)
 					var span:=axis*0.68
 					quad(windows,door-span,door+span,door+span+Vector3.UP*2.35,door-span+Vector3.UP*2.35,Color("524031"),normal)
 					var pane:=door+Vector3.UP*1.12+normal*0.02
@@ -329,3 +325,27 @@ func clear_lanes()->void:
 					v[0]=p.x
 					v[1]=p.y
 					setbacks+=1
+
+var ornaments:=0
+func modernisme(door:Vector3,x:Vector3,n:Vector3)->void:
+	ornaments+=1
+	var y:=Vector3.UP
+	var apex:=door+y*2.35+n*0.08
+	var ivory:=Color("eed49a")
+	var teal:=Color("196557")
+	var tile:=Color("d77146")
+	for i in 12:
+		var theta:=i*PI/12
+		var u:=x*cos(theta)+y*sin(theta)*0.68
+		var v:=x*cos(theta+PI/12)+y*sin(theta+PI/12)*0.68
+		triangle(windows,apex,apex+u*0.68,apex+v*0.68,teal if i%2 else Color("60a5a0"),n)
+		quad(windows,apex+u*0.68,apex+v*0.68,apex+v*0.88,apex+u*0.88,ivory if i%2 else tile,n)
+	for sign_x in [-1,1]:
+		var edge:Vector3=door+x*sign_x*0.78+n*0.075
+		quad(windows,edge-x*0.1,edge+x*0.1,edge+x*0.1+y*2.35,edge-x*0.1+y*2.35,ivory,n)
+		for j in 10:
+			var p:=edge+y*(0.14+j*0.226)+n*0.01
+			quad(windows,p-y*0.107,p+x*0.092,p+y*0.107,p-x*0.092,teal if j%2 else tile,n)
+	var rim:=apex+n*0.8-y*0.19
+	quad(windows,apex-x,apex+x,rim+x,rim-x,teal,y)
+	quad(windows,rim-x,rim+x,rim+x-y*0.08,rim-x-y*0.08,ivory,n)

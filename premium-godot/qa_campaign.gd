@@ -2,6 +2,10 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.rig.get_bone_count()==15 and g.rig.get_bone_parent(g.rig.find_bone("KneeL"))==g.rig.find_bone("HipL"),"skeleton joint chain")
+	g.rig.animate(0.05,1,6)
+	g.require(g.rig.get_bone_pose_rotation(g.rig.find_bone("HipL"))!=Quaternion.IDENTITY,"stride drives skeleton")
+	g.require(g.city.ornaments>0 and g.scenery.park.crowns>600,"modernista portals and clustered foliage")
 	var s=preload("res://story.gd")
 	g.reset_position()
 	g.stage=11

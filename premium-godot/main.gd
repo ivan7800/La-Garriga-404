@@ -554,6 +554,18 @@ func frames(n:int)->void:
 	for i in range(n):await get_tree().physics_frame
 func self_test()->void:
 	await frames(5)
+	var footprint:=PackedVector2Array([Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN])
+	for winding in 2:
+		var cw:=Geometry2D.is_polygon_clockwise(footprint)
+		var outward:=true
+		for i in 4:
+			var a:=footprint[i]
+			var b:=footprint[(i+1)%4]
+			var n:Vector3=city.exterior(Vector3(b.x-a.x,0,b.y-a.y),cw)
+			var sample:Vector2=(a+b)*0.5+Vector2(n.x,n.z)*0.035
+			if Geometry2D.is_point_in_polygon(sample,footprint):outward=false
+		require(outward,"window panels outside footprint winding "+str(winding))
+		footprint.reverse()
 	require(city.building_polygons>400,"OSM building polygons generated")
 	require(city.data.roads.size()>400,"OSM road segments loaded")
 	require(not interact(),"distant car entry refused")

@@ -12,6 +12,9 @@ func map_point(p:Vector2)->Vector2:
 	return map_origin+Vector2((p.x-b[0])/(b[1]-b[0]),(p.y-b[2])/(b[3]-b[2]))*map_size
 func _draw()->void:
 	if not is_instance_valid(game) or not is_instance_valid(game.car):return
+	if game.film.remaining>0:
+		game.film.draw(self,game.campaign)
+		return
 	if game.climate.wetness>0.01:
 		var drops:=PackedVector2Array()
 		for i in int(330*game.climate.wetness):
@@ -29,6 +32,7 @@ func _draw()->void:
 	var dark:=Color(0.035,0.06,0.075,0.9);var accent:=Color("e2bc73")
 	draw_rect(Rect2(24,25,520,134),dark);draw_rect(Rect2(24,25,4,134),accent)
 	line_text(Vector2(43,51),"LA GARRIGA  /  VICE 404",21,accent)
+	if game.show_fps:line_text(Vector2(423,137),"%d FPS"%Engine.get_frames_per_second(),16,accent)
 	line_text(Vector2(343,50),game.climate.status(),15)
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
@@ -81,11 +85,12 @@ func _draw()->void:
 		line_text(Vector2(size.x-201,size.y-141),"%s  ·  Daño %d%%"%["RS" if game.car==game.red else ("GT" if game.car==game.blue else "Urbano"),game.car.get_meta("damage")],16,accent)
 	var police=game.patrol
 	if police.level:
+		
 		if police.backup.visible:draw_circle(map_point(Vector2(police.backup.position.x,police.backup.position.z)),4,Color("69aaff"))
 		var alert:=Color("ff806c")
 		draw_circle(map_point(Vector2(police.position.x,police.position.z)),5,alert)
 		draw_rect(Rect2(24,207,520,59),dark)
-		line_text(Vector2(43,232),"POLICÍA   %d / 3      ·      Patrulla a %d m"%[police.level,police.gap],18,alert)
+		line_text(Vector2(43,232),"POLICÍA   %d / 3   ·   %s   ·   %d m"%[police.level,("Patrulla" if police.sight else "Buscando"),police.gap],18,alert)
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/1.5),6),alert if police.close_time>0 else Color("69ffce"))
 
@@ -97,6 +102,10 @@ func _draw()->void:
 	if game.scenery.incident.visible:
 		var event:Vector3=game.scenery.incident.position
 		draw_circle(map_point(Vector2(event.x,event.z)),4,Color("ffa336"))
+	if cpn.rival.visible and game.active_position().distance_to(cpn.rival.position)<25:
+		draw_rect(Rect2(24,381,344,52),dark)
+		line_text(Vector2(38,404),("Cendra" if cpn.faction==0 else "Els del Pont")+"   /   "+("2" if cpn.wing.visible else "1"),18,Color("ffb38b"))
+		draw_rect(Rect2(38,414,cpn.enemy_hp*3,6),Color("e37964"))
 	if cpn.active():
 		draw_rect(Rect2(24,341,410,35),dark)
 		line_text(Vector2(38,365),cpn.title(),17,accent)

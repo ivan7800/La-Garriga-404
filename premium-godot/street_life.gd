@@ -64,7 +64,7 @@ func populate(owner_game: Node3D) -> void:
 						parts.append(pivot)
 						city.box(pivot,Vector3(0.15,0.80,0.18) if leg else Vector3(0.12,0.56,0.14),Vector3.DOWN*(0.40 if leg else 0.28),Color("263344") if leg else color)
 						if leg: city.box(pivot,Vector3(0.17,0.12,0.26),Vector3(0,-0.81,-0.04),Color("302e31"))
-			var actor := {"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"phase":0.0,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
+			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"phase":0.0,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
 			if motor:
 				var curve := make_loop(road.points)
 				actor.curve = curve
@@ -72,6 +72,7 @@ func populate(owner_game: Node3D) -> void:
 				actor.distance = 0.0
 				actor.travelled = 0.0
 				actor.pace = 0.0
+				actor.offset = 0.0
 				for attempt in 30:
 					actor.distance = fposmod((count+1)*0.382+attempt*0.071,1.0)*actor.length
 					body.position = curve.sample_baked(actor.distance)
@@ -139,16 +140,28 @@ func advance(dt:float) -> void:
 			var amount:float=actor.pace*dt
 			actor.travelled+=amount
 			actor.distance=fposmod(actor.distance+amount,actor.length)
-			body.position=actor.curve.sample_baked(actor.distance)
+			var centre:Vector3=actor.curve.sample_baked(actor.distance)
+			var tangent:Vector3=centre.direction_to(actor.curve.sample_baked(fposmod(actor.distance+1.6,actor.length)))
+			var yield_space:bool=game.driving and game.car.position.distance_to(centre)<13 and tangent.dot(-game.car.basis.z)<-0.25
+			actor.offset=move_toward(actor.offset,2.22 if yield_space else 0.74,dt*1.8)
+			body.position=centre+tangent.cross(Vector3.UP)*actor.offset
 			if body.position.distance_squared_to(goal)>0.001: body.look_at(goal)
 			continue
-		if blocked: continue
+		if panic:actor.wait=0.0
+		if actor.wait>0 or blocked:
+			actor.wait=maxf(0,actor.wait-dt)
+			for part in actor.parts:part.rotation.x=lerpf(part.rotation.x,0,dt*6)
+			if not blocked and actor.routine==1:actor.parts[1].rotation.x=1.1
+			continue
 		if body.position.distance_to(goal)<0.12:
+			if not panic:
+				var work:bool=game.climate.hour>=8 and game.climate.hour<18
+				actor.wait=[0.6,3.8,6.0][actor.routine] if work else [4.0,1.2,2.0][actor.routine]
 			actor.b=actor.a
 			actor.a=goal
 			continue
 		body.look_at(goal)
-		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else 1.0))
+		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else (1.45 if game.climate.wetness>0.5 or (actor.routine==0 and game.climate.hour<9) else 1.0)))
 		actor.phase+=dt*actor.speed*5
 		for i in actor.parts.size():
 			actor.parts[i].rotation.x=sin(actor.phase)*0.45*(1 if i in [0,3] else -1)

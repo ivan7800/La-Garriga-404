@@ -8,15 +8,32 @@ var lights:Array[Node3D]=[]
 var elapsed:=0.0
 var gap:=0.0
 
+var foot:=AStar3D.new()
 var network:=AStar3D.new()
 var backup:Node3D
 var refresh:=0.0
 var support_path:Array[Vector3]=[]
 var deployments:=0
+var last_seen:=Vector3.ZERO
+var intercept:=Vector3.ZERO
+var lost:=0.0
+var sight:=true
+func sees(unit:Node3D,target:Vector3)->bool:
+	if unit.position.distance_to(target)>42:return false
+	var g=get_parent()
+	var ray:=PhysicsRayQueryParameters3D.create(unit.position+Vector3.UP*1.6,target+Vector3.UP*1.45,1,[g.car.get_rid(),g.character.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+func forecast(target:Vector3,speed:Vector3)->Vector3:
+	var guess:=network.get_closest_point(target+speed.limit_length(19)*1.3)
+	var origin:=network.get_closest_point(target)
+	var probe:=network.get_point_path(origin,guess)
+	if probe.is_empty() or probe.size()>15:return target
+	return probe[-1]
 
 func roads(city:Node3D)->void:
 	var nodes:={}
-	for street in city.data.roads:
+	for street in city.data.roads+city.data.paths:
+		var driveable:bool=street[4] not in ["footway","steps","pedestrian","cycleway","path","bridleway"]
 		var a:Vector3=city.point(street[0])
 		var b:Vector3=city.point(street[1])
 		if a.distance_to(b)<0.1:continue
@@ -26,9 +43,12 @@ func roads(city:Node3D)->void:
 			var p:=a.lerp(b,float(i)/steps).snapped(Vector3(0.01,0.01,0.01))
 			if not nodes.has(p):
 				nodes[p]=nodes.size()
-				network.add_point(nodes[p],p)
+				foot.add_point(nodes[p],p)
 			var id:int=nodes[p]
-			if prev>=0 and prev!=id and not network.are_points_connected(prev,id):network.connect_points(prev,id)
+			if driveable and not network.has_point(id):network.add_point(id,p)
+			if prev>=0 and prev!=id:
+				if not foot.are_points_connected(prev,id):foot.connect_points(prev,id)
+				if driveable and not network.are_points_connected(prev,id):network.connect_points(prev,id)
 			prev=id
 	backup=Node3D.new()
 	get_parent().add_child(backup)
@@ -81,6 +101,9 @@ func stop()->void:
 func start(target:Vector3,severity:int)->void:
 	stop()
 	level=severity
+	last_seen=target
+	sight=true
+	lost=0
 	var origin:=network.get_closest_point(target)
 	var candidate:=network.get_closest_point(target+Vector3(0.84,0,14))
 	if network.get_point_position(candidate).distance_to(target)<10 or network.get_id_path(candidate,origin).is_empty():
@@ -108,20 +131,27 @@ func advance(target:Vector3,dt:float)->String:
 		refresh=0
 	refresh-=dt
 	if refresh<=0:
-		plan(self,target,trail)
-		if backup.visible:plan(backup,target,support_path)
-		refresh=0.45
+		sight=sees(self,target) or (backup.visible and sees(backup,target))
+		if sight:
+			var g=get_parent()
+			var speed:Vector3=-g.car.basis.z*g.car_speed if g.driving else g.character.velocity
+			intercept=forecast(target,speed)
+			last_seen=target
+		plan(self,last_seen,trail)
+		if backup.visible:plan(backup,intercept if sight else last_seen,support_path)
+		refresh=0.32 if level>=2 else 0.45
+	lost=0.0 if sight else lost+dt
 	chase(self,trail,(6+2*level)*dt)
 	gap=position.distance_to(target)
 	if backup.visible:
 		chase(backup,support_path,(5+2*level)*dt)
 		gap=minf(gap,backup.position.distance_to(target))
-	close_time=close_time+dt if gap<5 else 0
+	close_time=close_time+dt if gap<5 and sight else 0
 	clear_time=clear_time+dt if gap>16 else 0
 	if close_time>=1.8:
 		stop()
 		return "caught"
-	if clear_time>=1.5:
+	if clear_time>=1.5+0.36*(level-1) or lost>=4.5:
 		stop()
 		return "escaped"
 	return ""

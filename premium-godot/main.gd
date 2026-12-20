@@ -16,9 +16,12 @@ var wheels:Array[Node3D]=[]
 var cam:Camera3D
 var marker:Node3D
 var driving:=false
+var skid:=Vector3.ZERO
+var body_roll:=0.0
 var car_speed:=0.0
 var yaw:=0.06
 var pitch:=0.24
+var show_fps:=false
 var camera_mode:=0
 var stage:=0
 var credits:=0
@@ -30,6 +33,7 @@ const Progress=preload("res://progress.gd")
 var progress:Progress
 var save_notice:=""
 var notice_seconds:=0.0
+var film=preload("res://scenes.gd").new()
 var campaign=preload("res://campaign.gd").new()
 var menu=preload("res://dashboard.gd").new()
 var profile:=1
@@ -160,9 +164,13 @@ func setup_guide()->void:
 func route()->void:
 	guide.clear()
 	for arrow in arrows:arrow.hide()
-	if not driving or not has_target() or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
-	var graph:AStar3D=patrol.network
-	guide=graph.get_point_path(graph.get_closest_point(car.position),graph.get_closest_point(target_position()))
+	if not has_target() or (not driving and not campaign.active()) or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
+	var graph:AStar3D=patrol.network if driving else patrol.foot
+	guide=graph.get_point_path(graph.get_closest_point(active_position()),graph.get_closest_point(target_position()))
+	if guide.is_empty() and not driving:
+		graph=patrol.network
+		guide=graph.get_point_path(graph.get_closest_point(active_position()),graph.get_closest_point(target_position()))
+	if not driving:return
 	for i in mini(arrows.size(),guide.size()-1):
 		var arrow:=arrows[i]
 		arrow.position=guide[i]+Vector3.UP*0.12
@@ -252,6 +260,11 @@ func build_fleet()->void:
 	reset_fleet()
 
 func select_vehicle(next:CharacterBody3D)->void:
+	skid=Vector3.ZERO
+	last_speed=0
+	heave=0
+	body_roll=0
+	suspension=0
 	clear_hire()
 	return_motor()
 	car=next
@@ -272,6 +285,32 @@ func reset_fleet()->void:
 
 func can_steal()->bool:
 	return campaign.mode==0 and stage==6 and not stolen and not driving and character.position.distance_to(red.position)<3.7
+
+func dispatch()->bool:
+	if driving or not campaign.active() or campaign.phase!=0 or patrol.level or cargo or stolen or venues.inside>=0:return false
+	if campaign.task()[3] not in ["drive","escape","timed"] or character.position.distance_to(campaign.location())>8:return false
+	var graph:AStar3D=patrol.network
+	var start:int=graph.get_closest_point(campaign.location())
+	var end:int=graph.get_closest_point(campaign.Story.point(campaign.task()[2]))
+	var trip:=graph.get_point_path(start,end)
+	if trip.size()<2:return false
+	var pose:=Transform3D(Basis.looking_at(trip[1]-trip[0]),trip[0])
+	var check:=PhysicsShapeQueryParameters3D.new()
+	check.shape=blue.get_child(0).shape
+	check.transform=pose*blue.get_child(0).transform
+	check.collision_mask=3
+	check.exclude=[character.get_rid(),car.get_rid(),blue.get_rid()]
+	if not get_world_3d().direct_space_state.intersect_shape(check,1).is_empty():return false
+	select_vehicle(blue)
+	car.transform=pose
+	car_speed=0
+	steering=0
+	character.hide()
+	character.collision_layer=0
+	character.collision_mask=0
+	driving=true
+	yaw=car.rotation.y
+	return true
 
 func parked(where:Vector3)->bool:
 	return driving and absf(car_speed)<0.6 and car.position.distance_to(where)<4.5
@@ -392,6 +431,17 @@ func capture_qa()->void:
 	for x in range(0,image.get_width(),32):
 		for y in range(0,image.get_height(),32):
 			colors[image.get_pixel(x,y).to_html()]=true
+	campaign.mode=1
+	campaign.chapter=0
+	campaign.sync()
+	hud.show()
+	film.begin(self)
+	film.advance(self,8.5)
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var still:=get_viewport().get_texture().get_image()
+	var saved:=still.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("scene.png"))
+	if saved!=OK:result=saved
 	await drain_audio()
 	print("LG404_RENDER ",image.get_size()," colors ",colors.size())
 	get_tree().quit(0 if result==OK and colors.size()>32 else 1)
@@ -423,6 +473,7 @@ func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
 	var capsule:=CapsuleShape3D.new();capsule.height=1.78;capsule.radius=0.32;city.attach_shape(character,capsule,Vector3.UP*0.89)
 	character_mesh=Node3D.new();character.add_child(character_mesh)
+	city.portrait(character_mesh,Color("bc8769"),Color("c69044"))
 	city.box(character_mesh,Vector3(0.34,0.40,0.14),Vector3(0,1.26,0.19),Color("9b6039"))
 	city.box(character_mesh,Vector3(0.30,0.15,0.06),Vector3(0,1.19,0.28),Color("764830"))
 	for side in [-1,1]:
@@ -458,7 +509,15 @@ func create_car(paint:=Color("296a78"))->void:
 	car.set_meta("damage",0)
 	var black:=Color("18282e")
 	city.box(car,Vector3(1.86,0.53,4.25),Vector3(0,0.63,0),paint)
-	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1))
+	city.box(car,Vector3(1.70,0.23,1.42),Vector3(0,0.96,-1.23),paint.lightened(0.1)).name="Bonnet"
+	var smoke:=Node3D.new()
+	smoke.name="Smoke"
+	car.add_child(smoke)
+	smoke.position=Vector3(0.57,1.5,-1.69)
+	for k in 4:
+		var puff:MeshInstance3D=city.cylinder(smoke,0.15+k*0.06,0.1+k*0.04,0.35,Vector3(0,0.32*k,0.12*k),Color(0.2,0.22,0.24,0.48-0.09*k),8)
+		puff.material_override.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	smoke.hide()
 	var glass:MeshInstance3D=city.box(car,Vector3(1.58,0.59,1.84),Vector3(0,1.15,0.24),Color("273b49"))
 	glass.material_override.roughness=0.13
 	city.box(car,Vector3(1.77,0.1,0.14),Vector3(0,1.22,1.93),black)
@@ -533,6 +592,9 @@ func prompt()->String:
 	if character.position.distance_to(car.position)<3.7:return "E / Y  ·  Entrar al vehículo"
 	return ""
 func _unhandled_input(event:InputEvent)->void:
+	if film.remaining>0:
+		if event is InputEventScreenTouch and event.pressed:film.skip=true
+		return
 	if paused or touch:return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
@@ -541,6 +603,10 @@ func _unhandled_input(event:InputEvent)->void:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(car):return
+	if campaign.mode==1 and campaign.active() and not paused:campaign.play_seconds+=dt
+	if film.remaining>0:
+		film.advance(self,dt)
+		return
 	if Input.is_action_just_pressed("mute"):
 		ambience.muted=not ambience.muted
 		note("Audio desactivado" if ambience.muted else "Audio activado")
@@ -570,7 +636,9 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("visit"):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
 	var old_credits:=credits
-	if Input.is_action_just_pressed("interact"):interact()
+	if Input.is_action_just_pressed("interact"):
+		interact()
+		if film.remaining>0:return
 	if Input.is_action_just_pressed("camera"):camera_mode=(camera_mode+1)%3
 	if Input.is_action_just_pressed("reset"):reset_position()
 	if Input.is_action_just_pressed("repair"):repair()
@@ -616,7 +684,10 @@ func walk(dt:float)->void:
 	else:character.velocity.y=0.0
 	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
 	character.move_and_slide()
-	animation+=dt*13*movement.length()
+	animation+=dt*lerpf(9.4,14.4,clampf((speed-3.4)/2.6,0,1))*movement.length()
+	character_mesh.rotation.x=lerpf(character_mesh.rotation.x,-0.022*speed*movement.length()-0.15*float(campaign.cover),dt*8)
+	character_mesh.rotation.z=0.036*sin(animation)*movement.length()
+	character_mesh.rotation.y=0.066*cos(animation)*movement.length()
 	for i in range(2):
 		var swing:=sin(animation+i*PI)*movement.length()*0.55
 		legs[i].rotation.x=swing
@@ -646,21 +717,54 @@ func drive(dt:float)->void:
 	car.rotation.y-=car_speed*tan(angle)/2.77*dt
 	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
-	car.velocity=-car.global_transform.basis.z*car_speed;car.move_and_slide()
+	var forward:Vector3=-car.global_transform.basis.z
+	skid=skid.move_toward(Vector3.ZERO,dt*(9.0-4.0*climate.wetness))
+	var incoming:=forward*car_speed+skid
+	car.velocity=incoming
+	car.move_and_slide()
+	car.position.y=0.0
 	if car.get_slide_collision_count()>0:
-		heave=clampf(-car_speed*0.05,-1,1)
-		impact(absf(car_speed))
-		car_speed*=0.45
+		var normal:=Vector3.ZERO
+		var force:=0.0
+		for i in car.get_slide_collision_count():
+			var hit:=car.get_slide_collision(i)
+			var closing:float=-(incoming-hit.get_collider_velocity()).dot(hit.get_normal())
+			if closing>force:
+				force=closing
+				normal=hit.get_normal()
+		heave=-minf(force*0.064,1.3)
+		impact(force)
+		var recoil:=incoming+normal*force*1.12
+		car_speed=clampf(recoil.dot(forward),-6,limit)
+		skid=(recoil-forward*car_speed).limit_length(4.0)
+		skid.y=0
 	# Damped visual spring and load transfer for the two garage cars.
 	var acceleration:=clampf((car_speed-last_speed)/dt,-19,19)
 	last_speed=car_speed
 	heave+=(-suspension*145.0-heave*13.0)*dt
 	suspension=clampf(suspension+heave*dt,-0.05,0.05)
+	body_roll=lerpf(body_roll,steering*speed_ratio*speed_ratio,1-exp(-dt*8))
 	for w in wheels:
 		w.rotation.x-=car_speed*dt/0.36
-		w.position.y=0.38+suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*steering*speed_ratio*0.03
+		var spring:=float(w.get_meta("compression",0.0))
+		var velocity:=float(w.get_meta("spring_v",0.0))
+		var load:=suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*body_roll*0.04
+		velocity+=((load-spring)*155-velocity*16)*dt
+		spring=clampf(spring+velocity*dt,-0.064,0.058)
+		w.set_meta("compression",spring)
+		w.set_meta("spring_v",velocity)
+		w.position.y=0.38+spring
+	if car.has_node("Bonnet"):
+		var dent:=float(car.get_meta("damage"))*0.01
+		var bonnet:=car.get_node("Bonnet") as MeshInstance3D
+		bonnet.rotation.x=dent*0.16
+		bonnet.scale.z=1.0-dent*0.18
+		bonnet.position.z=-1.23+dent*0.14
+		car.get_node("Smoke").visible=dent>=0.65
+		car.get_node("Smoke").position.y=1.44+0.12*sin(climate.elapsed*6)
 	yaw=car.rotation.y
 func interact()->bool:
+	if film.remaining>0:return false
 	if campaign.interact():return true
 	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:
 		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))

@@ -17,6 +17,47 @@ static func run(g:Node3D)->void:
 	g.require(c.buy(1) and not c.buy(1) and c.ammo==12,"sidearm inventory and unique purchase")
 	g.require(c.buy(4) and not c.buy(4) and c.money()==2900,"cafe purchase and balance")
 	c.switch(1)
+	g.require(g.city.landmarks==5 and g.city.setbacks>0,"landmark meshes and lane setbacks")
+	g.require(g.patrol.foot.get_point_count()>graph.get_point_count(),"pedestrian shortcuts on separate graph")
+	var foot:AStar3D=g.patrol.foot
+	var short_path:=foot.get_point_path(foot.get_closest_point(s.point(1)),foot.get_closest_point(s.point(16)))
+	g.require(short_path.size()>1 and short_path.size()<100,"station crossing on foot")
+	var film=g.film
+	g.require(film.DIALOGUE.size()==30 and film.DIALOGUE.all(func(lines):return lines.size()==4 and not lines.has("")),"bilingual exchanges for all chapters")
+	var pose:Transform3D=g.cam.transform
+	film.begin(g)
+	film.advance(g,4.2)
+	g.require(film.shot()==1 and g.cam.transform!=pose,"second shot frames protagonist")
+	film.advance(g,4.2)
+	g.require(film.shot()==2,"reverse shot")
+	film.skip=true
+	film.advance(g,0.02)
+	g.require(film.remaining==0 and g.cam.transform==pose and g.cam.fov==75,"skip restores camera")
+	c.chapter=2
+	c.sync()
+	g.require(not g.dispatch(),"remote delivery blocked")
+	g.character.position=c.location()
+	g.require(g.dispatch() and g.driving and g.parked(c.location()),"dispatch at driving contact")
+	g.reset_position()
+	c.chapter=4
+	c.phase=1
+	c.sync()
+	g.require(c.rival.visible and c.wing.visible,"rival group deployed")
+	g.character.position=c.location()+Vector3.RIGHT*1.6
+	var before_wing:Vector3=c.wing.position
+	c.tick(0.1)
+	g.require(c.wing.position!=before_wing,"second enemy flanks")
+	c.cancel()
+	g.require(not c.wing.visible,"cancellation clears opponents")
+	g.reset_position()
+	var predict:Vector3=g.patrol.forecast(g.START,Vector3.FORWARD*12)
+	g.require(predict.distance_to(g.START)>6 and predict.distance_to(g.START)<28,"support unit predicts street intercept")
+	c.play_seconds=188.4
+	c.save()
+	c.play_seconds=0
+	c.serial=0
+	c.restore()
+	g.require(absf(c.play_seconds-188.4)<0.01,"story clock persists")
 	c.chapter=3
 	c.phase=1
 	c.timer=0.1

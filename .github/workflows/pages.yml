@@ -34,6 +34,7 @@ jobs:
           name: godot-preview
           path: |
             dist/passeig.png
+            dist/scene.png
             menu.png
             play.png
           retention-days: 3

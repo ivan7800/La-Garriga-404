@@ -4,6 +4,7 @@ const GOODS:=["Botiquín","Pistola deportiva","Munición × 12","Piso en Banys",
 const COST:=[90,600,100,1800,2300,1600,220,950]
 const GOODS_CA:=["Farmaciola","Pistola esportiva","Munició × 12","Pis als Banys","Cafeteria","Furgoneta","Bicicleta","Moto"]
 var game:Node3D
+var play_seconds:=0.0
 var chapter:=0
 var errands:=0
 var truth:=0
@@ -17,6 +18,9 @@ var kits:=1
 var bag:=0
 var ca:=false
 var radio:=false
+var wing:Node3D
+var faction:=0
+var flank_time:=0.0
 var rival:Node3D
 var contact:Node3D
 var nameplate:Label3D
@@ -44,6 +48,7 @@ func actor(tint:Color)->Node3D:
 	var root:=Node3D.new()
 	add_child(root)
 	var city:Node3D=game.city
+	city.portrait(root,Color("c68e6d"),tint.lightened(0.2))
 	for side in [-1,1]:
 		city.box(root,Vector3(0.18,0.86,0.25),Vector3(side*0.12,0.45,0),Color("2e3544"))
 		city.box(root,Vector3(0.14,0.62,0.21),Vector3(side*0.32,1.21,0),tint.darkened(0.17))
@@ -57,6 +62,7 @@ func setup(owner_game:Node3D)->void:
 	game=owner_game
 	prefix=game.progress.prefix+"-life-"
 	rival=actor(Color("af3438"))
+	wing=actor(Color("433761"))
 	contact=actor(Color("239b9a"))
 	nameplate=Label3D.new()
 	contact.add_child(nameplate)
@@ -99,12 +105,20 @@ func tell(text:String)->void:
 	lines=text
 	line_time=7
 func sync()->void:
-	contact.visible=active() and phase==0
+	contact.visible=active() and phase==0 or game.film.remaining>0
 	rival.visible=active() and phase==1 and task()[3]=="fight" and enemy_hp>0
-	if contact.visible:
+	if contact.visible and game.film.remaining<=0:
 		contact.position=location()+Vector3(1.8,0,0)
 		nameplate.text=Story.PEOPLE[task()[0]]
-	if rival.visible:rival.position=location()
+	wing.visible=rival.visible
+	if rival.visible:
+		rival.position=location()
+		faction=(chapter/4 if mode==1 else errands)%2
+		var road:AStar3D=game.patrol.network
+		var node:=road.get_closest_point(rival.position)
+		var neighbors:=road.get_point_connections(node)
+		wing.position=road.get_point_position(neighbors[0]) if not neighbors.is_empty() else rival.position+Vector3.RIGHT
+		wing.get_child(0).material_override.albedo_color=Color("f7ad3a") if faction==0 else Color("42bfa6")
 	for i in pickups.size():pickups[i].visible=(secrets & (1<<i))==0
 
 func switch(value:int)->void:
@@ -118,6 +132,8 @@ func cancel()->void:
 	choice=false
 	timer=0
 	enemy_hp=100
+	flank_time=0
+	combat_clock=0
 	cover=false
 	sync()
 func ready_at_site()->bool:
@@ -133,6 +149,7 @@ func interact()->bool:
 	if not ready_at_site():return false
 	var t:=task()
 	if phase==0:
+		if mode==1 and not game.test_mode:game.film.begin(game)
 		tell(Story.PEOPLE[t[0]]+"   /   "+t[7 if ca else 5])
 		phase=1
 		timer=240
@@ -173,16 +190,19 @@ func buy(i:int)->bool:
 func hit(ranged:bool)->bool:
 	if not rival.visible or game.driving or reload_time>0:return false
 	var p:Vector3=game.active_position()
-	var d:=p.distance_to(rival.position)
+	var opponent:=rival
+	if wing.visible and p.distance_to(wing.position)<p.distance_to(rival.position):opponent=wing
+	var d:=p.distance_to(opponent.position)
 	if d>(24 if ranged else 2.8):return false
 	if ranged and (ammo<=0 or not owned(1)):return false
 	if not ranged and energy<12:return false
-	var ray:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,rival.position+Vector3.UP,1,[game.character.get_rid()])
+	var ray:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,opponent.position+Vector3.UP,1,[game.character.get_rid()])
 	if not game.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():return false
 	if ranged:ammo-=1
 	else:energy-=12
 	reload_time=0.36
 	enemy_hp-=55 if ranged else 35
+	if enemy_hp<=50:wing.hide()
 	if enemy_hp<=0:
 		kills+=1
 		sync()
@@ -207,6 +227,24 @@ func tick(dt:float)->void:
 		elif task()[3]=="foot" and game.driving:
 			cancel()
 			tell(tr2("Te han visto. Vuelve a pie.","T’han vist. Torna a peu."))
+	if wing.visible and not game.driving and game.character.position.distance_to(rival.position)<18:
+		flank_time+=dt
+		var point:Vector3=game.character.position
+		point.y=0
+		var offset:=rival.position.direction_to(point).cross(Vector3.UP)*(3.0 if faction==0 else -2.0)
+		var dest:=point+offset
+		var ray:=PhysicsRayQueryParameters3D.create(wing.position+Vector3.UP,dest+Vector3.UP,1,[game.character.get_rid()])
+		var space:=get_world_3d().direct_space_state
+		for candidate in [dest,point-offset,point]:
+			ray.to=candidate+Vector3.UP
+			if space.intersect_ray(ray).is_empty():
+				wing.position=wing.position.move_toward(candidate,dt*(1.9 if faction==0 else 2.8))
+				break
+		if point.distance_to(wing.position)>0.1:wing.look_at(point)
+		if flank_time>2.6 and wing.position.distance_to(point)<4:
+			ray.to=point+Vector3.UP
+			if space.intersect_ray(ray).is_empty():health-=7 if cover else 10
+			flank_time=0
 	if rival.visible and not game.driving:
 		var d:float=rival.position.distance_to(game.character.position)
 		if d<11 and Vector2(rival.position.x,rival.position.z).distance_to(Vector2(game.character.position.x,game.character.position.z))>0.05:
@@ -231,7 +269,7 @@ func tick(dt:float)->void:
 			if not game.driving and game.character.position.distance_to(obj.position)<1.9:
 				secrets|=1<<i
 				cash+=125
-				sync()
+				obj.hide()
 				tell(tr2("Documento oculto","Document ocult")+" +125 CR")
 				save()
 	auto_time+=dt
@@ -241,7 +279,7 @@ func tick(dt:float)->void:
 func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
-	var values:={"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	var values:={"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -272,6 +310,8 @@ func restore()->void:
 	if not best:return
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
+	var seconds=best.get_value("life","seconds",0.0)
+	if typeof(seconds) in [TYPE_FLOAT,TYPE_INT]:play_seconds=maxf(0,seconds)
 	chapter=clampi(chapter,0,30)
 	errands=clampi(errands,0,40)
 	cash=maxi(-game.credits,cash)

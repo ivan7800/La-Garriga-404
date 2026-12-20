@@ -104,6 +104,7 @@ func slot(i:int)->void:
 func toggle(key:String)->void:
 	match key:
 		"ca":c.ca=not c.ca
+		"fps":g.show_fps=not g.show_fps
 		"audio":g.ambience.muted=not g.ambience.muted
 		"touch":g.touch=not g.touch
 		"radio":c.radio=not c.radio
@@ -121,6 +122,7 @@ func purchase(i:int)->void:
 func open(id:String)->void:
 	if layer:layer.queue_free()
 	page=id
+	if id=="phone" and OS.has_feature("web"):print("LG404_PHONE")
 	g.paused=true
 	g.hud.hide()
 	pad.hide()
@@ -160,6 +162,7 @@ func open(id:String)->void:
 			btn(t("Gráficos","Gràfics")+"   ·   "+[t("Bajos","Baixos"),"Normal",t("Altos","Alts")][g.quality],toggle.bind("quality"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
+			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))
 			btn(t("Táctil","Tàctil")+"   ·   "+("ON" if g.touch else "OFF"),toggle.bind("touch"))
 			btn(t("Volver","Torna"),open.bind("pause"))
 		"phone":
@@ -168,8 +171,12 @@ func open(id:String)->void:
 			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
 			btn(t("Mercado e inventario","Mercat i inventari"),open.bind("store"))
 			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
+			btn(t("Pedir coche al contacto","Demana cotxe al contacte"),func():
+				close()
+				if not g.dispatch():g.note(t("Ve a pie al contacto de conducción y deja libre la calzada.","Ves a peu al contacte de conducció i deixa lliure el carrer.")))
 			btn(t("Recuperar vehículo","Recupera vehicle"),func():g.reset_position();close())
 			btn(t("Volver al juego","Torna al joc"),close)
+			text_at(t("Historia","Història")+"   %02d h %02d min"%[int(c.play_seconds/3600),int(c.play_seconds/60)%60],500,570,600,45,20,TEAL)
 			text_at(c.title(),500,190,665,130,27,GOLD)
 			text_at(c.label() if c.active() else g.objective(),500,315,660,85,21)
 			text_at(t("Salud %d   ·   Botiquines %d   ·   Munición %d","Salut %d   ·   Farmacioles %d   ·   Munició %d")%[c.health,c.kits,c.ammo],500,410,660,60,20,TEAL)

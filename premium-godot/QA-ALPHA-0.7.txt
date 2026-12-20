@@ -1,0 +1,144 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: window panels outside footprint winding 0
+PASS: window panels outside footprint winding 1
+PASS: OSM building polygons generated
+PASS: OSM road segments loaded
+PASS: distant car entry refused
+PASS: urban population loaded
+PASS: player walks via actual physics input
+PASS: traffic advances
+PASS: pedestrians advance
+PASS: nearby car entry succeeds
+PASS: campaign task changes on entry
+PASS: car accelerates and moves
+PASS: exit at speed refused
+PASS: brake stops vehicle
+PASS: safe exit restores pedestrian
+PASS: reset returns to spawn
+PASS: physical map boundary prevents departure
+PASS: entry before mission checkpoint
+Mission parking: (-2.824174, 0.0, -47.18672) / (-2.7, 0.0, -43.0) speed 0.0
+PASS: parking reached by physical driving triggers walking delivery
+PASS: vehicle can exit at destination
+Delivery walker: (-2.431283, -0.00073, -59.08669) / (-5.1, 0.0, -59.0)
+PASS: delivery reached on foot grants reward
+PASS: reward cannot repeat
+PASS: envelope collection pays once
+PASS: courier enters car
+PASS: passing through does not pay
+PASS: parked courier paid once
+PASS: reset preserves completed jobs
+Population 24 vehicles / 46 pedestrians
+PASS: entry after campaign
+PASS: stationary steering does not spin car
+PASS: left turn while driving forward
+PASS: reverse steering changes yaw in opposite direction
+PASS: all circuits close
+PASS: traffic travels across connected segments
+PASS: new session restores final reward
+PASS: duplicate and stale checkpoints rejected
+PASS: interrupted save falls back to envelope
+PASS: mismatched credits rejected
+PASS: valid save repairs damaged slot
+PASS: theft starts pursuit
+PASS: impact damages red and escalates
+PASS: remote repair blocked
+PASS: patrol arrests stopped driver without reward
+PASS: retry available
+Furia stop (-1.972983, 0.0, -32.49022) gap 35.9927749633789 level 0
+PASS: physical getaway breaks pursuit
+PASS: garage delivery unlocks red and pays once
+PASS: garage retrieves blue
+PASS: workshop restores vehicle
+PASS: contraband pickup starts second pursuit
+PASS: wanted delivery blocked
+PASS: reset cancels cargo without advancing
+Alijo stop (-2.59514, 0.0, -42.83511) gap 37.5578842163086 level 0
+PASS: physical escape and final payout
+PASS: final save restores both jobs
+PASS: physics collision reduces vehicle condition
+PASS: collision raises pursuit to level three
+PASS: extended district geometry
+PASS: rail, water and industrial geometry
+PASS: street graph and support dispatch
+PASS: all traffic cars can be taken
+PASS: all traffic actors return after reset
+PASS: traffic car responds to physical throttle
+PASS: night lights and midnight rollover
+PASS: dynamic rain
+PASS: fog transition
+PASS: daylight replaces street lighting
+PASS: district stop 0
+PASS: district stop 1
+PASS: district stop 2
+PASS: expanded route saved
+PASS: pump service
+PASS: enter room 0
+PASS: leave room 0
+PASS: enter room 1
+PASS: leave room 1
+PASS: enter room 2
+PASS: leave room 2
+PASS: coffee and wardrobe
+PASS: mapped route to district 0
+PASS: mapped route to district 1
+PASS: mapped route to district 2
+PASS: generated engine and weather audio
+PASS: profile QA isolation
+PASS: scripted chapters and contacts
+PASS: all campaign sites connected to driving network
+PASS: sidearm inventory and unique purchase
+PASS: cafe purchase and balance
+PASS: landmark meshes and lane setbacks
+PASS: pedestrian shortcuts on separate graph
+PASS: station crossing on foot
+PASS: bilingual exchanges for all chapters
+PASS: second shot frames protagonist
+PASS: reverse shot
+PASS: skip restores camera
+PASS: remote delivery blocked
+PASS: dispatch at driving contact
+PASS: rival group deployed
+PASS: second enemy flanks
+PASS: cancellation clears opponents
+PASS: support unit predicts street intercept
+PASS: story clock persists
+PASS: timeout retries without credit
+PASS: three distinct story outcomes
+Campaign fixtures 1 30/30
+PASS: all scripted objective transitions
+Campaign fixtures 2 40/40
+PASS: all contract transitions
+PASS: branch votes and encounters retained
+PASS: no repeated final payout
+PASS: garage delivery 5
+PASS: garage delivery 6
+PASS: garage delivery 7
+PASS: story and bank restore
+PASS: secondary profile checkpoint recovery
+PASS: night hours and 24h service
+PASS: daytime shopping
+PASS: distance-based facade groups
+PASS: traffic signal cycle
+PASS: green phase
+PASS: rail motion
+PASS: emergency vehicle route
+PASS: temporary incident clears
+PASS: original radio loop
+PASS: three distinct profiles preserve original root
+PASS: multi-touch actions
+PASS: story decision screen
+PASS: silence branch rewards and advances
+PASS: low detail preset
+PASS: high detail preset
+PASS: menu home
+PASS: menu settings
+PASS: menu help
+PASS: menu phone
+PASS: menu map
+PASS: menu store
+PASS: menu slots
+PASS: menu pause
+PASS: menu resumes gameplay
+LG404_QA 134/134 passed

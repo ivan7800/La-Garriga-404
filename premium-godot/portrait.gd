@@ -41,12 +41,19 @@ func design(c:Node3D,who:int)->void:
 			var b:=vertex(row,i+1)
 			var d:=vertex(row+1,i)
 			var e:=vertex(row+1,i+1)
-			for v in [a,b,e,a,e,d]:s.add_vertex(v)
+			for v in [a,b,e,a,e,d]:
+				var flank:float=absf(v.x)*1.25
+				var shade:float=0.11 if row in [0,1,6,9] else 0.0
+				var warm:float=0.17 if row in [3,4] and v.z<0 else 0.0
+				s.set_color(skin.lerp(Color("bd6256"),warm).darkened(flank+shade))
+				s.add_vertex(v)
 	s.generate_normals()
 	s.index()
 	var face:=MeshInstance3D.new()
 	face.mesh=s.commit()
-	face.material_override=c.material(skin)
+	face.material_override=c.material(Color.WHITE)
+	face.material_override.vertex_color_use_as_albedo=true
+	face.material_override.vertex_color_is_srgb=true
 	add_child(face)
 	var iris:=Color(["604632","395453","603c28","434843"][who%4])
 	for side in [-1,1]:
@@ -54,7 +61,7 @@ func design(c:Node3D,who:int)->void:
 		c.oval(details,Vector3(side*0.119,-0.024,0.011),Vector3(0.021,0.037,0.022),skin)
 		c.oval(details,Vector3(side*0.125,-0.021,-0.004),Vector3(0.011,0.023,0.007),skin.darkened(0.22))
 		c.oval(eyes,Vector3(x,0,-0.113),Vector3(0.026,0.0105,0.008),Color("e5d6c3")).rotation.y=-side*0.28
-		c.oval(eyes,Vector3(x,0,-0.121),Vector3(0.009,0.0094,0.0045),iris)
+		c.oval(eyes,Vector3(x,0,-0.121),Vector3(0.009,0.0105,0.0045),iris)
 		c.oval(eyes,Vector3(x,0,-0.125),Vector3(0.0047,0.006,0.002),ink)
 		c.oval(eyes,Vector3(x-0.002,0.003,-0.127),Vector3.ONE*0.0019,Color.WHITE)
 		c.oval(eyes,Vector3(x,0.008,-0.117),Vector3(0.027,0.0026,0.003),ink).rotation.y=-side*0.28
@@ -63,8 +70,8 @@ func design(c:Node3D,who:int)->void:
 		c.oval(details,Vector3(side*0.013,-0.048,-0.133),Vector3(0.011,0.008,0.012),skin)
 		c.oval(details,Vector3(side*0.012,-0.053,-0.143),Vector3(0.005,0.0025,0.003),skin.darkened(0.58))
 		c.oval(details,Vector3(side*0.016,-0.079,-0.12),Vector3(0.019,0.005,0.006),lips).rotation.z=side*0.07
-	c.oval(details,Vector3(0,-0.017,-0.125),Vector3(0.013,0.038,0.015),skin).rotation.x=0.28
-	c.oval(details,Vector3(0,-0.043,-0.143),Vector3(0.015,0.012,0.014),skin)
+	c.oval(details,Vector3(0,-0.017,-0.125),Vector3(0.013,0.038,0.015),skin.lightened(0.07)).rotation.x=0.28
+	c.oval(details,Vector3(0,-0.043,-0.143),Vector3(0.015,0.012,0.014),skin.lightened(0.095))
 	mouth.position=Vector3(0,-0.083,-0.12)
 	c.oval(mouth,Vector3.ZERO,Vector3(0.034,0.0025,0.005),Color("4c2221"))
 	c.oval(mouth,Vector3(0,-0.005,0),Vector3(0.029,0.0045,0.006),lips.lightened(0.11))
@@ -73,13 +80,13 @@ func design(c:Node3D,who:int)->void:
 	c.oval(details,Vector3(0,0.041,0.083),Vector3(0.135,0.12,0.109),hair)
 	for i in 14:
 		var t:float=(i-6.5)*0.198
-		var strand:Node3D=c.oval(details,Vector3(0.112*sin(t),0.112+0.013*cos(3*t+who),-0.101*cos(t)),Vector3(0.041,0.047,0.045),hair.lightened(0.018*(i%3)))
+		var strand:Node3D=c.oval(details,Vector3(0.112*sin(t),0.112+0.013*cos(3*t+who),-0.101*cos(t)),Vector3(0.044,0.055,0.049),hair.lightened(0.018*(i%3)))
 		strand.rotation.z=0.33
 	for side in [-1,1]:
-		c.oval(details,Vector3(side*0.111,0.052,-0.013),Vector3(0.025,0.069,0.066),hair)
+		c.oval(details,Vector3(side*0.111,0.052,-0.013),Vector3(0.034,0.078,0.071),hair)
 		if long_hair:
 			for i in 4:
-				var lock:Node3D=c.oval(details,Vector3(side*(0.121-i*0.012),-0.047,0.033+0.033*i),Vector3(0.041,0.207+0.022*sin(who+i),0.057),hair.lightened(0.014*i))
+				var lock:Node3D=c.oval(details,Vector3(side*(0.121-i*0.012),-0.047,0.033+0.033*i),Vector3(0.041,0.207+0.022*sin(who+i),0.057),hair.lightened(0.031*i))
 				lock.rotation.x=-0.16
 			c.oval(details,Vector3(side*0.123,-0.06,-0.009),Vector3(0.008,0.017,0.008),Color("e6af55"))
 		if who in [1,3,7,8,11]:

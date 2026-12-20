@@ -82,7 +82,7 @@ func actor(tint:Color)->Node3D:
 	add_child(root)
 	var city:Node3D=game.city
 	city.cylinder(root,0.084,0.097,0.23,Vector3.UP*1.535,Color("bc805b"))
-	city.cylinder(root,0.113,0.148,0.12,Vector3.UP*1.508,tint.lightened(0.1))
+	city.cylinder(root,0.107,0.134,0.067,Vector3.UP*1.48,tint.lightened(0.1))
 	var portrait=preload("res://portrait.gd").new()
 	root.add_child(portrait)
 	portrait.name="Portrait"
@@ -93,21 +93,23 @@ func actor(tint:Color)->Node3D:
 		var arm:=Node3D.new()
 		root.add_child(arm)
 		arm.name="Left" if side<0 else "Right"
-		arm.position=Vector3(side*0.295,1.43,0)
-		city.cylinder(arm,0.094,0.07,0.5,Vector3(0,-0.22,0),tint.darkened(0.15)).name="Sleeve"
+		arm.position=Vector3(side*0.247,1.396,0)
+		city.cylinder(arm,0.087,0.065,0.435,Vector3(0,-0.237,0),tint.darkened(0.15)).name="Sleeve"
 		city.cylinder(arm,0.071,0.058,0.13,Vector3(0,-0.52,0),Color("c68e6d"))
 		city.cylinder(arm,0.075,0.075,0.044,Vector3(0,-0.445,0),Color("cda670"))
 		city.box(root,Vector3(0.2,0.12,0.34),Vector3(side*0.12,0.08,-0.05),Color("302f37"))
-	var coat:MeshInstance3D=city.cylinder(root,0.27,0.225,0.62,Vector3.UP*1.18,tint,16)
-	coat.scale.z=0.66
+	var coat:MeshInstance3D=city.cylinder(root,0.231,0.188,0.56,Vector3.UP*1.165,tint,16)
+	coat.scale.z=0.69
+	city.oval(root,Vector3.UP*1.399,Vector3(0.244,0.088,0.15),tint).name="Yoke"
 	coat.name="Coat"
-	city.box(root,Vector3(0.016,0.56,0.025),Vector3(0,1.17,-0.17),Color("ecd1a3"))
+	for j in 4:city.oval(root,Vector3(0.018,1.01+j*0.081,-0.142-0.005*j),Vector3(0.011,0.011,0.009),Color("d6aa59"))
+	city.box(root,Vector3(0.01,0.51,0.016),Vector3(0,1.16,-0.145),Color("ecd1a3"))
 	for side in [-1,1]:
-		var lapel:Node3D=city.box(root,Vector3(0.076,0.205,0.039),Vector3(side*0.073,1.391,-0.17),Color("243846"))
+		var lapel:Node3D=city.box(root,Vector3(0.047,0.178,0.018),Vector3(side*0.058,1.367,-0.158),Color("243846"))
 		lapel.rotation.z=-side*0.42
 		city.box(root,Vector3(0.124,0.036,0.032),Vector3(side*0.133,1.105,-0.142),Color("263744"))
 	for side in [-1,1]:
-		city.oval(root,Vector3(0.258*side,1.411,0),Vector3(0.116,0.105,0.112),tint).name="Shoulder"+str(side)
+		city.oval(root,Vector3(0.232*side,1.39,0),Vector3(0.1,0.076,0.097),tint).name="Shoulder"+str(side)
 	root.hide()
 	return root
 
@@ -170,6 +172,7 @@ func sync()->void:
 		nameplate.text=Story.PEOPLE[who]
 		var fabric:=Color(["267270","974837","405381","845234","a75365","477855","314862","93384c","4b6c81","494052","a06d33","4c443f","704975","587264","c59252"][who])
 		contact.get_node("Coat").material_override.albedo_color=fabric
+		contact.get_node("Yoke").material_override.albedo_color=fabric
 		for side in ["Left","Right"]:contact.get_node(side+"/Sleeve").material_override.albedo_color=fabric.darkened(0.18)
 		contact.get_node("Portrait").design(game.city,who)
 		for side in [-1,1]:contact.get_node("Shoulder"+str(side)).material_override.albedo_color=fabric

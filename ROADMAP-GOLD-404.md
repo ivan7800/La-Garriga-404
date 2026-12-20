@@ -10,7 +10,9 @@ Punto de recuperación de Congost en dbbc60299db031daf275b78fb3aff7883ed7a4a5. E
 - **Actividades y consecuencias**. Retos adicionales de melodía y revelado en ocho locales. Cinco decisiones abren diez posibles cartas en español y catalán. La ayuda vecinal y los descuentos se activan al recoger sobres. Las decisiones antiguas sin registro individual mantienen los votos originales.
 - **Pruebas**. Las 35 plantas se verifican con una consulta física sobre el suelo. Se prueban las diez rutas de correo con posiciones preparadas. La melodía se comprueba por secuencias de notas y su reproducción sonora queda pendiente de escucha en equipos físicos.
 
-La [partida automatizada](qa/journey-ecos.txt) de 45 capítulos eligió publicar y llegó a «Puertas abiertas» en 4613,9 segundos simulados. Falta medir la duración con jugadores. La [prueba de 43.200 pasos](qa/stress-ecos.txt) terminó con 1.811 nodos, los mismos que al inicio.
+El último ajuste visual incorpora baldosas hidráulicas, barra de café, ficheros, copias fotográficas colgadas y mejoras en la ropa y el sombreado facial. Se repitieron las 385 pruebas después de este ajuste.
+
+La [partida automatizada](qa/journey-ecos.txt) de 45 capítulos eligió publicar y llegó a «Puertas abiertas» en 4613,9 segundos simulados. Falta medir la duración con jugadores. Estos registros de campaña y estabilidad se tomaron antes del último ajuste visual. La [prueba de 43.200 pasos](qa/stress-ecos.txt) terminó con 1.811 nodos, los mismos que al inicio.
 
 ## Historial · Alpha 0.8 · Congost
 

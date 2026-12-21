@@ -41,7 +41,7 @@ func _draw()->void:
 	if game.film.remaining>0:
 		game.film.draw(self,game.campaign)
 		return
-	if game.venues.inside<0 and game.climate.wetness>0.01:
+	if game.quality==0 and game.venues.inside<0 and game.climate.wetness>0.01:
 		var drops:=PackedVector2Array()
 		for i in int(330*game.climate.wetness):
 			var top:=Vector2(fposmod(i*113.17-game.climate.elapsed*104,size.x),fposmod(i*93.71+game.climate.elapsed*(560+i%4*70),size.y))

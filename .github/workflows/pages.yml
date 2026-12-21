@@ -57,6 +57,7 @@ jobs:
           name: godot-preview
           path: |
             dist/passeig.png
+            dist/pilot-*.png
             dist/scene.png
             dist/fleet.png
             dist/vespre.png
@@ -119,7 +120,7 @@ jobs:
         run: |
           Expand-Archive Windows.zip game
           $setup = Start-Process -FilePath .\LaGarriga-Setup-x64.exe -ArgumentList '/S' -Wait -PassThru
-          $dest = Join-Path $env:LOCALAPPDATA 'Programs\LaGarrigaVice404\Alpha012'
+          $dest = Join-Path $env:LOCALAPPDATA 'Programs\LaGarrigaVice404\Alpha013'
           if ($setup.ExitCode -ne 0) {throw 'installer'}
           foreach ($file in @('LaGarriga.exe','LaGarriga.pck')) {
             if ((Get-FileHash (Join-Path $dest $file)).Hash -ne (Get-FileHash (Join-Path 'game' $file)).Hash) {throw 'mismatch'}

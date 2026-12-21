@@ -104,7 +104,50 @@ func btn(s:String,fn:Callable)->void:
 	b.pressed.connect(fn)
 	if row==0:first=b
 	row+=1
+var tour_title:Label
+var tour_buttons:Array[Button]=[]
+func open_tour()->void:
+	g.tour.begin(g,page)
+	open("passeig")
+
+func select_view(i:int)->void:
+	if i==4:g.tour.spot=(g.tour.spot+1)%4
+	elif i==5:
+		g.tour.finish(g,true)
+		close()
+		return
+	elif i==6:
+		open(g.tour.source)
+		return
+	g.tour.show(g,i if i<4 else g.tour.index)
+	tour_title.text="EL PASSEIG   /   "+str(g.tour.spot+1)+" · 04      "+g.climate.status()
+	for j in 4:tour_buttons[j].modulate=Color("f7c275") if j==g.tour.index else Color.WHITE
+
+func tour_controls()->void:
+	tour_buttons.clear()
+	var strip:=ColorRect.new()
+	layer.add_child(strip)
+	strip.position=Vector2(0,605)
+	strip.size=Vector2(1280,115)
+	strip.color=Color("07171eeb")
+	tour_title=text_at("",44,615,1180,33,19,TEAL)
+	var labels:Array=(g.tour.CA if c.ca else g.tour.ES).duplicate()
+	labels.append_array([t("Otra vista","Altra vista"),t("Usar clima","Aplica el clima"),t("Volver","Torna")])
+	for i in labels.size():
+		var b:=Button.new()
+		layer.add_child(b)
+		b.position=Vector2(42+172*i,654)
+		b.size=Vector2(163,48)
+		b.text=labels[i]
+		b.add_theme_font_size_override("font_size",18)
+		b.pressed.connect(select_view.bind(i))
+		tour_buttons.append(b)
+	first=tour_buttons[0]
+	first.call_deferred("grab_focus")
+	select_view(0)
+
 func close()->void:
+	g.tour.finish(g)
 	if layer:layer.queue_free()
 	layer=null
 	page=""
@@ -142,7 +185,7 @@ func toggle(key:String)->void:
 		"touch":g.touch=not g.touch
 		"radio":c.radio=not c.radio
 		"quality":
-			g.quality=(g.quality+1)%3
+			g.quality=(g.quality+1)%4
 			g.apply_quality()
 	c.save()
 	open("settings")
@@ -169,6 +212,7 @@ func purchase(i:int)->void:
 	else:message=t("Compra guardada","Compra desada") if c.buy(i) else t("Revisa saldo e inventario","Revisa saldo i inventari")
 	open("collection" if i>=8 else "store")
 func open(id:String)->void:
+	if page=="passeig" and id!="passeig":g.tour.finish(g)
 	if layer:layer.queue_free()
 	page=id
 	if id=="phone" and OS.has_feature("web"):print("LG404_PHONE")
@@ -179,6 +223,9 @@ func open(id:String)->void:
 	layer=Control.new()
 	add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if id=="passeig":
+		tour_controls()
+		return
 	var background:=ColorRect.new()
 	layer.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -196,6 +243,7 @@ func open(id:String)->void:
 			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
 			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))
 			btn(t("Nueva partida / Cargar","Partida nova / Carrega"),open.bind("slots"))
+			btn(t("El Passeig · 4 ambientes","El Passeig · 4 ambients"),open_tour)
 			btn(t("Opciones","Opcions"),open.bind("settings"))
 			btn(t("Controles","Controls"),open.bind("help"))
 			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())
@@ -228,7 +276,7 @@ func open(id:String)->void:
 		"settings":
 			btn(t("Accesibilidad y sonido","Accessibilitat i so"),open.bind("access"))
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
-			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC"][g.quality],toggle.bind("quality"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC High","PC Ultra"][g.quality],toggle.bind("quality"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))

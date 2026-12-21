@@ -37,7 +37,8 @@ var campaign=preload("res://campaign.gd").new()
 var menu=preload("res://dashboard.gd").new()
 var profile:=1
 var prefs=preload("res://preferences.gd").new()
-var quality:=1
+var tour=preload("res://passeig.gd").new()
+var quality:=0 if OS.has_feature("web") else 1
 var touch:=false
 var input_guard:=0
 var hired:CharacterBody3D
@@ -49,14 +50,31 @@ var last_speed:=0.0
 func profile_path(i:int)->String:
 	return "user://progress" if i==1 else "user://slot"+str(i)+"-"
 func apply_quality()->void:
+	quality=clampi(quality,0,3)
+	city.avenue.level=quality
 	scenery.park.quality(quality)
+	var advanced:=quality==3 and RenderingServer.get_current_rendering_method()=="forward_plus"
+	climate.env.tonemap_mode=Environment.TONE_MAPPER_FILMIC if quality>=2 else Environment.TONE_MAPPER_LINEAR
+	climate.env.tonemap_exposure=1.28 if quality>=2 else 1.0
+	climate.env.adjustment_enabled=quality>0
+	climate.env.adjustment_contrast=1.045
+	climate.env.adjustment_saturation=0.97
+	climate.env.glow_enabled=quality>=2
+	climate.env.glow_intensity=0.36
+	climate.env.glow_bloom=0.025
+	if RenderingServer.get_current_rendering_method()=="forward_plus":
+		climate.env.ssao_enabled=quality>=2
+		climate.env.ssr_enabled=advanced
+		climate.env.volumetric_fog_enabled=advanced
+		climate.env.volumetric_fog_density=0.007
+		climate.env.volumetric_fog_length=65.0
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
-	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_4X][quality]
-	cam.far=[255,560,1800][quality]
-	get_viewport().scaling_3d_scale=[0.6,0.83,1.0][quality]
+	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
+	cam.far=[255,560,1080,1800][quality]
+	get_viewport().scaling_3d_scale=[0.6,0.83,1.0,1.0][quality]
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	climate.sun.directional_shadow_max_distance=58 if quality<2 else 110
+	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
 func has_target()->bool:
 	return campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
 func clear_hire()->void:
@@ -422,6 +440,7 @@ func _ready()->void:
 	campaign.setup(self)
 	ui.add_child(menu)
 	menu.setup(self)
+	if "--ultra" in args and not OS.has_feature("web"):quality=3
 	apply_quality()
 	update_marker();update_camera(1.0)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -437,6 +456,7 @@ func run_bench(short:bool)->void:
 var closing:=false
 func _notification(what:int)->void:
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
+		tour.finish(self)
 		if not test_mode:campaign.save()
 		await drain_audio()
 		get_tree().quit()
@@ -461,6 +481,21 @@ func capture_qa()->void:
 	await RenderingServer.frame_post_draw
 	var image:=get_viewport().get_texture().get_image()
 	var result:=image.save_png(OS.get_environment("LG_CAPTURE"))
+	var old_quality:=quality
+	quality=2
+	apply_quality()
+	tour.begin(self,"home")
+	for i in 4:
+		tour.spot=[0,2,0,1][i]
+		tour.show(self,i)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var shot_image:=get_viewport().get_texture().get_image()
+		var output:=OS.get_environment("LG_CAPTURE").get_base_dir().path_join("pilot-"+tour.FILES[i]+".png")
+		if shot_image.save_png(output)!=OK:result=FAILED
+	tour.finish(self)
+	quality=old_quality
+	apply_quality()
 	var colors:={}
 	for x in range(0,image.get_width(),32):
 		for y in range(0,image.get_height(),32):
@@ -677,11 +712,10 @@ func _physics_process(dt:float)->void:
 		return
 	climate.reduce_flash=prefs.calm
 	climate.advance(dt)
+	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
 	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
 	scenery.urban_tick(self,dt)
-	city.surfaces.set_shader_parameter("wet",climate.wetness)
-	city.surfaces.set_shader_parameter("dusk",1.0-climate.intensity)
 	ambience.mix(self)
 	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:

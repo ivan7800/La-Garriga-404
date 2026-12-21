@@ -1,13 +1,13 @@
 {
-  "version": "0.12",
+  "version": "0.13",
   "stage": "alpha",
   "gold": false,
-  "baseline": "e3b9264585a8671f8a3aff296f789f34dc37a1ee",
-  "pull_request": 19,
+  "baseline": "4fc1ae202ee85a95275f9860641956a35c26a810",
+  "pull_request": null,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 419,
-    "local": 459,
+    "baseline": 459,
+    "local": 476,
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
@@ -32,15 +32,19 @@
     "story_recoveries": 19,
     "story_seconds_simulated": 3793.2,
     "story_log": "qa/journey-012.txt",
-    "contracts_log": "qa/contracts-012.csv"
+    "contracts_log": "qa/contracts-012.csv",
+    "pilot_m": 300,
+    "views": 4,
+    "lighting_presets": 4,
+    "prior_routes_version": "0.12"
   },
   "roadmap": "ROADMAP-GOLD-404.md",
   "next": "Validar encargos consecutivos, cierres, perfiles, GPU, mando, escucha, campaña humana y distribución según QA-FISICA-012.md.",
   "verify_before_resume": [
     "commits/main",
-    "pulls/19",
+    "commits/realism-013",
     "actions/runs?branch=main",
     "premium-godot/README.md"
   ],
-  "edition": "Estabilidad"
+  "edition": "Realism"
 }

@@ -10,9 +10,10 @@ var bounds: Array
 var building_polygons := 0
 var rng := RandomNumberGenerator.new()
 
+var avenue=preload("res://rambla.gd").new()
 var chunks:Array[Dictionary]=[]
 func refresh_detail(pos:Vector3,quality:int)->void:
-	var radius:float=[112,166,415][quality]
+	var radius:float=[112,166,330,450][quality]
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
 		if distance<radius and cell.node==null:
@@ -33,6 +34,7 @@ func build() -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	clear_lanes()
+	avenue.begin(self)
 	ridge()
 	rng.seed = 404
 	surfaces.shader=preload("res://district.gdshader")
@@ -98,19 +100,7 @@ func build() -> void:
 		shape.size = edge[1]
 		attach_shape(wall,shape,Vector3.ZERO)
 		box(wall,edge[1],Vector3.ZERO,Color("7a776d"))
-	# Planted avenue lamps along the initial playable street, offset from its centerline.
-	for i in range(-30,34,13):
-		for side in [-1,1]:
-			var lamp := Node3D.new(); add_child(lamp); lamp.position=Vector3(side*4.1+0.059*i,0,i)
-			cylinder(lamp,0.055,0.12,3.8,Vector3.UP*1.9,Color("424b49"))
-			box(lamp,Vector3(0.45,0.25,0.45),Vector3.UP*3.86,Color("e9cf91"))
-
-			var glow:=OmniLight3D.new()
-			glow.light_color=Color("ffcd82")
-			glow.position=Vector3.UP*3.65
-			glow.omni_range=10
-			lamp.add_child(glow)
-			lamps.append(glow)
+	avenue.finish()
 	for site in data.places:
 		var label:=Label3D.new()
 		label.text=site.name
@@ -183,7 +173,7 @@ func building(b:Dictionary) -> void:
 		var offset:=normal*0.025
 		quad(windows,a+offset,end+offset,end+offset+Vector3.UP*0.45,a+offset+Vector3.UP*0.45,shade.darkened(0.22),normal)
 		quad(windows,a+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*h,a+offset+Vector3.UP*h,shade.lightened(0.12),normal)
-		var close_view:=absf(a.x)<52 and absf(a.z)<165
+		var close_view:bool=(absf(a.x)<52 and absf(a.z)<165) or avenue.inside(a)
 		if close_view:
 			if d.length()>3 and b.style!="industrial":
 				passeig_eaves(a+d*0.5+Vector3.UP*h,axis,normal,d.length())
@@ -214,7 +204,7 @@ func building(b:Dictionary) -> void:
 				var c:=a+axis*u+Vector3.UP*y+normal*0.035
 				if floor_i==0 and k==1:
 					var door:=c-Vector3.UP*y
-					if close_view and d.length()>=5.6 and normal.dot(Vector3(-door.x,0,-0.06*door.z))>0.0 and b.style!="villa":
+					if close_view and d.length()>=5.6 and normal.dot(Vector3(avenue.centre(door.z)-door.x,0,0))>0.0 and b.style!="villa":
 						storefront(door,axis,normal)
 					elif b.style=="villa" or (absf(door.x)<78 and absf(door.z)<155):
 						modernisme(door,axis,normal)
@@ -559,6 +549,10 @@ func storefront(p:Vector3,x:Vector3,n:Vector3)->void:
 	signboard.modulate=ivory
 	signboard.outline_size=4
 	signboard.visibility_range_end=63
+	if avenue.inside(p):
+		avenue.shop(front,x,n,signboard)
+		shops+=1
+		return
 	for side in [-1,1]:
 		var reveal:Vector3=front+x*side*1.045
 		var span:=x*0.31

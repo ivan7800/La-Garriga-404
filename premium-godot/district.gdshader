@@ -27,6 +27,8 @@ void fragment(){
 	float matte=0.84;
 	float dist_fade=1.0-smoothstep(25.0,100.0,length(VERTEX));
 	float light=0.0;
+	float closeup=1.0-smoothstep(12.0,45.0,length(VERTEX));
+	float grit=0.0;
 	if (facing.y>0.8 && pos.y<0.08){
 		if(abs(pos.y-0.013)<0.0007){
 			float wave=sin(pos.x*3.0+TIME+sin(pos.z*2.7+TIME*0.9))*cos(pos.z*6.0-TIME*3.0);
@@ -41,14 +43,30 @@ void fragment(){
 				float patchy=grain(floor(pos.xz*3.0));
 				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
 				if(abs(pos.y-0.045)<0.0008){
-					vec3 asphalt=material_tile(pos.xz/1.8,vec2(0.0),length(VERTEX));
+					vec3 asphalt=material_tile(pos.xz/3.2,vec2(0.0),length(VERTEX));
 					c*=mix(vec3(1.0),clamp(asphalt*2.35,vec3(0.42),vec3(1.65)),dist_fade*0.68);
-					float track=abs(abs(pos.x-0.058*pos.z)-1.09);
+					float avenue_axis=pos.x-0.059*pos.z;
+					if(pos.z>50.0)avenue_axis=abs(pos.x-(4.1+(pos.z-55.0)*0.057))-7.55;
+					float track=abs(abs(avenue_axis)-1.09);
+					grit=n*0.09+asphalt.r*0.055;
+					float shoulder=smoothstep(2.85,3.42,abs(avenue_axis));
+					if(abs(avenue_axis)<3.42 && pos.z> -39.0 && pos.z<261.0){
+						c*=1.0-0.36*shoulder*dist_fade;
+					}
 					float lane=1.0-smoothstep(0.08,0.4,track);
 					c*=1.0-lane*dist_fade*0.105;
 					float basin=smoothstep(0.39,0.66,texture(aggregate,pos.xz*0.038).r)*wet*dist_fade;
 					c=mix(c,vec3(0.27,0.36,0.41),0.38*basin);
-					matte=0.74+0.09*n-0.09*basin;
+					matte=0.78+0.09*n-0.21*basin;
+					if(wet>0.02 && closeup>0.0){
+						vec2 drop=pos.xz*1.25;
+						float age=fract(TIME*1.33+grain(floor(drop)));
+						float radius=length(fract(drop)-0.5);
+						float ripple=sin(radius*88.0-32.0*age)*(1.0-smoothstep(0.0,0.12,abs(radius-age*0.45)))*(1.0-age);
+						grit+=0.012*ripple*basin;
+						float grazing=pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),4.0);
+						c=mix(c,vec3(0.33,0.44,0.55),basin*grazing*0.62);
+					}
 					light=basin*dusk*0.14*pow(max(0.0,cos(pos.x*1.5)),8.0);
 				}
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
@@ -57,6 +75,7 @@ void fragment(){
 					vec2 grid=pos.xz/0.30;
 
 					vec2 f=fract(grid);
+					grit=panot.r*0.058+grain(floor(grid))*0.018;
 					c*=0.86+0.092*grain(floor(grid));
 					c*=1.0-0.24*dist_fade*(1.0-smoothstep(0.0,0.04,min(f.x,f.y)));
 				}
@@ -86,6 +105,13 @@ void fragment(){
 			matte=0.19;
 			light=dusk*step(0.48,grain(floor(uv/vec2(3.0,2.9))));
 		}
+	}
+	if(detail && facing.y>0.8 && pos.y<0.08 && closeup>0.0){
+		vec3 dx=dFdx(VERTEX),dy=dFdy(VERTEX);
+		vec3 r1=cross(dy,NORMAL),r2=cross(NORMAL,dx);
+		float determinant=dot(dx,r1);
+		vec3 slope=(dFdx(grit)*r1+dFdy(grit)*r2)*sign(determinant);
+		NORMAL=normalize(NORMAL-clamp(slope/max(0.00001,abs(determinant)),vec3(-0.19),vec3(0.19))*closeup*0.55);
 	}
 	ALBEDO=c*vec3(0.913,0.931,0.958);
 	ROUGHNESS=matte;

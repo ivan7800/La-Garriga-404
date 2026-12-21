@@ -1,6 +1,12 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.12 · Estabilidad**
+**El precio del silencio · Godot 4.8 · Alpha 0.13 · Realism**
+
+**El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
+
+**Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Web con perfiles nuevos.
+
+**Català.** A inici o pausa, obre «El Passeig · 4 ambients». Tria la llum, prem «Altra vista» per canviar de càmera, «Torna» per recuperar la partida o «Aplica el clima» per continuar amb aquest ambient.
 
 **Medición física.** Desde el ZIP descomprimido ejecuta `Medir-GPU.cmd` o `sh medir-gpu.sh`. Mantén la ventana activa durante cinco tramos de 60 segundos. El JSON y CSV se escriben en la carpeta de datos LaGarrigaVice404-Premium. Anota el equipo y confirma que el adaptador del JSON corresponde a tu GPU.
 
@@ -8,10 +14,10 @@
 
 **Guardado por paradas.** Historia y encargos recuperan la última parada de la misión activa. El tramo entre dos paradas se repite al cargar. La partida recupera el temporizador y la alerta guardados. Las misiones de conducción se reanudan con el coche base. Cambiar de modo pide confirmación si se abandona una misión. Los perfiles anteriores siguen siendo compatibles con la lectura de los datos que guardaban.
 
-**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha012. La revisión de hardware y la aceptación humana siguen pendientes.
+**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha013. La revisión de hardware y la aceptación humana siguen pendientes.
 
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.12.txt) · [Pruebas físicas](QA-FISICA-012.md)
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.13.txt) · [Pruebas físicas](QA-FISICA-012.md)
 
 [Antes · Ecos](qa/ecos-before.jpg) · [El Passeig](https://ivan7800.github.io/La-Garriga-404/passeig.png) · [Noche](https://ivan7800.github.io/La-Garriga-404/vespre.png) · [Conducción](https://ivan7800.github.io/La-Garriga-404/cockpit.png) · [Primer plano](https://ivan7800.github.io/La-Garriga-404/scene.png) · [Cafè de l’Estació](https://ivan7800.github.io/La-Garriga-404/room0.png) · [Arxiu del Nord](https://ivan7800.github.io/La-Garriga-404/room16.png) · [Sala Fosca](https://ivan7800.github.io/La-Garriga-404/room34.png)
 

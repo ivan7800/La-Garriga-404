@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.12 · Estabilidad · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.13 · Realism · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+**El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
+
+**Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Web con perfiles nuevos.
+
+**Català.** A inici o pausa, obre «El Passeig · 4 ambients». Tria la llum, prem «Altra vista» per canviar de càmera, «Torna» per recuperar la partida o «Aplica el clima» per continuar amb aquest ambient.
 
 **Medición física.** Desde el ZIP descomprimido ejecuta `Medir-GPU.cmd` o `sh medir-gpu.sh`. Mantén la ventana activa durante cinco tramos de 60 segundos. El JSON y CSV se escriben en la carpeta de datos LaGarrigaVice404-Premium. Anota el equipo y confirma que el adaptador del JSON corresponde a tu GPU.
 
@@ -8,7 +14,7 @@
 
 **Guardado por paradas.** Historia y encargos recuperan la última parada de la misión activa. El tramo entre dos paradas se repite al cargar. La partida recupera el temporizador y la alerta guardados. Las misiones de conducción se reanudan con el coche base. Cambiar de modo pide confirmación si se abandona una misión. Los perfiles anteriores siguen siendo compatibles con la lectura de los datos que guardaban.
 
-**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha012. La revisión de hardware y la aceptación humana siguen pendientes.
+**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha013. La revisión de hardware y la aceptación humana siguen pendientes.
 
 
 ## Vespre
@@ -21,7 +27,7 @@ Texturas CC0 incluidas en art. Ladrillo Bricks25 y áridos Gravel04 de CC0Textur
 
 ## Mediterrani
 
-En Gráficos, Web reduce la resolución 3D al 60 % y prescinde de sombras solares. Deck usa el 83 % con sombras cercanas. PC usa resolución completa, sombras de mayor alcance y MSAA 4×. Son perfiles orientativos pendientes de pruebas en equipos físicos.
+En Gráficos, Web reduce la resolución 3D al 60 % y prescinde de sombras solares. Deck usa el 83 % con sombras cercanas. PC High y Ultra usan resolución completa y MSAA 2× y 4× respectivamente. Son perfiles orientativos pendientes de pruebas en equipos físicos.
 
 Los 25 vehículos del concesionario comparten cinco carrocerías originales. Para regenerarlas desde este directorio utiliza Blender 4.3 con `blender -b --python maker09.py` y vuelve a importar el proyecto en Godot. Las fachadas y el horizonte son interpretaciones artísticas.
 
@@ -49,7 +55,7 @@ En las cuatro bibliotecas y los cuatro gimnasios entra con H y elige **J → Ret
 
 En doce capítulos debes recoger un indicio antes de la entrega. Sigue el indicador 1/2 y 2/2. En las alertas de nivel 4 y 5 un tercer coche busca un cruce en tu trayectoria. Hay cinco grupos con distintas distancias de flanqueo y ritmos de ataque.
 
-La calidad normal usa una escala interna del 83 % en 3D y conserva la interfaz a resolución completa. La calidad alta renderiza al 100 % con MSAA 4×. En equipos lentos prueba el perfil bajo al 60 % sin sombras. No se han certificado requisitos de hardware.
+La calidad normal usa una escala interna del 83 % en 3D y conserva la interfaz a resolución completa. La calidad Ultra renderiza al 100 % con MSAA 4×. En equipos lentos prueba el perfil bajo al 60 % sin sombras. No se han certificado requisitos de hardware.
 
 ### Guia de Congost
 
@@ -132,7 +138,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.12.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.13.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 

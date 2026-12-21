@@ -34,9 +34,9 @@ chmod +x "$temp/linux/LaGarriga.x86_64"
 timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/linux-qa"
 grep -q LG404_QA "$temp/linux-qa"
 ! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
-cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd "$temp/win/"
-cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh "$temp/linux/"
-(cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha012/LaGarriga.pck")
+cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd "$temp/win/"
+cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh pc-ultra.sh "$temp/linux/"
+(cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha013/LaGarriga.pck")
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)
 (cd "$temp/linux" && zip -q "$root/dist/downloads/Linux.zip" *)
 cp ../ATTRIBUTION.md "$root/dist/premium/"
@@ -44,6 +44,7 @@ bash "$root/packaging/desktop.sh" "$root/dist/downloads" "$temp" "$root/packagin
 export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
+for shot in noon sunset rain night; do test -s "$root/dist/pilot-$shot.png"; done
 mkdir -p "$root/dist/classic"
 mv "$root/dist/index.html" "$root/dist/classic/index.html"
 sed -i 's/RC4\.1/RC4.2/g' "$root/dist/classic/index.html"

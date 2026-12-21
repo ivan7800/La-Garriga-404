@@ -12,6 +12,8 @@ func vertex(row:int,i:int)->Vector3:
 	var band:Array=RINGS[row]
 	var t:=TAU*i/32
 	var x:float=band[1]*sin(t)
+	if row in [2,3]:x*=0.95
+	if row==4:x*=0.97
 	if row<5:x*=1.0+0.052*sin(identity*2.7)*(5-row)/5.0
 	var z:float=band[3]-band[2]*cos(t)
 	if cos(t)>0:
@@ -70,7 +72,10 @@ func design(c:Node3D,who:int)->void:
 		c.oval(eyes,Vector3(x-0.002,0.003,-0.127),Vector3.ONE*0.0019,Color.WHITE)
 		c.oval(eyes,Vector3(x,0.008,-0.117),Vector3(0.027,0.0026,0.003),ink).rotation.y=-side*0.28
 		c.oval(details,Vector3(x,-0.012,-0.113),Vector3(0.026,0.003,0.005),skin.darkened(0.105)).rotation.y=-side*0.28
-		var brow:Node3D=c.oval(details,Vector3(x,0.032,-0.12),Vector3(0.034,0.0055,0.005),hair)
+		for strand in 4:
+			var hairline:Node3D=c.oval(details,Vector3(x+side*(strand-1.5)*0.012,0.031+0.003*sin(strand),-0.123+0.002*strand),Vector3(0.011,0.003,0.003),hair.lightened(0.02*strand))
+			hairline.rotation.z=side*(0.2-0.14*strand)
+		var brow:Node3D=c.oval(details,Vector3(x,0.032,-0.12),Vector3(0.031,0.0038,0.004),hair)
 		brow.rotation=Vector3(0,-side*0.26,side*(0.095-who%3*0.07))
 		c.oval(details,Vector3(side*0.013,-0.048,-0.133),Vector3(0.011,0.008,0.012),skin)
 		c.oval(details,Vector3(side*0.012,-0.053,-0.143),Vector3(0.005,0.0025,0.003),skin.darkened(0.58))

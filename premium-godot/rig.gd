@@ -44,7 +44,7 @@ func setup(owner_game:Node3D)->void:
 	var jeans:=Color("263544")
 	var coat:=Color("384f54")
 	var leather:=Color("944727")
-	var skin:=Color("c88461")
+	var skin:=preload("res://portrait.gd").complexion(9)
 	var charcoal:=Color("211d21")
 	var sole:=Color("e5d7bd")
 	var hips:=joint("Pelvis","",Vector3.UP*0.93)
@@ -100,11 +100,12 @@ func animate(dt:float,movement:float,speed:float)->void:
 	landing=move_toward(landing,0,dt*4.6)
 	recoil=move_toward(recoil,1.0 if game.campaign.reload_time>0 else 0.0,dt*9.0)
 	var swing:=sin(phase)*blend
+	var settle:=sin(2.1*breath)*(1.0-blend)
 	portrait.animate(breath,false)
-	set_bone_pose_position(0,Vector3(0.018*cos(phase)*blend,0.93-0.085*landing-0.18*crouch+swing*swing*0.035+0.006*sin(3*breath),0))
+	set_bone_pose_position(0,Vector3(0.018*cos(phase)*blend+0.006*settle,0.93-0.085*landing-0.18*crouch+swing*swing*0.035+0.006*sin(3*breath),0))
 	roll("Pelvis",0,0.094*swing,-0.038*swing)
-	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.15*swing,0.033*swing)
-	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.09*swing)
+	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.15*swing,0.033*swing+0.012*settle)
+	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.07*swing-0.035*settle)
 	for s in [-1,1]:
 		var id:="L" if s<0 else "R"
 		var hip:float=s*swing*(0.43+0.26*stride)+crouch*0.69+landing*0.26

@@ -451,7 +451,7 @@ func restore()->void:
 	game.condition.register(game.blue,0)
 	game.condition.register(game.red,1)
 	game.ambience.muted=best.get_value("life","mute",false)
-	game.quality=clampi(best.get_value("life","quality",1),0,2)
+	game.quality=clampi(best.get_value("life","quality",1),0,3)
 	game.prefs.restore(best.get_value("life","prefs",{}))
 	game.touch=best.get_value("life","touch",game.touch)
 	restore_route(best)

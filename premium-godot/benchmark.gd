@@ -65,6 +65,7 @@ func run(g:Node3D,short:bool)->void:
 			clock=(now-start)/1000000.0
 			var dt:=minf(ms/1000.0,0.15)
 			g.climate.advance(dt)
+			g.city.avenue.view(g.cam,g.climate.wetness,false)
 			g.city.surfaces.set_shader_parameter("wet",g.climate.wetness)
 			g.city.surfaces.set_shader_parameter("dusk",1-g.climate.intensity)
 			g.city.refresh_detail(g.cam.position,g.quality)

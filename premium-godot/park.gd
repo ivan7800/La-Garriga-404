@@ -48,8 +48,8 @@ func build(c:Node3D)->void:
 	meshes=[bark,canopy,leaf]
 	var sections:={}
 	var sites:Array=c.data.trees.duplicate()
-	for z in range(-92,116,13):
-		for side in [-1,1]:sites.append([z*0.058+side*5.45,z,7.9])
+	for z in range(-36,260,11):
+		for side in [-1,1]:sites.append([c.avenue.centre(z)+side*(5.45 if z<50 else 2.45),z,8.0])
 	for t in sites:
 		var p:=Vector3(t[0],0,t[1])
 		var key:=Vector2i(floori(p.x/54),floori(p.z/54))
@@ -71,11 +71,11 @@ func build(c:Node3D)->void:
 			list[1].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch*Vector3(1.51,0.77,1.51)),tip))
 			list[2].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch),tip))
 			crowns+=1
-	for z in range(-85,99,26):
+	for z in range(-24,256,36):
 		for sign_x in [-1,1]:
 			var base:=Node3D.new()
 			add_child(base)
-			base.position=Vector3(z*0.058+sign_x*5.1,0.07,z)
+			base.position=Vector3(c.avenue.centre(z)+sign_x*(5.1 if z<50 else 2.0),0.07,z)
 			base.rotation.y=sign_x*1.57
 			for i in 4:
 				c.box(base,Vector3(1.9,0.055,0.105),Vector3(0,0.44,i*0.123-0.18),Color("99572c"))
@@ -110,5 +110,5 @@ func build(c:Node3D)->void:
 			layer.visibility_range_end=245 if i!=2 else 115
 			add_child(layer)
 func quality(value:int)->void:
-	for layer in trees:layer.visibility_range_end=[125,190,245][value]
-	for layer in batches:layer.visibility_range_end=[30,58,136][value]
+	for layer in trees:layer.visibility_range_end=[125,190,245,310][value]
+	for layer in batches:layer.visibility_range_end=[30,58,115,152][value]

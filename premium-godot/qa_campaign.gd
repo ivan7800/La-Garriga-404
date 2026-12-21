@@ -2,6 +2,33 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.city.avenue.END-g.city.avenue.START==300 and g.city.avenue.displays>=4,"300 m El Passeig and glazed shopfronts")
+	g.require(g.city.lamps.size()>=26,"avenue lighting")
+	var saved_camera:Transform3D=g.cam.transform
+	var saved_hour:float=g.climate.hour
+	var saved_weather:int=g.climate.weather
+	var saved_position:Vector3=g.active_position()
+	var profile_quality:int=g.quality
+	g.menu.open("pause")
+	g.menu.open_tour()
+	g.require(g.menu.page=="passeig" and g.menu.tour_buttons.size()==7,"showcase controls")
+	for scene in 4:
+		g.menu.select_view(scene)
+		g.require(is_equal_approx(g.climate.hour,g.tour.HOURS[scene]) and g.climate.weather==(1 if scene==2 else 0),"preview weather "+str(scene))
+		if scene==3:g.require(g.city.lamps[0].visible,"night promenade lamps")
+		g.menu.select_view(4)
+		g.require(g.cam.position==g.tour.PLACES[(scene+1)%4],"preview camera "+str(scene))
+	g.menu.select_view(6)
+	g.require(g.climate.hour==saved_hour and g.climate.weather==saved_weather and g.cam.transform==saved_camera and g.active_position()==saved_position,"preview restores camera weather and player")
+	for preset in 4:
+		g.quality=preset
+		g.apply_quality()
+		g.city.avenue.view(g.cam,1.0,false)
+		g.require(g.city.avenue.rain.visible==(preset>0) and g.city.avenue.level==preset,"quality rain "+str(preset))
+	g.quality=profile_quality
+	g.apply_quality()
+	g.city.avenue.view(g.cam,g.climate.wetness,false)
+	g.menu.close()
 	g.require(g.shops>0,"additional named storefronts "+str(g.shops))
 	g.require(g.city.surfaces.get_shader_parameter("atlas") is Texture2D,"Carrers atlas")
 	var prev_mode:int=c.mode

@@ -46,18 +46,33 @@ func _initialize():
 		quit(2)
 		return
 	call_deferred("run")
+var contracts:=false
+var first:=0
+var last:=45
+var previous_drive:=false
+var previous_phase:=-1
+var previous_stop:=false
+func done_count()->int:
+	return c.errands if contracts else c.chapter
 func steer(time:float):
 	var p:Vector3=g.active_position()
 	p.y=0
 	var dest:Vector3=c.location()
 	var motor:bool=c.task()[3] in ["drive","escape","timed"]
 	var collect:bool=motor and not g.driving
+	if g.driving and c.phase==0 and attempts>=5 and not g.patrol.level and p.distance_to(dest)>10:
+		Input.action_press("jump_brake")
+		if absf(g.car_speed)<0.5 and not g.interact():attempts=0
+		return
 	if collect and p.distance_to(dest)<7.8 and g.dispatch():return
 	if collect and p.distance_to(dest)<7.8:dest=g.car.position
-	if dest!=goal or (g.driving and path.size()<2):
-		if c.chapter==step_chapter and c.phase==0:retries+=1
-		if c.chapter!=step_chapter:retries=0
-		step_chapter=c.chapter
+	if dest!=goal or previous_drive!=g.driving or previous_phase!=c.phase or previous_stop!=c.midway or done_count()!=step_chapter:
+		previous_drive=g.driving
+		previous_stop=c.midway
+		previous_phase=c.phase
+		if done_count()==step_chapter and c.phase==0 and dest!=goal:retries+=1
+		if done_count()!=step_chapter:retries=0
+		step_chapter=done_count()
 		goal=dest
 		last_leg=elapsed
 		attempts=0
@@ -76,17 +91,19 @@ func steer(time:float):
 		idle=0.0
 		avoidance=0.0
 		prev=p
-		print("Leg ",c.chapter+1,".",c.phase," ",c.task()[3]," car ",collect," t ",snappedf(elapsed,0.1)," from ",p," to ",dest)
+		print("Leg ",done_count()+1,".",c.phase," ",c.task()[3]," car ",collect," t ",snappedf(elapsed,0.1)," from ",p," to ",dest)
 	var d:=p.distance_to(dest)
 	var radius:=3.0 if g.driving else 0.65
 	while idx<path.size()-1 and p.distance_to(path[idx])<radius:idx+=1
 	if g.driving:
 		for i in range(idx+1,mini(path.size(),idx+10)):
 			if p.distance_to(path[i])<p.distance_to(path[idx]):idx=i
+		while idx+1<path.size() and p.distance_to(path[idx])<4.2 and p.distance_to(path[idx+1])<8.5:
+			idx+=1
 	if idx>checkpoint:
 		checkpoint=idx
 		progress_time=elapsed
-	if not g.driving and elapsed-progress_time>7 and idx+3<path.size():
+	if not g.driving and elapsed-progress_time>7 and idx+3<path.size() and p.distance_to(path[idx])<2.1:
 		idx+=1
 		avoidance=0
 	var target:=path[idx] if d>5 else dest
@@ -103,8 +120,13 @@ func steer(time:float):
 			q.to-=side*2
 			if space.intersect_ray(q).is_empty():
 				idx=i
+				target=path[idx]
 				break
 	var dir:=p.direction_to(target).rotated(Vector3.UP,-g.yaw)
+	if g.driving and not motor and d<6.0:
+		Input.action_press("jump_brake")
+		if absf(g.car_speed)<0.5 and not g.interact():Input.action_press("back")
+		return
 	if d<4.05 and g.driving:
 		Input.action_press("jump_brake")
 		if absf(g.car_speed)<0.5 and not g.patrol.level:g.interact()
@@ -125,13 +147,18 @@ func steer(time:float):
 	if idle>1.8:
 		idle=0
 		attempts+=1
-		avoidance=1.15+(attempts%4)*0.43
-		if g.driving and g.car.get_slide_collision_count()>0:print("Contact ",g.car.get_slide_collision(0).get_collider()," at ",idx)
+		avoidance=0.78+(attempts%4)*0.36
+		var body:CharacterBody3D=g.car if g.driving else g.character
+		var contact:="none"
+		for k in body.get_slide_collision_count():
+			var collision:=body.get_slide_collision(k)
+			if absf(collision.get_normal().y)<0.75:contact=collision.get_collider().get_class()
+		print("Contact ",contact," at ",idx," driving ",g.driving," job ",done_count()+1)
 		print("Obstacle ",p," aim ",target," t ",elapsed)
 	if avoidance>0:avoidance-=time
 	if g.driving:
 		var angle:=atan2(dir.x,-dir.z)
-		var reverse:=avoidance>0 or absf(angle)>1.65
+		var reverse:=avoidance>0 or absf(angle)>1.83
 		if reverse:
 			Input.action_press("back")
 			Input.action_press("left" if (angle>0)!=(attempts%2==1 and avoidance>0) else "right")
@@ -140,6 +167,7 @@ func steer(time:float):
 			var ahead:=path[mini(idx+3,path.size()-1)]
 			var turn:=absf(dir.angle_to(p.direction_to(ahead).rotated(Vector3.UP,-g.yaw)))
 			var vmax:=minf(sqrt(21*d),16.0 if absf(angle)<0.23 and turn<0.24 else 5.0)
+			if g.patrol.level and absf(angle)<0.3:vmax=18.0
 			if g.car_speed>vmax+1:Input.action_press("jump_brake")
 			elif g.car_speed<vmax:Input.action_press("forward")
 	else:
@@ -155,8 +183,18 @@ func run():
 	g.menu.close()
 	prepare_paths()
 	c=g.campaign
-	c.switch(1)
-	while c.chapter<45 and retries<5 and elapsed<7200 and elapsed-last_leg<390:
+	var args:=OS.get_cmdline_user_args()
+	contracts="--contracts" in args
+	if contracts:
+		last=80
+		if args.size()==3:
+			first=clampi(int(args[1])-1,0,79)
+			last=clampi(int(args[2]),first+1,80)
+		c.errands=first
+	c.switch(2 if contracts else 1)
+	print("START ",first+1," to ",last," at ",g.character.position)
+	var progress:=first
+	while done_count()<last and retries<8 and elapsed<36000 and elapsed-last_leg<550:
 		await process_frame
 		step+=1
 		elapsed+=1.0/Engine.physics_ticks_per_second
@@ -167,7 +205,10 @@ func run():
 		if c.choice:
 			if g.menu.page=="choice":g.menu.first.pressed.emit()
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
+		if done_count()>progress:
+			progress=done_count()
+			print("COMPLETE ",progress," t ",snappedf(elapsed,0.1))
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
-	print("JOURNEY ",c.chapter,"/45 in ",snappedf(elapsed,0.1)," seconds, ending ",c.ending())
+	print("CONTRACTS " if contracts else "JOURNEY ",done_count(),"/",last," in ",snappedf(elapsed,0.1)," seconds ",c.ending() if not contracts else "")
 	await g.drain_audio()
-	quit(0 if c.chapter==45 else 1)
+	quit(0 if done_count()==last else 1)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 cd "$(dirname "$0")"
-dir="${XDG_DATA_HOME:-$HOME/.local/share}/LaGarrigaVice404/Alpha011"
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/LaGarrigaVice404/Alpha012"
 test -s LaGarriga.pck && test -s LaGarriga.x86_64 || { echo "Extrae el ZIP completo"; exit 1; }
 mkdir -p "$(dirname "$dir")"
 mkdir "$dir" || { echo "Elige la instalación existente o mueve la carpeta antes de reinstalar"; exit 1; }

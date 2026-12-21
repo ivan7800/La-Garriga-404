@@ -36,6 +36,7 @@ var film=preload("res://scenes.gd").new()
 var campaign=preload("res://campaign.gd").new()
 var menu=preload("res://dashboard.gd").new()
 var profile:=1
+var prefs=preload("res://preferences.gd").new()
 var quality:=1
 var touch:=false
 var input_guard:=0
@@ -398,7 +399,9 @@ func _ready()->void:
 	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new(profile_path(profile))
 	if not test_mode:load_progress()
 	setup_input()
+	prefs.apply()
 	city=City.new();add_child(city);city.build()
+	index_streets()
 	add_child(scenery)
 	scenery.setup(city)
 	setup_light();create_character();build_fleet();create_marker()
@@ -621,23 +624,24 @@ func objective()->String:
 	if stage>=8:return "Ruta · Aparca en "+venues.NAMES[stage-8]
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
+	var k:String=prefs.letters
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
-		var action:=campaign.tr2("E / Y   Servicio     H   Salir","E / Y   Servei     H   Surt")
+		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
 		if venues.inside in range(15,27) or venues.inside>=31:return action+campaign.tr2("     J   Reto","     J   Repte")
 		return action
 	if venues.nearby()>=0 and not patrol.level:
-		if driving and venues.nearby()==2:return "H / Arriba mando  ·  Repostar parado     E / Y  ·  Salir"
-		if not driving:return "H / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
-	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return "E / Y  ·  Tomar coche del tráfico"
-	if can_steal():return "E / Y  ·  Robar el Fúria RS"
-	if parked(SHOP):return "F / B  ·  Reparar gratis     E / Y  ·  Salir"
-	if parked(GARAGE) and stage>=7 and not cargo:return "G / RB  ·  Cambiar coche     E / Y  ·  Salir"
+		if driving and venues.nearby()==2:return k[5]+" / Arriba mando  ·  Repostar parado     "+k[4]+" / Y  ·  Salir"
+		if not driving:return k[5]+" / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
+	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return k[4]+" / Y  ·  Tomar coche del tráfico"
+	if can_steal():return k[4]+" / Y  ·  Robar el Fúria RS"
+	if parked(SHOP):return k[8]+" / B  ·  Reparar gratis     "+k[4]+" / Y  ·  Salir"
+	if parked(GARAGE) and stage>=7 and not cargo:return k[9]+" / RB  ·  Cambiar coche     "+k[4]+" / Y  ·  Salir"
 	if driving:
 		if absf(car_speed)>1.3:return "Reduce la velocidad para salir"
-		return "E / Y  ·  Salir del vehículo"
-	if character.position.distance_to(car.position)<3.7:return "E / Y  ·  Entrar al vehículo"
+		return k[4]+" / Y  ·  Salir del vehículo"
+	if character.position.distance_to(car.position)<3.7:return k[4]+" / Y  ·  Entrar al vehículo"
 	return ""
 func _unhandled_input(event:InputEvent)->void:
 	if film.remaining>0:
@@ -648,13 +652,14 @@ func _unhandled_input(event:InputEvent)->void:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving and not paused:
-		yaw-=event.relative.x*0.003;pitch=clampf(pitch+event.relative.y*0.002,0.10,0.75)
+		yaw-=event.relative.x*0.003;pitch=clampf(pitch+prefs.vertical()*event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if not is_instance_valid(car):return
 	if campaign.mode==1 and campaign.active() and not paused:campaign.play_seconds+=dt
 	if film.remaining>0:
 		film.advance(self,dt)
 		return
+	if menu.page=="capture":return
 	if Input.is_action_just_pressed("mute"):
 		ambience.muted=not ambience.muted
 		note("Audio desactivado" if ambience.muted else "Audio activado")
@@ -669,6 +674,7 @@ func _physics_process(dt:float)->void:
 	if paused:
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
 		return
+	climate.reduce_flash=prefs.calm
 	climate.advance(dt)
 	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
@@ -722,10 +728,10 @@ func walk(dt:float)->void:
 		var horizontal:=Input.get_joy_axis(pads[0],JOY_AXIS_RIGHT_X)
 		var vertical:=Input.get_joy_axis(pads[0],JOY_AXIS_RIGHT_Y)
 		if absf(horizontal)>0.18:yaw-=horizontal*2.7*dt
-		if absf(vertical)>0.18:pitch=clampf(pitch+vertical*dt,0.10,0.75)
+		if absf(vertical)>0.18:pitch=clampf(pitch+prefs.vertical()*vertical*dt,0.10,0.75)
 	var movement:=Input.get_vector("left","right","forward","back")
 	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
-	var speed:=(8.0 if venues.boost>0 else 6.0) if Input.is_action_pressed("run") and campaign.energy>2 else 3.4
+	var speed:=(8.0 if venues.boost>0 else 6.0) if (prefs.auto_run or Input.is_action_pressed("run")) and campaign.energy>2 else 3.4
 	if campaign.cover:speed=1.6
 	character.velocity.x=direction.x*speed;character.velocity.z=direction.z*speed
 	if not character.is_on_floor():character.velocity.y-=17*dt
@@ -733,7 +739,8 @@ func walk(dt:float)->void:
 	else:character.velocity.y=0.0
 	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
 	character.move_and_slide()
-	rig.animate(dt,movement.length(),speed)
+	var actual:=character.get_real_velocity()
+	rig.animate(dt,minf(1,Vector2(actual.x,actual.z).length()/speed),speed)
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
@@ -755,7 +762,7 @@ func drive(dt:float)->void:
 	if Input.is_action_pressed("jump_brake") or throttle*car_speed<0:rate*=1.0-wear.z*0.0045-wear.w*0.001
 	elif absf(target)>absf(car_speed):rate*=1.0-wear.x*0.004
 	car_speed=move_toward(car_speed,target,rate*dt)
-	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else 3.6))
+	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else lerpf(4.4,3.3,clampf(absf(car_speed)/21,0,1))))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
 	var angle:=steering*(1.0-wear.y*0.0038)*lerpf(0.54,0.15,speed_ratio)
 	var wheelbase:float=model[5] if not model.is_empty() else 2.77
@@ -783,7 +790,8 @@ func drive(dt:float)->void:
 				normal=hit.get_normal()
 		heave=-minf(force*0.064,1.3)
 		impact(force,normal)
-		var recoil:=incoming+normal*force*1.12
+		var rebound:=smoothstep(1.2,6.0,force)*0.12
+		var recoil:=incoming+normal*force*(1.0+rebound)
 		car_speed=clampf(recoil.dot(forward),-6,limit)
 		skid=(recoil-forward*car_speed).limit_length(4.0)
 		skid.y=0
@@ -878,18 +886,48 @@ func update_camera(dt:float)->void:
 		dist=minf(dist,3.55)
 		elevation=minf(elevation,1.52)
 	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
+	# Check the interpolated position so turning a corner cannot leave the camera behind a wall.
+	desired=cam.position.lerp(desired,1.0-exp(-dt*12.0)) if cam.position.distance_squared_to(origin)<400 else desired
 	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():desired=hit.position+(origin-hit.position).normalized()*0.35
-	cam.position=cam.position.lerp(desired,minf(1.0,dt*11.0));cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+	cam.position=desired;cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+# Index segment bounding boxes expanded by a full search radius.
+# If no local result beats the radius, fall back to the full ordered list.
+var blocks:Dictionary={}
+var segments:Array=[]
+const BLOCK:=48.0
+func street_cell(v:Vector3)->Vector2i:
+	return Vector2i(floori(v.x/BLOCK),floori(v.z/BLOCK))
+func index_streets()->void:
+	for r in city.data.roads:
+		var a:Vector3=city.point(r[0])
+		var b:Vector3=city.point(r[1])
+		var lo:=street_cell(a.min(b))-Vector2i.ONE
+		var hi:=street_cell(a.max(b))+Vector2i.ONE
+		var segment:=[a,b,str(r[3])]
+		segments.append(segment)
+		for x in range(lo.x,hi.x+1):
+			for z in range(lo.y,hi.y+1):
+				var key:=Vector2i(x,z)
+				if not blocks.has(key):blocks[key]=[]
+				blocks[key].append(segment)
+func nearest_street(p:Vector3,rows:Array,best:float)->String:
+	var result:=""
+	for r in rows:
+		var d:=Geometry3D.get_closest_point_to_segment(p,r[0],r[1]).distance_squared_to(p)
+		if d<best:
+			best=d
+			result=r[2]
+	return result
 func update_street()->void:
 	if venues.inside>=0:
 		street=venues.NAMES[venues.inside]
 		return
-	var p:=active_position();var best:=INF
-	for r in city.data.roads:
-		var a:Vector3=city.point(r[0]);var b:Vector3=city.point(r[1]);var near:=Geometry3D.get_closest_point_to_segment(Vector3(p.x,0,p.z),a,b);var d:=near.distance_squared_to(p)
-		if d<best:best=d;street=str(r[3])
+	var p:=active_position()
+	p.y=0
+	street=nearest_street(p,blocks.get(street_cell(p),[]),BLOCK*BLOCK)
+	if street.is_empty():street=nearest_street(p,segments,INF)
 func require(ok:bool,msg:String)->void:
 	checks+=1
 	if not ok:failures+=1;push_error("FAIL: "+msg)

@@ -213,7 +213,7 @@ func nearby_prompt()->String:
 	if not active():return ""
 	if rival.visible and game.active_position().distance_to(location())<18:return tr2("Q golpear · T disparar · Z cubrirse","Q colpejar · T disparar · Z cobrir-se")
 	if not ready_at_site():return ""
-	return "E / Y   ·   "+(tr2("Hablar","Parlar") if phase==0 else tr2("Completar","Completar"))
+	return game.prefs.letters[4]+" / Y   ·   "+(tr2("Hablar","Parlar") if phase==0 else tr2("Completar","Completar"))
 func interact()->bool:
 	if not ready_at_site():return false
 	var t:=task()
@@ -224,7 +224,7 @@ func interact()->bool:
 		timer=660 if t.size()>8 else 240
 		enemy_hp=100
 		if t[3]=="escape":
-			game.patrol.start(game.car.position,2)
+			game.patrol.start(game.car.position,2,location())
 			game.patrol.response=3.0
 		sync()
 		return true
@@ -299,7 +299,7 @@ func tick(dt:float)->void:
 		health=mini(100,health+55)
 	if Input.is_action_just_pressed("strike"):hit(false)
 	if Input.is_action_just_pressed("fire"):hit(true)
-	if not game.driving and Input.is_action_pressed("run") and game.character.velocity.length()>3.5:energy=maxf(0,energy-13*dt)
+	if not game.driving and (game.prefs.auto_run or Input.is_action_pressed("run")) and game.character.velocity.length()>3.5:energy=maxf(0,energy-13*dt)
 	else:energy=minf(100,energy+8*dt)
 	if active() and phase==1:
 		if task()[3]=="timed":
@@ -373,6 +373,7 @@ func save()->bool:
 		cfg.set_value("route","seconds",timer)
 		cfg.set_value("route","enemy",enemy_hp)
 		cfg.set_value("route","alert",game.patrol.level)
+	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -433,6 +434,7 @@ func restore()->void:
 	game.condition.register(game.red,1)
 	game.ambience.muted=best.get_value("life","mute",false)
 	game.quality=clampi(best.get_value("life","quality",1),0,2)
+	game.prefs.restore(best.get_value("life","prefs",{}))
 	game.touch=best.get_value("life","touch",game.touch)
 	restore_route(best)
 

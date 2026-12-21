@@ -12,6 +12,7 @@ func vertex(row:int,i:int)->Vector3:
 	var band:Array=RINGS[row]
 	var t:=TAU*i/32
 	var x:float=band[1]*sin(t)
+	if row<5:x*=1.0+0.052*sin(identity*2.7)*(5-row)/5.0
 	var z:float=band[3]-band[2]*cos(t)
 	if cos(t)>0:
 		z-=0.011*sin(t)*sin(t)*cos(t)
@@ -110,7 +111,11 @@ func design(c:Node3D,who:int)->void:
 	for layer in [details,eyes,mouth]:c.bake_parts(layer,95)
 	scale=Vector3(0.97+0.033*(who%4),0.96+0.025*(who%5),1)
 func animate(clock:float,talking:bool)->void:
-	eyes.scale.y=0.06 if fmod(clock,3.54)<0.12 else 1.0
+	var blink:=fmod(clock+identity*0.57,3.34+0.13*(identity%5))
+	eyes.scale.y=1.0-0.95*smoothstep(0.0,0.07,blink)*(1.0-smoothstep(0.075,0.19,blink))
+	eyes.position.x=0.0016*tanh(4.0*sin(clock*1.52+identity))
 	mouth.scale.y=1.0+1.68*absf(sin(clock*13))*absf(sin(clock*4.7)) if talking else 1.0
+	mouth.position.y=-0.083-0.002*(mouth.scale.y-1.0)
+	rotation.z=0.018*sin(clock*1.23+identity)
 	rotation.y=sin(clock*1.65)*0.053
 	rotation.x=sin(clock*3.48)*0.024

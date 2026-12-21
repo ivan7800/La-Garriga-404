@@ -2,6 +2,7 @@ extends Node3D
 var rng:=RandomNumberGenerator.new()
 var leaf_mat:=ShaderMaterial.new()
 var batches:Array[MultiMeshInstance3D]=[]
+var trees:Array[MultiMeshInstance3D]=[]
 var crowns:=0
 var city:Node3D
 var meshes:Array[Mesh]=[]
@@ -27,7 +28,8 @@ func build(c:Node3D)->void:
 	var bark:=CylinderMesh.new()
 	bark.top_radius=0.59
 	bark.bottom_radius=1
-	bark.radial_segments=9
+	bark.radial_segments=8
+	bark.rings=0
 	bark.height=1
 	bark.material=c.material(Color("795944"))
 	var leaf:=foliage()
@@ -104,7 +106,9 @@ func build(c:Node3D)->void:
 				layer.material_override=leaf_mat
 				layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				batches.append(layer)
+			else:trees.append(layer)
 			layer.visibility_range_end=245 if i!=2 else 115
 			add_child(layer)
 func quality(value:int)->void:
-	for layer in batches:layer.visibility_range_end=[30,65,136][value]
+	for layer in trees:layer.visibility_range_end=[125,190,245][value]
+	for layer in batches:layer.visibility_range_end=[30,58,136][value]

@@ -33,10 +33,10 @@ void fragment(){
 			c=mix(vec3(0.08,0.31,0.34),vec3(0.39,0.68,0.73),0.4+wave*0.32);
 			matte=0.15;
 		}else{
-			if (detail){
+			if (detail && dist_fade>0.0){
 				float n=texture(aggregate,pos.xz*0.77).r;
 				if (abs(pos.y-0.008)<0.0007 && c.g>c.r){
-					c*=0.51+texture(lawn,pos.xz*0.248).r;
+					c*=mix(1.0,0.51+texture(lawn,pos.xz*0.248).r,dist_fade);
 				}
 				float patchy=grain(floor(pos.xz*3.0));
 				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
@@ -46,7 +46,7 @@ void fragment(){
 					float track=abs(abs(pos.x-0.058*pos.z)-1.09);
 					float lane=1.0-smoothstep(0.08,0.4,track);
 					c*=1.0-lane*dist_fade*0.105;
-					float basin=smoothstep(0.39,0.66,texture(aggregate,pos.xz*0.038).r)*wet;
+					float basin=smoothstep(0.39,0.66,texture(aggregate,pos.xz*0.038).r)*wet*dist_fade;
 					c=mix(c,vec3(0.27,0.36,0.41),0.38*basin);
 					matte=0.74+0.09*n-0.09*basin;
 					light=basin*dusk*0.14*pow(max(0.0,cos(pos.x*1.5)),8.0);
@@ -68,14 +68,14 @@ void fragment(){
 		if(detail)c*=1.0-dist_fade*(0.1+0.07*sin(pos.x*31.4)+0.1*step(0.9,fract(pos.z*3.0)));
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
-		if (detail){
+		if (detail && dist_fade>0.0){
 			float stucco=material_tile(uv/2.7,vec2(0.0,1.0),length(VERTEX)).r;
 			c*=1.0+(stucco-0.57)*0.22*dist_fade;
 			c*=mix(0.6,1.0,smoothstep(0.0,1.4,pos.y));
 			if(c.r>0.36 && c.g>0.27){
 				float brick=texture(bricks,uv.yx*vec2(0.73,0.54)).r;
 				if(pos.y<0.44 || (c.r>c.g*1.3 && c.b<0.46)){
-					c*=0.56+brick*1.16;
+					c*=mix(1.0,0.56+brick*1.16,dist_fade);
 				}
 				float row=floor(uv.y*4.0);
 				vec2 tile=fract(uv*vec2(1.7,4.0)+vec2(row*0.5,0.0));

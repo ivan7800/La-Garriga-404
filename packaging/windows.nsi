@@ -1,9 +1,9 @@
 Unicode True
 !include "MUI2.nsh"
-Name "La Garriga Vice 404 · Alpha 0.11"
+Name "La Garriga Vice 404 · Alpha 0.12"
 OutFile "LaGarriga-Setup-x64.exe"
 RequestExecutionLevel user
-InstallDir "$LOCALAPPDATA\Programs\LaGarrigaVice404\Alpha011"
+InstallDir "$LOCALAPPDATA\Programs\LaGarrigaVice404\Alpha012"
 SetCompressor /SOLID zlib
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
@@ -27,19 +27,19 @@ Section
   File "README.md"
   File "ATTRIBUTION.md"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.11.lnk" "$INSTDIR\LaGarriga.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "DisplayName" "La Garriga Vice 404 - Alpha 0.11"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "DisplayVersion" "0.11"
+  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.12.lnk" "$INSTDIR\LaGarriga.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha012" "DisplayName" "La Garriga Vice 404 - Alpha 0.12"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha012" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha012" "DisplayVersion" "0.12"
 SectionEnd
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.11.lnk"
+  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.12.lnk"
   Delete "$INSTDIR\LaGarriga.exe"
   Delete "$INSTDIR\LaGarriga.pck"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\ATTRIBUTION.md"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha012"
 SectionEnd

@@ -1,6 +1,14 @@
 # Road to GOLD 404
 
-## Alpha 0.9 · Mediterrani
+## Alpha 0.9.1 · Vespre
+
+Base recuperable `79a6d7108135b7149d978a33455fcbfe66a49fae`. [411 comprobaciones](premium-godot/QA-VESPRE.txt) en Godot 4.8. Se incorporan texturas CC0, 92 escaparates decorativos, articulaciones de peatones, salpicadero 3D compartido con limpiaparabrisas y deformación de las cinco carrocerías GLB según el desgaste registrado. Hay iluminación de crepúsculo y brillos sobre el pavimento mojado.
+
+El [recorrido automático](qa/journey-vespre.txt) completó 45 capítulos en 4613,9 segundos simulados y la [prueba de estabilidad](qa/endurance-vespre.txt) terminó con cuatro nodos adicionales dentro del margen de diez. Ambos corresponden a la revisión `5ed3c506723787263b0cb5cc3c4c8d34c41e322a`, previa al ajuste de los instrumentos y de la malla de peatones.
+
+Pendientes los habitáculos específicos por modelo, las normales tras deformación, las pruebas con GPU física y la duración de la campaña con jugadores.
+
+## Historial · Alpha 0.9 · Mediterrani
 
 Base de recuperación `73ecd85db1acca748aef616d38db9bb8dfc04c63`. [397 pruebas](premium-godot/QA-ALPHA-0.9.txt) en Godot 4.8. Cinco carrocerías GLB originales, chaqueta con pesos de piel, vegetación, teja, forja, jardineras, horizonte y detalles de cinco edificios. Los modelos estilizados no son réplicas arquitectónicas. [Encuadres de referencia](qa/ecos-before.jpg) de la versión anterior.
 
@@ -71,3 +79,12 @@ La base pasó 137 pruebas. Esta entrega pasa 157 localmente. La campaña automat
 [Informe de cinco minutos](qa/render-linux-software-08.json) de [Actions](https://github.com/ivan7800/La-Garriga-404/actions/runs/50647857290). El renderizador de CPU llvmpipe a 1280 × 720 dio medias de 0,57 a 0,90 FPS por escenario. La prueba valida que se generan frames e informes. El rendimiento medido es insuficiente para jugar. Los ceros de memoria son datos no disponibles en esta exportación. Hace falta perfilar las llamadas de dibujo, con un máximo de 1.801 de noche, y medir con GPU física.
 
 Los paquetes adicionales se generan en packaging/desktop.sh. La integración comprueba las huellas de los componentes del AppImage, ejecuta las pruebas con extracción temporal y compara el ejecutable y los datos instalados por NSIS con el ZIP de Windows. Consultar el último flujo de main para el resultado de distribución. Las partidas se guardan fuera del directorio de instalación.
+
+## Alpha 0.11 · Consolidación
+Cierre técnico de Vespre y Carrers. El guardado del encargo 41 se comprueba al recrear la escena en un perfil temporal. Desde la raíz, tras importar con Godot 4.8, ejecutar en Linux:
+
+```bash
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --script "$PWD/qa/reload-011.gd"
+```
+
+Comparar PRE y POST en qa/reload-011.txt. Las pruebas de transición usan posiciones preparadas. Para pasar a Beta quedan recorridos reales de los 80 encargos, revisión de colisiones, control con mando, mezcla de audio, tiempos de cuadro en GPU física, recuperación de perfiles anteriores, accesibilidad y evaluación humana. No publicar como GOLD hasta validar la misma compilación en cada plataforma objetivo.

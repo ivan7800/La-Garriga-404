@@ -12,3 +12,6 @@ Contexto de patrimonio (fuentes públicas, no imágenes ni modelos copiados):
 - Ajuntament de la Garriga, Can Raspall: https://lagarriga.cat/la-garriga/equipaments/can-raspall
 - Patrimonio constructivo: https://www.diba.cat/es/web/spal/-/pla-de-proteccio-del-patrimoni-i-cataleg-de-bens-historics-i-ambientals-de-la-garriga
 No se han copiado edificios como modelos exactos ni las interfaces/activos de otro videojuego. Interiores Club 404 y Garaje 404 son ficticios.
+
+## Alpha 0.11
+El atlas de materiales de Carrers (premium-godot/art/materials.png) fue generado mediante IA para el juego. No es fotografía de los edificios reales. Las texturas de Vespre y su procedencia se detallan en premium-godot/README.md.

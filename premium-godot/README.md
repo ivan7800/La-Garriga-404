@@ -1,6 +1,19 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.9 · Mediterrani · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.11 · Consolidación · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+**Guardado por paradas.** Historia y encargos recuperan la última parada de la misión activa. El tramo entre dos paradas se repite al cargar. La partida recupera el temporizador y la alerta guardados. Las misiones de conducción se reanudan con el coche base. Cambiar de modo pide confirmación si se abandona una misión. Los perfiles anteriores siguen siendo compatibles con la lectura de los datos que guardaban.
+
+**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha011. La revisión de hardware y la aceptación humana siguen pendientes.
+
+
+## Vespre
+
+En coche, pulsa C dos veces desde la cámara de seguimiento para ver el volante y los instrumentos. En lluvia se activa el limpiaparabrisas. Los vehículos con carrocería GLB se deforman al chocar. Repara en el taller con F. Los escaparates son decorativos.
+
+Amb cotxe, prem C dues vegades des de la vista de seguiment. Quan plou funciona el netejaparabrises. Al taller, prem F per reparar la carrosseria.
+
+Texturas CC0 incluidas en art. Ladrillo Bricks25 y áridos Gravel04 de CC0Textures y hierba de linolafett, en las versiones en gris de [scikit-image 0.22.0](https://github.com/scikit-image/scikit-image/blob/v0.22.0/skimage/data/_fetchers.py). Se combinan con los tonos de los edificios, el pavimento y los parques.
 
 ## Mediterrani
 
@@ -115,7 +128,7 @@ La historia y los menús principales incluyen español y catalán. Algunos aviso
 
 Cada perfil alterna dos copias por tipo de datos en user://. Los archivos progress conservan el prólogo. Los archivos life almacenan la campaña, el saldo adicional, las compras, los ajustes, la salud, el clima, el combustible y los daños de los dos coches de campaña. Se guarda al completar objetivos, comprar, cambiar ajustes, pedir guardado y cada 30 segundos de juego. Salir por el menú de escritorio también guarda. No se conserva el tramo parcial ni la posición exacta. Cada navegador y sistema conserva datos separados.
 
-Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.9.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
+Ejecuta `godot --headless --path premium-godot -- --self-test`. Consulta QA-ALPHA-0.11.txt. Hay pruebas de conducción con entradas simuladas. El segundo encargo del prólogo y las paradas del Vallès usan posiciones preparadas. qa_campaign.gd simula la llegada a los extremos y el final de la huida para verificar las transiciones y pagos de los 125 objetivos. No mide duración ni demuestra que una persona haya recorrido todos los trayectos. El flujo de Pages prueba el juego en Linux y Windows sin interfaz, captura una escena en Linux por software y pulsa Jugar en Chrome. La aceptación en equipos físicos, Steam Deck y mando real sigue pendiente.
 
 Para reproducir la simulación de 43.200 pasos físicos en Linux, usa `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script res://endurance.gd` después de importar el proyecto. El registro QA-ENDURANCE-0.7.txt mide el número de nodos y el máximo de memoria estática. Esta prueba acelerada no mide FPS.
 

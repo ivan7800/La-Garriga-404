@@ -21,6 +21,7 @@ var car_speed:=0.0
 var yaw:=0.06
 var pitch:=0.24
 var show_fps:=false
+var cockpit=preload("res://cockpit.gd").new()
 var camera_mode:=0
 var stage:=0
 var credits:=0
@@ -84,6 +85,7 @@ func request_vehicle(i:int)->String:
 	var dark:=Color("192939")
 	if i>=8:
 		wheels=Fleet.build(city,hired,i-8,true)
+		condition.reshape(hired)
 	elif i==5:
 		city.box(hired,Vector3(1.95,1.86,4.5),Vector3.UP*1.35,Color("d4c897"))
 		city.box(hired,Vector3(1.98,0.78,1.34),Vector3(0,1.68,-1.62),dark)
@@ -172,7 +174,7 @@ func setup_guide()->void:
 func route()->void:
 	guide.clear()
 	for arrow in arrows:arrow.hide()
-	if not has_target() or (not driving and not campaign.active()) or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
+	if not has_target() or (not driving and not campaign.active() and menu.pinned<0) or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
 	var graph:AStar3D=patrol.network if driving else patrol.foot
 	guide=graph.get_point_path(graph.get_closest_point(active_position()),graph.get_closest_point(target_position()))
 	if guide.is_empty() and not driving:
@@ -385,6 +387,7 @@ func jobs(dt:float)->void:
 		stage=8
 		credits+=1400
 
+var shops:=0
 func _ready()->void:
 	var args:=OS.get_cmdline_user_args()
 	var bench:="--benchmark" in args or "--benchmark-short" in args
@@ -401,6 +404,7 @@ func _ready()->void:
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	venues.setup(self)
+	shops=preload("res://storefront.gd").build(self)
 	add_child(ambience)
 	setup_guide()
 	add_child(population)
@@ -408,6 +412,8 @@ func _ready()->void:
 	character.collision_mask=3
 	car.collision_mask=3
 	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=2600;add_child(cam);cam.current=true
+	cam.add_child(cockpit)
+	cockpit.build(city)
 	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
 	add_child(campaign)
 	campaign.setup(self)
@@ -484,6 +490,39 @@ func capture_qa()->void:
 	await RenderingServer.frame_post_draw
 	var gallery:=get_viewport().get_texture().get_image()
 	if gallery.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("fleet.png"))!=OK:result=FAILED
+	climate.hour=20.5
+	climate.weather=1
+	climate.advance(4.0)
+	city.surfaces.set_shader_parameter("wet",1.0)
+	city.surfaces.set_shader_parameter("dusk",1.0)
+	cam.fov=75
+	cam.position=Vector3(2.9,1.48,-0.35)
+	cam.look_at(Vector3(-2.2,1.15,-7),Vector3.UP)
+	for shot in ["vespre","cockpit"]:
+		if shot=="cockpit":
+			film.remaining=0
+			driving=true
+			camera_mode=2
+			steering=0.46
+			update_camera(0.1)
+			beam.visible=true
+			beam.transform=car.transform
+			beam.position+=-car.basis.z*2.35+Vector3.UP*0.86
+			beam.rotate_object_local(Vector3.RIGHT,-0.09)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var view:=get_viewport().get_texture().get_image()
+		if view.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join(shot+".png"))!=OK:result=FAILED
+	cockpit.hide()
+	steering=0.0
+	beam.hide()
+	driving=false
+	camera_mode=0
+	climate.weather=0
+	climate.hour=12
+	climate.advance(4.0)
+	city.surfaces.set_shader_parameter("wet",0.0)
+	city.surfaces.set_shader_parameter("dusk",0.0)
 	for i in [0,16,34]:
 		climate.hour=12
 		character.position=venues.SITES[i]
@@ -567,6 +606,7 @@ func target_position()->Vector3:
 	return CASELLES
 func objective()->String:
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
 	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
 	if campaign.ca:
@@ -813,6 +853,7 @@ func reset_position()->void:
 func update_marker()->void:
 	marker.visible=has_target() and venues.inside<0;marker.position=target_position()
 func update_camera(dt:float)->void:
+	cockpit.drive(self,dt)
 	var origin:=active_position()+Vector3.UP*(1.15 if driving else 1.45)
 	var heading:=car.rotation.y if driving else yaw
 	if not driving and camera_mode>2:camera_mode=0

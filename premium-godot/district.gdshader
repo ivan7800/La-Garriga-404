@@ -2,8 +2,16 @@ shader_type spatial;
 render_mode cull_disabled;
 varying vec3 pos;
 varying vec3 facing;
+uniform sampler2D atlas : source_color, filter_linear_mipmap;
+vec3 material_tile(vec2 uv,vec2 cell,float distance_m){
+	vec2 t=0.5*cell+0.006+0.488*fract(uv);
+	return textureLod(atlas,t,clamp(log2(max(1.0,distance_m*0.18)),0.0,3.0)).rgb;
+}
 uniform float wet = 0.0;
 uniform float dusk = 0.0;
+uniform sampler2D bricks : filter_linear_mipmap,repeat_enable;
+uniform sampler2D aggregate : filter_linear_mipmap,repeat_enable;
+uniform sampler2D lawn : filter_linear_mipmap,repeat_enable;
 uniform bool detail = true;
 float grain(vec2 p){
 	vec3 q = fract(vec3(p.xyx)*0.1031);
@@ -26,34 +34,49 @@ void fragment(){
 			matte=0.15;
 		}else{
 			if (detail){
-				float n=grain(floor(pos.xz*32.0));
+				float n=texture(aggregate,pos.xz*0.77).r;
+				if (abs(pos.y-0.008)<0.0007 && c.g>c.r){
+					c*=0.51+texture(lawn,pos.xz*0.248).r;
+				}
 				float patchy=grain(floor(pos.xz*3.0));
 				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
 				if(abs(pos.y-0.045)<0.0008){
+					vec3 asphalt=material_tile(pos.xz/1.8,vec2(0.0),length(VERTEX));
+					c*=mix(vec3(1.0),clamp(asphalt*2.35,vec3(0.42),vec3(1.65)),dist_fade*0.68);
 					float track=abs(abs(pos.x-0.058*pos.z)-1.09);
 					float lane=1.0-smoothstep(0.08,0.4,track);
 					c*=1.0-lane*dist_fade*0.105;
-					matte=0.79+0.12*n;
+					float basin=smoothstep(0.39,0.66,texture(aggregate,pos.xz*0.038).r)*wet;
+					c=mix(c,vec3(0.27,0.36,0.41),0.38*basin);
+					matte=0.74+0.09*n-0.09*basin;
+					light=basin*dusk*0.14*pow(max(0.0,cos(pos.x*1.5)),8.0);
 				}
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
-					vec2 grid=pos.xz*vec2(1.6,2.4);
-					grid.x+=mod(floor(grid.y),2.0)*0.5;
+					vec3 panot=material_tile(pos.xz/1.2,vec2(1.0,0.0),length(VERTEX));
+					c*=mix(vec3(1.0),panot*1.72,dist_fade);
+					vec2 grid=pos.xz/0.30;
+
 					vec2 f=fract(grid);
 					c*=0.86+0.092*grain(floor(grid));
 					c*=1.0-0.24*dist_fade*(1.0-smoothstep(0.0,0.04,min(f.x,f.y)));
 				}
 			}
 			c*=1.0-wet*0.28;
-			matte-=wet*0.66;
+			matte=max(0.074,matte-wet*0.61);
 		}
 	}else if (facing.y>0.8){
 		if(detail)c*=1.0-dist_fade*(0.1+0.07*sin(pos.x*31.4)+0.1*step(0.9,fract(pos.z*3.0)));
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
 		if (detail){
-			c*=0.89+0.136*grain(floor(uv*32.0))*dist_fade;
+			float stucco=material_tile(uv/2.7,vec2(0.0,1.0),length(VERTEX)).r;
+			c*=1.0+(stucco-0.57)*0.22*dist_fade;
 			c*=mix(0.6,1.0,smoothstep(0.0,1.4,pos.y));
-			if(c.r>0.48 && c.g>0.35){
+			if(c.r>0.36 && c.g>0.27){
+				float brick=texture(bricks,uv.yx*vec2(0.73,0.54)).r;
+				if(pos.y<0.44 || (c.r>c.g*1.3 && c.b<0.46)){
+					c*=0.56+brick*1.16;
+				}
 				float row=floor(uv.y*4.0);
 				vec2 tile=fract(uv*vec2(1.7,4.0)+vec2(row*0.5,0.0));
 				c*=1.0-0.09*dist_fade*step(min(tile.x,tile.y),0.045);
@@ -66,5 +89,5 @@ void fragment(){
 	}
 	ALBEDO=c*vec3(0.913,0.931,0.958);
 	ROUGHNESS=matte;
-	EMISSION=vec3(1.0,0.58,0.2)*light*0.76;
+	EMISSION=vec3(1.0,0.55,0.19)*light*1.03;
 }

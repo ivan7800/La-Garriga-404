@@ -69,7 +69,9 @@ func setup(owner_game:Node3D)->void:
 		cloth(thigh,Vector3.DOWN*0.206,0.104,0.081,0.424,jeans,1.08)
 		var shin:=joint("Knee"+suffix,"Hip"+suffix,Vector3.DOWN*0.413)
 		shape(shin,Vector3.ZERO,Vector3(0.081,0.092,0.087),jeans)
-		cloth(shin,Vector3.DOWN*0.205,0.083,0.058,0.415,jeans)
+		cloth(shin,Vector3.DOWN*0.096,0.077,0.084,0.2,jeans,1.09)
+		cloth(shin,Vector3.DOWN*0.294,0.084,0.054,0.208,jeans,1.09)
+		cloth(shin,Vector3.DOWN*0.394,0.061,0.061,0.042,jeans.lightened(0.13))
 		var foot:=joint("Foot"+suffix,"Knee"+suffix,Vector3.DOWN*0.41)
 		shape(foot,Vector3(0,-0.023,-0.047),Vector3(0.083,0.074,0.161),charcoal)
 		shape(foot,Vector3(0,-0.076,-0.049),Vector3(0.085,0.024,0.163),sole)
@@ -80,7 +82,8 @@ func setup(owner_game:Node3D)->void:
 		cloth(forearm,Vector3.DOWN*0.095,0.069,0.05,0.237,coat).material_override=game.jacket.material_override
 		cloth(forearm,Vector3.DOWN*0.21,0.053,0.05,0.038,charcoal)
 		var hand:=joint("Wrist"+suffix,"Elbow"+suffix,Vector3.DOWN*0.24)
-		shape(hand,Vector3.DOWN*0.034,Vector3(0.045,0.077,0.056),skin)
+		shape(hand,Vector3.DOWN*0.034,Vector3(0.034,0.075,0.05),skin)
+		shape(hand,Vector3(-s*0.023,-0.047,-0.046),Vector3(0.019,0.043,0.018),skin).rotation.x=0.38
 		game.city.box(spine,Vector3(0.025,0.285,0.019),Vector3(0.097*s,0.255,0.266),Color("462f26"))
 		game.city.box(spine,Vector3(0.041,0.038,0.022),Vector3(0.097*s,0.199,0.282),Color("b19a65"))
 	game.jacket.skin=create_skin_from_rest_transforms()
@@ -99,6 +102,7 @@ func animate(dt:float,movement:float,speed:float)->void:
 	var swing:=sin(phase)*blend
 	portrait.animate(breath,false)
 	set_bone_pose_position(0,Vector3(0,0.93-0.085*landing-0.18*crouch+absf(swing)*0.041+0.006*sin(3*breath),0))
+	roll("Pelvis",0,0.078*swing,-0.038*swing)
 	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.108*swing,0.033*swing)
 	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.09*swing)
 	for s in [-1,1]:
@@ -110,9 +114,10 @@ func animate(dt:float,movement:float,speed:float)->void:
 			knee=-0.68
 		roll("Hip"+id,hip)
 		roll("Knee"+id,knee)
-		roll("Foot"+id,-hip-knee*0.75)
+		roll("Foot"+id,-hip-knee*0.75+0.158*blend*maxf(0,-s*cos(phase)))
+		roll("Wrist"+id,0.063*sin(phase+0.22)*s*blend,0,s*0.067)
 		roll("Shoulder"+id,lerpf(-s*swing*0.52-0.16,1.2,recoil),0,s*(0.45 if air else 0.114))
-		roll("Elbow"+id,lerpf(0.36+stride*blend*0.73,0.21,recoil))
+		roll("Elbow"+id,lerpf(0.36+stride*blend*0.73-s*swing*0.15,0.21,recoil))
 
 # Elliptical sections in skeleton rest space with four weight slots per vertex.
 func tailor(tint:Color)->MeshInstance3D:

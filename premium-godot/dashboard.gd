@@ -8,6 +8,7 @@ var row:=0
 var first:Button
 var message:=""
 var pinned:=-1
+var pending_mode:=-1
 var directory:=0
 var fingers:={}
 var credits_label:Label
@@ -93,6 +94,10 @@ func choose_mode(i:int)->void:
 		message=t("Termina la huida o el encargo actual.","Acaba la fugida o l’encàrrec actual.")
 		open("phone")
 		return
+	if i!=c.mode and c.phase!=0:
+		pending_mode=i
+		open("confirm_mode")
+		return
 	if i!=c.mode:c.switch(i)
 	close()
 func slot(i:int)->void:
@@ -158,6 +163,10 @@ func open(id:String)->void:
 	text_at("CR %d  ·  %s %d"%[c.money(),t("Perfil","Perfil"),g.profile],990,39,280,32,18)
 	row=0
 	match id:
+		"confirm_mode":
+			btn(t("Conservar misión","Conserva la missió"),close)
+			btn(t("Abandonar y cambiar","Abandona i canvia"),func():c.switch(pending_mode);close())
+			text_at(t("Cambiar de modo reinicia la misión en curso.","Canviar de mode reinicia la missió en curs."),490,185,660,120,23)
 		"home","pause":
 			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
 			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))

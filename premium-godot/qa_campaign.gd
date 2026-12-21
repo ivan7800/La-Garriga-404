@@ -2,6 +2,23 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.shops>0,"additional named storefronts "+str(g.shops))
+	g.require(g.city.surfaces.get_shader_parameter("atlas") is Texture2D,"Carrers atlas")
+	var prev_mode:int=c.mode
+	var prev_drive:bool=g.driving
+	c.mode=3
+	g.driving=false
+	g.menu.pinned=1
+	g.route()
+	g.require(g.guide.size()>1,"free walking route to station")
+	g.menu.pinned=-1
+	g.driving=prev_drive
+	c.mode=prev_mode
+	g.route()
+	g.require(g.city.shops>0,"commercial facades "+str(g.city.shops))
+	for texture in ["aggregate","bricks","lawn"]:
+		g.require(g.city.surfaces.get_shader_parameter(texture).get_width()==512,"surface photo "+texture)
+	g.require(g.population.actors.any(func(a):return not a.motor and a.parts[0].has_node("Hinge")),"pedestrian knee joint")
 	g.require(g.rig.get_bone_count()==15 and g.rig.get_bone_parent(g.rig.find_bone("KneeL"))==g.rig.find_bone("HipL"),"skeleton joint chain")
 	g.require(g.jacket.skin.get_bind_count()==15 and g.jacket.get_node(g.jacket.skeleton)==g.rig,"jacket bound to rest pose")
 	g.require(g.jacket.mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS].size()==32*9*4,"tailored jacket skin weights")
@@ -233,6 +250,7 @@ static func run(g:Node3D)->void:
 	for view in 6:
 		g.camera_mode=view
 		g.update_camera(0.1)
+		g.require(g.cockpit.visible==(view==2),"driver interior mode "+str(view))
 		g.require(g.cam.transform.is_finite(),"camera "+str(view))
 	g.camera_mode=0
 	g.reset_position()
@@ -300,7 +318,12 @@ static func run(g:Node3D)->void:
 	var damage=g.condition
 	damage.repair(g.blue)
 	damage.repair(g.red)
+	var panel:=g.blue.get_node("Coachwork") as MeshInstance3D
+	var pristine:=panel.mesh
+	var finish:=panel.get_surface_override_material(panel.get_meta("finish"))
 	damage.hit(g.blue,g.blue.global_basis.z,15)
+	g.require(panel.mesh!=pristine and panel.mesh.get_aabb().size.z<pristine.get_aabb().size.z,"front crumple")
+	g.require(panel.get_surface_override_material(panel.get_meta("finish"))==finish,"retain custom finish")
 	g.require(damage.parts(g.blue)==Vector4i(30,0,0,5),"frontal collision loads engine and wheels")
 	damage.hit(g.red,-g.red.global_basis.z,12)
 	g.require(damage.parts(g.red)==Vector4i(0,0,24,4),"rear collision isolates brake damage")
@@ -312,6 +335,7 @@ static func run(g:Node3D)->void:
 	c.restore()
 	g.require(damage.parts(g.blue).x==30 and damage.parts(g.red).z==24,"separate car records restore")
 	damage.repair(g.blue)
+	g.require(panel.mesh==pristine,"original body after repair")
 	g.require(damage.parts(g.blue)==Vector4i.ZERO and damage.parts(g.red).z==24,"workshop isolates repairs")
 	damage.repair(g.red)
 	g.require(g.city.bays>0,"projecting stone window assemblies")
@@ -384,4 +408,21 @@ static func run(g:Node3D)->void:
 		g.require(g.paused and g.menu.first.is_visible_in_tree(),"menu "+page)
 	g.menu.close()
 	g.require(not g.paused and g.hud.visible,"menu resumes gameplay")
+	c.switch(2)
+	c.errands=40
+	g.character.position=c.location()
+	g.require(c.interact(),"accept contract 41")
+	g.character.position=c.location()
+	var stop:Vector3=g.character.position
+	g.require(c.interact() and c.midway and c.save(),"save contract 41 at intermediate stop")
+	g.menu.choose_mode(1)
+	g.require(g.menu.page=="confirm_mode" and c.mode==2 and c.midway,"confirm before discarding active route")
+	g.menu.close()
+	c.cancel()
+	g.character.position=g.START
+	c.serial=0
+	c.restore()
+	g.require(c.errands==40 and c.midway and c.phase==1 and g.character.position==stop,"resume contract 41 after stop")
+	g.character.position=c.location()
+	g.require(c.interact() and c.errands==41 and not c.interact(),"pay contract 41 once")
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(c.prefix+str(i)+".cfg"))

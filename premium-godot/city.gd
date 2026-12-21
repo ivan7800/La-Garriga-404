@@ -36,6 +36,10 @@ func build() -> void:
 	ridge()
 	rng.seed = 404
 	surfaces.shader=preload("res://district.gdshader")
+	surfaces.set_shader_parameter("atlas",preload("res://art/materials.png"))
+	surfaces.set_shader_parameter("bricks",preload("res://art/brick.png"))
+	surfaces.set_shader_parameter("aggregate",preload("res://art/gravel.png"))
+	surfaces.set_shader_parameter("lawn",preload("res://art/grass.png"))
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
 	solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -210,7 +214,9 @@ func building(b:Dictionary) -> void:
 				var c:=a+axis*u+Vector3.UP*y+normal*0.035
 				if floor_i==0 and k==1:
 					var door:=c-Vector3.UP*y
-					if b.style=="villa" or (absf(door.x)<78 and absf(door.z)<155):
+					if close_view and d.length()>=5.6 and normal.dot(Vector3(-door.x,0,-0.06*door.z))>0.0 and b.style!="villa":
+						storefront(door,axis,normal)
+					elif b.style=="villa" or (absf(door.x)<78 and absf(door.z)<155):
 						modernisme(door,axis,normal)
 					var span:=axis*0.68
 					quad(windows,door-span,door+span,door+span+Vector3.UP*2.35,door-span+Vector3.UP*2.35,Color("524031"),normal)
@@ -522,3 +528,47 @@ func ridge()->void:
 	hills.extra_cull_margin=1800
 	hills.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(hills)
+
+const SIGNS:=["FORN DEL PASSEIG","FLORS DEL VALLÈS","CAFÈ DEL NORD","LLIBRERIA FONT","CELLER DEL RIU","MERCAT FRESC"]
+var decorated:Array[Vector3]=[]
+var shops:=0
+func storefront(p:Vector3,x:Vector3,n:Vector3)->void:
+	var y:=Vector3.UP
+	var seed_id:=absi(roundi(p.z*3+p.x*11))
+	var ink:=Color(["873d32","225747","2f465b","935330","66384a","305843"][seed_id%6])
+	var ivory:=Color("ffe5b6")
+	decorated.append(p)
+	var front:=p+n*0.19
+	var canopy:=front+y*2.83
+	var edge:=canopy+n*1.05-y*0.34
+	for i in 12:
+		var a:=x*(i-6)*0.245
+		var b:=a+x*0.245
+		var fabric:=ink if i%2 else ivory
+		quad(windows,canopy+a,canopy+b,edge+b,edge+a,fabric,y)
+		quad(windows,edge+a,edge+b,edge+b-y*0.128,edge+a-y*0.128,fabric,n)
+		triangle(windows,edge+a-y*0.128,edge+b-y*0.128,edge+(a+b)*0.5-y*0.187,fabric,n)
+	ledge(front+y*2.198,x,n,1.43,0.102,0.343,ink)
+	var signboard:=Label3D.new()
+	add_child(signboard)
+	signboard.position=front+y*2.198+n*0.145
+	signboard.rotation.y=atan2(n.x,n.z)
+	signboard.text=SIGNS[seed_id%6]
+	signboard.font_size=50
+	signboard.pixel_size=0.0044
+	signboard.modulate=ivory
+	signboard.outline_size=4
+	signboard.visibility_range_end=63
+	for side in [-1,1]:
+		var reveal:Vector3=front+x*side*1.045
+		var span:=x*0.31
+		quad(windows,reveal-span,reveal+span,reveal+span+y*2.02,reveal-span+y*2.02,ink,n)
+		var pane:=reveal+n*0.019+y*0.42
+		quad(windows,pane-span*0.88,pane+span*0.88,pane+span*0.88+y*1.48,pane-span*0.88+y*1.48,Color("20394a"),n)
+		for j in 3:
+			var shelf:=pane+y*(0.1+j*0.468)+n*0.033
+			ledge(shelf,x,n,0.286,0.042,0.038,ivory)
+			for k in 4:
+				var base:=shelf+x*(k-1.5)*0.125
+				ledge(base+y*0.145,x,n,0.049,0.031,0.192+0.07*sin(k*7+j),Color(["ce8051","ab4a32","47877b","e7c370"][(j+k)%4]))
+	shops+=1

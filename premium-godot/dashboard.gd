@@ -276,7 +276,7 @@ func open(id:String)->void:
 		"settings":
 			btn(t("Accesibilidad y sonido","Accessibilitat i so"),open.bind("access"))
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
-			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC High","PC Ultra"][g.quality],toggle.bind("quality"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+[t("Ligero · UHD","Lleuger · UHD"),"Deck","PC High","PC Ultra"][g.quality],toggle.bind("quality"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))

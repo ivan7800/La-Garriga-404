@@ -9,7 +9,7 @@ if exist "%game%" (
  exit /b 1
 )
 mkdir "%game%" || goto bad
-for %%F in (LaGarriga.exe LaGarriga.pck README.md ATTRIBUTION.md PC-Ultra.cmd Medir-GPU.cmd) do copy /b "%~dp0%%F" "%game%\" >nul || goto bad
+for %%F in (LaGarriga.exe LaGarriga.pck README.md ATTRIBUTION.md PC-Ultra.cmd JUGAR-LIGERO.cmd Medir-GPU.cmd) do copy /b "%~dp0%%F" "%game%\" >nul || goto bad
 echo Instalado en "%game%". Para desinstalar borra esa carpeta. Tus partidas se conservan.
 start "" "%game%\LaGarriga.exe"
 exit /b 0

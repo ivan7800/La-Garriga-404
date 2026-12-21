@@ -24,7 +24,7 @@ func run(g:Node3D,short:bool)->void:
 	var track:Curve3D=g.population.actors[0].curve
 	var length:=track.get_baked_length()
 	var results:=[]
-	var span:=2 if short else 60
+	var span:=6 if short else 60
 	g.campaign.mode=3
 	var label:=Label.new()
 	g.menu.add_child(label)

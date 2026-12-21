@@ -21,6 +21,8 @@ mv templates "$XDG_DATA_HOME/godot/export_templates/4.8.stable"
 mkdir -p "$root/dist/premium" "$root/dist/downloads" "$temp/win" "$temp/linux"
 cd "$root/premium-godot"
 "$editor" --headless --editor --import --quit
+timeout 90 "$editor" --headless --script res://bake_sectors.gd | tee "$temp/bake"
+grep -q LG404_BAKED "$temp/bake"
 timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/qa"
 grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
@@ -31,11 +33,12 @@ test -s "$temp/win/LaGarriga.exe"
 test -s "$temp/win/LaGarriga.pck"
 test -s "$root/dist/premium/index.wasm"
 chmod +x "$temp/linux/LaGarriga.x86_64"
-timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/linux-qa"
+timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-test --lite 2>&1 | tee "$temp/linux-qa"
 grep -q LG404_QA "$temp/linux-qa"
+grep -q "cached=true" "$temp/linux-qa"
 ! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
-cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd "$temp/win/"
-cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh pc-ultra.sh "$temp/linux/"
+cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd JUGAR-LIGERO.cmd "$temp/win/"
+cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh pc-ultra.sh jugar-ligero.sh "$temp/linux/"
 (cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha013/LaGarriga.pck")
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)
 (cd "$temp/linux" && zip -q "$root/dist/downloads/Linux.zip" *)
@@ -44,6 +47,13 @@ bash "$root/packaging/desktop.sh" "$root/dist/downloads" "$temp" "$root/packagin
 export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
+if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
+  for quality in deck lite; do
+    LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short "--$quality" > "$temp/$quality.log" 2>&1 || { tail -40 "$temp/$quality.log"; exit 1; }
+    echo "LG404_COMPARE $quality"
+    grep LG404_BENCH "$temp/$quality.log"
+  done
+fi
 for shot in noon sunset rain night; do test -s "$root/dist/pilot-$shot.png"; done
 mkdir -p "$root/dist/classic"
 mv "$root/dist/index.html" "$root/dist/classic/index.html"

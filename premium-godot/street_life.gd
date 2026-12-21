@@ -1,6 +1,7 @@
 extends Node3D
 # Traffic follows closed OSM routes. Pedestrians follow local paths.
 var actors: Array[Dictionary] = []
+var motors:Array[AnimatableBody3D]=[]
 var game: Node3D
 var city: Node3D
 const PALETTE = ["a23f36","49677b","d1b894","526557","ded9cc","c5893a"]
@@ -88,6 +89,7 @@ func populate(owner_game: Node3D) -> void:
 				body.position = a.lerp(b,0.18+0.12*(count%5))
 				body.look_at(b)
 			actors.append(actor)
+			if motor:motors.append(body)
 			count += 1
 			if count >= (24 if motor else 46): break
 
@@ -110,6 +112,8 @@ func make_loop(points:Array) -> Curve3D:
 	return curve
 
 func advance(dt:float) -> void:
+	var eye:Vector3=game.cam.global_position if game.cam else game.active_position()
+	var animate_sq:=1600.0 if game.quality==0 else 10000.0
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
 		if not body.visible:
@@ -142,11 +146,13 @@ func advance(dt:float) -> void:
 			if delta.dot(heading)>0 and delta.length() < (7.5 if actor.motor else 3.2):
 				blocked = true
 		if actor.motor:
-			for other in actors:
-				if not other.motor or not other.body.visible or other.body==body: continue
-				var gap:Vector3 = other.body.position-body.position
-				if gap.dot(heading)>0 and gap.length()<7.5 and absf(gap.cross(heading).y)<1.9:
-					blocked=true
+			if not blocked:
+				for other in motors:
+					if other==body or not other.visible:continue
+					var gap:=other.position-body.position
+					if gap.length_squared()<56.25 and gap.dot(heading)>0 and absf(gap.cross(heading).y)<1.9:
+						blocked=true
+						break
 			actor.pace=move_toward(actor.pace,0.0 if blocked else actor.speed,dt*(12 if blocked else 3))
 			var amount:float=actor.pace*dt
 			actor.travelled+=amount
@@ -158,9 +164,11 @@ func advance(dt:float) -> void:
 			body.position=centre+tangent.cross(Vector3.UP)*actor.offset
 			if body.position.distance_squared_to(goal)>0.001: body.look_at(goal)
 			continue
+		var animate:=body.position.distance_squared_to(eye)<animate_sq
 		if panic:actor.wait=0.0
 		if actor.wait>0 or blocked:
 			actor.wait=maxf(0,actor.wait-dt)
+			if not animate:continue
 			for part in actor.parts:
 				part.rotation.x=lerpf(part.rotation.x,0,dt*6)
 				var joint:Node3D=part.get_node("Hinge")
@@ -179,6 +187,7 @@ func advance(dt:float) -> void:
 		body.look_at(goal)
 		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else (1.45 if game.climate.wetness>0.5 or (actor.routine==0 and game.climate.hour<9) else 1.0)))
 		actor.phase+=dt*actor.speed*(8.1 if panic else 5.0)
+		if not animate:continue
 		for i in actor.parts.size():
 			var beat:float=actor.phase+(PI if i>=2 else 0.0)
 			var leg:bool=i%2==0

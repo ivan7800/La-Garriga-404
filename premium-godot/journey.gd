@@ -167,7 +167,8 @@ func steer(time:float):
 			var ahead:=path[mini(idx+3,path.size()-1)]
 			var turn:=absf(dir.angle_to(p.direction_to(ahead).rotated(Vector3.UP,-g.yaw)))
 			var vmax:=minf(sqrt(21*d),16.0 if absf(angle)<0.23 and turn<0.24 else 5.0)
-			if g.patrol.level and absf(angle)<0.3:vmax=18.0
+			# On repeat captures, accelerate earlier as the steering unwinds.
+			if g.patrol.level and absf(angle)<(0.48 if retries>0 else 0.3):vmax=18.0
 			if g.car_speed>vmax+1:Input.action_press("jump_brake")
 			elif g.car_speed<vmax:Input.action_press("forward")
 	else:

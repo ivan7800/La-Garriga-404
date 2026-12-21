@@ -20,6 +20,9 @@ func vertex(row:int,i:int)->Vector3:
 		if row==6:z+=0.004*exp(-pow((absf(x)-0.048)/0.022,2))
 	return Vector3(x,band[0],z)
 
+static func complexion(who:int)->Color:
+	return Color(["d69972","b57651","cb8664","a26648","c3805b","deaa81"][who%6])
+
 func design(c:Node3D,who:int)->void:
 	if who==identity:return
 	identity=who
@@ -30,7 +33,7 @@ func design(c:Node3D,who:int)->void:
 	add_child(mouth)
 	var details:=Node3D.new()
 	add_child(details)
-	var skin:=Color(["d69972","b57651","cb8664","a26648","c3805b","deaa81"][who%6])
+	var skin:=complexion(who)
 	var hair:=Color(["3b241d","251f21","69412a","383033","786457","9b502d","322624"][who%7])
 	var lips:=skin.lerp(Color("832f30"),0.57)
 	var ink:=Color("221c20")

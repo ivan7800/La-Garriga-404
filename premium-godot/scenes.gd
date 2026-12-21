@@ -86,6 +86,7 @@ func advance(g:Node3D,dt:float)->void:
 		g.character_mesh.visible=restore_mesh
 		g.campaign.contact.get_node("Portrait").animate(1.0,false)
 		g.campaign.contact.get_node("Right").rotation.x=0
+		g.campaign.contact.get_node("Right/Elbow").rotation.x=0.23
 		g.campaign.contact.hide()
 		g.campaign.nameplate.show()
 		g.campaign.line_time=0
@@ -111,6 +112,7 @@ func advance(g:Node3D,dt:float)->void:
 	g.cam.fov=49 if shot()==2 else 55
 	g.cam.look_at(focus)
 	g.campaign.contact.get_node("Right").rotation.x=(0.45+0.27*sin(remaining*4.2)) if shot()!=1 else 0.1
+	g.campaign.contact.get_node("Right/Elbow").rotation.x=0.23 if shot()==1 else 0.63+0.19*sin(remaining*4.2-0.7)
 	g.campaign.contact.get_node("Portrait").animate(12-remaining,shot()!=1)
 	g.campaign.contact.rotation.z=sin(remaining*3.1)*0.018
 func draw(h:Control,c:Node3D)->void:

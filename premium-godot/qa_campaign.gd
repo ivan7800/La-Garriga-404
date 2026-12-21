@@ -2,6 +2,19 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.shops>0,"additional named storefronts "+str(g.shops))
+	g.require(g.city.surfaces.get_shader_parameter("atlas") is Texture2D,"Carrers atlas")
+	var prev_mode:int=c.mode
+	var prev_drive:bool=g.driving
+	c.mode=3
+	g.driving=false
+	g.menu.pinned=1
+	g.route()
+	g.require(g.guide.size()>1,"free walking route to station")
+	g.menu.pinned=-1
+	g.driving=prev_drive
+	c.mode=prev_mode
+	g.route()
 	g.require(g.city.shops>0,"commercial facades "+str(g.city.shops))
 	for texture in ["aggregate","bricks","lawn"]:
 		g.require(g.city.surfaces.get_shader_parameter(texture).get_width()==512,"surface photo "+texture)
@@ -395,4 +408,21 @@ static func run(g:Node3D)->void:
 		g.require(g.paused and g.menu.first.is_visible_in_tree(),"menu "+page)
 	g.menu.close()
 	g.require(not g.paused and g.hud.visible,"menu resumes gameplay")
+	c.switch(2)
+	c.errands=40
+	g.character.position=c.location()
+	g.require(c.interact(),"accept contract 41")
+	g.character.position=c.location()
+	var stop:Vector3=g.character.position
+	g.require(c.interact() and c.midway and c.save(),"save contract 41 at intermediate stop")
+	g.menu.choose_mode(1)
+	g.require(g.menu.page=="confirm_mode" and c.mode==2 and c.midway,"confirm before discarding active route")
+	g.menu.close()
+	c.cancel()
+	g.character.position=g.START
+	c.serial=0
+	c.restore()
+	g.require(c.errands==40 and c.midway and c.phase==1 and g.character.position==stop,"resume contract 41 after stop")
+	g.character.position=c.location()
+	g.require(c.interact() and c.errands==41 and not c.interact(),"pay contract 41 once")
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(c.prefix+str(i)+".cfg"))

@@ -2,6 +2,11 @@ shader_type spatial;
 render_mode cull_disabled;
 varying vec3 pos;
 varying vec3 facing;
+uniform sampler2D atlas : source_color, filter_linear_mipmap;
+vec3 material_tile(vec2 uv,vec2 cell,float distance_m){
+	vec2 t=0.5*cell+0.006+0.488*fract(uv);
+	return textureLod(atlas,t,clamp(log2(max(1.0,distance_m*0.18)),0.0,3.0)).rgb;
+}
 uniform float wet = 0.0;
 uniform float dusk = 0.0;
 uniform sampler2D bricks : filter_linear_mipmap,repeat_enable;
@@ -36,6 +41,8 @@ void fragment(){
 				float patchy=grain(floor(pos.xz*3.0));
 				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
 				if(abs(pos.y-0.045)<0.0008){
+					vec3 asphalt=material_tile(pos.xz/1.8,vec2(0.0),length(VERTEX));
+					c*=mix(vec3(1.0),clamp(asphalt*2.35,vec3(0.42),vec3(1.65)),dist_fade*0.68);
 					float track=abs(abs(pos.x-0.058*pos.z)-1.09);
 					float lane=1.0-smoothstep(0.08,0.4,track);
 					c*=1.0-lane*dist_fade*0.105;
@@ -45,8 +52,10 @@ void fragment(){
 					light=basin*dusk*0.14*pow(max(0.0,cos(pos.x*1.5)),8.0);
 				}
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
-					vec2 grid=pos.xz*vec2(1.6,2.4);
-					grid.x+=mod(floor(grid.y),2.0)*0.5;
+					vec3 panot=material_tile(pos.xz/1.2,vec2(1.0,0.0),length(VERTEX));
+					c*=mix(vec3(1.0),panot*1.72,dist_fade);
+					vec2 grid=pos.xz/0.30;
+
 					vec2 f=fract(grid);
 					c*=0.86+0.092*grain(floor(grid));
 					c*=1.0-0.24*dist_fade*(1.0-smoothstep(0.0,0.04,min(f.x,f.y)));
@@ -60,7 +69,7 @@ void fragment(){
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
 		if (detail){
-			float stucco=texture(aggregate,uv*0.39).r;
+			float stucco=material_tile(uv/2.7,vec2(0.0,1.0),length(VERTEX)).r;
 			c*=1.0+(stucco-0.57)*0.22*dist_fade;
 			c*=mix(0.6,1.0,smoothstep(0.0,1.4,pos.y));
 			if(c.r>0.36 && c.g>0.27){

@@ -85,6 +85,7 @@ func request_vehicle(i:int)->String:
 	var dark:=Color("192939")
 	if i>=8:
 		wheels=Fleet.build(city,hired,i-8,true)
+		condition.reshape(hired)
 	elif i==5:
 		city.box(hired,Vector3(1.95,1.86,4.5),Vector3.UP*1.35,Color("d4c897"))
 		city.box(hired,Vector3(1.98,0.78,1.34),Vector3(0,1.68,-1.62),dark)
@@ -173,7 +174,7 @@ func setup_guide()->void:
 func route()->void:
 	guide.clear()
 	for arrow in arrows:arrow.hide()
-	if not has_target() or (not driving and not campaign.active()) or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
+	if not has_target() or (not driving and not campaign.active() and menu.pinned<0) or venues.inside>=0 or (campaign.mode==0 and stage in [2,3]):return
 	var graph:AStar3D=patrol.network if driving else patrol.foot
 	guide=graph.get_point_path(graph.get_closest_point(active_position()),graph.get_closest_point(target_position()))
 	if guide.is_empty() and not driving:
@@ -386,6 +387,7 @@ func jobs(dt:float)->void:
 		stage=8
 		credits+=1400
 
+var shops:=0
 func _ready()->void:
 	var args:=OS.get_cmdline_user_args()
 	var bench:="--benchmark" in args or "--benchmark-short" in args
@@ -402,6 +404,7 @@ func _ready()->void:
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	venues.setup(self)
+	shops=preload("res://storefront.gd").build(self)
 	add_child(ambience)
 	setup_guide()
 	add_child(population)
@@ -603,6 +606,7 @@ func target_position()->Vector3:
 	return CASELLES
 func objective()->String:
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
 	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
 	if campaign.ca:

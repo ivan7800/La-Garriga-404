@@ -1,13 +1,13 @@
 {
-  "version": "0.9.1",
+  "version": "0.11",
   "stage": "alpha",
   "gold": false,
   "baseline": "79a6d7108135b7149d978a33455fcbfe66a49fae",
   "pull_request": 18,
   "engine": "Godot 4.8",
   "qa": {
-    "baseline": 397,
-    "local": 411,
+    "baseline": 411,
+    "local": 419,
     "chapters": 45,
     "contracts_fixtures": 80,
     "route_legs": 177,
@@ -15,20 +15,24 @@
     "letter_routes": 10,
     "human_duration": null,
     "physical_devices": [],
-    "automated_seconds": 4613.9,
-    "automated_run": "qa/journey-vespre.txt",
-    "stress": "qa/endurance-vespre.txt",
-    "journey_and_stress_commit": "5ed3c506723787263b0cb5cc3c4c8d34c41e322a",
     "body_meshes": 5,
-    "shopfronts": 92
+    "shopfronts": 92,
+    "named_shopfronts": 32,
+    "reload": "qa/reload-011.txt",
+    "previous_measurements": {
+      "automated_seconds": 4613.9,
+      "automated_run": "qa/journey-vespre.txt",
+      "stress": "qa/endurance-vespre.txt",
+      "journey_and_stress_commit": "5ed3c506723787263b0cb5cc3c4c8d34c41e322a"
+    }
   },
   "roadmap": "ROADMAP-GOLD-404.md",
-  "next": "Medir en GPU física, validar mando, animaciones, duración real y continuidad de las partidas.",
+  "next": "Recorrer los 80 encargos, validar partidas antiguas, GPU física, mando y campaña humana antes de Beta.",
   "verify_before_resume": [
     "commits/main",
     "pulls/18",
     "actions/runs?branch=main",
     "premium-godot/README.md"
   ],
-  "edition": "Vespre"
+  "edition": "Consolidación"
 }

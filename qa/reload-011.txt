@@ -1,0 +1,194 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 1376 1934 1393 32
+TASK ["C",1,"La consigna","walk","El Passeig","","Estació"]
+TASK ["C",2,"Billete de ida","foot","Estació","","Ronda del Carril"]
+TASK ["C",3,"La última sesión","drive","Ronda del Carril","","Calàbria"]
+TASK ["C",4,"Edición de tarde","timed","Calàbria","","Impremta"]
+TASK ["C",5,"Los cobradores","fight","Impremta","","Til·lers"]
+TASK ["C",6,"Una firma de más","walk","Til·lers","Impremta","Doctor Vich"]
+TASK ["C",7,"El nombre tachado","choice","Doctor Vich","","Plaça del Silenci"]
+TASK ["C",8,"Aguas calientes","foot","Plaça del Silenci","Centre","Banys"]
+TASK ["C",9,"La maleta verde","drive","Banys","","La Mina"]
+TASK ["C",10,"Matrícula doblada","escape","La Mina","","Centre"]
+TASK ["C",11,"La casa vacía","walk","Centre","La Mina","Canonge Collell"]
+TASK ["C",12,"La crecida","timed","Canonge Collell","","Riera"]
+TASK ["C",13,"El puente","fight","Riera","","Pont de la Doma"]
+TASK ["C",14,"Huellas de cal","foot","Pont de la Doma","Canonge Collell","Congost"]
+TASK ["C",15,"Kilómetro cero","drive","Congost","","C-17"]
+TASK ["C",16,"La redada","escape","C-17","","Impremta"]
+TASK ["C",17,"Precio por página","choice","Impremta","","Doctor Vich"]
+TASK ["C",18,"Llave de latón","walk","Doctor Vich","Til·lers","Figueral"]
+TASK ["C",19,"La cinta B","foot","Figueral","Estació","El Passeig"]
+TASK ["C",20,"Sin cobertura","timed","El Passeig","","Llerona"]
+TASK ["C",21,"La nave 17","drive","Llerona","","Sud"]
+TASK ["C",22,"Turno de noche","fight","Sud","","Polígon"]
+TASK ["C",23,"La furgoneta","escape","Polígon","","Riera"]
+TASK ["C",24,"La libreta roja","choice","Riera","","Canonge Collell"]
+TASK ["C",25,"Pensión completa","walk","Canonge Collell","Sud","Banys"]
+TASK ["C",26,"Acta de pleno","timed","Banys","","Til·lers"]
+TASK ["C",27,"Butaca trece","fight","Til·lers","","Calàbria"]
+TASK ["C",28,"Último tren","escape","Calàbria","","Estació"]
+TASK ["C",29,"La confesión","walk","Estació","Calàbria","Plaça del Silenci"]
+TASK ["C",30,"El precio del silencio","foot","Plaça del Silenci","","El Passeig"]
+TASK ["C",31,"La segunda llave","foot","El Passeig","","Plaça del Silenci"]
+TASK ["C",32,"Correo devuelto","walk","Plaça del Silenci","Banys","Figueral"]
+TASK ["C",33,"Papel carbón","walk","Figueral","","Doctor Vich"]
+TASK ["C",34,"Un menor de edad","choice","Doctor Vich","","Til·lers"]
+TASK ["C",35,"Sesión doble","drive","Til·lers","","Calàbria"]
+TASK ["C",36,"Doce fotogramas","timed","Calàbria","","Impremta"]
+TASK ["C",37,"La ruta del cartero","foot","Impremta","Pont de la Doma","Doctor Vich"]
+TASK ["C",38,"Turno de oficio","walk","Doctor Vich","","Plaça del Silenci"]
+TASK ["C",39,"El guardallaves","fight","Plaça del Silenci","","Banys"]
+TASK ["C",40,"Vapor de agosto","walk","Banys","Congost","Centre"]
+TASK ["C",41,"Los del patio","foot","Centre","","Canonge Collell"]
+TASK ["C",42,"La fotografía","walk","Canonge Collell","Impremta","Centre"]
+TASK ["C",43,"Pasaje de vuelta","drive","Centre","","Banys"]
+TASK ["C",44,"El registro","choice","Banys","","Plaça del Silenci"]
+TASK ["C",45,"El primer día de clase","foot","Plaça del Silenci","","El Passeig"]
+TASK ["E",1,"Recado 1","walk","El Passeig","","Congost"]
+TASK ["E",2,"Recado 2","walk","Polígon","","Calàbria"]
+TASK ["E",3,"Recado 3","walk","Til·lers","","La Mina"]
+TASK ["E",4,"Recado 4","walk","C-17","","Figueral"]
+TASK ["E",5,"Recado 5","walk","Riera","","Canonge Collell"]
+TASK ["E",6,"Recado 6","walk","Impremta","","Sud"]
+TASK ["E",7,"Recado 7","walk","Llerona","","El Passeig"]
+TASK ["E",8,"Recado 8","walk","Estació","","Polígon"]
+TASK ["E",9,"Taxi 1","drive","Calàbria","","Plaça del Silenci"]
+TASK ["E",10,"Taxi 2","drive","La Mina","","Pont de la Doma"]
+TASK ["E",11,"Taxi 3","drive","Figueral","","Ronda del Carril"]
+TASK ["E",12,"Taxi 4","drive","Canonge Collell","","Centre"]
+TASK ["E",13,"Taxi 5","drive","Sud","","Congost"]
+TASK ["E",14,"Taxi 6","drive","El Passeig","","Calàbria"]
+TASK ["E",15,"Taxi 7","drive","Polígon","","La Mina"]
+TASK ["E",16,"Taxi 8","drive","Til·lers","","Figueral"]
+TASK ["E",17,"Urgencias 1","timed","Plaça del Silenci","","Sud"]
+TASK ["E",18,"Urgencias 2","timed","Pont de la Doma","","El Passeig"]
+TASK ["E",19,"Urgencias 3","timed","Ronda del Carril","","Polígon"]
+TASK ["E",20,"Urgencias 4","timed","Centre","","Til·lers"]
+TASK ["E",21,"Urgencias 5","timed","Congost","","C-17"]
+TASK ["E",22,"Urgencias 6","timed","Calàbria","","Riera"]
+TASK ["E",23,"Urgencias 7","timed","La Mina","","Impremta"]
+TASK ["E",24,"Urgencias 8","timed","Figueral","","Llerona"]
+TASK ["E",25,"Fuga 1","escape","Impremta","","Til·lers"]
+TASK ["E",26,"Fuga 2","escape","Llerona","","C-17"]
+TASK ["E",27,"Fuga 3","escape","Estació","","Riera"]
+TASK ["E",28,"Fuga 4","escape","Banys","","Impremta"]
+TASK ["E",29,"Fuga 5","escape","Doctor Vich","","Llerona"]
+TASK ["E",30,"Fuga 6","escape","Plaça del Silenci","","Estació"]
+TASK ["E",31,"Fuga 7","escape","Pont de la Doma","","Banys"]
+TASK ["E",32,"Fuga 8","escape","Ronda del Carril","","Doctor Vich"]
+TASK ["E",33,"Escolta 1","fight","El Passeig","","Pont de la Doma"]
+TASK ["E",34,"Escolta 2","fight","Polígon","","Ronda del Carril"]
+TASK ["E",35,"Escolta 3","fight","Til·lers","","Centre"]
+TASK ["E",36,"Escolta 4","fight","C-17","","Congost"]
+TASK ["E",37,"Escolta 5","fight","Riera","","Calàbria"]
+TASK ["E",38,"Escolta 6","fight","Impremta","","La Mina"]
+TASK ["E",39,"Escolta 7","fight","Llerona","","Figueral"]
+TASK ["E",40,"Escolta 8","fight","Estació","","Canonge Collell"]
+TASK ["E",41,"Hemeroteca 1","walk","Estació","Doctor Vich","Canonge Collell"]
+TASK ["E",42,"Hemeroteca 2","walk","La Mina","Canonge Collell","Estació"]
+TASK ["E",43,"Hemeroteca 3","walk","Impremta","Estació","La Mina"]
+TASK ["E",44,"Hemeroteca 4","walk","Congost","La Mina","Impremta"]
+TASK ["E",45,"Hemeroteca 5","walk","C-17","Impremta","Congost"]
+TASK ["E",46,"Hemeroteca 6","walk","Ronda del Carril","Congost","C-17"]
+TASK ["E",47,"Hemeroteca 7","walk","Polígon","C-17","Ronda del Carril"]
+TASK ["E",48,"Hemeroteca 8","walk","Plaça del Silenci","Ronda del Carril","Polígon"]
+TASK ["E",49,"Ruta escolar 1","drive","Sud","Llerona","Estació"]
+TASK ["E",50,"Ruta escolar 2","drive","Banys","Calàbria","La Mina"]
+TASK ["E",51,"Ruta escolar 3","drive","Figueral","Riera","Impremta"]
+TASK ["E",52,"Ruta escolar 4","drive","Llerona","Centre","Congost"]
+TASK ["E",53,"Ruta escolar 5","drive","Calàbria","Til·lers","C-17"]
+TASK ["E",54,"Ruta escolar 6","drive","Riera","Pont de la Doma","Ronda del Carril"]
+TASK ["E",55,"Ruta escolar 7","drive","Centre","El Passeig","Polígon"]
+TASK ["E",56,"Ruta escolar 8","drive","Til·lers","Doctor Vich","Plaça del Silenci"]
+TASK ["E",57,"Vacunas 1","timed","Pont de la Doma","Sud","La Mina"]
+TASK ["E",58,"Vacunas 2","timed","El Passeig","Banys","Impremta"]
+TASK ["E",59,"Vacunas 3","timed","Doctor Vich","Figueral","Congost"]
+TASK ["E",60,"Vacunas 4","timed","Canonge Collell","Llerona","C-17"]
+TASK ["E",61,"Vacunas 5","timed","Estació","Calàbria","Ronda del Carril"]
+TASK ["E",62,"Vacunas 6","timed","La Mina","Riera","Polígon"]
+TASK ["E",63,"Vacunas 7","timed","Impremta","Centre","Plaça del Silenci"]
+TASK ["E",64,"Vacunas 8","timed","Congost","Til·lers","Sud"]
+TASK ["E",65,"Testigo 1","escape","C-17","Sud","C-17"]
+TASK ["E",66,"Testigo 2","escape","Ronda del Carril","Banys","Ronda del Carril"]
+TASK ["E",67,"Testigo 3","escape","Polígon","Figueral","Polígon"]
+TASK ["E",68,"Testigo 4","escape","Plaça del Silenci","Llerona","Plaça del Silenci"]
+TASK ["E",69,"Testigo 5","escape","Sud","Calàbria","Sud"]
+TASK ["E",70,"Testigo 6","escape","Banys","Riera","Banys"]
+TASK ["E",71,"Testigo 7","escape","Figueral","Centre","Figueral"]
+TASK ["E",72,"Testigo 8","escape","Llerona","Til·lers","Llerona"]
+TASK ["E",73,"Patrimonio 1","foot","Calàbria","Riera","Ronda del Carril"]
+TASK ["E",74,"Patrimonio 2","foot","Riera","Centre","Polígon"]
+TASK ["E",75,"Patrimonio 3","foot","Centre","Til·lers","Plaça del Silenci"]
+TASK ["E",76,"Patrimonio 4","foot","Til·lers","Pont de la Doma","Sud"]
+TASK ["E",77,"Patrimonio 5","foot","Pont de la Doma","El Passeig","Banys"]
+TASK ["E",78,"Patrimonio 6","foot","El Passeig","Doctor Vich","Figueral"]
+TASK ["E",79,"Patrimonio 7","foot","Doctor Vich","Canonge Collell","Llerona"]
+TASK ["E",80,"Patrimonio 8","foot","Canonge Collell","Estació","Calàbria"]
+CAR [0,"Rieral",3.42,1.61,1.49,2.2,850,52,22,"d88855"]
+CAR [0,"Guspira",3.58,1.68,1.42,2.28,945,87,27,"50a482"]
+CAR [0,"Muga",3.69,1.65,1.55,2.39,1090,78,24,"ac4040"]
+CAR [0,"Cingle",3.74,1.7,1.52,2.46,1020,98,28,"efcf67"]
+CAR [0,"Duna",3.95,1.78,1.48,2.51,1180,120,30,"6585ae"]
+CAR [1,"Serralada",4.32,1.79,1.45,2.62,1280,117,30,"773c44"]
+CAR [1,"Llevant",4.51,1.83,1.51,2.71,1390,148,32,"436277"]
+CAR [1,"Tàber",4.64,1.87,1.48,2.79,1510,166,35,"ccad72"]
+CAR [1,"Cendra",4.72,1.85,1.46,2.86,1550,178,36,"343f54"]
+CAR [1,"Serè",4.86,1.91,1.53,2.97,1810,193,35,"ded7c3"]
+CAR [2,"Vora",3.99,1.8,1.27,2.4,1120,147,34,"bb473b"]
+CAR [2,"Llampec",4.12,1.86,1.23,2.44,1230,172,36,"e0a527"]
+CAR [2,"Falcó",4.24,1.89,1.29,2.55,1355,221,39,"4e949c"]
+CAR [2,"Corb",4.31,1.92,1.19,2.61,1310,258,41,"292d37"]
+CAR [2,"Rauxa",4.49,1.96,1.25,2.66,1480,289,42,"d3532a"]
+CAR [3,"Bosc",4.03,1.79,1.73,2.51,1340,95,24,"5a7353"]
+CAR [3,"Roc",4.21,1.84,1.82,2.58,1540,111,25,"bc914f"]
+CAR [3,"Matagalls",4.46,1.88,1.77,2.73,1690,140,27,"537d85"]
+CAR [3,"Vall",4.65,1.93,1.81,2.81,1830,169,30,"792e33"]
+CAR [3,"Guaita",4.84,1.98,1.94,2.94,2100,182,29,"c7c9b9"]
+CAR [4,"Masia",4.29,1.81,1.69,2.65,1430,105,24,"a05232"]
+CAR [4,"Traginera",4.49,1.85,1.74,2.75,1590,133,26,"547a5d"]
+CAR [4,"Pedrera",4.67,1.89,1.8,2.88,1725,139,25,"ddaa53"]
+CAR [4,"Farga",4.85,1.93,1.92,3.05,1920,163,28,"546a85"]
+CAR [4,"Carena",5.04,1.97,1.88,3.17,2140,178,27,"b6b5a6"]
+SITE 0 Cafè de l'Estació
+SITE 1 Botiga del Congost
+SITE 2 Servei del Polígon
+SITE 3 Forn del Silenci
+SITE 4 Can Mel
+SITE 5 La Figuera
+SITE 6 La Tassa Blava
+SITE 7 Farmàcia del Nord
+SITE 8 La Creu Verda
+SITE 9 Dispensari del Riu
+SITE 10 Consultori Sud
+SITE 11 Hostal dels Pins
+SITE 12 Pensió Marina
+SITE 13 Les Voltes
+SITE 14 Casa del Pont
+SITE 15 Sala de Lectura
+SITE 16 Arxiu del Nord
+SITE 17 Ateneu
+SITE 18 Llibreria de la Riera
+SITE 19 Gimnàs Roca
+SITE 20 Club Atlètic
+SITE 21 Centre Esportiu
+SITE 22 Sala Cims
+SITE 23 Discos de Vinil
+SITE 24 Estudi del Vallès
+SITE 25 Ràdio Riu
+SITE 26 El Tocadiscos
+SITE 27 Caixa de la Plaça
+SITE 28 Caixa Calàbria
+SITE 29 Caixa del Centre
+SITE 30 Caixa Sud
+SITE 31 Estudi de Banys
+SITE 32 Taller del Vidre
+SITE 33 Obrador de Paper
+SITE 34 Sala Fosca
+accept true
+leg true
+PRE 40 1 true (-128.9, 0.0, -198.97) save=true
+POST 40 1 true (-128.9, 0.0, -198.97)
+guide active 106
+guide cleared 0

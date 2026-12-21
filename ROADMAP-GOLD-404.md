@@ -79,3 +79,12 @@ La base pasó 137 pruebas. Esta entrega pasa 157 localmente. La campaña automat
 [Informe de cinco minutos](qa/render-linux-software-08.json) de [Actions](https://github.com/ivan7800/La-Garriga-404/actions/runs/50647857290). El renderizador de CPU llvmpipe a 1280 × 720 dio medias de 0,57 a 0,90 FPS por escenario. La prueba valida que se generan frames e informes. El rendimiento medido es insuficiente para jugar. Los ceros de memoria son datos no disponibles en esta exportación. Hace falta perfilar las llamadas de dibujo, con un máximo de 1.801 de noche, y medir con GPU física.
 
 Los paquetes adicionales se generan en packaging/desktop.sh. La integración comprueba las huellas de los componentes del AppImage, ejecuta las pruebas con extracción temporal y compara el ejecutable y los datos instalados por NSIS con el ZIP de Windows. Consultar el último flujo de main para el resultado de distribución. Las partidas se guardan fuera del directorio de instalación.
+
+## Alpha 0.11 · Consolidación
+Cierre técnico de Vespre y Carrers. El guardado del encargo 41 se comprueba al recrear la escena en un perfil temporal. Desde la raíz, tras importar con Godot 4.8, ejecutar en Linux:
+
+```bash
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --script "$PWD/qa/reload-011.gd"
+```
+
+Comparar PRE y POST en qa/reload-011.txt. Las pruebas de transición usan posiciones preparadas. Para pasar a Beta quedan recorridos reales de los 80 encargos, revisión de colisiones, control con mando, mezcla de audio, tiempos de cuadro en GPU física, recuperación de perfiles anteriores, accesibilidad y evaluación humana. No publicar como GOLD hasta validar la misma compilación en cada plataforma objetivo.

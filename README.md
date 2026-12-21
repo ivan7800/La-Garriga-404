@@ -1,8 +1,13 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.9.1 · Vespre**
+**El precio del silencio · Godot 4.8 · Alpha 0.11 · Consolidación**
 
-[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-VESPRE.txt)
+**Guardado por paradas.** Historia y encargos recuperan la última parada de la misión activa. El tramo entre dos paradas se repite al cargar. La partida recupera el temporizador y la alerta guardados. Las misiones de conducción se reanudan con el coche base. Cambiar de modo pide confirmación si se abandona una misión. Los perfiles anteriores siguen siendo compatibles con la lectura de los datos que guardaban.
+
+**Consolidación.** Se mantienen el salpicadero de Vespre y su limpiaparabrisas. Carrers aporta el GPS a pie en exploración libre, materiales de calle, detalles del personaje y 32 fachadas rotuladas adicionales. Hay 35 destinos jugables. Se han unificado las rutas de instalación en Alpha011. La revisión de hardware y la aceptación humana siguen pendientes.
+
+
+[Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Instalador Windows sin firma](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-Setup-x64.exe) · [AppImage](https://ivan7800.github.io/La-Garriga-404/downloads/LaGarriga-x86_64.AppImage) · [Guía ES / CA](premium-godot/README.md) · [QA](premium-godot/QA-ALPHA-0.11.txt)
 
 [Antes · Ecos](qa/ecos-before.jpg) · [El Passeig](https://ivan7800.github.io/La-Garriga-404/passeig.png) · [Noche](https://ivan7800.github.io/La-Garriga-404/vespre.png) · [Conducción](https://ivan7800.github.io/La-Garriga-404/cockpit.png) · [Primer plano](https://ivan7800.github.io/La-Garriga-404/scene.png) · [Cafè de l’Estació](https://ivan7800.github.io/La-Garriga-404/room0.png) · [Arxiu del Nord](https://ivan7800.github.io/La-Garriga-404/room16.png) · [Sala Fosca](https://ivan7800.github.io/La-Garriga-404/room34.png)
 

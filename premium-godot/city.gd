@@ -36,6 +36,7 @@ func build() -> void:
 	ridge()
 	rng.seed = 404
 	surfaces.shader=preload("res://district.gdshader")
+	surfaces.set_shader_parameter("atlas",preload("res://art/materials.png"))
 	surfaces.set_shader_parameter("bricks",preload("res://art/brick.png"))
 	surfaces.set_shader_parameter("aggregate",preload("res://art/gravel.png"))
 	surfaces.set_shader_parameter("lawn",preload("res://art/grass.png"))
@@ -529,12 +530,14 @@ func ridge()->void:
 	add_child(hills)
 
 const SIGNS:=["FORN DEL PASSEIG","FLORS DEL VALLÈS","CAFÈ DEL NORD","LLIBRERIA FONT","CELLER DEL RIU","MERCAT FRESC"]
+var decorated:Array[Vector3]=[]
 var shops:=0
 func storefront(p:Vector3,x:Vector3,n:Vector3)->void:
 	var y:=Vector3.UP
 	var seed_id:=absi(roundi(p.z*3+p.x*11))
 	var ink:=Color(["873d32","225747","2f465b","935330","66384a","305843"][seed_id%6])
 	var ivory:=Color("ffe5b6")
+	decorated.append(p)
 	var front:=p+n*0.19
 	var canopy:=front+y*2.83
 	var edge:=canopy+n*1.05-y*0.34

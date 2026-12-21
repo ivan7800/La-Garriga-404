@@ -230,6 +230,7 @@ func interact()->bool:
 		return true
 	if leg()==8:
 		midway=true
+		if not game.test_mode:save()
 		if mode==1:
 			tell(Story.EVIDENCE[chapter][2 if ca else 1])
 		else:tell(tr2("Primera parada completada","Primera parada completada")+" · "+Story.SITES[t[2]])
@@ -365,6 +366,13 @@ func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
 	var values:={"known":echoes.known,"printed":echoes.printed,"resolved":echoes.resolved,"garage":game.condition.garage,"medals":medals,"negatives":negatives,"bank":bank,"motor":engine_level,"brakes":brake_level,"paint":paint,"station":station,"seconds":play_seconds,"n":serial+1,"chapter":chapter,"errands":errands,"truth":truth,"mode":mode,"cash":cash,"health":health,"ammo":ammo,"kits":kits,"bag":bag,"ca":ca,"radio":radio,"secrets":secrets,"kills":kills,"started":started,"fuel":game.venues.fuel,"coat":game.venues.coat,"hour":game.climate.hour,"weather":game.climate.weather,"blue":game.blue.get_meta("damage"),"red":game.red.get_meta("damage"),"mute":game.ambience.muted,"quality":game.quality,"touch":game.touch}
+	if active() and phase==1:
+		cfg.set_value("route","job",chapter if mode==1 else errands)
+		cfg.set_value("route","mode",mode)
+		cfg.set_value("route","midway",midway)
+		cfg.set_value("route","seconds",timer)
+		cfg.set_value("route","enemy",enemy_hp)
+		cfg.set_value("route","alert",game.patrol.level)
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
@@ -426,3 +434,37 @@ func restore()->void:
 	game.ambience.muted=best.get_value("life","mute",false)
 	game.quality=clampi(best.get_value("life","quality",1),0,2)
 	game.touch=best.get_value("life","touch",game.touch)
+	restore_route(best)
+
+# Save a known stop, never a raw player transform or an interior coordinate.
+func restore_route(cfg:ConfigFile)->void:
+	phase=0
+	midway=false
+	choice=false
+	if not active() or not cfg.has_section("route"):return
+	if cfg.get_value("route","mode",-1)!=mode:return
+	if cfg.get_value("route","job",-1)!=(chapter if mode==1 else errands):return
+	var middle=cfg.get_value("route","midway",false)
+	var remaining=cfg.get_value("route","seconds",0.0)
+	var enemy=cfg.get_value("route","enemy",100)
+	var alert=cfg.get_value("route","alert",0)
+	if typeof(middle)!=TYPE_BOOL or typeof(remaining) not in [TYPE_INT,TYPE_FLOAT]:return
+	if typeof(enemy)!=TYPE_INT or typeof(alert)!=TYPE_INT or not is_finite(remaining):return
+	var job:=task()
+	if middle and job.size()<9:return
+	if job[3]=="timed" and remaining<=0:return
+	midway=middle
+	phase=1
+	timer=clampf(remaining,0,660 if job.size()>8 else 240)
+	enemy_hp=clampi(enemy,0,100)
+	var stop:=Story.point(job[8 if midway else 1])
+	if job[3] in ["drive","escape","timed"]:
+		game.car.position=stop
+		game.driving=true
+		game.character.hide()
+		game.character.collision_layer=0
+		game.character.collision_mask=0
+		game.yaw=game.car.rotation.y
+	else:
+		game.character.position=stop
+	if alert>0:game.patrol.start(stop,clampi(alert,1,5))

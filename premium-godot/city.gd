@@ -12,13 +12,37 @@ var rng := RandomNumberGenerator.new()
 
 var avenue=preload("res://rambla.gd").new()
 var chunks:Array[Dictionary]=[]
+const CACHE:="res://sectors/"
+var baking:=false
+var light_mesh:=false
+var shop_frames:=[]
+var cached:=false
+var last_detail:=Vector3.INF
+var last_quality:=-1
+
+func facade(cell:Dictionary,lite:bool)->ArrayMesh:
+	if not cached:return cell.mesh
+	var path:String=CACHE+cell.id+("_lite.bin" if lite and cell.variant else ".bin")
+	var file:=FileAccess.open_compressed(path,FileAccess.READ,FileAccess.COMPRESSION_ZSTD)
+	var mesh:=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,file.get_var())
+	return mesh
+
 func refresh_detail(pos:Vector3,quality:int)->void:
-	var radius:float=[112,166,330,450][quality]
+	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:return
+	last_detail=pos
+	last_quality=quality
+	var lite:=quality==0
+	var radius:float=[110,166,330,450][quality]
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
+		if cell.node!=null and cell.lite!=lite:
+			cell.node.queue_free()
+			cell.node=null
 		if distance<radius and cell.node==null:
 			var mi:=MeshInstance3D.new()
-			mi.mesh=cell.mesh
+			mi.mesh=facade(cell,lite)
+			cell.lite=lite
 			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.material_override=surfaces
 			mi.visibility_range_end=radius+40
@@ -30,7 +54,7 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 			cell.node.queue_free()
 			cell.node=null
 
-func build() -> void:
+func build(initial_quality:=1) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	clear_lanes()
@@ -74,18 +98,34 @@ func build() -> void:
 		var key:=Vector2i(floori(b.p[0][0]/120.0),floori(b.p[0][1]/120.0))
 		if not cells.has(key):cells[key]=[]
 		cells[key].append(b)
+	var meta:=CACHE+"index.bin"
+	cached=not baking and FileAccess.file_exists(meta)
+	var index:={}
+	if cached:
+		index=FileAccess.open(meta,FileAccess.READ).get_var()
+		ornaments=index.ornaments
+		bays=index.bays
 	for key in cells:
+		var id:="%d_%d"%[key.x,key.y]
 		solid=SurfaceTool.new()
 		windows=SurfaceTool.new()
 		solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for b in cells[key]:building(b)
 		finish(solid,true)
-		windows.index()
-		var detail:=windows.commit()
-		if detail and detail.get_surface_count():
-			chunks.append({"centre":Vector3((key.x+0.5)*120,0,(key.y+0.5)*120),"mesh":detail,"node":null})
-	refresh_detail(Vector3.ZERO,1)
+		var detail:ArrayMesh
+		if not cached:
+			windows.index()
+			detail=windows.commit()
+			if not detail or not detail.get_surface_count():continue
+		elif not index.cells.has(id):continue
+		chunks.append({"centre":Vector3((key.x+0.5)*120,0,(key.y+0.5)*120),"mesh":detail,"node":null,"id":id,"lite":false,"variant":cached and index.cells[id]})
+	if cached:
+		# Rebuild only interactive signs and lit shop panes. The frames are already baked.
+		windows=SurfaceTool.new()
+		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for frame in index.shops:storefront(frame[0],frame[1],frame[2])
+	if not baking:refresh_detail(Vector3.ZERO,initial_quality)
 	var floor_body := StaticBody3D.new()
 	var floor_shape := BoxShape3D.new()
 	floor_shape.size = Vector3(1320,1,1590)
@@ -169,6 +209,7 @@ func building(b:Dictionary) -> void:
 		var axis:=d.normalized();var normal:=exterior(axis,cw)
 		var shade:=col.darkened(rng.randf_range(0.04,0.13))
 		quad(solid,a,end,end+Vector3.UP*h,a+Vector3.UP*h,shade,normal)
+		if cached:continue
 		# Architectural cornice, stone plinth and shuttered windows on each usable facade.
 		var offset:=normal*0.025
 		quad(windows,a+offset,end+offset,end+offset+Vector3.UP*0.45,a+offset+Vector3.UP*0.45,shade.darkened(0.22),normal)
@@ -213,7 +254,7 @@ func building(b:Dictionary) -> void:
 					var pane:=door+Vector3.UP*1.12+normal*0.02
 					quad(windows,pane-axis*0.46,pane+axis*0.46,pane+axis*0.46+Vector3.UP*0.96,pane-axis*0.46+Vector3.UP*0.96,Color("26434b"),normal)
 					continue
-				if close_view:bay(c,axis,normal,floor_i>0)
+				if close_view and not light_mesh:bay(c,axis,normal,floor_i>0)
 				var half:=axis*0.53
 				quad(windows,c-half,c+half,c+half+Vector3.UP*1.45,c-half+Vector3.UP*1.45,Color("74695b"),normal)
 				var glass:=c+normal*0.025+Vector3.UP*0.12; var inner:=axis*0.39
@@ -223,7 +264,7 @@ func building(b:Dictionary) -> void:
 						var slat:Vector3=c+axis*side*0.6+normal*0.045
 						var strip:=axis*0.13
 						quad(windows,slat-strip,slat+strip,slat+strip+Vector3.UP*1.45,slat-strip+Vector3.UP*1.45,Color("28665f"),normal)
-				if (b.style=="villa" or (absf(c.x)<42 and absf(c.z)<145)) and floor_i>0:
+				if not light_mesh and (b.style=="villa" or (absf(c.x)<42 and absf(c.z)<145)) and floor_i>0:
 					var centre:=c+normal*0.10+Vector3.UP*1.44
 					for voussoir in 8:
 						var t:=PI*voussoir/8.0
@@ -391,25 +432,39 @@ func modernisme(door:Vector3,x:Vector3,n:Vector3)->void:
 
 # Only for rigid, opaque parts without an independent animation or material.
 func bake_parts(parent:Node3D,cutoff:float)->void:
-	var surface:=SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Transform each source vertex once. Keep its indices instead of rebuilding a
+	# triangle soup and hashing every corner back into an indexed surface.
+	var vertices:=PackedVector3Array()
+	var normals:=PackedVector3Array()
+	var colors:=PackedColorArray()
+	var indices:=PackedInt32Array()
 	for part in parent.get_children():
 		if not part is MeshInstance3D:continue
 		var tint:Color=part.material_override.albedo_color
-		var data_arrays:Array=part.mesh.surface_get_arrays(0)
+		var src:Array=part.mesh.surface_get_arrays(0)
 		var transform_part:Transform3D=part.transform
-		var normals:=transform_part.basis.inverse().transposed()
-		for idx in data_arrays[Mesh.ARRAY_INDEX]:
-			surface.set_color(tint)
-			surface.set_normal((normals*data_arrays[Mesh.ARRAY_NORMAL][idx]).normalized())
-			surface.add_vertex(transform_part*data_arrays[Mesh.ARRAY_VERTEX][idx])
+		var normal_matrix:=transform_part.basis.inverse().transposed()
+		var offset:=vertices.size()
+		vertices.append_array(transform_part*PackedVector3Array(src[Mesh.ARRAY_VERTEX]))
+		for v in src[Mesh.ARRAY_NORMAL]:
+			normals.append((normal_matrix*v).normalized())
+			colors.append(tint)
+		for idx in src[Mesh.ARRAY_INDEX]:indices.append(offset+idx)
 		part.free()
+	if indices.is_empty():return
+	var arrays:=[]
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=vertices
+	arrays[Mesh.ARRAY_NORMAL]=normals
+	arrays[Mesh.ARRAY_COLOR]=colors
+	arrays[Mesh.ARRAY_INDEX]=indices
 	var result:=MeshInstance3D.new()
 	var paint:=StandardMaterial3D.new()
 	paint.vertex_color_use_as_albedo=true
 	paint.vertex_color_is_srgb=true
-	surface.index()
-	result.mesh=surface.commit()
+	var merged:=ArrayMesh.new()
+	merged.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	result.mesh=merged
 	result.material_override=paint
 	result.visibility_range_end=cutoff
 	parent.add_child(result)
@@ -528,6 +583,7 @@ func storefront(p:Vector3,x:Vector3,n:Vector3)->void:
 	var ink:=Color(["873d32","225747","2f465b","935330","66384a","305843"][seed_id%6])
 	var ivory:=Color("ffe5b6")
 	decorated.append(p)
+	if baking:shop_frames.append([p,x,n])
 	var front:=p+n*0.19
 	var canopy:=front+y*2.83
 	var edge:=canopy+n*1.05-y*0.34

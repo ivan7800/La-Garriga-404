@@ -1,6 +1,6 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.13 · Realism**
+**El precio del silencio · Godot 4.8 · Alpha 0.13.1 · Rendimiento**
 
 **El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
 
@@ -65,3 +65,9 @@ En Windows PowerShell, sustituir `cp` por `Copy-Item`.
 RC4.0 inicia Urban Life corrigiendo la dirección e introduciendo controles coherentes para teclado, táctil y mando. Conserva el contenido de RC3 y el progreso guardado en el mismo origen. Sigue siendo una **preview**, no una versión GOLD. Los modelos arquitectónicos son interpretaciones; quedan pendientes la aceptación humana en navegadores y dispositivos físicos, la optimización y la fidelidad al terreno. El objetivo es continuar el desarrollo desde este repositorio.
 
 Datos cartográficos © colaboradores de OpenStreetMap, ODbL 1.0; consultar ATTRIBUTION.md.
+
+### Alpha 0.13.1 · Arranque y rendimiento
+
+Extrae el ZIP en una carpeta nueva y abre `JUGAR-LIGERO.cmd` o `sh jugar-ligero.sh`. El perfil Ligero está pensado para Intel UHD. Mantiene las colisiones y las rutas de tráfico. El contador de FPS se puede ocultar en Opciones.
+
+Al exportar, `premium-godot/export.sh` ejecuta `godot --headless --script res://bake_sectors.gd` desde el proyecto. Los sectores comprimidos se generan localmente y se incluyen en el PCK. Repite el comando si modificas la geometría o los datos. Sin la carpeta sectors se usa la generación original de fachadas en el editor. La prueba de cinco escenas usa Ligero por defecto. Añade `--deck` después de `--benchmark` para repetirla en Deck.

@@ -52,6 +52,10 @@ func profile_path(i:int)->String:
 func apply_quality()->void:
 	quality=clampi(quality,0,3)
 	city.avenue.level=quality
+	city.refresh_detail(cam.position,quality)
+	for lamp in city.lamps:
+		lamp.distance_fade_begin=14 if quality==0 else 34
+		lamp.distance_fade_length=8 if quality==0 else 16
 	scenery.park.quality(quality)
 	var advanced:=quality==3 and RenderingServer.get_current_rendering_method()=="forward_plus"
 	climate.env.tonemap_mode=Environment.TONE_MAPPER_FILMIC if quality>=2 else Environment.TONE_MAPPER_LINEAR
@@ -71,7 +75,7 @@ func apply_quality()->void:
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
-	cam.far=[255,560,1080,1800][quality]
+	cam.far=[230,560,1080,1800][quality]
 	get_viewport().scaling_3d_scale=[0.6,0.83,1.0,1.0][quality]
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
@@ -407,10 +411,21 @@ func jobs(dt:float)->void:
 		credits+=1400
 
 var shops:=0
+var loading:=true
 func _ready()->void:
 	var args:=OS.get_cmdline_user_args()
 	var bench:="--benchmark" in args or "--benchmark-short" in args
 	test_mode=bench or "--self-test" in args
+	var started:=Time.get_ticks_msec()
+	var loader:CanvasLayer
+	var adapter:=RenderingServer.get_video_adapter_name().to_lower()
+	var lite:="--lite" in args or (not test_mode and "intel" in adapter and ("uhd" in adapter or "hd graphics" in adapter))
+	if lite or (bench and not "--deck" in args):quality=0
+	if DisplayServer.get_name()!="headless" and not test_mode:
+		loader=preload("res://loading.gd").new()
+		add_child(loader)
+		get_viewport().disable_3d=true
+		await loader.stage(0,"Preparando el mapa")
 	get_tree().auto_accept_quit=OS.has_feature("web")
 	profile=Engine.get_meta("lg_profile",1)
 	touch=DisplayServer.is_touchscreen_available()
@@ -418,7 +433,8 @@ func _ready()->void:
 	if not test_mode:load_progress()
 	setup_input()
 	prefs.apply()
-	city=City.new();add_child(city);city.build()
+	city=City.new();add_child(city);city.build(quality)
+	if loader:await loader.stage(1,"Montando las calles")
 	index_streets()
 	add_child(scenery)
 	scenery.setup(city)
@@ -426,6 +442,7 @@ func _ready()->void:
 	add_child(venues)
 	venues.setup(self)
 	shops=preload("res://storefront.gd").build(self)
+	if loader:await loader.stage(2,"Preparando vehículos y peatones")
 	add_child(ambience)
 	setup_guide()
 	add_child(population)
@@ -435,14 +452,23 @@ func _ready()->void:
 	cam=Camera3D.new();cam.fov=75;cam.near=0.15;cam.far=2600;add_child(cam);cam.current=true
 	cam.add_child(cockpit)
 	cockpit.build(city)
+	if loader:await loader.stage(3,"Abriendo la partida")
 	var ui:=CanvasLayer.new();add_child(ui);hud=HUD.new();ui.add_child(hud);hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;hud.game=self
 	add_child(campaign)
 	campaign.setup(self)
 	ui.add_child(menu)
 	menu.setup(self)
-	if "--ultra" in args and not OS.has_feature("web"):quality=3
+	if "--lite" in args or (bench and not "--deck" in args):
+		quality=0
+		show_fps=not test_mode
+	elif "--ultra" in args and not OS.has_feature("web"):quality=3
 	apply_quality()
 	update_marker();update_camera(1.0)
+	if loader:
+		get_viewport().disable_3d=false
+		loader.queue_free()
+	loading=false
+	print("LG404_BOOT ms=",Time.get_ticks_msec()-started," preset=",quality," cached=",city.cached)
 	if not test_mode and not OS.has_feature("web"):Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if bench:call_deferred("run_bench","--benchmark-short" in args)
 	elif test_mode:call_deferred("self_test")
@@ -455,6 +481,9 @@ func run_bench(short:bool)->void:
 	await tester.run(self,short)
 var closing:=false
 func _notification(what:int)->void:
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and loading:
+		get_tree().quit()
+		return
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
 		tour.finish(self)
 		if not test_mode:campaign.save()
@@ -680,6 +709,7 @@ func prompt()->String:
 	if character.position.distance_to(car.position)<3.7:return k[4]+" / Y  ·  Entrar al vehículo"
 	return ""
 func _unhandled_input(event:InputEvent)->void:
+	if loading:return
 	if film.remaining>0:
 		if event is InputEventScreenTouch and event.pressed:film.skip=true
 		return
@@ -690,7 +720,7 @@ func _unhandled_input(event:InputEvent)->void:
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving and not paused:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+prefs.vertical()*event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
-	if not is_instance_valid(car):return
+	if loading or not is_instance_valid(car):return
 	if campaign.mode==1 and campaign.active() and not paused:campaign.play_seconds+=dt
 	if film.remaining>0:
 		film.advance(self,dt)

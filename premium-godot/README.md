@@ -1,10 +1,11 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.13 · Realism · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.13.1 · Rendimiento · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
+**Intel UHD y equipos modestos.** Extrae todo el ZIP en una carpeta nueva. Abre `JUGAR-LIGERO.cmd` en Windows o `sh jugar-ligero.sh` en Linux. Arranca en ventana de 1280 × 720, con escala 3D del 60 %, fachadas simplificadas, sombras solares desactivadas y contador FPS. Puedes cambiar el perfil en Opciones. El arranque normal conserva la calidad guardada y detecta Intel UHD en perfiles nuevos. Medir-GPU prueba el modo ligero.
 **El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
 
-**Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Web con perfiles nuevos.
+**Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Ligero · UHD con perfiles nuevos.
 
 **Català.** A inici o pausa, obre «El Passeig · 4 ambients». Tria la llum, prem «Altra vista» per canviar de càmera, «Torna» per recuperar la partida o «Aplica el clima» per continuar amb aquest ambient.
 
@@ -27,11 +28,11 @@ Texturas CC0 incluidas en art. Ladrillo Bricks25 y áridos Gravel04 de CC0Textur
 
 ## Mediterrani
 
-En Gráficos, Web reduce la resolución 3D al 60 % y prescinde de sombras solares. Deck usa el 83 % con sombras cercanas. PC High y Ultra usan resolución completa y MSAA 2× y 4× respectivamente. Son perfiles orientativos pendientes de pruebas en equipos físicos.
+En Gráficos, Ligero · UHD reduce la resolución 3D al 60 % y prescinde de sombras solares. Deck usa el 83 % con sombras cercanas. PC High y Ultra usan resolución completa y MSAA 2× y 4× respectivamente. Son perfiles orientativos pendientes de pruebas en equipos físicos.
 
 Los 25 vehículos del concesionario comparten cinco carrocerías originales. Para regenerarlas desde este directorio utiliza Blender 4.3 con `blender -b --python maker09.py` y vuelve a importar el proyecto en Godot. Las fachadas y el horizonte son interpretaciones artísticas.
 
-A Gràfics pots escollir Web, Deck o PC. Si la imatge va a salts, prova Web. Es mantenen els perfils i les partides.
+A Gràfics pots escollir Lleuger · UHD, Deck o PC. Si la imatge va a salts, prova Lleuger · UHD. Es mantenen els perfils i les partides.
 
 ## Ecos · Guía rápida
 

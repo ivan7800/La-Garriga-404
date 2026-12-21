@@ -260,6 +260,18 @@ static func run(g:Node3D)->void:
 	g.quality=0
 	g.apply_quality()
 	g.require(not g.climate.sun.shadow_enabled,"low detail preset")
+	g.require(g.population.motors.size()==24,"traffic index contains exactly the motor vehicles")
+	g.city.refresh_detail(Vector3.ZERO,0)
+	g.require(g.city.chunks.any(func(cell):return cell.node!=null and cell.lite),"light cells active")
+	if g.city.cached:
+		var normal:=0
+		var lite:=0
+		for cell in g.city.chunks:
+			if cell.node!=null:
+				normal+=g.city.facade(cell,false).surface_get_array_index_len(0)
+				lite+=cell.node.mesh.surface_get_array_index_len(0)
+		print("LG404_FACADES ",normal/3," -> ",lite/3)
+		g.require(lite>0 and lite<normal,"lighter facade triangle count")
 	g.quality=2
 	g.apply_quality()
 	g.require(g.climate.sun.shadow_enabled,"high detail preset")

@@ -553,7 +553,8 @@ func setup_input()->void:
 			var e:=InputEventKey.new();e.physical_keycode=k;InputMap.action_add_event(action,e)
 		if row[3]>=0:
 			var joy:=InputEventJoypadMotion.new();joy.axis=row[3];joy.axis_value=row[4];InputMap.action_add_event(action,joy)
-	for row in [["phone",JOY_BUTTON_DPAD_LEFT],["cover",JOY_BUTTON_RIGHT_STICK],["heal",JOY_BUTTON_DPAD_RIGHT],["pause_game",JOY_BUTTON_START],["mute",JOY_BUTTON_DPAD_DOWN],["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
+	# Bind menu navigation explicitly, including on platforms without built-in joy mappings.
+	for row in [["ui_accept",JOY_BUTTON_A],["ui_up",JOY_BUTTON_DPAD_UP],["ui_down",JOY_BUTTON_DPAD_DOWN],["ui_left",JOY_BUTTON_DPAD_LEFT],["ui_right",JOY_BUTTON_DPAD_RIGHT],["phone",JOY_BUTTON_DPAD_LEFT],["cover",JOY_BUTTON_RIGHT_STICK],["heal",JOY_BUTTON_DPAD_RIGHT],["pause_game",JOY_BUTTON_START],["mute",JOY_BUTTON_DPAD_DOWN],["visit",JOY_BUTTON_DPAD_UP],["repair",JOY_BUTTON_B],["swap",JOY_BUTTON_RIGHT_SHOULDER],["interact",JOY_BUTTON_Y],["jump_brake",JOY_BUTTON_A],["camera",JOY_BUTTON_X],["run",JOY_BUTTON_LEFT_SHOULDER],["reset",JOY_BUTTON_BACK]]:
 		var e:=InputEventJoypadButton.new();e.button_index=row[1]
 		if not InputMap.action_has_event(row[0],e):InputMap.action_add_event(row[0],e)
 func setup_light()->void:
@@ -660,7 +661,7 @@ func _physics_process(dt:float)->void:
 		film.advance(self,dt)
 		return
 	if menu.page=="capture":return
-	if Input.is_action_just_pressed("mute"):
+	if Input.is_action_just_pressed("mute") and (not paused or Input.is_physical_key_pressed(KEY_M)):
 		ambience.muted=not ambience.muted
 		note("Audio desactivado" if ambience.muted else "Audio activado")
 	if input_guard>0:
@@ -668,7 +669,7 @@ func _physics_process(dt:float)->void:
 		return
 	if campaign.choice:
 		if menu.page!="choice":menu.open("choice")
-	elif Input.is_action_just_pressed("pause_game") or Input.is_action_just_pressed("phone"):
+	elif Input.is_action_just_pressed("pause_game") or (Input.is_action_just_pressed("phone") and (not paused or Input.is_physical_key_pressed(KEY_J))):
 		if paused:menu.close()
 		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
 	if paused:

@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS home
+PASS down moves focus without muting
+PASS up returns to first
+PASS left does not close home
+PASS A start game
+PASS X camera
+PASS left phone
+PASS start close
+PASS left stick walk
+PASS stick neutral
+PASS down mute
+PASS down unmute
+PASS start pause
+PASS silent pause with nonempty audio stream
+PASS silent pause with nonempty audio stream
+PASS silent pause with nonempty audio stream
+PASS silent pause with nonempty audio stream
+PASS start resume
+failures 0

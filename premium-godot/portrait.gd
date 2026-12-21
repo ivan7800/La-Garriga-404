@@ -12,12 +12,18 @@ func vertex(row:int,i:int)->Vector3:
 	var band:Array=RINGS[row]
 	var t:=TAU*i/32
 	var x:float=band[1]*sin(t)
+	if row in [2,3]:x*=0.95
+	if row==4:x*=0.97
+	if row<5:x*=1.0+0.052*sin(identity*2.7)*(5-row)/5.0
 	var z:float=band[3]-band[2]*cos(t)
 	if cos(t)>0:
 		z-=0.011*sin(t)*sin(t)*cos(t)
 		if row==5 or row==4:z-=0.008*exp(-pow((absf(x)-0.055)/0.029,2))
 		if row==6:z+=0.004*exp(-pow((absf(x)-0.048)/0.022,2))
 	return Vector3(x,band[0],z)
+
+static func complexion(who:int)->Color:
+	return Color(["d69972","b57651","cb8664","a26648","c3805b","deaa81"][who%6])
 
 func design(c:Node3D,who:int)->void:
 	if who==identity:return
@@ -29,7 +35,7 @@ func design(c:Node3D,who:int)->void:
 	add_child(mouth)
 	var details:=Node3D.new()
 	add_child(details)
-	var skin:=Color(["d69972","b57651","cb8664","a26648","c3805b","deaa81"][who%6])
+	var skin:=complexion(who)
 	var hair:=Color(["3b241d","251f21","69412a","383033","786457","9b502d","322624"][who%7])
 	var lips:=skin.lerp(Color("832f30"),0.57)
 	var ink:=Color("221c20")
@@ -66,7 +72,10 @@ func design(c:Node3D,who:int)->void:
 		c.oval(eyes,Vector3(x-0.002,0.003,-0.127),Vector3.ONE*0.0019,Color.WHITE)
 		c.oval(eyes,Vector3(x,0.008,-0.117),Vector3(0.027,0.0026,0.003),ink).rotation.y=-side*0.28
 		c.oval(details,Vector3(x,-0.012,-0.113),Vector3(0.026,0.003,0.005),skin.darkened(0.105)).rotation.y=-side*0.28
-		var brow:Node3D=c.oval(details,Vector3(x,0.032,-0.12),Vector3(0.034,0.0055,0.005),hair)
+		for strand in 4:
+			var hairline:Node3D=c.oval(details,Vector3(x+side*(strand-1.5)*0.012,0.031+0.003*sin(strand),-0.123+0.002*strand),Vector3(0.011,0.003,0.003),hair.lightened(0.02*strand))
+			hairline.rotation.z=side*(0.2-0.14*strand)
+		var brow:Node3D=c.oval(details,Vector3(x,0.032,-0.12),Vector3(0.031,0.0038,0.004),hair)
 		brow.rotation=Vector3(0,-side*0.26,side*(0.095-who%3*0.07))
 		c.oval(details,Vector3(side*0.013,-0.048,-0.133),Vector3(0.011,0.008,0.012),skin)
 		c.oval(details,Vector3(side*0.012,-0.053,-0.143),Vector3(0.005,0.0025,0.003),skin.darkened(0.58))
@@ -110,7 +119,11 @@ func design(c:Node3D,who:int)->void:
 	for layer in [details,eyes,mouth]:c.bake_parts(layer,95)
 	scale=Vector3(0.97+0.033*(who%4),0.96+0.025*(who%5),1)
 func animate(clock:float,talking:bool)->void:
-	eyes.scale.y=0.06 if fmod(clock,3.54)<0.12 else 1.0
+	var blink:=fmod(clock+identity*0.57,3.34+0.13*(identity%5))
+	eyes.scale.y=1.0-0.95*smoothstep(0.0,0.07,blink)*(1.0-smoothstep(0.075,0.19,blink))
+	eyes.position.x=0.0016*tanh(4.0*sin(clock*1.52+identity))
 	mouth.scale.y=1.0+1.68*absf(sin(clock*13))*absf(sin(clock*4.7)) if talking else 1.0
+	mouth.position.y=-0.083-0.002*(mouth.scale.y-1.0)
+	rotation.z=0.018*sin(clock*1.23+identity)
 	rotation.y=sin(clock*1.65)*0.053
 	rotation.x=sin(clock*3.48)*0.024

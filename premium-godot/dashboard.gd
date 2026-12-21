@@ -42,14 +42,39 @@ func setup(game:Node3D)->void:
 		label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		b.add_child(label)
 	pad.visible=g.touch
+var binding:=0
+func capture(i:int)->void:
+	binding=i
+	open("capture")
+
+func change_option(key:String)->void:
+	if key=="reset":
+		g.prefs.letters=g.prefs.DEFAULT
+		g.prefs.apply()
+	elif key.is_valid_int():
+		var idx:=int(key)
+		g.prefs.levels[idx]=(g.prefs.levels[idx]+1)%5
+	else:g.prefs.set(key,not g.prefs.get(key))
+	save_options("bindings" if key=="reset" else "access")
+
+func save_options(target:String)->void:
+	if not c.save():message=t("Error al guardar","Error en desar")
+	open(target)
+
 func _input(event:InputEvent)->void:
+	if page=="capture" and event is InputEventKey and event.pressed and not event.echo:
+		get_viewport().set_input_as_handled()
+		g.input_guard=3
+		if event.keycode==KEY_ESCAPE:open("bindings")
+		elif g.prefs.bind_key(binding,event.physical_keycode):save_options("bindings")
+		return
 	if page!="" or not g.touch:return
 	if event is InputEventScreenTouch:
 		if event.pressed and event.position.x>290 and event.position.x<900:fingers[event.index]=true
 		elif not event.pressed:fingers.erase(event.index)
 	if event is InputEventScreenDrag and fingers.has(event.index) and not g.driving:
 		g.yaw-=event.relative.x*0.006
-		g.pitch=clampf(g.pitch+event.relative.y*0.003,0.1,0.75)
+		g.pitch=clampf(g.pitch+g.prefs.vertical()*event.relative.y*0.003,0.1,0.75)
 func t(es:String,ca:String)->String:return c.tr2(es,ca)
 func text_at(s:String,x:int,y:int,w:int,h:int,sz:int,tint:=Color.WHITE)->Label:
 	var label:=Label.new()
@@ -79,7 +104,50 @@ func btn(s:String,fn:Callable)->void:
 	b.pressed.connect(fn)
 	if row==0:first=b
 	row+=1
+var tour_title:Label
+var tour_buttons:Array[Button]=[]
+func open_tour()->void:
+	g.tour.begin(g,page)
+	open("passeig")
+
+func select_view(i:int)->void:
+	if i==4:g.tour.spot=(g.tour.spot+1)%4
+	elif i==5:
+		g.tour.finish(g,true)
+		close()
+		return
+	elif i==6:
+		open(g.tour.source)
+		return
+	g.tour.show(g,i if i<4 else g.tour.index)
+	tour_title.text="EL PASSEIG   /   "+str(g.tour.spot+1)+" · 04      "+g.climate.status()
+	for j in 4:tour_buttons[j].modulate=Color("f7c275") if j==g.tour.index else Color.WHITE
+
+func tour_controls()->void:
+	tour_buttons.clear()
+	var strip:=ColorRect.new()
+	layer.add_child(strip)
+	strip.position=Vector2(0,605)
+	strip.size=Vector2(1280,115)
+	strip.color=Color("07171eeb")
+	tour_title=text_at("",44,615,1180,33,19,TEAL)
+	var labels:Array=(g.tour.CA if c.ca else g.tour.ES).duplicate()
+	labels.append_array([t("Otra vista","Altra vista"),t("Usar clima","Aplica el clima"),t("Volver","Torna")])
+	for i in labels.size():
+		var b:=Button.new()
+		layer.add_child(b)
+		b.position=Vector2(42+172*i,654)
+		b.size=Vector2(163,48)
+		b.text=labels[i]
+		b.add_theme_font_size_override("font_size",18)
+		b.pressed.connect(select_view.bind(i))
+		tour_buttons.append(b)
+	first=tour_buttons[0]
+	first.call_deferred("grab_focus")
+	select_view(0)
+
 func close()->void:
+	g.tour.finish(g)
 	if layer:layer.queue_free()
 	layer=null
 	page=""
@@ -117,7 +185,7 @@ func toggle(key:String)->void:
 		"touch":g.touch=not g.touch
 		"radio":c.radio=not c.radio
 		"quality":
-			g.quality=(g.quality+1)%3
+			g.quality=(g.quality+1)%4
 			g.apply_quality()
 	c.save()
 	open("settings")
@@ -144,6 +212,7 @@ func purchase(i:int)->void:
 	else:message=t("Compra guardada","Compra desada") if c.buy(i) else t("Revisa saldo e inventario","Revisa saldo i inventari")
 	open("collection" if i>=8 else "store")
 func open(id:String)->void:
+	if page=="passeig" and id!="passeig":g.tour.finish(g)
 	if layer:layer.queue_free()
 	page=id
 	if id=="phone" and OS.has_feature("web"):print("LG404_PHONE")
@@ -154,6 +223,9 @@ func open(id:String)->void:
 	layer=Control.new()
 	add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if id=="passeig":
+		tour_controls()
+		return
 	var background:=ColorRect.new()
 	layer.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -171,6 +243,7 @@ func open(id:String)->void:
 			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
 			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))
 			btn(t("Nueva partida / Cargar","Partida nova / Carrega"),open.bind("slots"))
+			btn(t("El Passeig · 4 ambientes","El Passeig · 4 ambients"),open_tour)
 			btn(t("Opciones","Opcions"),open.bind("settings"))
 			btn(t("Controles","Controls"),open.bind("help"))
 			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())
@@ -185,9 +258,25 @@ func open(id:String)->void:
 				btn("0%d    %s"%[i,t("Cargar","Carrega") if used else t("Nueva partida","Partida nova")],slot.bind(i))
 			btn(t("Volver","Torna"),open.bind("pause"))
 			text_at(t("Elige un perfil vacío para empezar de cero. Cada perfil conserva dos copias.","Tria un perfil buit per començar de zero. Cada perfil conserva dues còpies."),500,200,600,110,23,TEAL)
+		"capture":
+			text_at(t("Pulsa una letra de A a Z. J, P y M están reservadas. Si está asignada se intercambiarán las teclas. Esc para cancelar.","Prem una lletra de la A a la Z. J, P i M estan reservades. Si està assignada es canviaran les tecles. Esc per cancel·lar."),480,185,680,200,23)
+			btn(t("Cancelar","Cancel·la"),open.bind("bindings"))
+		"bindings":
+			for i in g.prefs.ACTIONS.size():
+				btn(g.prefs.letters[i]+"   ·   "+(g.prefs.CA if c.ca else g.prefs.ES)[i],capture.bind(i))
+			btn(t("Restablecer teclas","Restableix tecles"),change_option.bind("reset"))
+			btn(t("Volver","Torna"),open.bind("access"))
+		"access":
+			btn(t("Reasignar teclado","Reassigna el teclat"),open.bind("bindings"))
+			for opt in [["contrast","Contraste HUD","Contrast HUD"],["calm","Sin relámpagos","Sense llamps"],["auto_run","Correr automáticamente","Córrer automàticament"],["invert","Invertir eje Y","Inverteix l'eix Y"]]:
+				btn(t(opt[1],opt[2])+"   ·   "+("ON" if g.prefs.get(opt[0]) else "OFF"),change_option.bind(opt[0]))
+			for i in 3:
+				btn(["Ràdio",t("Motor y sirena","Motor i sirena"),t("Lluvia","Pluja")][i]+"   ·   "+str(g.prefs.levels[i]*25)+"%",change_option.bind(str(i)))
+			btn(t("Volver","Torna"),open.bind("settings"))
 		"settings":
+			btn(t("Accesibilidad y sonido","Accessibilitat i so"),open.bind("access"))
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
-			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC"][g.quality],toggle.bind("quality"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+["Web","Deck","PC High","PC Ultra"][g.quality],toggle.bind("quality"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))
@@ -338,7 +427,8 @@ func open(id:String)->void:
 			text_at(t("Elegir un local activa exploración libre. H para entrar a pie.","Triar un local activa exploració lliure. H per entrar a peu."),480,548,690,82,20,GOLD)
 		"help":
 			btn(t("Volver","Torna"),open.bind("pause"))
-			text_at("WASD / Stick L   ·   "+t("Mover","Mou")+"\nE / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\nQ / LT   ·   "+t("Golpe","Cop")+"     T / RT   ·   "+t("Disparo","Tret")+"\nZ   ·   "+t("Cubrirse","Cobrir-se")+"     B   ·   "+t("Botiquín","Farmaciola")+"\nH / Arriba   ·   Local     C / X   ·   "+t("Cámara","Càmera")+"\nF / B   ·   "+t("Taller","Taller")+"     G / RB   ·   "+t("Garaje","Garatge")+"\nR / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
+			var k:String=g.prefs.letters
+			text_at(k.substr(0,4)+" / Stick L   ·   "+t("Mover","Mou")+"\n"+k[4]+" / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\n"+k[10]+" / LT   ·   "+t("Golpe","Cop")+"     "+k[11]+" / RT   ·   "+t("Disparo","Tret")+"\n"+k[12]+"   ·   "+t("Cubrirse","Cobrir-se")+"     "+k[13]+"   ·   "+t("Botiquín","Farmaciola")+"\n"+k[5]+" / Arriba   ·   Local     "+k[6]+" / X   ·   "+t("Cámara","Càmera")+"\n"+k[8]+" / B   ·   "+t("Taller","Taller")+"     "+k[9]+" / RB   ·   "+t("Garaje","Garatge")+"\n"+k[7]+" / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
 	text_at(message,70,646,1100,60,18,GOLD)
 	message=""
 	if first:first.call_deferred("grab_focus")

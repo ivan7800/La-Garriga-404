@@ -23,6 +23,11 @@ static func install(city:Node3D,parent:Node3D,style:int,w:float,h:float,l:float,
 		if mat.resource_name.begins_with("Paint"):
 			var lacquer:StandardMaterial3D=mat.duplicate()
 			lacquer.albedo_color=color
+			lacquer.metallic=0.38
+			lacquer.roughness=0.235
+			lacquer.clearcoat_enabled=true
+			lacquer.clearcoat=0.74
+			lacquer.clearcoat_roughness=0.17
 			panel.set_surface_override_material(j,lacquer)
 			panel.set_meta("finish",j)
 	var wheels:Array[Node3D]=[]

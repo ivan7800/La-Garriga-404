@@ -2,6 +2,33 @@ extends RefCounted
 # Structural, state-transition and integration tests. Fixtures place actors at sites.
 static func run(g:Node3D)->void:
 	var c=g.campaign
+	g.require(g.city.avenue.END-g.city.avenue.START==300 and g.city.avenue.displays>=4,"300 m El Passeig and glazed shopfronts")
+	g.require(g.city.lamps.size()>=26,"avenue lighting")
+	var saved_camera:Transform3D=g.cam.transform
+	var saved_hour:float=g.climate.hour
+	var saved_weather:int=g.climate.weather
+	var saved_position:Vector3=g.active_position()
+	var profile_quality:int=g.quality
+	g.menu.open("pause")
+	g.menu.open_tour()
+	g.require(g.menu.page=="passeig" and g.menu.tour_buttons.size()==7,"showcase controls")
+	for scene in 4:
+		g.menu.select_view(scene)
+		g.require(is_equal_approx(g.climate.hour,g.tour.HOURS[scene]) and g.climate.weather==(1 if scene==2 else 0),"preview weather "+str(scene))
+		if scene==3:g.require(g.city.lamps[0].visible,"night promenade lamps")
+		g.menu.select_view(4)
+		g.require(g.cam.position==g.tour.PLACES[(scene+1)%4],"preview camera "+str(scene))
+	g.menu.select_view(6)
+	g.require(g.climate.hour==saved_hour and g.climate.weather==saved_weather and g.cam.transform==saved_camera and g.active_position()==saved_position,"preview restores camera weather and player")
+	for preset in 4:
+		g.quality=preset
+		g.apply_quality()
+		g.city.avenue.view(g.cam,1.0,false)
+		g.require(g.city.avenue.rain.visible==(preset>0) and g.city.avenue.level==preset,"quality rain "+str(preset))
+	g.quality=profile_quality
+	g.apply_quality()
+	g.city.avenue.view(g.cam,g.climate.wetness,false)
+	g.menu.close()
 	g.require(g.shops>0,"additional named storefronts "+str(g.shops))
 	g.require(g.city.surfaces.get_shader_parameter("atlas") is Texture2D,"Carrers atlas")
 	var prev_mode:int=c.mode
@@ -425,4 +452,42 @@ static func run(g:Node3D)->void:
 	g.require(c.errands==40 and c.midway and c.phase==1 and g.character.position==stop,"resume contract 41 after stop")
 	g.character.position=c.location()
 	g.require(c.interact() and c.errands==41 and not c.interact(),"pay contract 41 once")
+	var prefs=g.prefs
+	g.require(prefs.bind_key(4,KEY_W) and prefs.letters[0]=="E" and prefs.letters[4]=="W","keyboard conflict swaps both actions")
+	g.require(not prefs.bind_key(0,KEY_P) and not prefs.bind_key(1,KEY_M) and not prefs.bind_key(2,KEY_J),"system keys protected")
+	var pad_event:=InputEventJoypadButton.new()
+	pad_event.pressed=true
+	for pair in [[JOY_BUTTON_Y,"interact"],[JOY_BUTTON_A,"jump_brake"],[JOY_BUTTON_START,"pause_game"],[JOY_BUTTON_X,"camera"],[JOY_BUTTON_LEFT_SHOULDER,"run"]]:
+		pad_event.button_index=pair[0]
+		g.require(InputMap.event_is_action(pad_event,pair[1]),"pad mapping "+pair[1])
+	var shortcut:=InputEventKey.new()
+	shortcut.physical_keycode=KEY_ENTER
+	g.require(InputMap.event_is_action(shortcut,"interact"),"secondary keyboard interaction")
+	prefs.contrast=true
+	prefs.levels=[2,0,3]
+	g.require(c.save(),"save controls and audio")
+	prefs.restore({"levels":[99,-1,"bad"],"letters":"AAAAAAAAAAAAAA"})
+	g.require(prefs.letters==prefs.DEFAULT and prefs.levels==[4,0,4],"invalid preferences fall back")
+	c.serial=0
+	c.restore()
+	g.require(prefs.letters[4]=="W" and prefs.contrast and prefs.levels==[2,0,3],"load profile controls and sound")
+	g.driving=true
+	g.ambience.muted=false
+	c.radio=true
+	g.ambience.mix(g)
+	g.require(g.ambience.engine.volume_db<=-80 and absf(g.ambience.music.volume_db+17.02)<0.1,"independent engine and music gain")
+	g.ambience.muted=true
+	g.ambience.mix(g)
+	for channel in [g.ambience.engine,g.ambience.siren,g.ambience.rain,g.ambience.music]:
+		g.require(channel.volume_db<=-80,"mute continuous audio")
+	g.driving=false
+	prefs.restore({})
+	for page in ["access","bindings","capture","help"]:
+		g.menu.open(page)
+		g.require(g.menu.first!=null and g.menu.page==page,"accessible menu "+page)
+	g.menu.close()
+	for i in 20:
+		var probe:Vector3=g.segments[i*37][0]
+		var nearby:Array=g.blocks[g.street_cell(probe)]
+		g.require(nearby.size()<g.segments.size() and g.nearest_street(probe,nearby,INF)==g.nearest_street(probe,g.segments,INF),"indexed street lookup "+str(i))
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(c.prefix+str(i)+".cfg"))

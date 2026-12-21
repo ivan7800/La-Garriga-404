@@ -1,0 +1,11 @@
+PRE 40 1 true (-128.9, 0.0, -198.97) save=true
+POST 40 1 true (-128.9, 0.0, -198.97)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+upgrade job 41 phase 1 stop true at (-128.9, 0.0, -198.97) controls WSADEHCRFGQTZB
+upgrade pass true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+reload job 41 phase 1 stop true at (-128.9, 0.0, -198.97) controls ESADWHCRFGQTZB
+levels [4, 4, 0] contrast true
+reload pass true

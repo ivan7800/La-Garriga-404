@@ -1,0 +1,148 @@
+extends Node3D
+# El Passeig. Coordinates in local metres. The median begins at the fork.
+const START:=-39
+const END:=261
+const NAMES:=["FORN DEL PASSEIG","FLORS DEL VALLÈS","LLIBRERIA FONT","CAFÈ DEL NORD"]
+var displays:=0
+var glass:=StandardMaterial3D.new()
+var bulbs:=StandardMaterial3D.new()
+var signs:Array[Label3D]=[]
+var windows:=SurfaceTool.new()
+var c:Node3D
+var rain:MultiMeshInstance3D
+var level:=1
+var last_light:=-1.0
+
+static func centre(z:float)->float:
+	return z*0.059 if z<50 else 4.1+(z-55.0)*0.057
+static func inside(p:Vector3)->bool:
+	return p.z>=START and p.z<=END and absf(p.x-centre(p.z))<25
+func begin(city:Node3D)->void:
+	c=city
+	c.add_child(self)
+	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
+	glass.albedo_texture=preload("res://art/aparadors.jpg")
+	glass.emission_enabled=true
+	glass.emission_texture=glass.albedo_texture
+	glass.emission=Color.WHITE
+	glass.emission_operator=BaseMaterial3D.EMISSION_OP_MULTIPLY
+	glass.roughness=0.28
+	glass.cull_mode=BaseMaterial3D.CULL_DISABLED
+	bulbs.emission_enabled=true
+	bulbs.emission=Color("ffb563")
+	bulbs.albedo_color=Color("ffeac2")
+
+func shop(front:Vector3,x:Vector3,n:Vector3,label:Label3D)->void:
+	var i:=displays%4
+	displays+=1
+	signs.append(label)
+	label.text=NAMES[i]
+	var p:=front+n*0.065+Vector3.UP*0.052
+	var corners:=[p-x*1.35,p+x*1.35,p+x*1.35+Vector3.UP*1.956,p-x*1.35+Vector3.UP*1.956]
+	var uv:=[Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
+	for k in [0,1,2,0,2,3]:
+		windows.set_normal(n)
+		windows.set_uv(Vector2(i%2,i/2)*0.5+Vector2.ONE*0.004+uv[k]*0.492)
+		windows.add_vertex(corners[k])
+	for sign_side in [-1,1]:
+		var edge:Vector3=p+sign_side*x*1.366
+		c.ledge(edge,x,n,0.051,0.058,1.96,Color("3b342d"))
+		c.ledge(edge,x,n,0.074,0.076,0.32,Color("baaa8c"))
+	c.ledge(p,x,n,1.39,0.126,0.074,Color("b49776"))
+
+func finish()->void:
+	if displays:
+		var fronts:=MeshInstance3D.new()
+		fronts.mesh=windows.commit()
+		fronts.material_override=glass
+		fronts.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(fronts)
+	for z in range(-32,42,16):
+		for side in [-1,1]:lamp(Vector3(centre(z)+side*4.08,0,z),side)
+	for z in range(64,END,18):
+		for side in [-1,1]:lamp(Vector3(centre(z)+side*2.9,0,z),side)
+	# Keep crossings clear. The thin edging is part of the ground, without collision shapes.
+	c.windows=SurfaceTool.new()
+	c.windows.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for r in c.data.roads:
+		if r[3] not in ["El Passeig","Passeig"]:continue
+		var a:Vector3=c.point(r[0])
+		var b:Vector3=c.point(r[1])
+		if not inside(a.lerp(b,0.5)) or a.distance_to(b)<15:continue
+		var axis:=a.direction_to(b)
+		var right:=axis.cross(Vector3.UP)
+		for side in [-1,1]:
+			for j in range(3,int(a.distance_to(b))-2):
+				var mid:=a+axis*(j+0.5)
+				if mid.z>END or mid.z<START:continue
+				var curb:Vector3=mid+right*side*(r[2]*0.5+0.084)+Vector3.UP*0.028
+				c.ledge(curb,axis,right,0.492,0.092,0.073,Color("ab9f8d").darkened((j%5)*0.024))
+				if j%14==5:
+					for k in 8:
+						var bar:Vector3=curb+right*side*(-0.235)+axis*(k-4)*0.046
+						bar.y=0.047
+						c.ledge(bar,axis,right,0.017,0.121,0.009,Color("393836"))
+	c.finish(c.windows,false)
+	setup_rain()
+
+func lamp(p:Vector3,side:int)->void:
+	var base:=Node3D.new()
+	add_child(base)
+	base.position=p
+	var iron:=Color("283d3a")
+	var bronze:=Color("ae8043")
+	for piece in [[0.185,0.205,0.14,0.07],[0.094,0.15,0.59,0.425],[0.124,0.127,0.055,0.75],[0.048,0.08,3.0,2.18],[0.14,0.056,0.18,3.71],[0.185,0.132,0.06,3.82],[0.032,0.312,0.172,4.36],[0.034,0.055,0.11,4.50]]:
+		c.cylinder(base,piece[0],piece[1],piece[2],Vector3.UP*piece[3],iron,8)
+	for y in [0.19,0.67,3.57,3.82,4.27]:
+		var radius:=0.207 if y>3.7 else (0.157 if y<0.6 else 0.097)
+		c.cylinder(base,radius,radius,0.038,Vector3.UP*y,bronze,8)
+	for j in 6:
+		var post:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.187
+		c.cylinder(base,0.014,0.014,0.444,post+Vector3.UP*4.05,iron,5)
+	c.bake_parts(base,145)
+	var diffuser:MeshInstance3D=c.cylinder(base,0.181,0.154,0.415,Vector3.UP*4.05,Color.WHITE,6)
+	diffuser.material_override=bulbs
+	diffuser.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	diffuser.visibility_range_end=145
+	var glow:=OmniLight3D.new()
+	base.add_child(glow)
+	glow.position=Vector3(-side*0.28,3.86,0)
+	glow.omni_attenuation=1.38
+	glow.distance_fade_enabled=true
+	glow.distance_fade_begin=34
+	glow.distance_fade_length=16
+	c.lamps.append(glow)
+
+func setup_rain()->void:
+	rain=MultiMeshInstance3D.new()
+	add_child(rain)
+	var drops:=MultiMesh.new()
+	drops.transform_format=MultiMesh.TRANSFORM_3D
+	var streak:=QuadMesh.new()
+	streak.size=Vector2(0.012,0.28)
+	drops.mesh=streak
+	drops.instance_count=1500
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=4013
+	for i in drops.instance_count:
+		drops.set_instance_transform(i,Transform3D(Basis.IDENTITY,Vector3(rng.randf_range(-10,10),rng.randf_range(-6,6),rng.randf_range(-10,10))))
+	rain.multimesh=drops
+	rain.custom_aabb=AABB(Vector3(-12,-7,-12),Vector3(24,14,24))
+	rain.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat:=ShaderMaterial.new()
+	mat.shader=preload("res://rain.gdshader")
+	rain.material_override=mat
+	rain.hide()
+
+func light(dark:float)->void:
+	if absf(last_light-dark)<0.008:return
+	last_light=dark
+	glass.emission_energy_multiplier=0.075+0.60*dark
+	bulbs.emission_energy_multiplier=0.08+3.8*dark
+	for label in signs:label.shaded=dark<0.42
+
+func view(camera:Camera3D,wet:float,indoors:bool)->void:
+	rain.visible=not indoors and wet>0.04 and level>0
+	if rain.visible:
+		rain.position=camera.global_position
+		rain.multimesh.visible_instance_count=int([0,440,990,1500][level]*wet)

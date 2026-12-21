@@ -1,9 +1,9 @@
 Unicode True
 !include "MUI2.nsh"
-Name "La Garriga Vice 404 · Alpha 0.11"
+Name "La Garriga Vice 404 · Alpha 0.13"
 OutFile "LaGarriga-Setup-x64.exe"
 RequestExecutionLevel user
-InstallDir "$LOCALAPPDATA\Programs\LaGarrigaVice404\Alpha011"
+InstallDir "$LOCALAPPDATA\Programs\LaGarrigaVice404\Alpha013"
 SetCompressor /SOLID zlib
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
@@ -24,22 +24,26 @@ Section
   SetOutPath "$INSTDIR"
   File "LaGarriga.exe"
   File "LaGarriga.pck"
+  File "PC-Ultra.cmd"
+  File "Medir-GPU.cmd"
   File "README.md"
   File "ATTRIBUTION.md"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.11.lnk" "$INSTDIR\LaGarriga.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "DisplayName" "La Garriga Vice 404 - Alpha 0.11"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011" "DisplayVersion" "0.11"
+  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.13.lnk" "$INSTDIR\LaGarriga.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayName" "La Garriga Vice 404 - Alpha 0.13"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayVersion" "0.13"
 SectionEnd
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.11.lnk"
+  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.13.lnk"
   Delete "$INSTDIR\LaGarriga.exe"
   Delete "$INSTDIR\LaGarriga.pck"
+  Delete "$INSTDIR\PC-Ultra.cmd"
+  Delete "$INSTDIR\Medir-GPU.cmd"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\ATTRIBUTION.md"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
-  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha011"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013"
 SectionEnd

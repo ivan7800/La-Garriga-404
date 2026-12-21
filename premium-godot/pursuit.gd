@@ -118,7 +118,7 @@ func stop()->void:
 	close_time=0
 	hide()
 
-func start(target:Vector3,severity:int)->void:
+func start(target:Vector3,severity:int,exit:Vector3=Vector3.INF)->void:
 	stop()
 	level=severity
 	last_seen=target
@@ -132,8 +132,22 @@ func start(target:Vector3,severity:int)->void:
 			if network.get_point_position(trial).distance_to(target)>=10 and not network.get_id_path(trial,origin).is_empty():
 				candidate=trial
 				break
+	# Keep the first junction of a scripted escape free of spawning patrols.
+	if exit.is_finite():
+		var route:=network.get_point_path(origin,network.get_closest_point(exit))
+		if route.size()>1:
+			var heading:=target.direction_to(route[mini(5,route.size()-1)])
+			var best:=-INF
+			for i in 12:
+				var point:=network.get_closest_point(target+Vector3(0,0,17).rotated(Vector3.UP,i*TAU/12))
+				var delta:=network.get_point_position(point)-target
+				if delta.length()<11 or delta.length()>24:continue
+				var score:=-delta.normalized().dot(heading)-absf(delta.length()-16)*0.03
+				if score>best and not network.get_id_path(point,origin).is_empty():
+					best=score
+					candidate=point
 	position=network.get_point_position(candidate)
-	gap=14
+	gap=position.distance_to(target)
 	plan(self,target,trail)
 	if position.distance_to(target)>0.01:look_at(target)
 	show()

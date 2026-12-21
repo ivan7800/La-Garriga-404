@@ -88,3 +88,25 @@ XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --script "$PW
 ```
 
 Comparar PRE y POST en qa/reload-011.txt. Las pruebas de transición usan posiciones preparadas. Para pasar a Beta quedan recorridos reales de los 80 encargos, revisión de colisiones, control con mando, mezcla de audio, tiempos de cuadro en GPU física, recuperación de perfiles anteriores, accesibilidad y evaluación humana. No publicar como GOLD hasta validar la misma compilación en cada plataforma objetivo.
+
+## Alpha 0.12 · Estabilidad
+
+**Estado de aceptación.** Continúa en Alpha. [Matriz de hardware y distribución](QA-FISICA-012.md). Los datos siguientes se obtuvieron con Godot 4.8 en Linux. El trabajo se hizo sobre los fuentes GDScript y los datos del mapa. REA no estaba instalado. La base de comparación es la Alpha 0.11, commit `e3b9264585a8671f8a3aff296f789f34dc37a1ee`.
+
+### Recorridos a 20 pasos por segundo
+
+- [Historia](qa/journey-012.txt). 45 capítulos en 3793,2 s simulados, final Puertas abiertas. La prueba empieza en Historia y omite el prólogo. Cambiaron la conducción, el piloto, las patrullas y las decisiones alcanzadas. La diferencia de tiempo no estima la duración humana ni el rendimiento gráfico.
+- [Auditoría de 192 maniobras](qa/obstacles-vespre.csv). 101 tenían registrado un cuerpo estático, dos un cuerpo animado y 89 carecían de registro de contacto. Los tramos 36.1 y 4.1 reunían 121 y 26 avisos. En el [nuevo registro](qa/obstacles-012.csv) quedan 19, de los que dos corresponden al 36.1 y siete al 4.1. En conjunto hay 12 contactos estáticos, dos animados, uno con un personaje y cuatro sin contacto lateral en el instante de muestreo. El umbral es 1,8 s sin separarse más de un metro del punto de referencia. Puede activarse por maniobras lentas. Recalcular con `python qa/obstacles-012.py`.
+- [80 encargos](qa/contracts-012.csv). 48 partidas individuales y ocho grupos de cuatro desde la posición inicial. Solo se selecciona el contador inicial de encargos. El piloto pide coches al contacto mediante la mecánica del juego, genera entradas de movimiento y llama a las acciones de interacción, combate y curación. No escribe posiciones ni fases. El total de 18 522,8 s incluye trayectos desde el origen repetidos. Las 172 recuperaciones de los encargos son independientes de las de Historia. Revisar 68 (24), 66 (21) y 50 (12). Ejecutar `bash qa/contracts-012.sh` después de importar el juego en Linux. La prueba se detiene si falla algún grupo.
+- **Incidencias abiertas.** En la primera serie de ocho por grupo, el lote 25–32 se cerró en el 29 con señal 11 y un error de hilo de Godot. No se ha aislado la causa. El lote 57–64 agotó reintentos del 61 y hubo capturas consecutivas en el 69. La prueba individual de este último falló inicialmente. La telemetría mostró pérdida de velocidad al girar desde una calle sin salida. El piloto ahora vuelve a acelerar antes tras una captura. Se repitieron 29 y 69 con éxito. Comprobar partidas continuas, tiempos, daños y economía acumulados antes de pasar a Beta.
+- Los recorridos y [la prueba de estabilidad](qa/endurance-012.txt) se midieron durante el desarrollo de esta Alpha, antes del ajuste visual de los brazos. Estabilidad pasó de 2358 a 2362 nodos en 43 200 pasos dentro del margen de diez. El registro no certifica ausencia de fugas.
+
+### Verificaciones independientes
+
+- [459 comprobaciones](premium-godot/QA-ALPHA-0.12.txt) y 43 pruebas de la edición clásica. Los controles de mando se comprueban con eventos sintéticos y los niveles por canal en decibelios. Quedan pendientes el tacto del mando, la escucha y las pruebas con jugadores.
+- [Migración de una partida](qa/migration-012.txt). Ejecutar `bash qa/migrate-012.sh /ruta/al/repositorio-0.11` después de importar ambos proyectos con Godot. Esta prueba usa una posición preparada para guardar la parada intermedia del encargo 41 en 0.11. Dos procesos de 0.12 comprueban su recuperación y la persistencia de controles, contraste y volumen.
+- Las pruebas de navegación no establecen FPS. Comparar CPU y GPU por separado, con resolución, controlador, escala y calidad documentados. No comercializar mientras falte aceptación de la misma compilación.
+
+**Mando virtual.** Se reprodujo un fallo de activación del botón Jugar con A. Tras vincular las acciones de interfaz y aislar la cruceta de los atajos de juego durante la pausa, se completaron [18 verificaciones](qa/virtual-pad-012.txt). Desde la raíz en Linux, ejecutar `XDG_DATA_HOME="$(mktemp -d)" godot --headless --path premium-godot --fixed-fps 60 --script "$PWD/qa/virtual-pad-012.gd"`. Incluye foco, inicio, cámara, teléfono, stick, pausa, silencio y presencia de audio. No cubre el controlador físico ni la salida acústica.
+
+**Pruebas consecutivas adicionales.** Al repetir 65–72, el piloto agotó el límite de tiempo del tramo del 66. Los ensayos individuales no garantizan la progresión con un coche que conserva daños o con otra orientación de llegada. Hay que reproducir el atasco en la partida continua y separar los fallos de navegación de los del juego.

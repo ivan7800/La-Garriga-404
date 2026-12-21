@@ -2,7 +2,7 @@ extends Control
 var game: Node3D
 var map_origin := Vector2(1020,28)
 var map_size := Vector2(232,232)
-var streets:=PackedVector2Array()
+var streets:ImageTexture
 var font := ThemeDB.fallback_font
 var last_frame:=0
 var frame_ms:=PackedFloat32Array()
@@ -29,6 +29,9 @@ func _process(_delta:float)->void:
 	else:last_frame=0
 	queue_redraw()
 func line_text(at:Vector2,s:String,size:int=18,col:Color=Color.WHITE)->void:
+	if game.prefs.contrast:
+		draw_string_outline(font,at,s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,5,Color.BLACK)
+		col=Color.WHITE
 	draw_string(font,at,s,HORIZONTAL_ALIGNMENT_LEFT,-1,size,col)
 func map_point(p:Vector2)->Vector2:
 	var b: Array=game.city.bounds
@@ -38,7 +41,7 @@ func _draw()->void:
 	if game.film.remaining>0:
 		game.film.draw(self,game.campaign)
 		return
-	if game.venues.inside<0 and game.climate.wetness>0.01:
+	if game.quality==0 and game.venues.inside<0 and game.climate.wetness>0.01:
 		var drops:=PackedVector2Array()
 		for i in int(330*game.climate.wetness):
 			var top:=Vector2(fposmod(i*113.17-game.climate.elapsed*104,size.x),fposmod(i*93.71+game.climate.elapsed*(560+i%4*70),size.y))
@@ -57,11 +60,18 @@ func _draw()->void:
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
 	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.campaign.money(),"CONDUCCIÓN" if game.driving else "A PIE"],18)
 	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
-	if streets.is_empty():
+	if not streets:
+		var raster:=Image.create(int(map_size.x),int(map_size.y),false,Image.FORMAT_RGBA8)
+		var ink:=Color("798e96")
 		for r in game.city.data.roads:
-			streets.append(map_point(Vector2(r[0][0],r[0][1])))
-			streets.append(map_point(Vector2(r[1][0],r[1][1])))
-	draw_multiline(streets,Color("798e96"),1.0)
+			var start:=map_point(Vector2(r[0][0],r[0][1]))-map_origin
+			var end:=map_point(Vector2(r[1][0],r[1][1]))-map_origin
+			var steps:=maxi(1,ceili(start.distance_to(end)))
+			for n in steps+1:
+				var pixel:=Vector2i(start.lerp(end,float(n)/steps).round())
+				if Rect2i(Vector2i.ZERO,raster.get_size()).has_point(pixel):raster.set_pixelv(pixel,ink)
+		streets=ImageTexture.create_from_image(raster)
+	draw_texture(streets,map_origin)
 	if game.guide.size()>1:
 		var route:=PackedVector2Array()
 		for q in game.guide:route.append(map_point(Vector2(q.x,q.z)))
@@ -94,7 +104,7 @@ func _draw()->void:
 		line_text(Vector2(size.x-105,size.y-50),"km/h",16,accent)
 	if not game.touch:
 		draw_rect(Rect2(18,size.y-52,986,34),dark)
-		line_text(Vector2(30,size.y-29),"WASD / mando · E entrar/salir · F taller · G garaje · H comercio · R volver · Espacio salto/freno · C cámara · P pausa · J teléfono",16)
+		line_text(Vector2(30,size.y-29),"%s / mando · %s entrar/salir · %s taller · %s garaje · %s comercio · %s volver · Espacio salto/freno · %s cámara · P pausa · J teléfono"%[game.prefs.letters.substr(0,4),game.prefs.letters[4],game.prefs.letters[8],game.prefs.letters[9],game.prefs.letters[5],game.prefs.letters[7],game.prefs.letters[6]],16)
 	for pair in [[game.SHOP,"T"],[game.GARAGE,"G"]]:
 		var at:=map_point(Vector2(pair[0].x,pair[0].z))
 		draw_line(at,at+Vector2(12,0),Color("69ffce"),1.5)

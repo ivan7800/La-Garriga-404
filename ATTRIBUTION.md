@@ -15,3 +15,6 @@ No se han copiado edificios como modelos exactos ni las interfaces/activos de ot
 
 ## Alpha 0.11
 El atlas de materiales de Carrers (premium-godot/art/materials.png) fue generado mediante IA para el juego. No es fotografía de los edificios reales. Las texturas de Vespre y su procedencia se detallan en premium-godot/README.md.
+
+## Alpha 0.13
+El atlas de escaparates art/aparadors.jpg es una creación con IA para esta edición. Las tiendas son ficticias. Los materiales, ornamentos, plantaciones y luces de El Passeig son interpretaciones artísticas sobre la cartografía indicada anteriormente. No se ha hecho fotogrametría.

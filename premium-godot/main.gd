@@ -55,7 +55,7 @@ func apply_quality()->void:
 	scenery.park.quality(quality)
 	var advanced:=quality==3 and RenderingServer.get_current_rendering_method()=="forward_plus"
 	climate.env.tonemap_mode=Environment.TONE_MAPPER_FILMIC if quality>=2 else Environment.TONE_MAPPER_LINEAR
-	climate.env.tonemap_exposure=1.28 if quality>=2 else 1.0
+	climate.env.tonemap_exposure=1.0
 	climate.env.adjustment_enabled=quality>0
 	climate.env.adjustment_contrast=1.045
 	climate.env.adjustment_saturation=0.97

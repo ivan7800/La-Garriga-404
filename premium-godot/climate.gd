@@ -28,6 +28,7 @@ func advance(dt:float)->void:
 	var sunset:=1.0-smoothstep(0.0,2.1,minf(absf(hour-6.0),absf(hour-18.0)))
 	var twilight:=1.0-smoothstep(0.0,1.45,minf(absf(hour-6.0),absf(hour-18.0)))
 	var cloud:=0.0 if weather==0 else 0.55
+	env.tonemap_exposure=lerpf(1.13,0.68-cloud*0.16,intensity*(1.0-0.65*sunset))
 	var horizon:=Color("b4d2ec").lerp(Color("ffac66"),sunset).lerp(Color("96aab6"),cloud)
 	sky.sky_top_color=Color("070e21").lerp(Color("316898").lerp(Color("788990"),cloud),intensity)
 	sky.sky_horizon_color=Color("142340").lerp(horizon,intensity).lerp(Color("f7815c"),twilight*0.43*(1-cloud))

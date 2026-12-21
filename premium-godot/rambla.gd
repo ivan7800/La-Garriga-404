@@ -25,6 +25,7 @@ func begin(city:Node3D)->void:
 	glass.emission_enabled=true
 	glass.emission_texture=glass.albedo_texture
 	glass.emission=Color.WHITE
+	glass.emission_operator=BaseMaterial3D.EMISSION_OP_MULTIPLY
 	glass.roughness=0.28
 	glass.cull_mode=BaseMaterial3D.CULL_DISABLED
 	bulbs.emission_enabled=true
@@ -136,7 +137,7 @@ func setup_rain()->void:
 func light(dark:float)->void:
 	if absf(last_light-dark)<0.008:return
 	last_light=dark
-	glass.emission_energy_multiplier=0.13+0.89*dark
+	glass.emission_energy_multiplier=0.075+0.60*dark
 	bulbs.emission_energy_multiplier=0.08+3.8*dark
 	for label in signs:label.shaded=dark<0.42
 

@@ -1,0 +1,39 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1265 preset=1 cached=true
+FIXTURE initial errands 55
+START 56 to 58 at (0.0, 0.0, 4.0)
+Leg 56.0 drive car true t 0.1 from (0.0, 0.0, 4.0) to (-107.02, 0.0, -241.46)
+Leg 56.0 drive car false t 1.4 from (-0.35, 0.0, -6.0) to (-107.02, 0.0, -241.46)
+Location (-58.99065, 0.0, -211.1338) idx 106 / 134 t 30.0000000000003 health 90
+Leg 56.1 drive car false t 37.8 from (-105.487, 0.0, -241.2169) to (-128.9, 0.0, -198.97)
+Leg 56.1 drive car false t 58.5 from (-127.5445, 0.0, -199.0454) to (-11.13, 0.0, -47.19)
+Location (-123.0613, 0.0, -196.3752) idx 3 / 97 t 59.9999999999987 health 90
+COMPLETE 56 t 88.1
+Leg 57.0 timed car false t 88.1 from (-11.9917, 0.0, -50.71507) to (-461.27, 0.0, -130.83)
+Location (-22.61814, 0.0, -46.97105) idx 10 / 214 t 89.999999999997 health 90
+Location (-330.6899, 0.0, -95.91544) idx 150 / 214 t 119.999999999995 health 90
+Leg 57.1 timed car false t 137.5 from (-464.7386, 0.0, -130.455) to (-276.33, 0.0, 538.19)
+Location (-440.8324, 0.0, -89.54378) idx 24 / 297 t 150.0 health 81
+Location (-392.2859, 0.0, 258.8926) idx 156 / 297 t 180.000000000007 health 81
+Location (-329.3748, 0.0, 526.0181) idx 271 / 297 t 210.000000000014 health 81
+Leg 57.1 timed car false t 218.7 from (-277.3889, 0.0, 538.9602) to (-64.92, 0.0, 198.78)
+Location (-301.853, 0.0, 486.55) idx 49 / 228 t 240.00000000002 health 81
+Location (-273.8331, 0.0, 267.2515) idx 147 / 228 t 270.000000000027 health 81
+COMPLETE 57 t 290.9
+Leg 58.0 timed car false t 291.0 from (-66.39599, 0.0, 198.6705) to (0.0, 0.0, 4.0)
+Location (4.516161, 0.0, 192.9052) idx 28 / 96 t 300.000000000034 health 73
+Leg 58.0 timed car true t 321.6 from (2.895998, 0.0, 15.15703) to (0.0, 0.0, 4.0)
+LOAN job 58 t 322.3
+Leg 58.0 timed car false t 322.3 from (0.26, 0.0, 4.34) to (0.0, 0.0, 4.0)
+Leg 58.1 timed car false t 322.4 from (0.26, 0.0, 4.34) to (-140.19, 0.0, 47.53)
+State (10, 0, 0, 2) fuel 61.4 timer 653.1 attempt 1
+Contact StaticBody3D at 17 driving true job 58
+Obstacle (-5.049009, 0.0, 41.5186) aim (-9.809999, 0.0, 39.42) t 329.250000000041
+Location (-2.856588, 0.0, 42.35163) idx 17 / 63 t 330.000000000041 health 73
+Leg 58.1 timed car false t 341.8 from (-138.596, 0.0, 47.40864) to (-305.06, 0.0, -423.62)
+Location (-228.4187, 0.0, -41.85446) idx 63 / 226 t 360.000000000048 health 73
+Location (-319.3682, 0.0, -366.6893) idx 203 / 226 t 390.000000000054 health 73
+COMPLETE 58 t 396.3
+CONTRACTS 58/58 in 396.3 seconds
+FIXTURE 56 58 recoveries 1

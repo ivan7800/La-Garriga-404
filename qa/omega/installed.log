@@ -1,0 +1,504 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2113 preset=0 cached=true
+PASS: window panels outside footprint winding 0
+PASS: window panels outside footprint winding 1
+PASS: OSM building polygons generated
+PASS: OSM road segments loaded
+PASS: distant car entry refused
+PASS: urban population loaded
+PASS: player walks via actual physics input
+PASS: traffic advances
+PASS: pedestrians advance
+PASS: nearby car entry succeeds
+PASS: campaign task changes on entry
+PASS: car accelerates and moves
+PASS: exit at speed refused
+PASS: brake stops vehicle
+PASS: safe exit restores pedestrian
+PASS: reset returns to spawn
+PASS: physical map boundary prevents departure
+PASS: entry before mission checkpoint
+Mission parking: (-2.824174, 0.0, -47.18672) / (-2.7, 0.0, -43.0) speed 0.0
+PASS: parking reached by physical driving triggers walking delivery
+PASS: vehicle can exit at destination
+Delivery walker: (-2.431283, -0.00073, -59.08669) / (-5.1, 0.0, -59.0)
+PASS: delivery reached on foot grants reward
+PASS: reward cannot repeat
+PASS: envelope collection pays once
+PASS: courier enters car
+PASS: passing through does not pay
+PASS: parked courier paid once
+PASS: reset preserves completed jobs
+Population 24 vehicles / 46 pedestrians
+PASS: entry after campaign
+PASS: stationary steering does not spin car
+PASS: left turn while driving forward
+PASS: reverse steering changes yaw in opposite direction
+PASS: all circuits close
+PASS: traffic travels across connected segments
+PASS: new session restores final reward
+PASS: duplicate and stale checkpoints rejected
+PASS: interrupted save falls back to envelope
+PASS: mismatched credits rejected
+PASS: valid save repairs damaged slot
+PASS: theft starts pursuit
+PASS: impact damages red and escalates
+PASS: remote repair blocked
+PASS: patrol arrests stopped driver without reward
+PASS: retry available
+Furia stop (-1.972983, 0.0, -32.49022) gap 35.9927749633789 level 0
+PASS: physical getaway breaks pursuit
+PASS: garage delivery unlocks red and pays once
+PASS: garage retrieves blue
+PASS: workshop restores vehicle
+PASS: contraband pickup starts second pursuit
+PASS: wanted delivery blocked
+PASS: reset cancels cargo without advancing
+Alijo stop (-2.59514, 0.0, -42.83511) gap 37.5578842163086 level 0
+PASS: physical escape and final payout
+PASS: final save restores both jobs
+PASS: physics collision reduces vehicle condition
+PASS: collision raises pursuit to level three
+PASS: extended district geometry
+PASS: rail, water and industrial geometry
+PASS: street graph and support dispatch
+PASS: all traffic cars can be taken
+PASS: all traffic actors return after reset
+PASS: traffic car responds to physical throttle
+PASS: night lights and midnight rollover
+PASS: dynamic rain
+PASS: fog transition
+PASS: daylight replaces street lighting
+PASS: district stop 0
+PASS: district stop 1
+PASS: district stop 2
+PASS: expanded route saved
+PASS: pump service
+PASS: enter room 0
+PASS: leave room 0
+PASS: enter room 1
+PASS: leave room 1
+PASS: enter room 2
+PASS: leave room 2
+PASS: coffee and wardrobe
+PASS: mapped route to district 0
+PASS: mapped route to district 1
+PASS: mapped route to district 2
+PASS: generated engine and weather audio
+PASS: 300 m El Passeig and glazed shopfronts
+PASS: avenue lighting
+PASS: showcase controls
+PASS: preview weather 0
+PASS: preview camera 0
+PASS: preview weather 1
+PASS: preview camera 1
+PASS: preview weather 2
+PASS: preview camera 2
+PASS: preview weather 3
+PASS: night promenade lamps
+PASS: preview camera 3
+PASS: preview restores camera weather and player
+PASS: quality rain 0
+PASS: quality rain 1
+PASS: quality rain 2
+PASS: quality rain 3
+PASS: render scale Ultra Low
+PASS: render scale Intel UHD
+PASS: render scale Low
+PASS: render scale Medium
+PASS: render scale High
+PASS: render scale Ultra
+PASS: render scale Steam Deck
+PASS: render scale Web
+PASS: sustained slow frames lower scale
+PASS: stable band avoids oscillation
+PASS: recovery capped at profile scale
+PASS: additional named storefronts 34
+PASS: Carrers atlas
+PASS: free walking route to station
+PASS: commercial facades 106
+PASS: surface photo aggregate
+PASS: surface photo bricks
+PASS: surface photo lawn
+PASS: pedestrian knee joint
+PASS: skeleton joint chain
+PASS: jacket bound to rest pose
+PASS: tailored jacket skin weights
+PASS: imported body 0
+PASS: metallic paint 0
+PASS: imported body 1
+PASS: metallic paint 1
+PASS: imported body 2
+PASS: metallic paint 2
+PASS: imported body 3
+PASS: metallic paint 3
+PASS: imported body 4
+PASS: metallic paint 4
+PASS: stride drives skeleton
+PASS: modernista portals and clustered foliage
+PASS: profile QA isolation
+PASS: scripted chapters and contacts
+PASS: all campaign sites connected to driving network
+PASS: sidearm inventory and unique purchase
+PASS: cafe purchase and balance
+PASS: synthetic frame time aggregation
+PASS: landmark meshes and lane setbacks
+PASS: pedestrian shortcuts on separate graph
+PASS: station crossing on foot
+PASS: bilingual exchanges for all chapters
+PASS: second shot frames protagonist
+PASS: reverse shot
+PASS: skip restores camera
+PASS: remote delivery blocked
+PASS: dispatch at driving contact
+PASS: contact supplies roadworthy vehicle
+PASS: rival group deployed
+PASS: second enemy flanks
+PASS: cancellation clears opponents
+PASS: support unit predicts street intercept
+PASS: story clock persists
+PASS: timeout retries without credit
+LG404_ROUTE story 23.43 km
+LG404_ROUTE contracts 98.42 km
+PASS: 177 route legs within interaction radius
+PASS: five distinct story outcomes
+Campaign fixtures 1 45/45
+PASS: all scripted objective transitions
+Campaign fixtures 2 80/80
+PASS: all contract transitions
+PASS: branch votes and encounters retained
+PASS: no repeated final payout
+PASS: garage delivery 5
+PASS: garage delivery 6
+PASS: garage delivery 7
+PASS: garage delivery 8
+PASS: power and braking 8
+PASS: wheel set, collider and repeat purchase 8
+PASS: garage delivery 9
+PASS: power and braking 9
+PASS: wheel set, collider and repeat purchase 9
+PASS: garage delivery 10
+PASS: power and braking 10
+PASS: wheel set, collider and repeat purchase 10
+PASS: garage delivery 11
+PASS: power and braking 11
+PASS: wheel set, collider and repeat purchase 11
+PASS: garage delivery 12
+PASS: power and braking 12
+PASS: wheel set, collider and repeat purchase 12
+PASS: garage delivery 13
+PASS: power and braking 13
+PASS: wheel set, collider and repeat purchase 13
+PASS: garage delivery 14
+PASS: power and braking 14
+PASS: wheel set, collider and repeat purchase 14
+PASS: garage delivery 15
+PASS: power and braking 15
+PASS: wheel set, collider and repeat purchase 15
+PASS: garage delivery 16
+PASS: power and braking 16
+PASS: wheel set, collider and repeat purchase 16
+PASS: garage delivery 17
+PASS: power and braking 17
+PASS: wheel set, collider and repeat purchase 17
+PASS: garage delivery 18
+PASS: power and braking 18
+PASS: wheel set, collider and repeat purchase 18
+PASS: garage delivery 19
+PASS: power and braking 19
+PASS: wheel set, collider and repeat purchase 19
+PASS: garage delivery 20
+PASS: power and braking 20
+PASS: wheel set, collider and repeat purchase 20
+PASS: garage delivery 21
+PASS: power and braking 21
+PASS: wheel set, collider and repeat purchase 21
+PASS: garage delivery 22
+PASS: power and braking 22
+PASS: wheel set, collider and repeat purchase 22
+PASS: garage delivery 23
+PASS: power and braking 23
+PASS: wheel set, collider and repeat purchase 23
+PASS: garage delivery 24
+PASS: power and braking 24
+PASS: wheel set, collider and repeat purchase 24
+PASS: garage delivery 25
+PASS: power and braking 25
+PASS: wheel set, collider and repeat purchase 25
+PASS: garage delivery 26
+PASS: power and braking 26
+PASS: wheel set, collider and repeat purchase 26
+PASS: garage delivery 27
+PASS: power and braking 27
+PASS: wheel set, collider and repeat purchase 27
+PASS: garage delivery 28
+PASS: power and braking 28
+PASS: wheel set, collider and repeat purchase 28
+PASS: garage delivery 29
+PASS: power and braking 29
+PASS: wheel set, collider and repeat purchase 29
+PASS: garage delivery 30
+PASS: power and braking 30
+PASS: wheel set, collider and repeat purchase 30
+PASS: garage delivery 31
+PASS: power and braking 31
+PASS: wheel set, collider and repeat purchase 31
+PASS: garage delivery 32
+PASS: power and braking 32
+PASS: wheel set, collider and repeat purchase 32
+PASS: vehicle ownership over bit 31 survives restart
+PASS: story and bank restore
+PASS: secondary profile checkpoint recovery
+PASS: night hours and 24h service
+PASS: daytime shopping
+PASS: distance-based facade groups
+PASS: traffic signal cycle
+PASS: green phase
+PASS: rail motion
+PASS: emergency vehicle route
+PASS: temporary incident clears
+PASS: original radio loop
+PASS: three distinct profiles preserve original root
+PASS: multi-touch actions
+PASS: story decision screen
+PASS: silence branch rewards and advances
+PASS: low detail preset
+PASS: traffic index contains exactly the motor vehicles
+PASS: light cells active
+LG404_FACADES 247103 -> 93545
+PASS: lighter facade triangle count
+PASS: high detail preset
+PASS: bank enforces funds
+PASS: bank withdrawal conserves balance
+PASS: garage upgrade price and stats
+PASS: driver interior mode 0
+PASS: camera 0
+PASS: driver interior mode 1
+PASS: camera 1
+PASS: driver interior mode 2
+PASS: camera 2
+PASS: driver interior mode 3
+PASS: camera 3
+PASS: driver interior mode 4
+PASS: camera 4
+PASS: driver interior mode 5
+PASS: camera 5
+PASS: pressure capped at five
+PASS: pressure capped at five
+PASS: pressure capped at five
+PASS: three-unit road response
+PASS: perimeter stands down
+PASS: room collision shell 0
+PASS: room owns floor 0
+PASS: room collision shell 1
+PASS: room owns floor 1
+PASS: room collision shell 2
+PASS: room owns floor 2
+PASS: room collision shell 3
+PASS: room owns floor 3
+PASS: room collision shell 4
+PASS: room owns floor 4
+PASS: room collision shell 5
+PASS: room owns floor 5
+PASS: room collision shell 6
+PASS: room owns floor 6
+PASS: room collision shell 7
+PASS: room owns floor 7
+PASS: room collision shell 8
+PASS: room owns floor 8
+PASS: room collision shell 9
+PASS: room owns floor 9
+PASS: room collision shell 10
+PASS: room owns floor 10
+PASS: room collision shell 11
+PASS: room owns floor 11
+PASS: room collision shell 12
+PASS: room owns floor 12
+PASS: room collision shell 13
+PASS: room owns floor 13
+PASS: room collision shell 14
+PASS: room owns floor 14
+PASS: room collision shell 15
+PASS: room owns floor 15
+PASS: archive puzzle pays once
+PASS: room collision shell 16
+PASS: room owns floor 16
+PASS: room collision shell 17
+PASS: room owns floor 17
+PASS: room collision shell 18
+PASS: room owns floor 18
+PASS: room collision shell 19
+PASS: room owns floor 19
+PASS: training three correct beats
+PASS: room collision shell 20
+PASS: room owns floor 20
+PASS: room collision shell 21
+PASS: room owns floor 21
+PASS: room collision shell 22
+PASS: room owns floor 22
+PASS: room collision shell 23
+PASS: room owns floor 23
+PASS: room collision shell 24
+PASS: room owns floor 24
+PASS: room collision shell 25
+PASS: room owns floor 25
+PASS: room collision shell 26
+PASS: room owns floor 26
+PASS: room collision shell 27
+PASS: room owns floor 27
+PASS: room collision shell 28
+PASS: room owns floor 28
+PASS: room collision shell 29
+PASS: room owns floor 29
+PASS: room collision shell 30
+PASS: room owns floor 30
+PASS: room collision shell 31
+PASS: room owns floor 31
+PASS: room collision shell 32
+PASS: room owns floor 32
+PASS: room collision shell 33
+PASS: room owns floor 33
+PASS: room collision shell 34
+PASS: room owns floor 34
+PASS: independent addresses
+PASS: 35 venue entrances, service interactions, return and mystery
+PASS: six distinct radio tempos
+PASS: medal rewards persist
+PASS: new fields survive reload
+PASS: front crumple
+PASS: retain custom finish
+PASS: frontal collision loads engine and wheels
+PASS: rear collision isolates brake damage
+PASS: lateral impact damages steering and grip
+PASS: component snapshot
+PASS: separate car records restore
+PASS: original body after repair
+PASS: workshop isolates repairs
+PASS: projecting stone window assemblies
+PASS: all five decisions have a saved route
+PASS: no remote envelope 11
+PASS: one reward per letter 11
+PASS: no remote envelope 28
+PASS: one reward per letter 28
+PASS: no remote envelope 4
+PASS: one reward per letter 4
+PASS: no remote envelope 31
+PASS: one reward per letter 31
+PASS: no remote envelope 30
+PASS: one reward per letter 30
+PASS: route dependent accommodation price 0
+PASS: no remote envelope 15
+PASS: one reward per letter 15
+PASS: no remote envelope 25
+PASS: one reward per letter 25
+PASS: no remote envelope 8
+PASS: one reward per letter 8
+PASS: no remote envelope 17
+PASS: one reward per letter 17
+PASS: no remote envelope 16
+PASS: one reward per letter 16
+PASS: route dependent accommodation price 31
+PASS: ten different story destinations
+PASS: collected envelopes survive reload
+PASS: playback blocks taps 23
+PASS: incorrect note restarts cue 23
+PASS: single award 23 run 0
+PASS: playback blocks taps 23
+PASS: incorrect note restarts cue 23
+PASS: single award 23 run 1
+PASS: playback blocks taps 24
+PASS: incorrect note restarts cue 24
+PASS: single award 24 run 0
+PASS: playback blocks taps 24
+PASS: incorrect note restarts cue 24
+PASS: single award 24 run 1
+PASS: playback blocks taps 25
+PASS: incorrect note restarts cue 25
+PASS: single award 25 run 0
+PASS: playback blocks taps 25
+PASS: incorrect note restarts cue 25
+PASS: single award 25 run 1
+PASS: playback blocks taps 26
+PASS: incorrect note restarts cue 26
+PASS: single award 26 run 0
+PASS: playback blocks taps 26
+PASS: incorrect note restarts cue 26
+PASS: single award 26 run 1
+PASS: unbalanced photo rejected 31
+PASS: single award 31 run 0
+PASS: unbalanced photo rejected 31
+PASS: single award 31 run 1
+PASS: unbalanced photo rejected 32
+PASS: single award 32 run 0
+PASS: unbalanced photo rejected 32
+PASS: single award 32 run 1
+PASS: unbalanced photo rejected 33
+PASS: single award 33 run 0
+PASS: unbalanced photo rejected 33
+PASS: single award 33 run 1
+PASS: unbalanced photo rejected 34
+PASS: single award 34 run 0
+PASS: unbalanced photo rejected 34
+PASS: single award 34 run 1
+PASS: sixteen-bit award ledger
+PASS: old slot keeps vote count without fabricating routes
+PASS: menu echoes
+PASS: menu collection
+PASS: menu directory
+PASS: menu services
+PASS: menu home
+PASS: menu settings
+PASS: menu help
+PASS: menu phone
+PASS: menu map
+PASS: menu store
+PASS: menu slots
+PASS: menu pause
+PASS: menu resumes gameplay
+PASS: accept contract 41
+PASS: save contract 41 at intermediate stop
+PASS: confirm before discarding active route
+PASS: resume contract 41 after stop
+PASS: pay contract 41 once
+PASS: keyboard conflict swaps both actions
+PASS: system keys protected
+PASS: pad mapping interact
+PASS: pad mapping jump_brake
+PASS: pad mapping pause_game
+PASS: pad mapping camera
+PASS: pad mapping run
+PASS: secondary keyboard interaction
+PASS: save controls and audio
+PASS: invalid preferences fall back
+PASS: load profile controls and sound
+PASS: independent engine and music gain
+PASS: mute continuous audio
+PASS: mute continuous audio
+PASS: mute continuous audio
+PASS: mute continuous audio
+PASS: accessible menu access
+PASS: accessible menu bindings
+PASS: accessible menu capture
+PASS: accessible menu help
+PASS: indexed street lookup 0
+PASS: indexed street lookup 1
+PASS: indexed street lookup 2
+PASS: indexed street lookup 3
+PASS: indexed street lookup 4
+PASS: indexed street lookup 5
+PASS: indexed street lookup 6
+PASS: indexed street lookup 7
+PASS: indexed street lookup 8
+PASS: indexed street lookup 9
+PASS: indexed street lookup 10
+PASS: indexed street lookup 11
+PASS: indexed street lookup 12
+PASS: indexed street lookup 13
+PASS: indexed street lookup 14
+PASS: indexed street lookup 15
+PASS: indexed street lookup 16
+PASS: indexed street lookup 17
+PASS: indexed street lookup 18
+PASS: indexed street lookup 19
+LG404_QA 490/490 passed

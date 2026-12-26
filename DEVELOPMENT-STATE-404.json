@@ -15,7 +15,19 @@
     "prologue_save": 25,
     "contracts_consecutive": 17,
     "story": 45,
-    "simulated_pilot_laps": 373
+    "simulated_pilot_laps": 373,
+    "slice_seconds": [
+      707.3,
+      707.3,
+      707.3
+    ],
+    "installed_linux": 490,
+    "real_stress_s": 1850.97,
+    "ending_count": 5,
+    "contracts_attempts": [
+      32,
+      55
+    ]
   },
   "previous": {
     "version": "0.13",
@@ -67,8 +79,8 @@
     ],
     "edition": "Realism"
   },
-  "next": "Completar rutas, validar exportaciones y registrar evidencia de G1–G5",
-  "current": "7bf9ad9",
+  "next": "Validar la nueva pasada de qa/routes-404.sh y contrastar el piloto con imagen. Revisar G1–G5 en ACCEPTANCE_GATES.md.",
+  "current": "ce49ec7a61ecab0dab471665ebd410ab4594b78a",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/omega/",
   "blockers": [
@@ -76,5 +88,6 @@
     "mando y audio físicos",
     "aceptación humana",
     "Vulkan"
-  ]
+  ],
+  "artifacts": "ce49ec7/SHA256.txt en el directorio local omega-404"
 }

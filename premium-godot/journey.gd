@@ -33,7 +33,30 @@ var prev:=Vector3.ZERO
 var idle:=0.0
 var attempts:=0
 var incident:=Vector3.INF
+var straight_reverse:=0.0
+
+# Exclude the blocked junction from this one query, never from police or GPS.
+# The resulting detour is driven with normal inputs, including the U-turn.
+func bypass(p:Vector3,target:Vector3)->bool:
+	var roads:AStar3D=g.patrol.network
+	var here:=roads.get_closest_point(p)
+	var end:=roads.get_closest_point(goal)
+	var blocked:=roads.get_closest_point(target)
+	if blocked in [here,end] or roads.is_point_disabled(blocked):return false
+	roads.set_point_disabled(blocked,true)
+	var alt:=roads.get_point_path(here,end)
+	roads.set_point_disabled(blocked,false)
+	if alt.size()<2:return false
+	path=alt
+	path.append(goal)
+	idx=0
+	checkpoint=0
+	progress_time=elapsed
+	print("DETOUR job ",done_count()+1," blocked ",target," next ",alt[1]," points ",alt.size())
+	return true
+
 var seek_loan:=false
+var detour:=Vector3.ZERO
 var retry_service:=0.0
 var checkpoint:=0
 var progress_time:=0.0
@@ -68,7 +91,9 @@ func steer(time:float):
 	var distance:=p.distance_to(dest)
 	var worn:bool=g.driving and (g.venues.fuel<20 or g.condition.parts(g.car).x>=80)
 	var service:bool=motor and worn and distance<14 and distance>4.5 and elapsed>=retry_service
-	if g.driving and c.phase==0 and not g.patrol.level and (service or (attempts>=5 and distance>10)):
+	# Stop before entering a jam on reserve for an on-foot destination.
+	var park_early:bool=not motor and worn and distance>10 and distance<120 and elapsed>=retry_service
+	if g.driving and c.phase==0 and not g.patrol.level and (service or park_early or (attempts>=5 and distance>10)):
 		Input.action_press("jump_brake")
 		if absf(g.car_speed)<0.5:
 			if g.interact():seek_loan=motor and not g.driving
@@ -109,6 +134,7 @@ func steer(time:float):
 		progress_time=elapsed
 		idle=0.0
 		avoidance=0.0
+		straight_reverse=0
 		prev=p
 		print("Leg ",done_count()+1,".",c.phase," ",c.task()[3]," car ",collect," t ",snappedf(elapsed,0.1)," from ",p," to ",dest)
 	var d:=p.distance_to(dest)
@@ -176,11 +202,42 @@ func steer(time:float):
 		for k in body.get_slide_collision_count():
 			var collision:=body.get_slide_collision(k)
 			if absf(collision.get_normal().y)<0.75:contact=collision.get_collider().get_class()
+		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
+			# Back away far enough to release traffic waiting for clearance.
+			# Repeating a tight steering arc keeps both drivers in the conflict.
+			if attempts%3==0:
+				if attempts>=6:bypass(p,target)
+				straight_reverse=2.8
+				avoidance=0
+		detour=Vector3.ZERO
+		if not g.driving and attempts>=3 and contact in ["AnimatableBody3D","CharacterBody3D"]:
+			# A stationary vehicle can also be blocking the sidewalk. Probe with
+			# the actual capsule, including behind us, before trying another side.
+			var pose:=body.global_transform
+			pose.origin+=Vector3.UP*0.06
+			var desired:=p.direction_to(target)
+			var best:=-INF
+			for i in 16:
+				var candidate:=desired.rotated(Vector3.UP,i*TAU/16)
+				var collision:=KinematicCollision3D.new()
+				var free:=5.0
+				if body.test_move(pose,candidate*free,collision):
+					free=collision.get_travel().length()
+				var score:=free+desired.dot(candidate)
+				if free>1.0 and score>best:
+					detour=candidate.rotated(Vector3.UP,-g.yaw)
+					best=score
+					avoidance=minf(1.0,free/5.0)
+			print("Foot detour ",detour)
 		if g.driving:print("State ",g.condition.parts(g.car)," fuel ",snappedf(g.venues.fuel,0.1)," timer ",snappedf(c.timer,0.1)," attempt ",attempts)
 		print("Contact ",contact," at ",idx," driving ",g.driving," job ",done_count()+1)
 		print("Obstacle ",p," aim ",target," t ",elapsed)
 	if avoidance>0:avoidance-=time
 	if g.driving:
+		if straight_reverse>0:
+			straight_reverse-=time
+			Input.action_press("back")
+			return
 		var angle:=atan2(dir.x,-dir.z)
 		var reverse:=avoidance>0 or absf(angle)>1.83
 		if reverse:
@@ -199,7 +256,7 @@ func steer(time:float):
 			if g.car_speed>vmax+1:Input.action_press("jump_brake")
 			elif g.car_speed<vmax:Input.action_press("forward")
 	else:
-		if avoidance>0:dir=dir.rotated(Vector3.UP,1.36 if attempts%2 else -1.36)
+		if avoidance>0:dir=detour if not detour.is_zero_approx() else dir.rotated(Vector3.UP,1.36 if attempts%2 else -1.36)
 		if absf(dir.x)>0.01:Input.action_press("right" if dir.x>0 else "left",absf(dir.x))
 		if absf(dir.z)>0.01:Input.action_press("back" if dir.z>0 else "forward",absf(dir.z))
 		Input.action_press("run")

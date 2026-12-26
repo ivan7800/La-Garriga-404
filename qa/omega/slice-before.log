@@ -1,0 +1,47 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=3903 preset=1 cached=true
+Leg 1.0 walk car false t 0.1 from (0.0, 0.0, 4.0) to (0.0, 0.0, 4.0)
+Leg 1.1 walk car false t 12.1 from (0.0, 0.0, 4.0) to (61.83, 0.0, -120.76)
+Contact AnimatableBody3D at 28 driving false job 1
+Obstacle (4.148981, 0.0, 1.978641) aim (28.0, 0.0, -8.0) t 14.7000000000001
+CAFE true t=46.0499999999995
+COMPLETE 1 t 46.1
+Leg 2.0 foot car false t 46.2 from (61.87284, 0.0, -116.9538) to (61.83, 0.0, -120.76)
+Leg 2.1 foot car false t 58.2 from (61.87284, 0.0, -116.9538) to (105.44, 0.0, -159.14)
+COMPLETE 2 t 69.7
+LOAN job 3 t 69.7
+Leg 3.0 drive car false t 69.8 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 3.1 drive car false t 69.8 from (105.44, 0.0, -159.14) to (-176.44, 0.0, -314.18)
+COMPLETE 3 t 210.9
+Leg 4.0 timed car false t 210.9 from (-176.9274, 0.0, -312.8616) to (-176.44, 0.0, -314.18)
+Leg 4.1 timed car false t 211.0 from (-176.9274, 0.0, -312.8616) to (-305.06, 0.0, -423.62)
+State (10, 0, 0, 2) fuel 78.8 timer 236.4 attempt 1
+Contact none at 5 driving true job 4
+Obstacle (-179.3168, 0.0, -306.053) aim (-180.22, 0.0, -300.6) t 214.650000000015
+COMPLETE 4 t 251.2
+Leg 5.0 fight car false t 251.2 from (-305.6768, 0.0, -422.3466) to (-305.06, 0.0, -423.62)
+Leg 5.0 fight car false t 251.3 from (-303.667, 0.0, -421.5832) to (-305.06, 0.0, -423.62)
+Leg 5.1 fight car false t 263.3 from (-303.667, 0.0, -421.5832) to (-107.02, 0.0, -241.46)
+COMPLETE 5 t 334.2
+Leg 6.0 walk car false t 334.3 from (-109.2286, 0.0, -242.8721) to (-107.02, 0.0, -241.46)
+Leg 6.1 walk car false t 346.3 from (-109.2286, 0.0, -242.8721) to (-305.06, 0.0, -423.62)
+Leg 6.1 walk car false t 415.1 from (-305.3121, 0.0, -419.5865) to (-128.9, 0.0, -198.97)
+COMPLETE 6 t 486.1
+Leg 7.0 choice car false t 486.2 from (-132.372, 0.0, -201.0235) to (-128.9, 0.0, -198.97)
+Leg 7.1 choice car false t 498.2 from (-132.372, 0.0, -201.0235) to (-11.13, 0.0, -47.19)
+COMPLETE 7 t 547.4
+Leg 8.0 foot car false t 547.5 from (-13.10036, 0.0, -50.81478) to (-11.13, 0.0, -47.19)
+Leg 8.1 foot car false t 559.5 from (-13.10036, 0.0, -50.81478) to (-235.52, 0.0, 118.06)
+Leg 8.1 foot car false t 630.2 from (-236.1339, 0.0, 113.993) to (-140.19, 0.0, 47.53)
+COMPLETE 8 t 672.9
+LOAN job 9 t 673.0
+Leg 9.0 drive car false t 673.0 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 9.1 drive car false t 673.1 from (-140.19, 0.0, 47.53) to (-64.92, 0.0, 198.78)
+COMPLETE 9 t 691.1
+Leg 10.0 escape car false t 691.2 from (-66.52975, 0.0, 198.9546) to (-64.92, 0.0, 198.78)
+Leg 10.1 escape car false t 691.2 from (-66.52975, 0.0, 198.9546) to (-235.52, 0.0, 118.06)
+COMPLETE 10 t 719.0
+LG404_BOOT ms=2754 preset=1 cached=true
+SLICE [10, 718.999999999894, true, true, false, true, true, true, true, true, true, true]
+LG404_SLICE false

@@ -4,11 +4,12 @@
   "gold": false,
   "baseline": "663dafa8973233174e93544823fc0c983826e7a0",
   "branch": "omega-404-overdrive",
-  "gate": "G0",
+  "gate": "G1",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "base": 479,
-    "classic": 43
+    "classic": 43,
+    "snapshots": "25/25 qa/save-after.log"
   },
   "previous": {
     "version": "0.13",
@@ -60,5 +61,6 @@
     ],
     "edition": "Realism"
   },
-  "next": "Validar integridad de guardado y rutas"
+  "next": "Verificar recorridos consecutivos y perfilado",
+  "current": "00c7934"
 }

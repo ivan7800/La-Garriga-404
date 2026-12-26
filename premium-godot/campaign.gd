@@ -380,6 +380,46 @@ func tick(dt:float)->void:
 	if auto_time>=30 and not game.test_mode:
 		auto_time=0
 		save()
+
+const Snapshot = preload("res://progress.gd")
+const CHECKSUM := "; LG404 SHA256="
+# Mandatory fields common to legacy life slots. Keep negative campaign cash
+# valid, as the prologue pays credits separately. Inventory includes bit 32.
+const LIMITS := {
+	"chapter":45, "errands":80, "truth":5, "mode":3, "health":100,
+	"bag":(1 << 33)-1, "secrets":1023, "coat":2, "weather":3,
+	"blue":100, "red":100, "quality":3
+}
+
+static func valid_snapshot(cfg:ConfigFile)->bool:
+	for key in LIMITS:
+		var value = cfg.get_value("life",key,-1)
+		if value is not int or value < 0 or value > LIMITS[key]:return false
+	for key in ["n","cash","ammo","kits","kills"]:
+		var value = cfg.get_value("life",key,"missing")
+		if value is not int or (key!="cash" and value<0):return false
+	var revision:int = cfg.get_value("life","n")
+	if revision<1 or revision>9007199254740991:return false
+	for key in ["ca","radio","started","mute","touch"]:
+		if cfg.get_value("life",key,"missing") is not bool:return false
+	for key in ["hour","fuel","seconds"]:
+		var value = cfg.get_value("life",key,0 if key=="seconds" else -1)
+		if typeof(value) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(value) or value<0:return false
+		if (key=="hour" and value>24) or (key=="fuel" and value>100):return false
+	return true
+
+static func read_snapshot(path:String)->ConfigFile:
+	if not FileAccess.file_exists(path):return null
+	var body := FileAccess.get_file_as_string(path)
+	# ConfigFile ignores comments, so older builds can still load new snapshots.
+	if body.begins_with(CHECKSUM):
+		var expected := body.get_slice("\n",0)
+		body = body.substr(expected.length()+1)
+		if expected != CHECKSUM + body.sha256_text():return null
+	var cfg := ConfigFile.new()
+	if cfg.parse(body)!=OK or not valid_snapshot(cfg):return null
+	return cfg
+
 func save()->bool:
 	# Two independent snapshots. Previous campaign credits remain in the legacy file.
 	var cfg:=ConfigFile.new()
@@ -395,7 +435,9 @@ func save()->bool:
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
 	var path:=prefix+str(slot)+".cfg"
-	if cfg.save(path)!=OK or ConfigFile.new().load(path)!=OK:
+	var body := cfg.encode_to_text()
+	var content := CHECKSUM + body.sha256_text() + "\n" + body
+	if not valid_snapshot(cfg) or not Snapshot.write_snapshot(path,content):
 		game.note("Error al guardar")
 		return false
 	serial+=1
@@ -407,18 +449,10 @@ func read_int(cfg:ConfigFile,key:String,limit:int)->int:
 func restore()->void:
 	var best:ConfigFile
 	for i in 2:
-		var cfg:=ConfigFile.new()
-		if cfg.load(prefix+str(i)+".cfg")!=OK:continue
-		var valid:=true
-		for field in ["n","chapter","errands","truth","mode","cash","health","ammo","kits","bag","secrets","kills","coat","weather","blue","red","quality"]:
-			if typeof(cfg.get_value("life",field,"missing"))!=TYPE_INT:valid=false
-		for field in ["ca","radio","started","mute","touch"]:
-			if typeof(cfg.get_value("life",field,"missing"))!=TYPE_BOOL:valid=false
-		for field in ["hour","fuel"]:
-			if typeof(cfg.get_value("life",field,"missing")) not in [TYPE_FLOAT,TYPE_INT]:valid=false
-		if not valid:continue
-		var n:int=cfg.get_value("life","n",0)
-		if n<=serial or not cfg.has_section_key("life","chapter"):continue
+		var cfg := read_snapshot(prefix+str(i)+".cfg")
+		if not cfg:continue
+		var n:int = cfg.get_value("life","n")
+		if n<=serial:continue
 		best=cfg
 		last_slot=i
 		serial=n
@@ -462,8 +496,10 @@ func restore_route(cfg:ConfigFile)->void:
 	midway=false
 	choice=false
 	if not active() or not cfg.has_section("route"):return
-	if cfg.get_value("route","mode",-1)!=mode:return
-	if cfg.get_value("route","job",-1)!=(chapter if mode==1 else errands):return
+	var saved_mode = cfg.get_value("route","mode",-1)
+	var saved_job = cfg.get_value("route","job",-1)
+	if saved_mode is not int or saved_mode!=mode:return
+	if saved_job is not int or saved_job!=(chapter if mode==1 else errands):return
 	var middle=cfg.get_value("route","midway",false)
 	var remaining=cfg.get_value("route","seconds",0.0)
 	var enemy=cfg.get_value("route","enemy",100)

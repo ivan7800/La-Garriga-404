@@ -1,0 +1,29 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1518 preset=1 cached=true
+PASS: private fixture profile
+PASS: legacy JSON upgrade
+PASS: changed JSON generation discards damaged snapshot
+PASS: invalid checksum type ignored without script error
+PASS: failed JSON write preserves both slots
+PASS: first campaign snapshot
+PASS: second campaign snapshot
+PASS: ConfigFile compatibility
+PASS: ownership, choices, bank and garage
+PASS: contract 17 route and timer
+PASS: parseable damage falls back to previous balance
+PASS: interrupted campaign write falls back
+PASS: invalid legacy field chapter falls back
+PASS: invalid legacy field mode falls back
+PASS: invalid legacy field fuel falls back
+PASS: invalid legacy field hour falls back
+PASS: invalid legacy field weather falls back
+PASS: invalid legacy field health falls back
+PASS: invalid legacy field truth falls back
+PASS: invalid legacy field ammo falls back
+PASS: invalid legacy field n falls back
+PASS: malformed legacy route keeps valid inventory without resuming
+PASS: legacy campaign migration
+PASS: failed campaign write preserves both slots
+PASS: successful retry after interruption
+LG404_SAVE_QA 25/25

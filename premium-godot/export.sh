@@ -38,6 +38,9 @@ timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-t
 grep -q LG404_QA "$temp/linux-qa"
 grep -q "cached=true" "$temp/linux-qa"
 ! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
+XDG_DATA_HOME="$temp/pilot-data" timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --overdrive --pilot-test --touch 2>&1 | tee "$temp/pilot-qa"
+grep -q '^LG404_PILOT ok=true laps=6 ' "$temp/pilot-qa"
+! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/pilot-qa" || exit 1
 cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd JUGAR.cmd JUGAR-ULTRA.cmd JUGAR-LIGERO.cmd "$temp/win/"
 cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh pc-ultra.sh jugar-ligero.sh "$temp/linux/"
 (cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha013/LaGarriga.pck")

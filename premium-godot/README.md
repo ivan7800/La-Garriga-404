@@ -4,7 +4,7 @@
 
 ## Piloto local OVERDRIVE · Alpha
 
-En el menú de inicio elige **OVERDRIVE / El Passeig**. La carrera enfrenta a dos coches por seis controles. En Huida evita que la patrulla se mantenga a menos de 6,33 m durante dos segundos. Cruza todas las puertas en menos de 60 s. El reloj comienza al acelerar o retroceder. Los tiempos se separan por perfil, modo y firme en overdrive-N.json. Las partidas de historia no cambian.
+En el menú de inicio elige **OVERDRIVE / El Passeig**. También puedes iniciar el ejecutable con `-- --overdrive` o `-- --overdrive --chase`. La carrera enfrenta a dos coches por seis controles. En Huida evita que la patrulla se mantenga a menos de 6,33 m durante dos segundos. Cruza todas las puertas en menos de 60 s. El reloj comienza al acelerar o retroceder. Los tiempos se separan por perfil, modo y firme en overdrive-N.json. Las partidas de historia no cambian.
 
 WASD o flechas para acelerar, frenar, retroceder y girar. Espacio para derrapar, Mayús para nitro. Con mando usa los gatillos, el stick izquierdo, A y B. Tab o Y cambia de modo y reinicia. R o Back reinicia. L antes de salir alterna el firme mojado. V desactiva vibración, humo y variación de campo visual. M silencia. Esc o Start regresa al inicio. En táctil, ± cambia el tamaño de las zonas de control. Evita los bolardos y frena antes de la bifurcación. La asistencia del modo historia está en J → Pedir coche al contacto, a pie junto al contacto antes de aceptar un trayecto. Espera si hay tráfico.
 

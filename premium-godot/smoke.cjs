@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core')
 ;(async()=>{
- const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+ const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chrome'}),headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
  try {
   const page=await browser.newPage({hasTouch:true,viewport:{width:1280,height:720}})
   page.on('pageerror',e=>console.error(e.message))
@@ -8,7 +8,8 @@ const { chromium } = require('playwright-core')
   const signal=(name)=>page.waitForEvent('console',{predicate:m=>m.text().includes(name),timeout:120000})
   await page.goto('http://127.0.0.1:8774/')
   await Promise.all([signal('LG404_READY'),page.locator('a[href="premium/"]').click()])
-  await page.locator('canvas').first().waitFor({state:'visible'})
+  await page.locator('#canvas').waitFor({state:'visible', timeout:120000})
+  console.log('LG404_CANVAS', await page.locator('#canvas').boundingBox())
   await page.screenshot({path:"menu.png",timeout:100000})
   await Promise.all([signal('LG404_PLAY'),page.touchscreen.tap(180,198)])
   await page.waitForTimeout(1400)

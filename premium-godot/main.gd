@@ -488,6 +488,11 @@ func _ready()->void:
 	elif "--capture-qa" in OS.get_cmdline_user_args():call_deferred("capture_qa")
 	else:
 		menu.open("home")
+		# Release templates disallow scene paths on the command line. Route this
+		# explicit launch through the same transition as the home button, once.
+		if "--overdrive" in args and not Engine.has_meta("omega_launched"):
+			Engine.set_meta("omega_launched",true)
+			menu.call_deferred("launch_pilot")
 		if OS.has_feature("web"):print("LG404_READY")
 func run_bench(short:bool)->void:
 	var tester=preload("res://benchmark.gd").new()

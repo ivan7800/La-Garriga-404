@@ -194,7 +194,14 @@ func advance(target:Vector3,dt:float)->String:
 	if roadblock.visible:
 		chase(roadblock,blocking_path,(6+2*level)*dt)
 		gap=minf(gap,roadblock.position.distance_to(target))
-	close_time=close_time+dt if gap<5 and sight else 0
+	# Sharing a last known position cannot authorize capture through a wall.
+	var contact:=false
+	if gap<5 and sight:
+		for unit in [self,backup,roadblock]:
+			if unit.visible and unit.position.distance_squared_to(target)<25 and sees(unit,target):
+				contact=true
+				break
+	close_time=close_time+dt if contact else 0
 	clear_time=clear_time+dt if gap>16 else 0
 	if close_time>=1.8:
 		stop()

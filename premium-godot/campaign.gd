@@ -59,6 +59,11 @@ var contact:Node3D
 var nameplate:Label3D
 var enemy_hp:=100
 var combat_clock:=0.0
+var last_shot:=false
+var punch_side:=1.0
+var pending_strike:=false
+var warning:=false
+const ATTACK_PERIOD:=[1.55,1.55,1.85,1.42,1.7]
 var reload_time:=0.0
 var timer:=0.0
 var cover:=false
@@ -184,6 +189,8 @@ func tell(text:String)->void:
 	line_time=7
 func sync()->void:
 	contact.visible=active() and phase==0 or game.film.remaining>0
+	warning=false
+	pending_strike=false
 	rival.visible=active() and phase==1 and task()[3]=="fight" and enemy_hp>0
 	if contact.visible and game.film.remaining<=0:
 		contact.position=location()+Vector3(1.8,0,0)
@@ -306,6 +313,9 @@ func hit(ranged:bool)->bool:
 	if not game.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():return false
 	if ranged:ammo-=1
 	else:energy-=12
+	last_shot=ranged
+	if not ranged:punch_side=-punch_side
+	game.ambience.impact(15 if ranged else 8,false,game.prefs.gain(1))
 	reload_time=0.36
 	enemy_hp-=55 if ranged else 35
 	if enemy_hp<=50:wing.hide()
@@ -320,7 +330,12 @@ func tick(dt:float)->void:
 	if Input.is_action_just_pressed("heal") and kits>0 and health<100:
 		kits-=1
 		health=mini(100,health+55)
-	if Input.is_action_just_pressed("strike"):hit(false)
+	# Accept one early melee tap in the final 100 ms of recovery.
+	if game.driving or not rival.visible:pending_strike=false
+	elif Input.is_action_just_pressed("strike") and reload_time<=0.1:pending_strike=true
+	if pending_strike and reload_time<=0:
+		pending_strike=false
+		hit(false)
 	if Input.is_action_just_pressed("fire"):hit(true)
 	if not game.driving and (game.prefs.auto_run or Input.is_action_pressed("run")) and game.character.velocity.length()>3.5:energy=maxf(0,energy-13*dt)
 	else:energy=minf(100,energy+8*dt)
@@ -354,14 +369,18 @@ func tick(dt:float)->void:
 			ray.to=point+Vector3.UP
 			if space.intersect_ray(ray).is_empty():health-=7 if cover else 10
 			flank_time=0
+	warning=false
 	if rival.visible and not game.driving:
 		var d:float=rival.position.distance_to(game.character.position)
 		if d<11 and Vector2(rival.position.x,rival.position.z).distance_to(Vector2(game.character.position.x,game.character.position.z))>0.05:
 			var check:=PhysicsRayQueryParameters3D.create(rival.position+Vector3.UP,game.character.position+Vector3.UP,1,[game.character.get_rid()])
 			var blocked:=not game.get_world_3d().direct_space_state.intersect_ray(check).is_empty()
 			rival.look_at(Vector3(game.character.position.x,0,game.character.position.z))
-			combat_clock+=dt
-			if combat_clock>=[1.55,1.55,1.85,1.42,1.7][faction] and not blocked:
+			var period:float=ATTACK_PERIOD[faction]
+			# Breaking line of sight cancels the last part of the wind-up.
+			combat_clock=minf(combat_clock,period-0.42) if blocked else combat_clock+dt
+			warning=not blocked and combat_clock>=period-0.4 and combat_clock<period
+			if combat_clock>=period and not blocked:
 				combat_clock=0
 				health-=3 if cover else 14
 	if health<=0:

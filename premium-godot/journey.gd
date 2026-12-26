@@ -34,6 +34,7 @@ var idle:=0.0
 var attempts:=0
 var incident:=Vector3.INF
 var straight_reverse:=0.0
+var reverse_lane:=false
 
 # Exclude the blocked junction from this one query, never from police or GPS.
 # The resulting detour is driven with normal inputs, including the U-turn.
@@ -135,6 +136,7 @@ func steer(time:float):
 		idle=0.0
 		avoidance=0.0
 		straight_reverse=0
+		reverse_lane=false
 		prev=p
 		print("Leg ",done_count()+1,".",c.phase," ",c.task()[3]," car ",collect," t ",snappedf(elapsed,0.1)," from ",p," to ",dest)
 	var d:=p.distance_to(dest)
@@ -152,6 +154,12 @@ func steer(time:float):
 		idx+=1
 		avoidance=0
 	var target:=path[idx] if d>5 else dest
+	if g.driving and c.phase==1 and idx+3<path.size() and d>10:
+		var upcoming:=path[idx+3]
+		var bend:=p.direction_to(target).angle_to(p.direction_to(upcoming))
+		# Anticipate sharp turns instead of targeting the end of the current lane.
+		if bend>0.42 and bend<1.6:
+			target=target.lerp(upcoming,0.28)
 	if not g.driving and step%4==0:
 		var space=g.get_world_3d().direct_space_state
 		for i in range(mini(idx+18,path.size()-1),idx,-1):
@@ -182,7 +190,7 @@ func steer(time:float):
 	if not g.driving and not collect and d< (2.65 if c.rival.visible else 4.2):
 		if c.rival.visible:
 			if c.health<40 and c.kits>0:Input.action_press("heal")
-			elif c.reload_time<=0:c.hit(false)
+			if c.reload_time<=0:c.hit(false)
 		else:g.interact()
 		return
 	if p.distance_to(prev)>1.0:
@@ -239,6 +247,17 @@ func steer(time:float):
 			Input.action_press("back")
 			return
 		var angle:=atan2(dir.x,-dir.z)
+		# Follow the lane backwards if it reverses along the street we just used.
+		# Hold the gear until a bend, then return to the regular driver.
+		if c.midway and not reverse_lane and idx<5 and absf(angle)>2.7 and absf(g.car_speed)<1.0:
+			reverse_lane=true
+		if reverse_lane:
+			if absf(angle)<2.05 or avoidance>0:
+				reverse_lane=false
+			else:
+				Input.action_press("back")
+				if absf(dir.x)>0.035:Input.action_press("right" if dir.x>0 else "left",minf(1,absf(dir.x)*2.0))
+				return
 		var reverse:=avoidance>0 or absf(angle)>1.83
 		if reverse:
 			Input.action_press("back")

@@ -142,7 +142,10 @@ func _draw()->void:
 	if cpn.rival.visible and game.active_position().distance_to(cpn.rival.position)<25:
 		draw_rect(Rect2(24,381,344,52),dark)
 		line_text(Vector2(38,404),cpn.CREWS[cpn.faction]+"   /   "+("2" if cpn.wing.visible else "1"),18,Color("ffb38b"))
-		draw_rect(Rect2(38,414,cpn.enemy_hp*3,6),Color("e37964"))
+		var connected:bool=cpn.reload_time>0.22
+		draw_rect(Rect2(38,414,cpn.enemy_hp*3,6),accent if connected else Color("e37964"))
+		if cpn.warning:
+			line_text(Vector2(230,404),cpn.tr2("¡Cúbrete!","Cobreix-te!") if not cpn.cover else cpn.tr2("A cubierto","A cobert"),16,accent)
 	if cpn.active():
 		draw_rect(Rect2(24,341,410,35),dark)
 		line_text(Vector2(38,365),cpn.title(),17,accent)

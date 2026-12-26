@@ -1,8 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.13.1 · Rendimiento · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.14 · Gameplay Revolution · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-## Piloto local OVERDRIVE · Alpha
+**Alpha 0.14** · La suspensión redistribuye la carga entre ruedas y las averías laterales reducen el agarre. En OVERDRIVE, V desactiva el impulso de cámara, las chispas y el cambio dinámico de campo visual. En combate, el aviso de ataque da tiempo a cubrirse. Una pulsación de golpe en los últimos 100 ms de recuperación se conserva hasta que termina el movimiento.
+
+## Piloto OVERDRIVE · Alpha
 
 En el menú de inicio elige **OVERDRIVE / El Passeig**. También puedes iniciar el ejecutable con `-- --overdrive` o `-- --overdrive --chase`. La carrera enfrenta a dos coches por seis controles. En Huida evita que la patrulla se mantenga a menos de 6,33 m durante dos segundos. Cruza todas las puertas en menos de 60 s. El reloj comienza al acelerar o retroceder. Los tiempos se separan por perfil, modo y firme en overdrive-N.json. Las partidas de historia no cambian.
 

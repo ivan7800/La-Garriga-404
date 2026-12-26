@@ -393,6 +393,7 @@ func impact(speed:float,normal:=Vector3.ZERO)->void:
 	if speed<5 or cooldown>0:return
 	if speed>13:campaign.health-=roundi(speed*0.6)
 	cooldown=0.7
+	ambience.impact(speed,true,prefs.gain(1))
 	condition.hit(car,normal,speed)
 	if patrol.level:patrol.level=mini(5,patrol.level+1)
 
@@ -746,6 +747,7 @@ func _physics_process(dt:float)->void:
 	if menu.page=="capture":return
 	if Input.is_action_just_pressed("mute") and (not paused or Input.is_physical_key_pressed(KEY_M)):
 		ambience.muted=not ambience.muted
+		if ambience.muted:ambience.impact_player.stop()
 		note("Audio desactivado" if ambience.muted else "Audio activado")
 	if input_guard>0:
 		input_guard-=1

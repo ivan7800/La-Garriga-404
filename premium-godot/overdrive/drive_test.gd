@@ -91,9 +91,57 @@ func run() -> void:
 	ticks(95, 1)
 	car.impact("incoming", Vector3.BACK, Vector3.BACK * 40, true)
 	check(car.score == 0, "faster oncoming rival cannot credit the player")
+	suspension()
 	stress()
 	print("LG404_DRIVE ", checks - failures, "/", checks, " passed")
 	quit(0 if failures == 0 else 1)
+
+# Collisions are injected into the same handler used after move_and_slide.
+# Brake trials start at the governed speed after all transients settle.
+func stopping_distance(normal: Vector3, handbrake: bool) -> float:
+	car.reset()
+	if normal != Vector3.ZERO:
+		car.impact("test barrier", normal, normal * 42.0)
+	ticks(420, 1)
+	check(is_equal_approx(car.speed, car.tuning.top_speed), "common braking entry speed")
+	var distance := 0.0
+	for i in 300:
+		car.step(DT, -1.0, 0.0, handbrake, false)
+		distance += car.speed * DT
+		if car.speed == 0:
+			return distance
+	return INF
+
+func suspension() -> void:
+	car.reset()
+	ticks(120, 1)
+	check(car.wheel_load.z > car.wheel_load.x and car.wheel_load.x == car.wheel_load.y, "rearward load under acceleration")
+	ticks(30, -1)
+	check(car.wheel_load.x > car.wheel_load.z and car.pitch < 0, "front load under braking")
+	ticks(120, 0, 0, true)
+	check(car.wheel_load.is_equal_approx(Vector4.ONE * 0.25), "springs settle at rest")
+	ticks(240, 1)
+	ticks(35, 1, 1)
+	check(car.wheel_load.x > car.wheel_load.y and car.wheel_load.z > car.wheel_load.w, "outside wheels loaded in turn")
+	car.reset()
+	check(car.wheel_load == Vector4.ONE * 0.25, "reset restores wheel loads")
+	var clean := stopping_distance(Vector3.ZERO, false)
+	var front := stopping_distance(Vector3.BACK, false)
+	var rear := stopping_distance(Vector3.FORWARD, true)
+	var side := stopping_distance(Vector3.LEFT, false)
+	print("LG404_BRAKE speed_m_s=", car.tuning.top_speed, " clean_m=", clean, " front_m=", front, " rear_handbrake_m=", rear, " side_m=", side)
+	check(is_finite(front) and front > clean * 1.15, "damaged front brakes increase stopping distance")
+	check(is_finite(rear) and rear > clean * 1.35, "rear damage impairs handbrake without disabling it")
+	check(is_finite(side) and side > clean * 1.05, "damaged tyre loses grip")
+	car.reset()
+	ticks(180, 1)
+	var loaded := car.speed
+	car.reset()
+	var sensitivity := car.tuning.load_sensitivity
+	car.tuning.load_sensitivity = 0.0
+	ticks(180, 1)
+	check(car.speed > loaded and is_equal_approx(car.speed, 24.0), "suspension distribution changes available traction")
+	car.tuning.load_sensitivity = sensitivity
 
 # Accelerated simulation only. This does not measure renderer or full-scene FPS.
 func stress() -> void:
@@ -106,6 +154,8 @@ func stress() -> void:
 			car.impact(str(second), -car.velocity.normalized())
 		valid = valid and car.velocity.is_finite() and car.velocity.y == 0 and absf(car.yaw) <= PI
 		valid = valid and car.nitro >= 0 and car.nitro <= 100 and car.damage.values().max() <= 1
+		var load := car.wheel_load
+		valid = valid and load[load.min_axis_index()] > 0 and is_equal_approx(load.dot(Vector4.ONE), 1.0)
 		valid = valid and car._passes.size() <= 32 and car._contacts.size() <= 32
 	check(valid, "108000 isolated physics steps with bounded events, motion and damage")
 

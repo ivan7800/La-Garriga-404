@@ -2,6 +2,8 @@ extends Node3D
 # Traffic follows closed OSM routes. Pedestrians follow local paths.
 var actors: Array[Dictionary] = []
 var motors:Array[AnimatableBody3D]=[]
+var traffic_positions := PackedVector3Array()
+var obstacles := PackedVector3Array()
 var game: Node3D
 var city: Node3D
 const PALETTE = ["a23f36","49677b","d1b894","526557","ded9cc","c5893a"]
@@ -34,7 +36,8 @@ func populate(owner_game: Node3D) -> void:
 			body.collision_layer = 2
 			body.collision_mask = 0
 			add_child(body)
-			var parts := []
+			var parts: Array[Node3D] = []
+			var hinges: Array[Node3D] = []
 			var color := Color(PALETTE[count%PALETTE.size()])
 			if motor:
 				preload("res://fleet.gd").build(city,body,count,false)
@@ -60,6 +63,7 @@ func populate(owner_game: Node3D) -> void:
 						parts.append(pivot)
 						var joint:=Node3D.new()
 						pivot.add_child(joint)
+						hinges.append(joint)
 						joint.name="Hinge"
 						joint.position.y=-0.414 if leg else -0.286
 						var fabric:=Color("263344") if leg else color
@@ -71,7 +75,7 @@ func populate(owner_game: Node3D) -> void:
 						city.bake_parts(joint,100)
 				city.bake_parts(body,100)
 				for limb in parts:city.bake_parts(limb,100)
-			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"phase":0.0,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
+			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"hinges":hinges,"phase":count*2.4,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
 			if motor:
 				var curve := make_loop(road.points)
 				actor.curve = curve
@@ -111,88 +115,114 @@ func make_loop(points:Array) -> Curve3D:
 	curve.add_point(curve.get_point_position(0))
 	return curve
 
+# Compare every car against the same snapshot. Hidden, borrowed cars are
+# excluded. Only brake behind traffic in this lane, with a progressive gap.
+func following_speed(pos:Vector3, heading:Vector3, speed:float) -> float:
+	for other in traffic_positions:
+		var gap := other-pos
+		if gap.length_squared()>100.0:continue
+		var forward := gap.dot(heading)
+		if forward>0 and absf(gap.cross(heading).y)<1.9:
+			speed=minf(speed,maxf(0.0,(forward-4.9)*1.6))
+	return speed
+
 func advance(dt:float) -> void:
-	var eye:Vector3=game.cam.global_position if game.cam else game.active_position()
+	var player:Vector3=game.active_position()
+	var eye:Vector3=game.cam.global_position if game.cam else player
 	var animate_sq:=1600.0 if game.quality==0 else 10000.0
+	var hour:float=game.climate.hour
+	var shift:bool=(hour>=7 and hour<9) or (hour>=17 and hour<19)
+	var lunch:bool=hour>=13 and hour<15
+	var wet:bool=game.climate.wetness>0.5
+	var paces := Vector3(1.72 if shift else 1.12,1.52 if lunch else 1.26,1.66 if hour<10 else 1.38)
+	traffic_positions.clear()
+	for car in motors:
+		if car.visible:traffic_positions.append(car.position)
+	obstacles.clear()
+	if game.car.visible:obstacles.append(game.car.position)
+	if game.red!=game.car and game.red.visible:obstacles.append(game.red.position)
+	if not game.driving and game.character.visible:obstacles.append(game.character.position)
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
 		if not body.visible:
-			if actor.motor or (game.climate.hour<6 and actor.routine!=2):continue
+			if actor.motor or (hour<6 and actor.routine!=2):continue
 			body.show()
 			body.collision_layer=2
-		if not actor.motor and game.climate.hour<6 and actor.routine!=2:
+		if not actor.motor and hour<6 and actor.routine!=2:
 			body.visible=false
 			body.collision_layer=0
 			continue
-		if not actor.motor:
-			var hour:float=game.climate.hour
-			var shift:bool=(hour>=7 and hour<9) or (hour>=17 and hour<19)
-			var lunch:bool=hour>=13 and hour<15
-			actor.speed=[1.72 if shift else 1.12,1.52 if lunch else 1.26,1.66 if hour<10 else 1.38][actor.routine]
 		var goal: Vector3 = actor.b
-		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_to(game.active_position())<22
-		if panic and goal.distance_to(game.active_position())<actor.a.distance_to(game.active_position()):
+		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_squared_to(player)<484
+		if panic and goal.distance_squared_to(player)<actor.a.distance_squared_to(player):
 			actor.b=actor.a
 			actor.a=goal
 			goal=actor.b
-		if actor.motor:
-			goal = actor.curve.sample_baked(fposmod(actor.distance+2.6,actor.length))
-		var heading := body.position.direction_to(goal)
+		var heading := -body.basis.z if actor.motor else body.position.direction_to(goal)
 		var blocked:bool=actor.motor and game.scenery.must_stop(body.position,heading)
-		for obstacle in [game.car,game.red,game.character]:
-			if not obstacle.visible: continue
-			if obstacle == game.character and game.driving: continue
-			var delta:Vector3 = obstacle.position-body.position
-			if delta.dot(heading)>0 and delta.length() < (7.5 if actor.motor else 3.2):
+		for obstacle in obstacles:
+			var delta:Vector3 = obstacle-body.position
+			if delta.length_squared() >= (56.25 if actor.motor else 10.24):continue
+			if delta.dot(heading)>0:
 				blocked = true
+				break
 		if actor.motor:
-			if not blocked:
-				for other in motors:
-					if other==body or not other.visible:continue
-					var gap:=other.position-body.position
-					if gap.length_squared()<56.25 and gap.dot(heading)>0 and absf(gap.cross(heading).y)<1.9:
-						blocked=true
-						break
-			actor.pace=move_toward(actor.pace,0.0 if blocked else actor.speed,dt*(12 if blocked else 3))
+			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed)
+			actor.pace=move_toward(actor.pace,target,dt*(12 if target<actor.pace else 3))
 			var amount:float=actor.pace*dt
 			actor.travelled+=amount
 			actor.distance=fposmod(actor.distance+amount,actor.length)
 			var centre:Vector3=actor.curve.sample_baked(actor.distance)
 			var tangent:Vector3=centre.direction_to(actor.curve.sample_baked(fposmod(actor.distance+1.6,actor.length)))
-			var yield_space:bool=game.driving and game.car.position.distance_to(centre)<13 and tangent.dot(-game.car.basis.z)<-0.25
+			var yield_space:bool=game.driving and game.car.position.distance_squared_to(centre)<169 and tangent.dot(-game.car.basis.z)<-0.25
 			actor.offset=move_toward(actor.offset,2.22 if yield_space else 0.74,dt*1.8)
 			body.position=centre+tangent.cross(Vector3.UP)*actor.offset
-			if body.position.distance_squared_to(goal)>0.001: body.look_at(goal)
+			# The body is offset from the curve. Aiming back at its centre makes
+			# a car slide sideways even on a straight road.
+			if tangent.length_squared()>0.001:body.look_at(body.position+tangent)
 			continue
 		var animate:=body.position.distance_squared_to(eye)<animate_sq
 		if panic:actor.wait=0.0
 		if actor.wait>0 or blocked:
 			actor.wait=maxf(0,actor.wait-dt)
 			if not animate:continue
-			for part in actor.parts:
-				part.rotation.x=lerpf(part.rotation.x,0,dt*6)
-				var joint:Node3D=part.get_node("Hinge")
-				joint.rotation.x=lerpf(joint.rotation.x,0,dt*6)
-			if not blocked and actor.routine==1:actor.parts[1].rotation.x=1.1
+			var ease:=minf(1,dt*6)
+			for i in actor.parts.size():
+				var part:Node3D=actor.parts[i]
+				var joint:Node3D=actor.hinges[i]
+				var gesture:bool=not blocked and actor.routine==1 and i==1
+				part.rotation.x=lerpf(part.rotation.x,0.64 if gesture else 0.0,ease)
+				joint.rotation.x=lerpf(joint.rotation.x,1.18 if gesture else 0.0,ease)
 			continue
-		if body.position.distance_to(goal)<0.12:
+		if body.position.distance_squared_to(goal)<0.0144:
 			if not panic:
-				var work:bool=game.climate.hour>=8 and game.climate.hour<18
+				var work:bool=hour>=8 and hour<18
 				actor.wait=[0.6,3.8,6.0][actor.routine] if work else [4.0,1.2,2.0][actor.routine]
-				if game.climate.hour>=13 and game.climate.hour<15 and actor.routine==1:actor.wait=14.0
-				if game.climate.wetness>0.5:actor.wait*=0.2
+				if lunch and actor.routine==1:actor.wait=14.0
+				if wet:actor.wait*=0.2
 			actor.b=actor.a
 			actor.a=goal
 			continue
-		body.look_at(goal)
-		body.position=body.position.move_toward(goal,actor.speed*dt*(2.5 if panic else (1.45 if game.climate.wetness>0.5 or (actor.routine==0 and game.climate.hour<9) else 1.0)))
-		actor.phase+=dt*actor.speed*(8.1 if panic else 5.0)
+		if (-body.basis.z).dot(heading)<0.99999:body.look_at(goal)
+		actor.speed=paces[actor.routine]
+		var brisk:bool=wet or (actor.routine==0 and hour<9)
+		var distance:float=actor.speed*dt*(2.5 if panic else (1.45 if brisk else 1.0))
+		var from:=body.position
+		body.position=from.move_toward(goal,distance)
+		# Phase follows actual distance, including shortened steps at endpoints.
+		var stride:=1.84 if panic else (1.46 if brisk else 1.24)
+		actor.phase+=from.distance_to(body.position)*TAU/stride
 		if not animate:continue
-		for i in actor.parts.size():
-			var beat:float=actor.phase+(PI if i>=2 else 0.0)
-			var leg:bool=i%2==0
-			actor.parts[i].rotation.x=sin(beat)*(0.65 if panic else 0.39)*(1 if leg else -1)
-			actor.parts[i].get_node("Hinge").rotation.x=-maxf(0,cos(beat))*(1.14 if panic else 0.63) if leg else (1.08 if panic else 0.28+0.12*cos(beat))
+		var swing:=sin(actor.phase)*(0.65 if panic else (0.46 if brisk else 0.39))
+		var lift:=cos(actor.phase)
+		for leg in [0,2]:
+			var bend:=maxf(0,lift)*(1.14 if panic else 0.63)
+			actor.parts[leg].rotation.x=swing+0.46*bend
+			actor.hinges[leg].rotation.x=-bend
+			actor.parts[leg+1].rotation.x=-swing
+			actor.hinges[leg+1].rotation.x=1.08 if panic else 0.28+0.12*lift
+			swing=-swing
+			lift=-lift
 
 # Low-poly ellipsoids baked into the actor's rigid segments on spawn.
 func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:

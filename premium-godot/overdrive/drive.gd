@@ -15,6 +15,10 @@ var rpm := 850.0
 var drift := 0.0
 var pitch := 0.0
 var roll := 0.0
+# Fraction of total normal load, in front-left, front-right, rear-left, rear-right order.
+var wheel_load := Vector4.ONE * 0.25
+var _transfer := Vector2.ZERO
+var _transfer_rate := Vector2.ZERO
 var nitro := 50.0
 var boosting := false
 var score := 0
@@ -36,6 +40,9 @@ func reset(heading := 0.0) -> void:
 	drift = 0.0
 	pitch = 0.0
 	roll = 0.0
+	wheel_load = Vector4.ONE * 0.25
+	_transfer = Vector2.ZERO
+	_transfer_rate = Vector2.ZERO
 	nitro = 50.0
 	boosting = false
 	score = 0
@@ -56,6 +63,11 @@ func step(dt: float, throttle: float, steer: float, handbrake: bool, nitro_press
 	throttle = clampf(throttle, -1.0, 1.0)
 	steer = clampf(steer, -1.0, 1.0)
 	var grip := 1.0 - clampf(wetness, 0.0, 1.0) * tuning.wet_loss
+	# The last suspension state limits the next tick's available force.
+	var left := wheel_load.x + wheel_load.z
+	var tyre_wear := lerpf(float(damage.right), float(damage.left), left)
+	grip *= 1.0 - tuning.side_grip_loss * tyre_wear
+	grip *= 1.0 - tuning.load_sensitivity * (wheel_load.length_squared() * 4.0 - 1.0)
 	var before := speed
 	_powertrain(dt, throttle, handbrake, nitro_pressed, grip)
 
@@ -83,11 +95,23 @@ func step(dt: float, throttle: float, steer: float, handbrake: bool, nitro_press
 	else:
 		_drift_seconds = 0.0
 
-	# Damped suspension transfer is visual only, never tilt the collider.
-	var follow := 1.0 - exp(-tuning.suspension_rate * dt)
-	pitch = lerpf(pitch, clampf((speed - before) / dt * 0.003, -0.06, 0.06), follow)
-	roll = lerpf(roll, clampf(turn * speed * 0.004, -0.08, 0.08), follow)
-	rpm = lerpf(rpm, 850.0 + ratio * 5350.0 + absf(throttle) * 650.0, follow)
+	_suspend(dt, (speed - before) / dt, turn * speed)
+	rpm = lerpf(rpm, 850.0 + ratio * 5350.0 + absf(throttle) * 650.0, 1.0 - exp(-8.0 * dt))
+
+# Damped longitudinal and lateral transfer. Positive acceleration loads the
+# rear, a right turn loads the left. Keep the physics collider on the road.
+func _suspend(dt: float, acceleration: float, lateral_acceleration: float) -> void:
+	var target := Vector2(acceleration / tuning.wheelbase, lateral_acceleration / tuning.track_width)
+	target *= tuning.centre_height / 9.81
+	var omega := tuning.suspension_rate
+	var spring := (target - _transfer) * omega * omega
+	_transfer_rate += (spring - _transfer_rate * 2.0 * tuning.damping_ratio * omega) * dt
+	_transfer += _transfer_rate * dt
+	var rear := clampf(0.5 + _transfer.x, 0.15, 0.85)
+	var left := clampf(0.5 + _transfer.y, 0.1, 0.9)
+	wheel_load = Vector4((1.0 - rear) * left, (1.0 - rear) * (1.0 - left), rear * left, rear * (1.0 - left))
+	pitch = (rear - 0.5) * 0.17
+	roll = (left - 0.5) * 0.14
 
 func _powertrain(dt: float, throttle: float, handbrake: bool, request: bool, grip: float) -> void:
 	var was_boosting := boosting
@@ -101,12 +125,14 @@ func _powertrain(dt: float, throttle: float, handbrake: bool, request: bool, gri
 	var rate := tuning.acceleration * grip * (1.0 - 0.25 * float(damage.front))
 	if boosting:
 		rate *= 1.6
+	var front := wheel_load.x + wheel_load.y
+	var brake_wear := lerpf(float(damage.back), float(damage.front), front)
 	if handbrake:
 		target = 0.0
-		rate = (6.0 if absf(steering) > 0.2 else tuning.braking) * grip
+		rate = (6.0 if absf(steering) > 0.2 else tuning.braking) * grip * (1.0 - tuning.brake_loss * float(damage.back))
 	elif speed * throttle < 0:
 		target = 0.0
-		rate = tuning.braking * grip * absf(throttle)
+		rate = tuning.braking * grip * absf(throttle) * (1.0 - tuning.brake_loss * brake_wear)
 	elif absf(speed) > absf(target):
 		rate = tuning.coast
 	else:

@@ -14,6 +14,9 @@ var cars:Array[CharacterBody3D]=[]
 var wheels:Array[Node3D]
 var gates:Array
 var beacons:Node3D
+var kick:=0.0
+var camera_heading:=0.0
+var sparks:=CPUParticles3D.new()
 var smoke:=CPUParticles3D.new()
 var chase:=false
 var comfort:=false
@@ -91,6 +94,25 @@ func _ready():
 	smoke.position=Vector3(0.3,1.1,-1.7)
 	smoke.emitting=false
 	car.add_child(smoke)
+	# One reusable burst, in world space so debris stays at the contact.
+	sparks.emitting=false
+	sparks.one_shot=true
+	sparks.amount=10
+	sparks.explosiveness=1
+	sparks.lifetime=0.32
+	sparks.direction=Vector3.UP
+	sparks.spread=78
+	sparks.initial_velocity_min=2
+	sparks.initial_velocity_max=5
+	sparks.gravity=Vector3.DOWN*14
+	var chip:=BoxMesh.new()
+	chip.size=Vector3(0.035,0.07,0.035)
+	var amber:=StandardMaterial3D.new()
+	amber.albedo_color=Color("ffb64b")
+	amber.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	chip.material=amber
+	sparks.mesh=chip
+	add_child(sparks)
 	add_child(audio)
 	add_child(ui)
 	ui.command.connect(command)
@@ -124,6 +146,11 @@ func reset(pursuit:bool):
 	smoke.emitting=false
 	smoke.restart()
 	smoke.emitting=false
+	kick=0
+	camera_heading=0.061
+	sparks.emitting=false
+	sparks.visible=false
+	if audio.impact_player:audio.impact_player.stop()
 	drive.reset(0.061)
 	condition.repair(car)
 	beacons.visible=chase
@@ -154,8 +181,12 @@ func command(key:String):
 			comfort=not comfort
 			smoke.emitting=drive.damage.front>0.6 and not comfort
 			notify(ui.t("Confort","Confort")+(" ON" if comfort else " OFF"))
+			if comfort:
+				sparks.visible=false
+				kick=0
 		"M":
 			muted=not muted
+			if muted and audio.impact_player:audio.impact_player.stop()
 			notify(ui.t("Audio","Àudio")+(" OFF" if muted else " ON"))
 		"Esc":
 			if paused_for_exit:return
@@ -172,6 +203,14 @@ func reward(kind:StringName,_id:String,points:int):
 	notify(label+"  +%d"%points)
 
 func hit(_zone:String,force:float):
+	if not muted:audio.impact(force,true)
+	if not comfort and force>6:
+		kick=clampf(force/28,0,1)
+		var edge:Vector3={"front":Vector3.FORWARD*2,"back":Vector3.BACK*2,"left":Vector3.LEFT,"right":Vector3.RIGHT}[_zone]
+		sparks.position=car.to_global(edge+Vector3.UP*0.55)
+		sparks.visible=true
+		sparks.restart()
+		sparks.emitting=true
 	var d:=drive.damage
 	car.set_meta("parts",Vector4i(roundi(d.front*100),roundi(maxf(d.left,d.right)*100),roundi(d.back*100),0))
 	condition.reshape(car)
@@ -184,7 +223,7 @@ func _physics_process(dt:float):
 	var controls:=ui.sample()
 	if result=="" and (started or controls[0]!=0):
 		advance(dt,controls)
-	update_view()
+	update_view(dt)
 
 func advance(dt:float,controls:Array):
 	started=true
@@ -266,20 +305,25 @@ func move_bot(i:int,dt:float):
 	bot.set_meta("stuck",stuck)
 	for wheel in bot.get_meta("wheels"):wheel.rotate_x(-speed*dt/0.36)
 
-func update_view():
+func update_view(dt:=0.0):
+	var pace:=clampf(absf(drive.speed)/32,0,1)
+	var response:=1.0-exp(-dt*9.0)
+	camera_heading=drive.yaw if comfort or dt==0 else lerp_angle(camera_heading,drive.yaw,response)
+	var back:=Vector3.BACK.rotated(Vector3.UP,camera_heading)
+	kick=move_toward(kick,0,dt*4.5)
 	var focus:=car.position+Vector3.UP*1.35
-	var eye:=focus+car.basis.z*6.8+Vector3.UP*2.35
+	var eye:=focus+back*(6.8 if comfort else 6.8+0.85*pace-0.44*kick)+Vector3.UP*2.35
 	var ray:=PhysicsRayQueryParameters3D.create(focus,eye,1,[car.get_rid()])
 	var wall:=get_world_3d().direct_space_state.intersect_ray(ray)
 	cam.position=eye if wall.is_empty() else wall.position+wall.normal*0.24
-	cam.look_at(focus-car.basis.z*6)
-	cam.fov=65 if comfort else 65+minf(8,absf(drive.speed)*0.22)
+	cam.look_at(focus-back*6 if comfort else focus-back*6+drive.velocity*0.09)
+	cam.fov=65 if comfort else lerpf(cam.fov,65+pace*7+float(drive.boosting)*2,response) if dt>0 else 65
 	city.refresh_detail(cam.position,0)
 	city.surfaces.set_shader_parameter("wet",float(wet))
-	audio.rain.volume_db=-18 if wet and not muted else -80
+	audio.rain.volume_db=-24+6*pace if wet and not muted else -80
 	var running:=started and result=="" and not muted
 	audio.engine.pitch_scale=0.7+drive.rpm/3000
-	audio.engine.volume_db=-16 if running else -80
+	audio.engine.volume_db=-20+5*pace+2*float(drive.boosting) if running else -80
 	audio.siren.volume_db=-21 if running and chase and disabled<=0 else -80
 	var title:=ui.t("HUIDA","FUGIDA") if chase else ui.t("CARRERA","CURSA")
 	ui.banner.text="%s    /    %d · 06     %05.2f s"%[title,passed,elapsed]
@@ -349,7 +393,7 @@ func exercise():
 			var gas:=clampf((speed-drive.speed)*0.8,-1,1)
 			var steer:=Course.steering(car,drive.speed,1.1 if z>83 else 0.0)
 			advance(1.0/60,[gas,steer,false,z>150])
-			update_view()
+			update_view(1.0/60)
 			ticks+=1
 			var now:=Time.get_ticks_usec()
 			times[ticks-1]=now-last

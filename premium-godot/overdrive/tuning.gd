@@ -13,7 +13,14 @@ extends Resource
 @export_range(1.0, 10.0) var steering_rate := 4.2
 @export_range(2.0, 20.0) var grip := 12.0
 @export_range(0.0, 0.5) var wet_loss := 0.32
-@export_range(1.0, 15.0) var suspension_rate := 8.0
+@export_group("Suspension")
+@export_range(0.25, 0.8) var centre_height := 0.48
+@export_range(1.2, 2.0) var track_width := 1.62
+@export_range(4.0, 20.0) var suspension_rate := 12.0
+@export_range(0.5, 1.2) var damping_ratio := 0.8
+@export_range(0.0, 0.3) var load_sensitivity := 0.18
+@export_range(0.0, 0.5) var side_grip_loss := 0.24
+@export_range(0.0, 0.6) var brake_loss := 0.4
 
 @export_group("Overdrive")
 @export_range(1.0, 15.0) var boost_speed := 7.0

@@ -1,5 +1,6 @@
 extends Node
 # Original mono loops. Playback pitch follows engine speed.
+var impact_player:AudioStreamPlayer
 var engine:AudioStreamPlayer
 var siren:AudioStreamPlayer
 var rain:AudioStreamPlayer
@@ -18,30 +19,39 @@ func loop(kind:int)->AudioStreamPlayer:
 	var clip:=AudioStreamWAV.new()
 	var rate:=22050
 	var pcm:=PackedByteArray()
-	pcm.resize(rate*2)
+	var frames:=6615 if kind==3 else rate
+	pcm.resize(frames*2)
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=404
-	for i in rate:
+	for i in frames:
 		var t:=TAU*i/float(rate)
 		var sample:=0.0
 		match kind:
 			0:sample=0.44*sin(47*t)+0.23*sin(94*t)+0.13*sin(141*t)+0.07*rng.randf_range(-1,1)
 			1:sample=0.47*sin(690*t+148*sin(t))
 			2:sample=0.33*rng.randf_range(-1,1)
+			3:sample=(0.5*sin(t*(66+45*exp(-t*4)))+0.42*rng.randf_range(-1,1))*exp(-t*3.4)
 		pcm.encode_s16(i*2,int(sample*32767))
 	clip.format=AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate=rate
-	clip.loop_mode=AudioStreamWAV.LOOP_FORWARD
-	clip.loop_end=rate
+	clip.loop_mode=AudioStreamWAV.LOOP_DISABLED if kind==3 else AudioStreamWAV.LOOP_FORWARD
+	clip.loop_end=frames
 	clip.data=pcm
 	var player:=AudioStreamPlayer.new()
 	player.stream=clip
 	player.volume_db=-80
 	add_child(player)
-	player.play()
+	if kind!=3:player.play()
 	return player
 
+func impact(force:float,metal:bool,gain_db:=0.0)->void:
+	if muted or gain_db<=-79:return
+	impact_player.pitch_scale=0.85 if metal else 1.45
+	impact_player.volume_db=clampf(-25+force*0.65+gain_db,-80,-4)
+	impact_player.play()
+
 func _ready()->void:
+	impact_player=loop(3)
 	engine=loop(0)
 	siren=loop(1)
 	rain=loop(2)
@@ -55,6 +65,9 @@ func mix(game:Node3D)->void:
 	rain.volume_db=linear_to_db(maxf(0.0001,game.climate.wetness*0.32))+game.prefs.gain(2) if not muted and game.venues.inside<0 else -80
 
 func silence()->void:
+	if impact_player:
+		impact_player.stop()
+		impact_player.stream=null
 	for player in [engine,siren,rain,music]:
 		player.stop()
 		player.stream=null

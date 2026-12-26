@@ -1,0 +1,119 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1294 preset=1 cached=true
+FIXTURE initial errands 71
+START 72 to 72 at (0.0, 0.0, 4.0)
+Leg 72.0 escape car true t 0.1 from (0.0, 0.0, 4.0) to (-158.24, 0.0, 441.04)
+Location (-57.9887, 0.000231, 130.181) idx 205 / 469 t 30.0000000000003 health 100
+Location (-119.0022, 0.000231, 240.7818) idx 393 / 469 t 59.9999999999987 health 100
+Location (-120.6858, 0.000231, 372.4123) idx 393 / 469 t 89.999999999997 health 100
+LOAN job 72 t 110.3
+Leg 72.0 escape car false t 110.4 from (-158.24, 0.0, 441.04) to (-158.24, 0.0, 441.04)
+Leg 72.1 escape car false t 110.4 from (-158.24, 0.0, 441.04) to (-107.02, 0.0, -241.46)
+Location (-114.5842, 0.0, 391.8419) idx 34 / 317 t 119.999999999995 health 100
+Location (-161.228, 0.0, -66.46994) idx 195 / 317 t 150.0 health 100
+Leg 72.1 escape car false t 178.5 from (-106.2292, 0.0, -241.4182) to (-158.24, 0.0, 441.04)
+Location (-100.582, 0.0, -239.9021) idx 4 / 317 t 180.000000000007 health 100
+Location (-77.6415, 0.0, -144.6626) idx 67 / 317 t 210.000000000014 health 100
+Location (-163.7544, 0.0, -81.53854) idx 119 / 317 t 240.00000000002 health 100
+Location (-140.2758, 0.0, 46.31759) idx 165 / 317 t 270.000000000027 health 100
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 1
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7726, 0.0, 147.0836) aim (-126.42, 0.0, 151.52) t 294.950000000033
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7726, 0.0, 147.0836)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 2
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7273, 0.0, 147.268) aim (-126.42, 0.0, 151.52) t 298.100000000034
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7273, 0.0, 147.268)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 3
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7413, 0.0, 147.2307) aim (-126.42, 0.0, 151.52) t 299.900000000034
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7413, 0.0, 147.2307)
+Location (-126.7413, 0.0, 147.2307) idx 200 / 317 t 300.000000000034 health 100
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 4
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7413, 0.0, 147.2307) aim (-126.42, 0.0, 151.52) t 301.700000000034
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7413, 0.0, 147.2307)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 5
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7305, 0.0, 147.2598) aim (-126.42, 0.0, 151.52) t 303.500000000035
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7305, 0.0, 147.2598)
+DETOUR job 72 blocked (-126.42, 0.0, 151.52) next (-127.13, 0.0, 149.16) points 124
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7176, 0.0, 147.2868) aim (-126.42, 0.0, 151.52) t 305.300000000035
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7176, 0.0, 147.2868)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 7
+Contact AnimatableBody3D at 3 driving true job 72
+Obstacle (-126.7176, 0.0, 147.2868) aim (-128.64, 0.0, 152.06) t 307.100000000036
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7176, 0.0, 147.2868)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 8
+Contact AnimatableBody3D at 3 driving true job 72
+Obstacle (-126.7211, 0.0, 147.2819) aim (-128.64, 0.0, 152.06) t 308.900000000036
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7211, 0.0, 147.2819)
+DETOUR job 72 blocked (-128.64, 0.0, 152.06) next (-126.53, 0.0, 148.93) points 119
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 9
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7234, 0.0, 147.2789) aim (-128.64, 0.0, 152.06) t 310.700000000036
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7234, 0.0, 147.2789)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 10
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7245, 0.0, 147.2774) aim (-126.42, 0.0, 151.52) t 312.500000000037
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7245, 0.0, 147.2774)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 11
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7211, 0.0, 147.282) aim (-126.42, 0.0, 151.52) t 314.300000000037
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7211, 0.0, 147.282)
+DETOUR job 72 blocked (-126.42, 0.0, 151.52) next (-127.13, 0.0, 149.16) points 124
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 12
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7648, 0.0, 147.234) aim (-126.42, 0.0, 151.52) t 316.100000000038
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7648, 0.0, 147.234)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 13
+Contact AnimatableBody3D at 3 driving true job 72
+Obstacle (-126.7679, 0.0, 147.2311) aim (-128.64, 0.0, 152.06) t 317.900000000038
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7679, 0.0, 147.2311)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 14
+Contact AnimatableBody3D at 3 driving true job 72
+Obstacle (-126.7965, 0.0, 147.2059) aim (-128.64, 0.0, 152.06) t 319.700000000038
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red true player (-126.7965, 0.0, 147.2059)
+DETOUR job 72 blocked (-128.64, 0.0, 152.06) next (-126.53, 0.0, 148.93) points 119
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 15
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7506, 0.0, 147.2483) aim (-128.64, 0.0, 152.06) t 321.500000000039
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7506, 0.0, 147.2483)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 16
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7514, 0.0, 147.2476) aim (-126.42, 0.0, 151.52) t 323.300000000039
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7514, 0.0, 147.2476)
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 17
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7762, 0.0, 147.2238) aim (-126.42, 0.0, 151.52) t 325.10000000004
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.7762, 0.0, 147.2238)
+DETOUR job 72 blocked (-126.42, 0.0, 151.52) next (-127.13, 0.0, 149.16) points 124
+State (36, 0, 15, 9) fuel 82.8 timer 660.0 attempt 18
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.8056, 0.0, 147.158) aim (-126.42, 0.0, 151.52) t 326.90000000004
+Collider traffic id 241088598146 pos (-124.5404, 0.0, 151.1584)
+Traffic pace 0.0 offset 0.74 heading (-0.047531, 0.0, -0.99887) red false player (-126.8056, 0.0, 147.158)
+Location (-123.465, 0.0, 148.0739) idx 3 / 124 t 330.000000000041 health 100
+COMPLETE 72 t 358.4
+CONTRACTS 72/72 in 358.4 seconds 
+FIXTURE 72 72 recoveries 18

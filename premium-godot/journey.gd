@@ -207,9 +207,12 @@ func steer(time:float):
 		avoidance=0.78+(attempts%4)*0.36
 		var body:CharacterBody3D=g.car if g.driving else g.character
 		var contact:="none"
+		var contact_body:Object=null
 		for k in body.get_slide_collision_count():
 			var collision:=body.get_slide_collision(k)
-			if absf(collision.get_normal().y)<0.75:contact=collision.get_collider().get_class()
+			if absf(collision.get_normal().y)<0.75:
+				contact_body=collision.get_collider()
+				contact=contact_body.get_class()
 		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
 			# Back away far enough to release traffic waiting for clearance.
 			# Repeating a tight steering arc keeps both drivers in the conflict.
@@ -240,6 +243,14 @@ func steer(time:float):
 		if g.driving:print("State ",g.condition.parts(g.car)," fuel ",snappedf(g.venues.fuel,0.1)," timer ",snappedf(c.timer,0.1)," attempt ",attempts)
 		print("Contact ",contact," at ",idx," driving ",g.driving," job ",done_count()+1)
 		print("Obstacle ",p," aim ",target," t ",elapsed)
+		if is_instance_valid(contact_body):
+			var source:="traffic" if contact_body in g.population.motors else ("pedestrian" if contact_body.has_meta("street_pedestrian") else "world")
+			print("Collider ",source," id ",contact_body.get_instance_id()," pos ",contact_body.global_position)
+			if source=="traffic":
+				for actor in g.population.actors:
+					if actor.body==contact_body:
+						print("Traffic pace ",actor.pace," offset ",actor.offset," heading ",-contact_body.basis.z," red ",g.scenery.red," player ",g.car.position," player_heading ",-g.car.basis.z)
+						break
 	if avoidance>0:avoidance-=time
 	if g.driving:
 		if straight_reverse>0:

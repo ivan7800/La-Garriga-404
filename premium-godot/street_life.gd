@@ -127,6 +127,13 @@ func following_speed(pos:Vector3, heading:Vector3, speed:float) -> float:
 			speed=minf(speed,maxf(0.0,(forward-4.9)*1.6))
 	return speed
 
+func obstacle_ahead(pos:Vector3,heading:Vector3,other:Vector3,motor:bool)->bool:
+	var gap:=other-pos
+	var forward:=gap.dot(heading)
+	if forward<=0.0 or forward>=(7.5 if motor else 3.2):return false
+	var lateral:=gap-heading*forward
+	return lateral.length_squared()<(2.8*2.8 if motor else 1.15*1.15)
+
 func advance(dt:float) -> void:
 	var player:Vector3=game.active_position()
 	var eye:Vector3=game.cam.global_position if game.cam else player
@@ -179,9 +186,7 @@ func advance(dt:float) -> void:
 		var heading := -body.basis.z if actor.motor else body.position.direction_to(goal)
 		var blocked:bool=actor.motor and game.scenery.must_stop(body.position,heading)
 		for obstacle in obstacles:
-			var delta:Vector3 = obstacle-body.position
-			if delta.length_squared() >= (56.25 if actor.motor else 10.24):continue
-			if delta.dot(heading)>0:
+			if obstacle_ahead(body.position,heading,obstacle,actor.motor):
 				blocked = true
 				break
 		if actor.motor:
@@ -192,7 +197,8 @@ func advance(dt:float) -> void:
 			actor.distance=fposmod(actor.distance+amount,actor.length)
 			var centre:Vector3=actor.curve.sample_baked(actor.distance)
 			var tangent:Vector3=centre.direction_to(actor.curve.sample_baked(fposmod(actor.distance+1.6,actor.length)))
-			var yield_space:bool=game.driving and game.car.position.distance_squared_to(centre)<169 and tangent.dot(-game.car.basis.z)<-0.25
+			var to_player:Vector3=game.car.position-centre
+			var yield_space:bool=game.driving and absf(to_player.dot(tangent))<13.0 and absf(to_player.cross(tangent).y)<3.5 and tangent.dot(-game.car.basis.z)<-0.25
 			actor.offset=move_toward(actor.offset,2.22 if yield_space else 0.74,dt*1.8)
 			body.position=centre+tangent.cross(Vector3.UP)*actor.offset
 			# The body is offset from the curve. Aiming back at its centre makes

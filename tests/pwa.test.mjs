@@ -44,7 +44,7 @@ test('portal and exported Godot page expose install metadata and register the se
   assert.match(install,/Compartir → Añadir a pantalla de inicio/)
   assert.match(patch,/\.\.\/manifest\.webmanifest/)
   assert.match(exportScript,/pwa\/patch_export\.py/)
-  assert.match(exportScript,/cp -R pwa\/\./)
+  assert.match(exportScript,/cp -R \"\$root\/pwa\/\.\"/)
 })
 
 test('service worker caches the install shell and successful game downloads',async()=>{

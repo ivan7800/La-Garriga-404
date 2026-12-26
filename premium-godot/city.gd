@@ -20,8 +20,24 @@ var cached:=false
 var last_detail:=Vector3.INF
 var last_quality:=-1
 
+# Keep only the most recently detached light meshes. A U-turn through the
+# 40 m hysteresis band should not repeatedly decompress the same arrays.
+const RETURN_LIMIT:=6
+var returns:Dictionary={}
+
+func detach_detail(cell:Dictionary)->void:
+	if cached and cell.lite:
+		if returns.size()>=RETURN_LIMIT:returns.erase(returns.keys()[0])
+		returns[cell.id]=cell.node.mesh
+	cell.node.queue_free()
+	cell.node=null
+
 func facade(cell:Dictionary,lite:bool)->ArrayMesh:
 	if not cached:return cell.mesh
+	if lite and returns.has(cell.id):
+		var recent:ArrayMesh=returns[cell.id]
+		returns.erase(cell.id)
+		return recent
 	var path:String=CACHE+cell.id+("_lite.bin" if lite and cell.variant else ".bin")
 	var file:=FileAccess.open_compressed(path,FileAccess.READ,FileAccess.COMPRESSION_ZSTD)
 	var mesh:=ArrayMesh.new()
@@ -37,8 +53,7 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
 		if cell.node!=null and cell.lite!=lite:
-			cell.node.queue_free()
-			cell.node=null
+			detach_detail(cell)
 		if distance<radius and cell.node==null:
 			var mi:=MeshInstance3D.new()
 			mi.mesh=facade(cell,lite)
@@ -51,8 +66,7 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 		elif cell.node!=null and distance<=radius+40:
 			cell.node.visibility_range_end=radius+40
 		elif distance>radius+40 and cell.node!=null:
-			cell.node.queue_free()
-			cell.node=null
+			detach_detail(cell)
 
 func build(initial_quality:=1) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))

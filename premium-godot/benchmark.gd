@@ -6,7 +6,7 @@ func summarize(times:PackedFloat64Array)->Dictionary:
 	var n:=times.size()
 	var total:=0.0
 	for t in times:total+=t
-	var result:={"frames":n,"avg_fps":1000.0*n/total,"min_fps":1000.0/times[-1],"p99_ms":times[ceili(0.99*n)-1],"mean_ms":total/n}
+	var result:={"frames":n,"avg_fps":1000.0*n/total,"min_fps":1000.0/times[-1],"median_ms":times[(n-1)/2],"p95_ms":times[ceili(0.95*n)-1],"p99_ms":times[ceili(0.99*n)-1],"mean_ms":total/n}
 	for percentile in [0.01,0.001]:
 		var count:=ceili(n*percentile)
 		var tail:=0.0
@@ -39,6 +39,8 @@ func run(g:Node3D,short:bool)->void:
 		var clock:=0.0
 		var draws:=0
 		var objects:=0
+		var primitives:=0
+		var nodes:=0
 		g.climate.hour=[16.0,12.0,15.0,18.0,23.0][i]
 		g.climate.elapsed=0
 		g.climate.weather=1 if i==2 else 0
@@ -73,12 +75,14 @@ func run(g:Node3D,short:bool)->void:
 			g.population.advance(dt)
 			if i==3:g.patrol.advance(p,dt)
 			draws=maxi(draws,int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+			primitives=maxi(primitives,int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
+			nodes=maxi(nodes,g.get_tree().get_node_count())
 			objects=maxi(objects,int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)))
 		var row:=summarize(times)
-		row.merge({"stage":PHASES[i],"seconds":clock,"peak_static_bytes":OS.get_static_memory_peak_usage(),"max_draws":draws,"max_objects":objects})
+		row.merge({"stage":PHASES[i],"seconds":clock,"peak_static_bytes":OS.get_static_memory_peak_usage(),"max_draws":draws,"max_objects":objects,"max_primitives":primitives,"max_nodes":nodes,"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)})
 		results.append(row)
 		print("LG404_BENCH ",JSON.stringify(row))
-	var report:={"scale_3d":g.get_viewport().scaling_3d_scale,"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
+	var report:={"cpu":OS.get_processor_name(),"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scale_3d":g.get_viewport().scaling_3d_scale,"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
 	var prefix:="user://benchmark-404-"+str(int(Time.get_unix_time_from_system()))
 	var file:=FileAccess.open(prefix+".json",FileAccess.WRITE)
 	var csv:=FileAccess.open(prefix+".csv",FileAccess.WRITE)

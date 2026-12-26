@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+lap=0 visible=578 median_us=35 p95_us=2394 p99_us=8357 worst_us=25258 static=161261304
+lap=1 visible=578 median_us=32 p95_us=461 p99_us=7558 worst_us=11233 static=161261708
+lap=2 visible=578 median_us=38 p95_us=2408 p99_us=20224 worst_us=20506 static=161261708
+lap=3 visible=578 median_us=39 p95_us=662 p99_us=14718 worst_us=31716 static=161261708

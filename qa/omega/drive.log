@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: stationary steering
+PASS: progressive acceleration and load transfer
+PASS: controlled braking to rest
+CUSTOM_3S speed_m_s=24.0 distance_m=36.2 braking_m=20.3716666666666
+VEHICLE_BODY_3S speed_m_s=20.6160678863525 distance_m=32.4522018432617 braking_m=15.5313301086426
+PASS: VehicleBody3D comparison moved and braked
+PASS: reverse steering
+PASS: less traction in rain
+PASS: right turn with visual roll
+PASS: real lateral slip earns charge
+PASS: recover after handbrake release
+PASS: nitro consumes charge
+PASS: boost cooldown
+PASS: nitro exhaustion
+PASS: one reward per pass
+PASS: per-vehicle cooldown
+PASS: nitro cap
+PASS: boost speed cap
+PASS: full-speed wall cannot earn a takedown
+PASS: remove velocity into wall
+PASS: no vertical launch from curb
+PASS: rear-ended driver gets no points
+PASS: deduplicate contacts without losing separate zones
+PASS: separating contact ignored
+PASS: attributed rival hit
+PASS: no double takedown
+PASS: reset motion, damage and points
+PASS: reset heading and pass history
+PASS: input saturation
+PASS: faster oncoming rival cannot credit the player
+PASS: 108000 isolated physics steps with bounded events, motion and damage
+LG404_DRIVE 29/29 passed

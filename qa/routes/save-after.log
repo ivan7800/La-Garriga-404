@@ -1,0 +1,14 @@
+progress-life-0.cfg:garage={
+progress-life-0.cfg:0: {
+progress-life-0.cfg:"parts": Vector4i(42, 0, 11, 10)
+progress-life-0.cfg:errands=16
+progress-life-0.cfg:fuel=39.22719581256166
+progress-life-0.cfg:blue=53
+progress-life-0.cfg:red=0
+progress-life-1.cfg:garage={
+progress-life-1.cfg:0: {
+progress-life-1.cfg:"parts": Vector4i(42, 0, 11, 10)
+progress-life-1.cfg:errands=17
+progress-life-1.cfg:fuel=38.65120509381164
+progress-life-1.cfg:blue=53
+progress-life-1.cfg:red=0

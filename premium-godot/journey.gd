@@ -32,6 +32,9 @@ var elapsed:=0.0
 var prev:=Vector3.ZERO
 var idle:=0.0
 var attempts:=0
+var incident:=Vector3.INF
+var seek_loan:=false
+var retry_service:=0.0
 var checkpoint:=0
 var progress_time:=0.0
 var last_leg:=0.0
@@ -60,12 +63,28 @@ func steer(time:float):
 	var dest:Vector3=c.location()
 	var motor:bool=c.task()[3] in ["drive","escape","timed"]
 	var collect:bool=motor and not g.driving
-	if g.driving and c.phase==0 and attempts>=5 and not g.patrol.level and p.distance_to(dest)>10:
+	# Walk to the contact after abandoning a stuck or depleted car. The regular
+	# phone service validates the parking space and applies the loan conditions.
+	var distance:=p.distance_to(dest)
+	var worn:bool=g.driving and (g.venues.fuel<20 or g.condition.parts(g.car).x>=80)
+	var service:bool=motor and worn and distance<14 and distance>4.5 and elapsed>=retry_service
+	if g.driving and c.phase==0 and not g.patrol.level and (service or (attempts>=5 and distance>10)):
 		Input.action_press("jump_brake")
-		if absf(g.car_speed)<0.5 and not g.interact():attempts=0
+		if absf(g.car_speed)<0.5:
+			if g.interact():seek_loan=motor and not g.driving
+			else:
+				attempts=0
+				retry_service=elapsed+5
 		return
-	if collect and p.distance_to(dest)<7.8 and g.dispatch():return
-	if collect and p.distance_to(dest)<7.8:dest=g.car.position
+	if collect and distance<7.8:
+		if g.dispatch():
+			print("LOAN job ",done_count()+1," t ",snappedf(elapsed,0.1))
+			seek_loan=false
+			return
+		# A blocked road can prevent delivery. Fall back to the parked car.
+		seek_loan=false
+		retry_service=elapsed+5
+		dest=g.car.position
 	if dest!=goal or previous_drive!=g.driving or previous_phase!=c.phase or previous_stop!=c.midway or done_count()!=step_chapter:
 		previous_drive=g.driving
 		previous_stop=c.midway
@@ -131,7 +150,7 @@ func steer(time:float):
 		Input.action_press("jump_brake")
 		if absf(g.car_speed)<0.5 and not g.patrol.level:g.interact()
 		return
-	if collect and p.distance_to(g.car.position)<3.45:
+	if collect and not seek_loan and p.distance_to(g.car.position)<3.45:
 		g.interact()
 		return
 	if not g.driving and not collect and d< (2.65 if c.rival.visible else 4.2):
@@ -146,6 +165,10 @@ func steer(time:float):
 	idle+=time
 	if idle>1.8:
 		idle=0
+		# Repeated attempts belong to the same obstruction, not the entire city.
+		if g.driving and incident.distance_to(p)>10:
+			incident=p
+			attempts=0
 		attempts+=1
 		avoidance=0.78+(attempts%4)*0.36
 		var body:CharacterBody3D=g.car if g.driving else g.character
@@ -153,6 +176,7 @@ func steer(time:float):
 		for k in body.get_slide_collision_count():
 			var collision:=body.get_slide_collision(k)
 			if absf(collision.get_normal().y)<0.75:contact=collision.get_collider().get_class()
+		if g.driving:print("State ",g.condition.parts(g.car)," fuel ",snappedf(g.venues.fuel,0.1)," timer ",snappedf(c.timer,0.1)," attempt ",attempts)
 		print("Contact ",contact," at ",idx," driving ",g.driving," job ",done_count()+1)
 		print("Obstacle ",p," aim ",target," t ",elapsed)
 	if avoidance>0:avoidance-=time
@@ -161,7 +185,10 @@ func steer(time:float):
 		var reverse:=avoidance>0 or absf(angle)>1.83
 		if reverse:
 			Input.action_press("back")
-			Input.action_press("left" if (angle>0)!=(attempts%2==1 and avoidance>0) else "right")
+			# Start by counter-steering in reverse. Switch lock only after a
+			# failed manoeuvre, otherwise the first attempt repeats the impact.
+			var alternate:=avoidance>0 and attempts%2==0
+			Input.action_press("left" if (angle>0)!=alternate else "right")
 		else:
 			if absf(angle)>0.04:Input.action_press("right" if angle>0 else "left",minf(1,absf(angle)*2))
 			var ahead:=path[mini(idx+3,path.size()-1)]
@@ -191,7 +218,9 @@ func run():
 		if args.size()==3:
 			first=clampi(int(args[1])-1,0,79)
 			last=clampi(int(args[2]),first+1,80)
-		c.errands=first
+		if first>0:
+			print("FIXTURE initial errands ",first)
+			c.errands=first
 	c.switch(2 if contracts else 1)
 	print("START ",first+1," to ",last," at ",g.character.position)
 	var progress:=first

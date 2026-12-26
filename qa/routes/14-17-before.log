@@ -1,0 +1,75 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1881 preset=1 cached=true
+START 14 to 17 at (0.0, 0.0, 4.0)
+Leg 14.0 drive car false t 0.1 from (0.26, 0.0, 4.34) to (0.0, 0.0, 4.0)
+Leg 14.1 drive car false t 0.2 from (0.26, 0.0, 4.34) to (-176.44, 0.0, -314.18)
+Location (-70.91423, 0.0, -200.3695) idx 98 / 189 t 30.0000000000003 health 74
+Location (-177.8177, 0.0, -309.3844) idx 187 / 189 t 59.9999999999987 health 74
+COMPLETE 14 t 60.6
+Leg 15.0 drive car false t 60.7 from (-176.9616, 0.0, -312.6847) to (-545.47, 0.0, 647.7)
+Contact StaticBody3D at 3 driving true job 15
+Obstacle (-178.3231, 0.0, -309.4302) aim (-179.47, 0.0, -303.31) t 65.5499999999984
+Contact StaticBody3D at 3 driving true job 15
+Obstacle (-178.3211, 0.0, -309.3263) aim (-179.47, 0.0, -303.31) t 69.5499999999982
+Contact StaticBody3D at 40 driving true job 15
+Obstacle (-241.5229, 0.0, -288.9556) aim (-240.24, 0.0, -283.45) t 88.4999999999971
+Location (-239.6569, 0.0, -291.5019) idx 40 / 484 t 89.999999999997 health 74
+Contact StaticBody3D at 40 driving true job 15
+Obstacle (-241.4747, 0.0, -288.9597) aim (-240.24, 0.0, -283.45) t 93.4999999999968
+Contact StaticBody3D at 40 driving true job 15
+Obstacle (-240.994, 0.0, -288.9202) aim (-240.24, 0.0, -283.45) t 95.2999999999967
+Leg 15.0 drive car true t 95.4 from (-243.0947, 0.0, -288.8738) to (-545.47, 0.0, 647.7)
+Leg 15.0 drive car false t 95.4 from (-240.9077, 0.0, -288.93) to (-545.47, 0.0, 647.7)
+Location (-337.2603, 0.0, -177.8565) idx 64 / 446 t 119.999999999995 health 74
+Location (-436.4133, 0.0, 11.0572) idx 153 / 446 t 150.0 health 74
+Location (-518.2249, 0.0, 218.0116) idx 236 / 446 t 180.000000000007 health 74
+Location (-501.6126, 0.0, 449.4896) idx 319 / 446 t 210.000000000014 health 74
+Location (-469.5693, 0.0, 656.9252) idx 411 / 446 t 240.00000000002 health 74
+Leg 15.1 drive car false t 253.2 from (-543.7215, 0.0, 648.6555) to (-64.92, 0.0, 198.78)
+Location (-466.0762, 0.0, 666.1658) idx 32 / 300 t 270.000000000027 health 74
+Location (-418.7115, 0.0, 509.377) idx 107 / 300 t 300.000000000034 health 74
+Location (-339.4026, 0.0, 320.4493) idx 190 / 300 t 330.000000000041 health 74
+Contact AnimatableBody3D at 259 driving true job 15
+Obstacle (-181.221, 0.0, 199.8346) aim (-176.75, 0.0, 203.47) t 356.600000000047
+Location (-181.1894, 0.0, 199.7859) idx 259 / 300 t 360.000000000048 health 74
+Contact AnimatableBody3D at 259 driving true job 15
+Obstacle (-181.2041, 0.0, 199.7784) aim (-176.75, 0.0, 203.47) t 360.600000000048
+COMPLETE 15 t 379.0
+Leg 16.0 drive car false t 379.0 from (-67.25896, 0.0, 199.0646) to (-107.02, 0.0, -241.46)
+Location (5.551644, 0.0, 191.0633) idx 28 / 232 t 390.000000000054 health 74
+Location (-2.699886, 0.0, -39.45543) idx 112 / 232 t 420.000000000061 health 74
+Location (-69.87602, 0.0, -205.8921) idx 196 / 232 t 450.000000000068 health 74
+Leg 16.1 drive car false t 462.1 from (-105.4973, 0.0, -241.2205) to (-70.06, 0.0, -24.45)
+Location (-70.20421, 0.0, -204.9759) idx 40 / 121 t 480.000000000075 health 74
+Contact StaticBody3D at 80 driving true job 16
+Obstacle (-108.1014, 0.0, -127.7699) aim (-104.17, 0.0, -124.51) t 497.250000000079
+Contact StaticBody3D at 80 driving true job 16
+Obstacle (-107.9927, 0.0, -127.7364) aim (-104.17, 0.0, -124.51) t 501.25000000008
+Location (-78.85705, 0.0, -96.15283) idx 95 / 121 t 510.000000000082 health 74
+COMPLETE 16 t 518.8
+Leg 17.0 timed car false t 518.9 from (-70.36086, 0.0, -26.0254) to (-11.13, 0.0, -47.19)
+Leg 17.1 timed car false t 531.2 from (-13.87951, 0.0, -48.96975) to (-276.33, 0.0, 538.19)
+Contact none at 4 driving true job 17
+Obstacle (-16.35489, 0.0, -49.83398) aim (-20.75, 0.0, -48.08) t 534.500000000062
+Contact none at 4 driving true job 17
+Obstacle (-16.36921, 0.0, -49.78632) aim (-20.75, 0.0, -48.08) t 538.300000000058
+Location (-17.53789, 0.0, -50.08665) idx 5 / 318 t 540.000000000057 health 74
+Contact none at 5 driving true job 17
+Obstacle (-17.47611, 0.0, -49.92956) aim (-23.35, 0.0, -46.83) t 540.100000000057
+Contact StaticBody3D at 5 driving true job 17
+Obstacle (-15.98875, 0.0, -43.8687) aim (-23.35, 0.0, -46.83) t 546.600000000051
+Contact StaticBody3D at 5 driving true job 17
+Obstacle (-16.24184, 0.0, -44.20985) aim (-23.35, 0.0, -46.83) t 550.100000000047
+Contact StaticBody3D at 5 driving true job 17
+Obstacle (-16.23783, 0.0, -44.29832) aim (-23.35, 0.0, -46.83) t 553.900000000044
+Location (-70.03782, 0.0, 11.34787) idx 38 / 318 t 570.000000000029 health 74
+Contact StaticBody3D at 70 driving true job 17
+Obstacle (-69.66843, 0.0, 104.4467) aim (-75.78, 0.0, 103.66) t 583.950000000017
+Contact AnimatableBody3D at 71 driving true job 17
+Obstacle (-71.61723, 0.0, 103.9248) aim (-78.68, 0.0, 103.84) t 590.400000000011
+Location (-128.5664, 0.0, 112.6566) idx 93 / 318 t 600.000000000002 health 74
+Location (-276.4995, 0.0, 270.4172) idx 175 / 318 t 629.999999999975 health 74
+Location (-303.0975, 0.0, 446.341) idx 251 / 318 t 659.999999999947 health 74
+COMPLETE 17 t 687.7
+CONTRACTS 17/17 in 687.7 seconds

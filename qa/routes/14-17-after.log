@@ -1,0 +1,55 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2147 preset=1 cached=true
+FIXTURE initial errands 13
+START 14 to 17 at (0.0, 0.0, 4.0)
+LOAN job 14 t 0.1
+Leg 14.0 drive car false t 0.1 from (0.26, 0.0, 4.34) to (0.0, 0.0, 4.0)
+Leg 14.1 drive car false t 0.2 from (0.26, 0.0, 4.34) to (-176.44, 0.0, -314.18)
+Location (-70.91423, 0.0, -200.3695) idx 98 / 189 t 30.0000000000003 health 74
+Location (-177.8177, 0.0, -309.3844) idx 187 / 189 t 59.9999999999987 health 74
+COMPLETE 14 t 60.6
+Leg 15.0 drive car false t 60.7 from (-176.9616, 0.0, -312.6847) to (-545.47, 0.0, 647.7)
+State (86, 0, 0, 15) fuel 94.1 timer 0.0 attempt 1
+Contact StaticBody3D at 3 driving true job 15
+Obstacle (-178.3231, 0.0, -309.4302) aim (-179.47, 0.0, -303.31) t 65.5499999999984
+State (96, 0, 0, 17) fuel 92.7 timer 0.0 attempt 1
+Contact StaticBody3D at 40 driving true job 15
+Obstacle (-241.4404, 0.0, -288.9215) aim (-240.24, 0.0, -283.45) t 83.2999999999974
+Location (-250.7871, 0.0, -254.1674) idx 53 / 484 t 89.999999999997 health 74
+Location (-404.0085, 0.0, -137.4784) idx 136 / 484 t 119.999999999995 health 74
+Location (-456.7065, 0.0, 94.74728) idx 226 / 484 t 150.0 health 74
+Location (-498.5776, 0.0, 343.2796) idx 318 / 484 t 180.000000000007 health 74
+Location (-487.2165, 0.0, 546.7747) idx 410 / 484 t 210.000000000014 health 74
+Leg 15.0 drive car true t 234.1 from (-533.6713, 0.0, 650.8405) to (-545.47, 0.0, 647.7)
+LOAN job 15 t 234.9
+Leg 15.0 drive car false t 234.9 from (-545.47, 0.0, 647.7) to (-545.47, 0.0, 647.7)
+Leg 15.1 drive car false t 235.0 from (-545.47, 0.0, 647.7) to (-64.92, 0.0, 198.78)
+Location (-484.221, 0.0, 668.2659) idx 25 / 301 t 240.00000000002 health 74
+Location (-429.0675, 0.0, 414.2574) idx 142 / 301 t 270.000000000027 health 74
+Location (-115.337, 0.0, 200.7065) idx 283 / 301 t 300.000000000034 health 74
+COMPLETE 15 t 303.6
+Leg 16.0 drive car false t 303.6 from (-66.28861, 0.0, 198.7583) to (-107.02, 0.0, -241.46)
+Location (-6.992889, 0.0, -45.35669) idx 115 / 231 t 330.000000000041 health 74
+Location (-103.0457, 0.0, -240.6035) idx 230 / 231 t 360.000000000048 health 74
+Leg 16.1 drive car false t 360.6 from (-105.6582, 0.0, -241.2646) to (-70.06, 0.0, -24.45)
+State (0, 0, 0, 0) fuel 57.0 timer 240.0 attempt 1
+Contact StaticBody3D at 81 driving true job 16
+Obstacle (-109.1393, 0.0, -127.7611) aim (-104.17, 0.0, -124.51) t 387.950000000054
+Location (-108.2978, 0.0, -128.6092) idx 81 / 122 t 390.000000000054 health 74
+COMPLETE 16 t 399.0
+Leg 17.0 timed car false t 399.1 from (-70.10448, 0.0, -25.77104) to (-11.13, 0.0, -47.19)
+Leg 17.1 timed car false t 409.0 from (-13.86574, 0.0, -49.13723) to (-276.33, 0.0, 538.19)
+State (27, 0, 12, 7) fuel 54.5 timer 234.7 attempt 1
+Contact StaticBody3D at 4 driving true job 17
+Obstacle (-15.60454, 0.0, -43.00737) aim (-20.75, 0.0, -48.08) t 414.20000000006
+Location (-37.11646, 0.0, -40.37595) idx 12 / 318 t 420.000000000061 health 66
+State (37, 0, 12, 9) fuel 52.0 timer 213.9 attempt 1
+Contact StaticBody3D at 70 driving true job 17
+Obstacle (-69.73586, 0.0, 104.3735) aim (-75.78, 0.0, 103.66) t 435.050000000065
+Location (-128.3412, 0.0, 151.7137) idx 109 / 318 t 450.000000000068 health 56
+Location (-259.6683, 0.0, 366.4053) idx 211 / 318 t 480.000000000075 health 56
+Location (-307.2947, 0.0, 550.9744) idx 303 / 318 t 510.000000000082 health 56
+COMPLETE 17 t 516.3
+CONTRACTS 17/17 in 516.3 seconds
+FIXTURE 14 17 recoveries 5

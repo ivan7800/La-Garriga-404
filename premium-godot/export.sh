@@ -28,6 +28,7 @@ grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
 GODOT="$editor" bash ../qa/omega.sh
 "$editor" --headless --export-release Web "$root/dist/premium/index.html"
+python3 "$root/pwa/patch_export.py" "$root/dist/premium/index.html"
 "$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
 "$editor" --headless --export-release Linux "$temp/linux/LaGarriga.x86_64"
 test -s "$temp/win/LaGarriga.exe"
@@ -64,6 +65,9 @@ mv "$root/dist/index.html" "$root/dist/classic/index.html"
 sed -i 's/RC4\.1/RC4.2/g' "$root/dist/classic/index.html"
 cp ../ATTRIBUTION.md "$root/dist/classic/"
 cp portal.html "$root/dist/index.html"
+cp manifest.webmanifest sw.js "$root/dist/"
+mkdir -p "$root/dist/pwa"
+cp -R pwa/. "$root/dist/pwa/"
 (cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip LaGarriga-Setup-x64.exe LaGarriga-x86_64.AppImage > SHA256.txt)
 cp smoke.cjs "$temp/"
 cd "$temp"

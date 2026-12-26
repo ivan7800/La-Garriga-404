@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "La Garriga Vice 404 — El precio del silencio",
+  "short_name": "La Garriga 404",
+  "description": "La Garriga 404, aventura urbana y conducción arcade. Juega gratis desde el navegador.",
+  "lang": "es",
+  "start_url": "./premium/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#08151b",
+  "theme_color": "#08151b",
+  "icons": [
+    {
+      "src": "./pwa/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

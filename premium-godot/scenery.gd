@@ -135,6 +135,25 @@ func dispatch(game:Node3D)->void:
 	incident.show()
 	ambulance.show()
 	game.note("112  ·  "+game.campaign.Story.SITES[index])
+
+func incident_help_available(game:Node3D)->bool:
+	return incident.visible and event_time>0.0 and game.patrol.level==0 and not game.campaign.active() and game.active_position().distance_to(incident.position)<=8.0
+
+func resolve_incident(game:Node3D)->bool:
+	if not incident_help_available(game):return false
+	var previous_cash:int=game.campaign.cash
+	game.campaign.cash+=125
+	if not game.campaign.save():
+		game.campaign.cash=previous_cash
+		game.note(game.campaign.tr2("No se pudo guardar la recompensa","No s'ha pogut desar la recompensa"))
+		return false
+	event_time=0.0
+	ambulance.hide()
+	incident.hide()
+	beacon.hide()
+	game.note(game.campaign.tr2("Emergencias asistidas · +125 CR","Emergències assistides · +125 CR"))
+	return true
+
 func urban_tick(game:Node3D,dt:float)->void:
 	next_event-=dt
 	if next_event<0:

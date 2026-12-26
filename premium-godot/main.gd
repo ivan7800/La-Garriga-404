@@ -719,6 +719,7 @@ func objective()->String:
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
 	var k:String=prefs.letters
+	if scenery.incident_help_available(self):return k[4]+" / Y   ·   "+campaign.tr2("Ayudar a emergencias","Ajudar emergències")
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
@@ -927,6 +928,7 @@ func drive(dt:float)->void:
 	yaw=car.rotation.y
 func interact()->bool:
 	if film.remaining>0:return false
+	if scenery.resolve_incident(self):return true
 	if campaign.interact():return true
 	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:
 		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))

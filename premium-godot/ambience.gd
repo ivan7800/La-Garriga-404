@@ -61,7 +61,12 @@ func mix(game:Node3D)->void:
 	music.volume_db=-11+game.prefs.gain(0) if (game.driving or game.venues.inside in [23,24,25,26]) and game.campaign.radio and not muted else -80
 	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
 	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted else -80
-	siren.volume_db=-11+game.prefs.gain(1)-minf(game.patrol.gap,50)*0.42 if game.patrol.level and not muted else -80
+	var siren_level:float=-80.0
+	if game.patrol.level:siren_level=-11+game.prefs.gain(1)-minf(game.patrol.gap,50)*0.42
+	if game.scenery.ambulance.visible:
+		var emergency_gap:float=game.active_position().distance_to(game.scenery.ambulance.position)
+		siren_level=maxf(siren_level,-17+game.prefs.gain(1)-minf(emergency_gap,120)*0.2)
+	siren.volume_db=siren_level if not muted else -80
 	rain.volume_db=linear_to_db(maxf(0.0001,game.climate.wetness*0.32))+game.prefs.gain(2) if not muted and game.venues.inside<0 else -80
 
 func silence()->void:

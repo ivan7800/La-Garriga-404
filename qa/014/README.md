@@ -8,6 +8,7 @@ Código de juego `395306d`, base `90f29ad`, Godot 4.8 estable, Linux x86_64. Se 
 - La cámara acompaña la trayectoria con retraso angular, anticipación de velocidad y un impulso breve en impactos. Se reutilizan diez partículas y una fuente de sonido por impacto. V activa el modo de confort y M silencia. Se conservan el tamaño táctil ajustable y los perfiles. El motor modula el volumen con velocidad y nitro y conserva el tono según las RPM.
 - En el capítulo 5, atender al aviso de ataque, cubrirse y encadenar golpes. Una pulsación durante los últimos 100 ms de recuperación puede iniciar el golpe siguiente una sola vez. Las animaciones alternan el brazo, rotan el torso y mantienen el brazo opuesto en guardia. Interrumpir la línea de visión retrasa el ataque. Para detener al jugador, la policía necesita una unidad cercana que también lo vea.
 - Las zancadas dependen del desplazamiento. Los peatones cambian de paso bajo lluvia o al huir. El tráfico toma una instantánea de las posiciones y frena progresivamente con el vehículo precedente. Se mantienen los incidentes y horarios existentes. No se habilitan barrios, misiones ni modos nuevos.
+- El incidente dinámico de emergencias ahora acepta ayuda durante exploración libre. Al acercarse a 8 m aparece la interacción, se puede cerrar el incidente y recibir 125 CR una vez. La sirena generada se atenúa con la distancia y cesa al resolver el evento. No cuenta como encargo ni cambia la campaña.
 
 ## Diagnóstico de rutas
 
@@ -23,6 +24,8 @@ El detector se mantiene en 1,8 segundos sin avanzar un metro. Los [176 avisos de
 ## Mediciones y regresión
 
 [Pruebas de conducción, perfiles, contactos y guardados](omega.log). A 28 m/s, la distancia de frenado simulada sin daños fue 28,76 m. Con daño frontal fue 38,62 m, con daño lateral 32,49 m y con freno de mano y daño trasero 47,09 m. La [prueba de respuesta](feedback.log) comprueba señales y estados internos. Falta valorar el sonido y el manejo en equipo físico.
+
+La regresión de esta interacción ejecutó 498 comprobaciones de campaña y 25/25 de guardado, 42/42 de conducción, contactos, móvil y piloto aislado mediante `qa/omega.sh`. Esto verifica reglas y estados con Godot, no la recepción humana de la señal acústica ni el rendimiento de GPU física.
 
 El coste mediano de population.advance en la prueba aislada pasó de [701 µs](measure-before.log) a [373 µs](measure.log). El p95 mediano pasó de 843 a 481 µs. Se descartaron 120 pasos y se midieron tres lotes de 1200 pasos con dt de 1/60. Máquina compartida, sin renderizado. La carga simultánea de otros ensayos varía. No se infieren FPS ni cumplimiento de los objetivos físicos. La prueba de tráfico contiene cinco situaciones de seguimiento preparadas.
 

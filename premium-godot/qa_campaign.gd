@@ -259,6 +259,24 @@ static func run(g:Node3D)->void:
 	g.require(g.scenery.ambulance.visible and g.scenery.aid_path.size()>1,"emergency vehicle route")
 	g.scenery.urban_tick(g,33)
 	g.require(not g.scenery.incident.visible,"temporary incident clears")
+	var incident_mode:int=c.mode
+	var incident_cash:int=c.cash
+	c.mode=0
+	g.scenery.incident.position=g.active_position()+Vector3.RIGHT*2.0
+	g.scenery.event_time=12.0
+	g.scenery.incident.show()
+	g.scenery.ambulance.show()
+	g.ambience.mix(g)
+	g.require(g.ambience.siren.volume_db>-80,"nearby emergency activates the original siren")
+	var emergency_prompt:String=g.prompt()
+	g.require(g.scenery.incident_help_available(g) and (emergency_prompt.contains("emergencias") or emergency_prompt.contains("emergències")),"nearby emergency offers a clear response")
+	g.require(g.interact() and c.cash==incident_cash+125 and not g.scenery.incident.visible,"helping emergency resolves the event and pays once")
+	g.require(not g.scenery.resolve_incident(g) and c.cash==incident_cash+125,"resolved emergency cannot pay twice")
+	g.ambience.mix(g)
+	g.require(g.ambience.siren.volume_db==-80,"resolved emergency silences its siren")
+	c.cash=incident_cash
+	c.mode=incident_mode
+	c.save()
 	g.require(g.ambience.music.stream.loop_end==128000,"original radio loop")
 	g.require(g.profile_path(1)=="user://progress" and g.profile_path(2)!=g.profile_path(3),"three distinct profiles preserve original root")
 	g.require(g.menu.pad.get_child_count()>=16,"multi-touch actions")

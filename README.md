@@ -5,6 +5,7 @@
 **Alpha 0.14** · En OVERDRIVE, los daños y la transferencia de peso influyen en la frenada y el agarre. En la campaña, el tráfico frena progresivamente y el indicador del rival avisa antes del ataque. Consulta [las pruebas de esta edición](qa/014/README.md).
 
 **Omega 404 · OVERDRIVE.** Desde Inicio elige OVERDRIVE / El Passeig. Usa Tab para alternar carrera y huida, R para reiniciar y Esc para volver. El piloto guarda sus récords por separado. Consulta la [guía de prueba](HUMAN_PLAYTEST.md), los [resultados](QA-404.md) y el [estado de aceptación](ACCEPTANCE_GATES.md).
+**En móvil.** Abre [Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) en el navegador y usa la pantalla horizontal. En OVERDRIVE, mantén GAS o FRENO pulsado; puedes combinar GAS con las flechas para girar. ATRÁS, N₂O y ± completan los controles.
 
 **El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
 

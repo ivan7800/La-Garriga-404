@@ -1,6 +1,6 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-LG404_BOOT ms=1480 preset=1 cached=true
+LG404_BOOT ms=1559 preset=1 cached=true
 START 1 to 45 at (0.0, 0.0, 4.0)
 Leg 1.0 walk car false t 0.1 from (0.0, 0.0, 4.0) to (0.0, 0.0, 4.0)
 Leg 1.1 walk car false t 12.1 from (0.0, 0.0, 4.0) to (61.83, 0.0, -120.76)

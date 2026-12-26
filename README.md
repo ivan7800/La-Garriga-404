@@ -2,6 +2,8 @@
 
 **El precio del silencio · Godot 4.8 · Alpha 0.13.1 · Rendimiento**
 
+**Rama local OMEGA 404 · OVERDRIVE.** Desde Inicio elige OVERDRIVE / El Passeig. Usa Tab para alternar carrera y huida, R para reiniciar y Esc para volver. El piloto guarda sus récords por separado. Los enlaces públicos de esta página corresponden a la edición publicada. Consulta la [guía de prueba](HUMAN_PLAYTEST.md), los [resultados](QA-404.md) y el [estado de aceptación](ACCEPTANCE_GATES.md).
+
 **El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
 
 **Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Web con perfiles nuevos.

@@ -1,0 +1,131 @@
+{
+  "edition": "Omega 404 alpha",
+  "candidate": "187f9c064ee3e22bdbda5b7a72713aa077763ed1",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "physical_target": {
+    "status": "BLOQUEADO",
+    "device": "Intel UHD",
+    "output_px": [
+      1280,
+      720
+    ],
+    "requested_scale": 0.6,
+    "proposed_min_avg_fps": 30,
+    "proposed_min_low_1_fps": 24,
+    "proposed_max_p95_ms": 41.7,
+    "frame_budget_ms": {
+      "30fps": 33.3,
+      "60fps": 16.7
+    },
+    "calibrated": false,
+    "observations": null
+  },
+  "cloud": {
+    "platform": "Linux X11",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_quota": 4,
+    "ram_limit_bytes": 34359738368,
+    "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "mesa": "25.0.7-2+deb13u1",
+    "renderer": "gl_compatibility",
+    "physical_gpu": false,
+    "separate_gpu_ms": null,
+    "separate_cpu_ms": null,
+    "seeds": {
+      "city": 404,
+      "park": 804,
+      "rambla": 4013,
+      "scenery": 177,
+      "events": 6439
+    },
+    "campaign": {
+      "path": "qa/omega/bench/",
+      "warmups_per_set": 1,
+      "samples_per_set": 3,
+      "stages": [
+        "passeig",
+        "traffic",
+        "rain",
+        "pursuit",
+        "night"
+      ],
+      "seconds_per_stage_min": 6,
+      "preset": 0,
+      "viewport_px": [
+        1180,
+        812
+      ],
+      "capture_px": [
+        1180,
+        663
+      ],
+      "requested_scale": 0.6,
+      "verified_internal_px": null,
+      "traffic_limit": 24,
+      "pedestrian_limit": 46,
+      "sector_count": 95,
+      "inactive_mesh_cache_limit": 6,
+      "observed_after_max": {
+        "max_draws": 316,
+        "max_objects": 634,
+        "max_primitives": 332171,
+        "max_nodes": 2488,
+        "peak_static_bytes": 202169413,
+        "video_bytes": 61745193
+      },
+      "triangle_budget": null,
+      "guardrail": "Revisar cualquier aumento sobre estos máximos en el mismo recorrido y configuración antes de ampliar. Las primitivas incluyen geometría distinta de triángulos.",
+      "streaming_p99_ms_median": {
+        "before": 14.718,
+        "after": 0.152
+      },
+      "metrics": "PERFORMANCE-404.md",
+      "basis": "663dafa antes y rama Omega tras 7bf9ad9. Escena de campaña sin cambios de render en 187f9c0."
+    },
+    "pilot": {
+      "traffic": 1,
+      "opponents": 1,
+      "gates": 6,
+      "physics_hz": 60,
+      "physics_stress": "qa/omega/realtime.log",
+      "rss": "qa/omega/resources.csv",
+      "physics_simulated_s": 1815,
+      "wall_s": 1850.97,
+      "physics_tick_us": {
+        "p50": 16663,
+        "p95": 19052,
+        "p99": 31902
+      },
+      "real_stress_sha": "ce49ec7a61ecab0dab471665ebd410ab4594b78a",
+      "render_test": {
+        "source": "ce49ec7",
+        "warmup_s": 30,
+        "measurement_s": 600.094161,
+        "workers": 2,
+        "audio": "Dummy",
+        "dynamic_resolution": false,
+        "verified_internal_px": null,
+        "metrics": {
+          "avg_fps": 8.40791531345079,
+          "frames": 5046,
+          "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+          "low_0_1": 1.61906655955642,
+          "low_1": 2.37370692315361,
+          "max_draws": 202,
+          "max_primitives": 286931,
+          "mean_ms": 118.935546175188,
+          "median_ms": 102.763,
+          "min_fps": 1.19977012404423,
+          "output": "(1180, 812)",
+          "over_100ms": 2760,
+          "p95_ms": 224.791,
+          "p99_ms": 343.101,
+          "peak_static_bytes": 161953825,
+          "renderer": "gl_compatibility",
+          "scale": 0.600000023841858
+        }
+      },
+      "candidate_accelerated_laps": 94
+    }
+  }
+}

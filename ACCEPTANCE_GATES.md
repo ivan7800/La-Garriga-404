@@ -1,0 +1,26 @@
+# Puertas de aceptación · Omega 404
+
+**Alpha local, sin autorización de publicación ni fusión.** Rama `omega-404-overdrive` de [La-Garriga-404](https://github.com/ivan7800/La-Garriga-404). Base [663dafa](https://github.com/ivan7800/La-Garriga-404/commit/663dafa8973233174e93544823fc0c983826e7a0). Código empaquetado `187f9c0`. Los cambios de documentación y validación posteriores se consultan con `git log 187f9c0..HEAD`.
+
+Entorno local para las filas siguientes, salvo indicación distinta, Linux compartido con cuatro CPU virtuales, 32 GiB de límite y Godot 4.8 estable 6b1d9928d. Las pruebas sin pantalla usan perfiles temporales. Las mediciones gráficas locales usan Mesa por software. El [estado de continuidad](DEVELOPMENT-STATE-404.json) y el [registro de cambios](CHANGELOG.md) vinculan revisiones y evidencias.
+
+| Puerta | Estado y revisión | Evidencia y decisión |
+|---|---|---|
+| G0 · Auditoría | VERIFICADO · 663dafa, 00c7934 | Main y [Actions 50869562357](https://github.com/ivan7800/La-Garriga-404/actions/runs/50869562357) de la base comprobados. 479/479, 43/43 y 95 sectores. [Inventario](AUDITORIA-404.md) y [alcance](SCOPE_LOCK.md). Sin CI del candidato local |
+| G1 · Estabilidad | PENDIENTE · 3d3aa21, a1d081d, 5c829e3, 03a2e38 | [Guardado](qa/save-after.log) 25/25, [80 encargos](qa/routes/README.md) desde cero incluidos 14, 16, 17, 33 y 56. [Impactos](qa/omega/collisions.log) corregidos. Falta revisar cruces y descartar bloqueos con entradas y tráfico variables |
+| G2 · Rendimiento | BLOQUEADO · 7bf9ad9, ce49ec7 | [Perfilado](PERFORMANCE-404.md) y [presupuestos](PERFORMANCE_BUDGET.json). Recarga optimizada. Prueba de fluidez FALLIDA en llvmpipe y Vulkan no disponible. Falta Intel UHD física y medición GPU separada |
+| G3 · Dirección | IMPLEMENTADO · 00c7934, ce081a3 | [Referencias](REFERENCES.md), [reglas](ART_BIBLE.md) y [comparación de cuatro ambientes](VERTICAL_SLICE.md). Verificar fachadas, cabina, densidad y legibilidad en movimiento |
+| G4 · Sensaciones | PENDIENTE · d34190a, ce081a3, 187f9c0 | [29 pruebas](qa/omega/drive.log), [contactos reales del motor](qa/omega/collisions.log) y [transiciones](qa/omega/check.log). Probar mando, tacto, audio, cámara y comodidad según [GAME_FEEL](GAME_FEEL.md) |
+| G5 · Tramo piloto | PENDIENTE · 5c829e3, 187f9c0 | [Tres pasadas](VERTICAL_SLICE.md) y dos modos aislados con victorias y derrotas. Sin aprobación técnica, artística y humana conjunta. Aplicar [protocolo físico](HUMAN_PLAYTEST.md) |
+| G6 · Expansión | BLOQUEADO · alcance de 00c7934 | Requiere G5. Sin extensión de estilos a más sectores, nuevos barrios, contenido o modos adicionales |
+| G7 · Campaña | PENDIENTE · 5c829e3 | [Registro de QA](QA-404.md) con 45 capítulos por ruta, cinco finales y 80 encargos seguidos. Economía, policía e interiores con pruebas parciales. Completar revisión humana y balance tras G5 |
+| G8 · Pulido | PENDIENTE · 187f9c0 | Español y catalán, opciones gráficas, confort y entrada táctil. [Prueba del teléfono](qa/omega/web.log). Falta revisión integral de traducción, mezcla, accesibilidad y rendimiento en dispositivos |
+| G9 · QA final | BLOQUEADO · 187f9c0 | [ZIP](qa/omega/archives.log) de un mismo SHA, [instalación Linux](qa/omega/installed.log) y [estrés acelerado](qa/omega/candidate-stress.log). Falta repetir con reloj real sobre el último SHA, CI, Windows nativo, instaladores, licencias y matriz física |
+| G10 · RC | BLOQUEADO · 187f9c0 | G1–G9 siguen abiertos. Sin declaración de cero P0/P1 ni de compatibilidad completa |
+| G11 · GOLD | BLOQUEADO · 187f9c0 | Exige G10 y todos los criterios del apartado 23. Faltan aceptación humana y de hardware, calidad comercial y autorización posterior independiente para publicar |
+
+## Criterios de GOLD
+
+Se ha fijado el alcance de trabajo. Hay evidencia de recorridos consecutivos, cinco desenlaces, recuperación de partidas y pruebas automatizadas. La aceptación de campaña completa por jugadores sigue abierta. Los avisos de falta de avance y posibles regresiones requieren revisión antes de certificar cero defectos críticos. Siguen abiertos rendimiento físico, controles, escucha, interfaz completa, sustitución de recursos provisionales críticos, licencias, instaladores, compatibilidad por plataforma, validación humana y documentación comercial.
+
+La rama conserva la campaña y sus modos anteriores. La física arcade, la competición y sus récords están en el piloto. La suspensión es visual y la simulación es plana. Faltan pruebas exhaustivas de bordillos, penetración y choques simultáneos, cristales, piezas, chispas, sonido por superficie y comportamiento del tráfico en situaciones más complejas. El firme mojado del piloto cambia el agarre. La meteorología visual completa pertenece a la campaña. Se aplazan los modos opcionales, la repetición y la cámara lenta conforme a las dependencias de G5. REA no estaba disponible. Se usaron fuentes y pruebas del proyecto.

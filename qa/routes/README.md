@@ -43,6 +43,19 @@ grep -E '^(fuel|errands|blue|red|garage|[0-9]:|".*parts)' progress-life-*.cfg
 
 Con el piloto corregido, `qa/routes-404.sh 1 17` verificó las 17 entregas consecutivas desde cero en 3.606,1 s simulados, con 18 avisos y código 0. Se pidieron préstamos desde los contactos 9, 13, 15 y 16. El tramo cronometrado del 17 terminó al primer intento en unos 95,7 s de los 240 disponibles. El último guardado conserva 17 entregas, 38,65 unidades de combustible y 42 de desgaste de motor. Ver `1-17-after.log` y `save-after.log`. El piloto utilizado corresponde al SHA-256 `7daaf5db8568116e51539e4bcba72b750eba8af085c73d6cf553c70085494c77` de `premium-godot/journey.gd`. La prueba se inició antes de integrar los cambios independientes de rendimiento de ciudad.
 
-Los seis avisos a pie se repartieron entre los encargos 1, 3, 7 y 8. En coche se registraron doce. El 13 acumuló tres junto a la misma curva, el 14 tuvo uno al llegar desde el 13 y el 16 registró un vehículo móvil además del giro ya localizado. El registro identifica cada coordenada, objetivo y tipo de contacto. Queda pendiente ejecutar los 80 consecutivos, revisar maniobras con intervención humana y ensayar los cruces en ambas direcciones con tráfico variable.
+Los seis avisos a pie se repartieron entre los encargos 1, 3, 7 y 8. En coche se registraron doce. El 13 acumuló tres junto a la misma curva, el 14 tuvo uno al llegar desde el 13 y el 16 registró un vehículo móvil además del giro ya localizado. El registro identifica cada coordenada, objetivo y tipo de contacto. En ese momento faltaban el recorrido completo y la revisión humana de los cruces.
 
 Como prueba negativa del verificador, se alteraron copias locales del registro de 14–17. Rechazó una entrega ausente, una duplicada, una declaración de inicio preparado ausente y un registro truncado. También propagó el código 7 de una ejecución interrumpida de prueba.
+
+## Resultado de integración de Omega
+
+Con el conductor de `5c829e3`, `GODOT=/ruta/al/binario bash qa/routes-404.sh` finalizó sin rango en perfil vacío con código 0. [Registro completo](1-80-after.log) con 80 entregas consecutivas en 20 681,7 segundos simulados, sin preparar el contador, restaurar una copia ni editar la posición. Se eliminaron del archivo la ruta temporal y espacios finales. Las reglas de combustible, averías, policía y plazos permanecieron activas. La asistencia del contacto entregó 32 vehículos. El tramo cronometrado del 17 tardó 95,7 s sobre los 240 disponibles.
+
+| Pasada | Diagnóstico | Decisión |
+|---|---|---|
+| [32 de 80](omega80.log) | El conductor a pie se quedó entre vehículos en X −17,12 y Z −62,16, encargo 33 | Aparcar antes de un destino a pie con el coche muy desgastado y comprobar espacio con la cápsula al quedar bloqueado |
+| [55 de 80](omega80b.log) | El 33 pasó. El 56 repitió el contacto con un vehículo móvil en X −16,63 y Z −63,59 | Retroceder en línea recta y recalcular una alternativa al insistir. La exclusión de un nodo se revierte dentro de la misma consulta sin ceder un paso de simulación |
+| [56 a 58](test56.log) | Inicio preparado, tres entregas en 396,3 s | Repetir desde cero. El perfil preparado no reproduce todo el tráfico acumulado |
+| [80 de 80](1-80-after.log) | En el 56 el conductor salió tras siete avisos. Recalculó también en 61, 66, 68 y 72 | Conservar el ajuste del conductor de QA. Probar los cruces a mano en ambos sentidos |
+
+Se registraron 176 avisos de falta de avance en 51 encargos, 145 al volante y 31 a pie. El detector se activa tras unos 1,8 s sin separarse un metro del punto de referencia. Incluye 31 casos sin colisión en ese paso. No representa 176 fallos de misión ni garantiza que no queden atascos para jugadores. Revisar los encargos 68 (21 avisos), 66 (15), 79 (14) y 72 (12). Otro punto de desvío repetido está en X −126,53 y Z 148,93. El guion se sirve de un grafo y de la asistencia del juego. Falta comparar la experiencia con tráfico variable, entradas físicas y la frecuencia de simulación habitual.

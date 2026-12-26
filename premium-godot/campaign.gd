@@ -230,6 +230,11 @@ func ready_at_site()->bool:
 func nearby_prompt()->String:
 	if not active():return ""
 	if rival.visible and game.active_position().distance_to(location())<18:return tr2("Q golpear · T disparar · Z cubrirse","Q colpejar · T disparar · Z cobrir-se")
+	if phase==0 and not game.patrol.level and game.venues.inside<0 and task()[3] in ["drive","escape","timed"] and game.active_position().distance_to(location())<=8:
+		if not game.driving:
+			return tr2("J · Pedir coche al contacto (incluye asistencia)","J · Demana cotxe al contacte (inclou assistència)")
+		if game.venues.fuel<20 or game.condition.parts(game.car).x>=80:
+			return tr2("Avería o reserva · Baja y pide coche con J","Avaria o reserva · Baixa i demana cotxe amb J")
 	if not ready_at_site():return ""
 	return game.prefs.letters[4]+" / Y   ·   "+(tr2("Hablar","Parlar") if phase==0 else tr2("Completar","Completar"))
 func interact()->bool:

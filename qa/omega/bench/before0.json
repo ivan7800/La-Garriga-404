@@ -1,0 +1,81 @@
+{
+  "display": "X11",
+  "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "platform": "Linux",
+  "quality": 0,
+  "resolution": "(1180, 812)",
+  "scale_3d": 0.600000023841858,
+  "short": true,
+  "stages": [
+    {
+      "avg_fps": 0.111608388486479,
+      "frames": 1,
+      "low_0_1": 0.111608388486479,
+      "low_1": 0.111608388486479,
+      "max_draws": 314,
+      "max_objects": 632,
+      "mean_ms": 8959.9,
+      "min_fps": 0.111608388486479,
+      "p99_ms": 8959.9,
+      "peak_static_bytes": 199941392,
+      "seconds": 8.9599,
+      "stage": "passeig"
+    },
+    {
+      "avg_fps": 9.23683763008478,
+      "frames": 56,
+      "low_0_1": 5.09079431663722,
+      "low_1": 5.09079431663722,
+      "max_draws": 179,
+      "max_objects": 493,
+      "mean_ms": 108.262160714286,
+      "min_fps": 5.09079431663722,
+      "p99_ms": 196.433,
+      "peak_static_bytes": 202056400,
+      "seconds": 6.062681,
+      "stage": "traffic"
+    },
+    {
+      "avg_fps": 5.72882711430958,
+      "frames": 35,
+      "low_0_1": 3.2461946483235,
+      "low_1": 3.2461946483235,
+      "max_draws": 178,
+      "max_objects": 487,
+      "mean_ms": 174.5558,
+      "min_fps": 3.2461946483235,
+      "p99_ms": 308.053,
+      "peak_static_bytes": 202056400,
+      "seconds": 6.109453,
+      "stage": "rain"
+    },
+    {
+      "avg_fps": 4.71595939201201,
+      "frames": 29,
+      "low_0_1": 2.08252201746403,
+      "low_1": 2.08252201746403,
+      "max_draws": 183,
+      "max_objects": 534,
+      "mean_ms": 212.045931034483,
+      "min_fps": 2.08252201746403,
+      "p99_ms": 480.187,
+      "peak_static_bytes": 202056400,
+      "seconds": 6.149332,
+      "stage": "pursuit"
+    },
+    {
+      "avg_fps": 6.69258711095869,
+      "frames": 41,
+      "low_0_1": 2.42852251118942,
+      "low_1": 2.42852251118942,
+      "max_draws": 177,
+      "max_objects": 491,
+      "mean_ms": 149.419048780488,
+      "min_fps": 2.42852251118942,
+      "p99_ms": 411.773,
+      "peak_static_bytes": 202056400,
+      "seconds": 6.126181,
+      "stage": "night"
+    }
+  ]
+}

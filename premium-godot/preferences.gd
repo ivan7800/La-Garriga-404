@@ -5,6 +5,8 @@ const DEFAULT:="WSADEHCRFGQTZB"
 const ES:=["Avanzar","Retroceder","Izquierda","Derecha","Interactuar","Visitar","Cámara","Recuperar","Reparar","Garaje","Golpear","Disparar","Cubrirse","Curarse"]
 const CA:=["Avançar","Retrocedir","Esquerra","Dreta","Interactuar","Visitar","Càmera","Recuperar","Reparar","Garatge","Colpejar","Disparar","Cobrir-se","Curar-se"]
 var letters:=DEFAULT
+var render_profile:=-1
+var adaptive:=false
 var contrast:=false
 var calm:=false
 var auto_run:=false
@@ -30,7 +32,7 @@ func bind_key(index:int,code:int)->bool:
 	return true
 
 func snapshot()->Dictionary:
-	return {"letters":letters,"contrast":contrast,"calm":calm,"auto_run":auto_run,"invert":invert,"levels":levels.duplicate()}
+	return {"render_profile":render_profile,"adaptive":adaptive,"letters":letters,"contrast":contrast,"calm":calm,"auto_run":auto_run,"invert":invert,"levels":levels.duplicate()}
 
 func restore(data:Variant)->void:
 	var values:Dictionary=data if data is Dictionary else {}
@@ -43,7 +45,9 @@ func restore(data:Variant)->void:
 			if ch in seen or ch<"A" or ch>"Z":valid=false
 			seen+=ch
 		if valid:letters=raw
-	for key in ["contrast","calm","auto_run","invert"]:
+	var preset=values.get("render_profile",-1)
+	render_profile=preset if preset is int and preset>=0 and preset<8 else -1
+	for key in ["adaptive","contrast","calm","auto_run","invert"]:
 		set(key,values.get(key) is bool and values[key])
 	var volumes:Variant=values.get("levels")
 	for i in 3:

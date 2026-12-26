@@ -49,6 +49,15 @@ var heave:=0.0
 var last_speed:=0.0
 func profile_path(i:int)->String:
 	return "user://progress" if i==1 else "user://slot"+str(i)+"-"
+var scaling:=preload("res://scaling.gd").new()
+var scale_ceiling:=1.0
+
+func render_profile()->int:
+	var index:int=prefs.render_profile
+	if index>=0 and scaling.TIER[index]==quality:return index
+	if OS.has_feature("web") and quality==0:return 7
+	return scaling.LEGACY[quality]
+
 func apply_quality()->void:
 	quality=clampi(quality,0,3)
 	city.avenue.level=quality
@@ -75,8 +84,11 @@ func apply_quality()->void:
 	climate.sun.shadow_enabled=quality>0
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
-	cam.far=[230,560,1080,1800][quality]
-	get_viewport().scaling_3d_scale=[0.6,0.83,1.0,1.0][quality]
+	var preset:=render_profile()
+	cam.far=scaling.FAR[preset]
+	scale_ceiling=scaling.SCALE[preset]
+	get_viewport().scaling_3d_scale=scale_ceiling
+	scaling.reset()
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
 func has_target()->bool:
@@ -460,6 +472,7 @@ func _ready()->void:
 	menu.setup(self)
 	if "--lite" in args or (bench and not "--deck" in args):
 		quality=0
+		prefs.render_profile=1
 		show_fps=not test_mode
 	elif "--ultra" in args and not OS.has_feature("web"):quality=3
 	apply_quality()
@@ -740,6 +753,11 @@ func _physics_process(dt:float)->void:
 	if paused:
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
 		return
+	if prefs.adaptive and not test_mode:
+		var viewport:=get_viewport()
+		var current:=viewport.scaling_3d_scale
+		var next:=scaling.sample(dt,Engine.get_frames_per_second(),current,scale_ceiling)
+		if not is_equal_approx(next,current):viewport.scaling_3d_scale=next
 	climate.reduce_flash=prefs.calm
 	climate.advance(dt)
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))

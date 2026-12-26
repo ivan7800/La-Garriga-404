@@ -4,12 +4,18 @@
   "gold": false,
   "baseline": "663dafa8973233174e93544823fc0c983826e7a0",
   "branch": "omega-404-overdrive",
-  "gate": "G1",
+  "gate": "G4/G5 piloto aislado",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "base": 479,
     "classic": 43,
-    "snapshots": "25/25 qa/save-after.log"
+    "snapshots": "25/25 qa/save-after.log",
+    "self": 490,
+    "drive": 29,
+    "prologue_save": 25,
+    "contracts_consecutive": 17,
+    "story": 45,
+    "simulated_pilot_laps": 373
   },
   "previous": {
     "version": "0.13",
@@ -61,6 +67,14 @@
     ],
     "edition": "Realism"
   },
-  "next": "Verificar recorridos consecutivos y perfilado",
-  "current": "00c7934"
+  "next": "Completar rutas, validar exportaciones y registrar evidencia de G1–G5",
+  "current": "7bf9ad9",
+  "requirements": "SCOPE_LOCK.md",
+  "evidence": "qa/omega/",
+  "blockers": [
+    "Intel UHD física",
+    "mando y audio físicos",
+    "aceptación humana",
+    "Vulkan"
+  ]
 }

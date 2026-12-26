@@ -1,0 +1,81 @@
+{
+  "display": "X11",
+  "gpu": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "platform": "Linux",
+  "quality": 0,
+  "resolution": "(1180, 812)",
+  "scale_3d": 0.600000023841858,
+  "short": true,
+  "stages": [
+    {
+      "avg_fps": 6.15476540196773,
+      "frames": 37,
+      "low_0_1": 0.846987477290148,
+      "low_1": 0.846987477290148,
+      "max_draws": 315,
+      "max_objects": 633,
+      "mean_ms": 162.47572972973,
+      "min_fps": 0.846987477290148,
+      "p99_ms": 1180.655,
+      "peak_static_bytes": 199252986,
+      "seconds": 6.011602,
+      "stage": "passeig"
+    },
+    {
+      "avg_fps": 11.1102101338714,
+      "frames": 67,
+      "low_0_1": 6.66005101599078,
+      "low_1": 6.66005101599078,
+      "max_draws": 175,
+      "max_objects": 489,
+      "mean_ms": 90.0072985074627,
+      "min_fps": 6.66005101599078,
+      "p99_ms": 150.149,
+      "peak_static_bytes": 202086696,
+      "seconds": 6.030489,
+      "stage": "traffic"
+    },
+    {
+      "avg_fps": 7.53070727747906,
+      "frames": 46,
+      "low_0_1": 4.3898541690445,
+      "low_1": 4.3898541690445,
+      "max_draws": 176,
+      "max_objects": 487,
+      "mean_ms": 132.789652173913,
+      "min_fps": 4.3898541690445,
+      "p99_ms": 227.798,
+      "peak_static_bytes": 202086696,
+      "seconds": 6.108324,
+      "stage": "rain"
+    },
+    {
+      "avg_fps": 8.75829517966569,
+      "frames": 53,
+      "low_0_1": 2.79754711069334,
+      "low_1": 2.79754711069334,
+      "max_draws": 185,
+      "max_objects": 536,
+      "mean_ms": 114.177471698113,
+      "min_fps": 2.79754711069334,
+      "p99_ms": 357.456,
+      "peak_static_bytes": 202086696,
+      "seconds": 6.051406,
+      "stage": "pursuit"
+    },
+    {
+      "avg_fps": 11.1264870674516,
+      "frames": 67,
+      "low_0_1": 6.39116485370624,
+      "low_1": 6.39116485370624,
+      "max_draws": 185,
+      "max_objects": 501,
+      "mean_ms": 89.8756268656716,
+      "min_fps": 6.39116485370624,
+      "p99_ms": 156.466,
+      "peak_static_bytes": 202086696,
+      "seconds": 6.021667,
+      "stage": "night"
+    }
+  ]
+}

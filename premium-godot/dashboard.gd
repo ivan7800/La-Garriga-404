@@ -175,6 +175,14 @@ func slot(i:int)->void:
 	c.save()
 	Engine.set_meta("lg_profile",i)
 	g.get_tree().call_deferred("reload_current_scene")
+func launch_pilot()->void:
+	if page!="home" or g.closing:return
+	Engine.set_meta("omega_ca",c.ca)
+	Engine.set_meta("omega_comfort",g.prefs.calm)
+	Engine.set_meta("omega_muted",g.ambience.muted)
+	await g.drain_audio()
+	get_tree().change_scene_to_file("res://overdrive/pilot.tscn")
+
 func toggle(key:String)->void:
 	match key:
 		"ca":c.ca=not c.ca
@@ -185,7 +193,11 @@ func toggle(key:String)->void:
 		"touch":g.touch=not g.touch
 		"radio":c.radio=not c.radio
 		"quality":
-			g.quality=(g.quality+1)%4
+			g.prefs.render_profile=(g.render_profile()+1)%g.scaling.NAMES.size()
+			g.quality=g.scaling.TIER[g.prefs.render_profile]
+			g.apply_quality()
+		"adaptive":
+			g.prefs.adaptive=not g.prefs.adaptive
 			g.apply_quality()
 	c.save()
 	open("settings")
@@ -248,6 +260,9 @@ func open(id:String)->void:
 			btn(t("Controles","Controls"),open.bind("help"))
 			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())
 			if not OS.has_feature("web"):btn(t("Salir","Surt"),func():g._notification(NOTIFICATION_WM_CLOSE_REQUEST))
+			if id=="home":
+				row=8
+				btn("OVERDRIVE  /  El Passeig",launch_pilot)
 			text_at(t("Vuelve a El Passeig. Tu padre ha dejado una llave de consigna y diez años de recibos.","Torna al Passeig. El pare ha deixat una clau de consigna i deu anys de rebuts."),520,222,595,180,28)
 			text_at(t("Prólogo · Sigue el anillo dorado. Para entrar directamente en la historia, abre el teléfono.","Pròleg · Segueix l’anell daurat. Per entrar directament a la història, obre el telèfon."),520,425,570,125,20,TEAL)
 		"slots":
@@ -276,7 +291,8 @@ func open(id:String)->void:
 		"settings":
 			btn(t("Accesibilidad y sonido","Accessibilitat i so"),open.bind("access"))
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
-			btn(t("Gráficos","Gràfics")+"   ·   "+[t("Ligero · UHD","Lleuger · UHD"),"Deck","PC High","PC Ultra"][g.quality],toggle.bind("quality"))
+			btn(t("Gráficos","Gràfics")+"   ·   "+g.scaling.NAMES[g.render_profile()],toggle.bind("quality"))
+			btn(t("Resolución dinámica","Resolució dinàmica")+"   ·   "+("ON" if g.prefs.adaptive else "OFF"),toggle.bind("adaptive"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
 			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))

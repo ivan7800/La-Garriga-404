@@ -25,6 +25,22 @@ static func run(g:Node3D)->void:
 		g.apply_quality()
 		g.city.avenue.view(g.cam,1.0,false)
 		g.require(g.city.avenue.rain.visible==(preset>0) and g.city.avenue.level==preset,"quality rain "+str(preset))
+	var original_preset:int=g.prefs.render_profile
+	for index in g.scaling.NAMES.size():
+		g.prefs.render_profile=index
+		g.quality=g.scaling.TIER[index]
+		g.apply_quality()
+		g.require(g.render_profile()==index and is_equal_approx(g.get_viewport().scaling_3d_scale,g.scaling.SCALE[index]),"render scale "+g.scaling.NAMES[index])
+	g.prefs.render_profile=original_preset
+	var regulator=g.scaling
+	regulator.reset()
+	var scale:=0.6
+	for i in 8:scale=regulator.sample(1,21,scale,0.6)
+	g.require(is_equal_approx(scale,0.55),"sustained slow frames lower scale")
+	for i in 20:scale=regulator.sample(1,30,scale,0.6)
+	g.require(is_equal_approx(scale,0.55),"stable band avoids oscillation")
+	for i in 15:scale=regulator.sample(1,52,scale,0.6)
+	g.require(is_equal_approx(scale,0.6),"recovery capped at profile scale")
 	g.quality=profile_quality
 	g.apply_quality()
 	g.city.avenue.view(g.cam,g.climate.wetness,false)

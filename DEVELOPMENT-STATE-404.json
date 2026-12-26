@@ -164,8 +164,8 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Revisar la maniobra del conductor automático frente al coche detenido en el encargo 72 y repetir los 80 encargos desde cero. Probar los cruces a mano, Intel UHD, mando y aceptación humana antes de cerrar G1–G5.",
-  "current": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
+  "next": "Repetir los 80 encargos desde cero con el piloto corregido y clasificar los avisos restantes. Probar cruces a mano, Intel UHD, mando y aceptación humana antes de cerrar G1–G5.",
+  "current": "2fe1672fcd8b09fb6b4ba3963b9b53a93df2aab1",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
   "blockers": [
@@ -178,14 +178,14 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "El filtro lateral de tráfico y el diagnóstico de contacto del encargo 72 están publicados en main. El SHA de código es d97e082; G1–G5 siguen sin aceptación completa.",
+  "current_scope": "La recuperación del piloto frente a tráfico trasero está publicada en main. Código de juego d97e082 y piloto de QA 2fe1672; G1–G5 siguen sin aceptación completa.",
   "phase": "Estabilización y aceptación del piloto aislado",
   "game_code": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {
     "target": "main",
     "authorized": true,
-    "published_commit": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
+    "published_commit": "2fe1672fcd8b09fb6b4ba3963b9b53a93df2aab1",
     "base_actions": 51940957684,
     "verify": "https://github.com/ivan7800/La-Garriga-404/actions"
   },

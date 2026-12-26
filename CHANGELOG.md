@@ -10,6 +10,8 @@ La web instalable quedó en `9c464e5` y la puntuación arcade de rebotes cómico
 
 `d97e082` limita la frenada del tráfico a obstáculos que ocupan su carril y registra la identidad de los contactos del conductor automático. La repetición preparada del encargo 72 terminó; sus 18 avisos procedían del mismo coche detenido. El atasco del piloto sigue bajo investigación y G1 permanece abierta.
 
+`2fe1672` corrige la maniobra del piloto cuando retrocede hacia un coche que lo sigue. En el encargo 72 preparado bajó de 18 a 4 avisos. Terminaron también los encargos 69–72 seguidos y el 50 preparado. Falta repetir 1–80 y revisar el manejo humano; G1 continúa abierta.
+
 ## Historial anterior
 
 

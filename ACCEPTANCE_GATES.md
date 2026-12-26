@@ -5,7 +5,7 @@
 | Puerta | Revisión 0.14 en Linux con Godot 4.8 |
 |---|---|
 | G0 | VERIFICADO. Se comprobó el SHA de origen y el éxito de la ejecución 51940957684 de la base |
-| G1 | PENDIENTE. [Diagnóstico de avisos y regresiones](qa/014/README.md). Revisar cruces en ambas direcciones con entrada manual y otros estados de tráfico |
+| G1 | PENDIENTE. [Diagnóstico de avisos y regresiones](qa/014/README.md). El encargo 72 preparado bajó de 18 a 4 avisos tras corregir al piloto; falta repetir 1–80 y revisar cruces en ambas direcciones con entrada manual y otros estados de tráfico |
 | G2 | BLOQUEADO para aceptación física. [Medición de población](qa/014/measure.log) sin pantalla. Mantener el presupuesto de 720p, 30 FPS, 24 FPS en el 1 % bajo y p95 hasta 41,7 ms |
 | G3 | PENDIENTE. [Carrera](qa/014/web-race.png) y [huida](qa/014/web-chase.png) en Chromium. Revisar movimiento y cámara con una persona |
 | G4 | PENDIENTE. [Pruebas del motor](qa/014/omega.log) con suspensión, efectos, controles y combate. Faltan mando, escucha y valoración humana |

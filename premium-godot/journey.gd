@@ -212,6 +212,12 @@ func run():
 	prepare_paths()
 	c=g.campaign
 	var args:=OS.get_cmdline_user_args()
+	var publish:=5
+	if "--publish-count" in args:
+		if args.size()!=2 or args[0]!="--publish-count" or args[1] not in ["0","1","2","3","4","5"]:
+			quit(2)
+			return
+		publish=int(args[1])
 	contracts="--contracts" in args
 	if contracts:
 		last=80
@@ -233,7 +239,14 @@ func run():
 		if c.health<50 and c.kits<=0 and c.money()>=90:c.buy(0)
 		if c.health<50 and c.kits>0 and step%4==0:Input.action_press("heal")
 		if c.choice:
-			if g.menu.page=="choice":g.menu.first.pressed.emit()
+			if g.menu.page=="choice":
+				var options:Array=g.menu.layer.find_children("*","Button",false,false)
+				if options.size()!=2:
+					push_error("Missing story choice")
+					break
+				var option:int=0 if c.truth<publish else 1
+				print("CHOICE chapter ",c.chapter+1," publish ",option==0)
+				options[option].pressed.emit()
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
 		if done_count()>progress:
 			progress=done_count()
@@ -241,4 +254,4 @@ func run():
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
 	print("CONTRACTS " if contracts else "JOURNEY ",done_count(),"/",last," in ",snappedf(elapsed,0.1)," seconds ",c.ending() if not contracts else "")
 	await g.drain_audio()
-	quit(0 if done_count()==last else 1)
+	quit(0 if done_count()==last and (contracts or c.truth==publish) else 1)

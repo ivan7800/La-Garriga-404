@@ -1,0 +1,313 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2482 preset=1 cached=true
+START 1 to 45 at (0.0, 0.0, 4.0)
+Leg 1.0 walk car false t 0.1 from (0.0, 0.0, 4.0) to (0.0, 0.0, 4.0)
+Leg 1.1 walk car false t 12.1 from (0.0, 0.0, 4.0) to (61.83, 0.0, -120.76)
+Contact AnimatableBody3D at 28 driving false job 1
+Obstacle (4.148981, 0.0, 1.978641) aim (28.0, 0.0, -8.0) t 14.7000000000001
+Location (54.39263, 0.000857, -48.55327) idx 81 / 143 t 30.0000000000003 health 100
+COMPLETE 1 t 46.1
+Leg 2.0 foot car false t 46.1 from (61.87396, 0.0, -116.8538) to (61.83, 0.0, -120.76)
+Leg 2.1 foot car false t 58.1 from (61.87396, 0.0, -116.8538) to (105.44, 0.0, -159.14)
+Location (66.19535, 0.000857, -123.1401) idx 36 / 57 t 59.9999999999987 health 100
+COMPLETE 2 t 71.7
+LOAN job 3 t 71.7
+Leg 3.0 drive car false t 71.8 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 3.1 drive car false t 71.8 from (105.44, 0.0, -159.14) to (-176.44, 0.0, -314.18)
+Location (96.53389, 0.0, 73.61663) idx 85 / 612 t 89.999999999997 health 100
+Location (240.1707, 0.0, 380.4915) idx 215 / 612 t 119.999999999995 health 100
+Location (16.80101, 0.0, 157.9661) idx 368 / 612 t 150.0 health 100
+Location (-53.22634, 0.0, -109.7414) idx 487 / 612 t 180.000000000007 health 100
+Location (-180.6455, 0.0, -298.0508) idx 606 / 612 t 210.000000000014 health 100
+COMPLETE 3 t 211.5
+Leg 4.0 timed car false t 211.5 from (-176.9953, 0.0, -312.71) to (-176.44, 0.0, -314.18)
+Leg 4.1 timed car false t 211.6 from (-176.9953, 0.0, -312.71) to (-305.06, 0.0, -423.62)
+State (0, 14, 0, 11) fuel 78.8 timer 236.1 attempt 1
+Contact none at 4 driving true job 4
+Obstacle (-179.4449, 0.0, -305.4328) aim (-180.22, 0.0, -300.6) t 215.550000000015
+State (0, 14, 0, 11) fuel 78.8 timer 232.7 attempt 2
+Contact none at 4 driving true job 4
+Obstacle (-178.4326, 0.0, -305.0102) aim (-180.22, 0.0, -300.6) t 218.900000000016
+State (0, 14, 0, 11) fuel 78.8 timer 230.5 attempt 3
+Contact StaticBody3D at 5 driving true job 4
+Obstacle (-179.9811, 0.0, -304.1522) aim (-180.98, 0.0, -297.88) t 221.150000000016
+State (0, 14, 0, 11) fuel 78.8 timer 228.5 attempt 4
+Contact none at 5 driving true job 4
+Obstacle (-180.1593, 0.0, -303.4394) aim (-180.98, 0.0, -297.88) t 223.100000000016
+Location (-240.6795, 0.0, -304.2042) idx 41 / 109 t 240.00000000002 health 100
+COMPLETE 4 t 258.7
+Leg 5.0 fight car false t 258.8 from (-305.4514, 0.0, -422.195) to (-305.06, 0.0, -423.62)
+Leg 5.0 fight car false t 258.8 from (-303.4346, 0.0, -421.4503) to (-305.06, 0.0, -423.62)
+Leg 5.1 fight car false t 270.8 from (-303.4346, 0.0, -421.4503) to (-107.02, 0.0, -241.46)
+Location (-256.5358, -0.000392, -310.8578) idx 196 / 282 t 300.000000000034 health 100
+Location (-136.5676, -0.000392, -259.5399) idx 255 / 282 t 330.000000000041 health 100
+COMPLETE 5 t 341.8
+Leg 6.0 walk car false t 341.8 from (-109.077, 0.0, -242.776) to (-107.02, 0.0, -241.46)
+Leg 6.1 walk car false t 353.8 from (-109.077, 0.0, -242.776) to (-305.06, 0.0, -423.62)
+Location (-131.5859, -0.000392, -257.155) idx 37 / 283 t 360.000000000048 health 79
+Location (-251.6941, -0.000392, -307.8065) idx 201 / 283 t 390.000000000054 health 79
+Location (-308.0786, -0.000392, -408.3019) idx 276 / 283 t 420.000000000061 health 79
+Leg 6.1 walk car false t 422.7 from (-305.129, 0.0, -419.5003) to (-128.9, 0.0, -198.97)
+Location (-271.7828, -0.000392, -319.6385) idx 193 / 289 t 450.000000000068 health 79
+Location (-184.0372, -0.000392, -231.4975) idx 288 / 289 t 480.000000000075 health 79
+COMPLETE 6 t 493.7
+Leg 7.0 choice car false t 493.7 from (-132.4189, 0.0, -201.046) to (-128.9, 0.0, -198.97)
+Leg 7.1 choice car false t 505.7 from (-132.4189, 0.0, -201.046) to (-11.13, 0.0, -47.19)
+Location (-114.1117, -0.000392, -199.0075) idx 59 / 209 t 510.000000000082 health 79
+Location (-44.45585, -0.000392, -108.4887) idx 208 / 209 t 540.000000000057 health 79
+COMPLETE 7 t 555.0
+Leg 8.0 foot car false t 555.1 from (-13.09901, 0.0, -50.81179) to (-11.13, 0.0, -47.19)
+Leg 8.1 foot car false t 567.1 from (-13.09901, 0.0, -50.81179) to (-235.52, 0.0, 118.06)
+Location (-24.68455, -0.000392, -46.30342) idx 173 / 299 t 570.000000000029 health 79
+Location (-144.2507, -0.000392, 8.769785) idx 173 / 299 t 600.000000000002 health 79
+Location (-232.5369, 0.000776, 83.02092) idx 269 / 299 t 629.999999999975 health 79
+Leg 8.1 foot car false t 637.8 from (-236.1173, 0.0, 114.0726) to (-140.19, 0.0, 47.53)
+Location (-207.9556, 0.000776, 34.85196) idx 157 / 192 t 659.999999999947 health 79
+COMPLETE 8 t 680.5
+LOAN job 9 t 680.5
+Leg 9.0 drive car false t 680.6 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 9.1 drive car false t 680.6 from (-140.19, 0.0, 47.53) to (-64.92, 0.0, 198.78)
+Location (-125.4395, 0.0, 179.0738) idx 49 / 78 t 689.99999999992 health 79
+COMPLETE 9 t 698.1
+Leg 10.0 escape car false t 698.2 from (-66.16225, 0.0, 198.9892) to (-64.92, 0.0, 198.78)
+Leg 10.1 escape car false t 698.2 from (-66.16225, 0.0, 198.9892) to (-235.52, 0.0, 118.06)
+Location (-217.2608, 0.0, 198.7674) idx 64 / 92 t 719.999999999893 health 79
+COMPLETE 10 t 725.5
+Leg 11.0 walk car false t 725.6 from (-235.2048, 0.0, 119.6932) to (-235.52, 0.0, 118.06)
+Leg 11.0 walk car false t 725.6 from (-233.1053, 0.0, 119.23) to (-235.52, 0.0, 118.06)
+Leg 11.1 walk car false t 737.6 from (-233.1053, 0.0, 119.23) to (-64.92, 0.0, 198.78)
+Location (-218.4928, -0.000608, 183.4045) idx 35 / 91 t 749.999999999866 health 79
+Location (-103.7558, -0.000608, 200.495) idx 90 / 91 t 779.999999999838 health 79
+Leg 11.1 walk car false t 787.9 from (-68.99946, 0.0, 198.9601) to (-314.47, 0.0, 213.13)
+Location (-165.4485, -0.000608, 206.5903) idx 140 / 264 t 809.999999999811 health 79
+Location (-280.7664, -0.000608, 260.0234) idx 255 / 264 t 839.999999999784 health 79
+COMPLETE 11 t 852.3
+LOAN job 12 t 852.3
+Leg 12.0 timed car false t 852.4 from (-314.47, 0.0, 213.13) to (-314.47, 0.0, 213.13)
+Leg 12.1 timed car false t 852.4 from (-314.47, 0.0, 213.13) to (-567.06, 0.0, 327.06)
+Location (-514.2123, 0.0, 206.3301) idx 78 / 140 t 869.999999999756 health 79
+COMPLETE 12 t 884.5
+Leg 13.0 fight car false t 884.6 from (-565.3559, 0.0, 326.9706) to (-567.06, 0.0, 327.06)
+Leg 13.0 fight car false t 884.6 from (-565.6722, 0.0, 324.8441) to (-567.06, 0.0, 327.06)
+Leg 13.1 fight car false t 896.6 from (-565.6722, 0.0, 324.8441) to (-461.27, 0.0, -130.83)
+Location (-561.9797, 0.000399, 305.9137) idx 307 / 458 t 899.999999999729 health 79
+Location (-535.0482, 0.000399, 169.8983) idx 384 / 458 t 929.999999999702 health 79
+Location (-508.7837, 0.000399, 40.93861) idx 457 / 458 t 959.999999999675 health 79
+Location (-473.6536, 0.000399, -86.06237) idx 457 / 458 t 989.999999999647 health 79
+COMPLETE 13 t 1004.3
+Leg 14.0 foot car false t 1004.4 from (-461.955, 0.0, -128.3541) to (-461.27, 0.0, -130.83)
+Leg 14.1 foot car false t 1016.4 from (-461.955, 0.0, -128.3541) to (-314.47, 0.0, 213.13)
+Location (-457.9912, 0.000399, -113.668) idx 164 / 344 t 1019.99999999962 health 58
+Location (-422.3958, 0.000399, 13.20376) idx 164 / 344 t 1049.99999999959 health 58
+Location (-353.0556, 0.000399, 124.2987) idx 307 / 344 t 1079.99999999957 health 58
+Leg 14.1 foot car false t 1102.9 from (-311.6089, 0.0, 210.1338) to (-422.28, 0.0, -183.7)
+Location (-315.6969, 0.000399, 182.8563) idx 68 / 398 t 1109.99999999954 health 58
+Location (-387.4862, 0.000399, 73.03712) idx 185 / 398 t 1139.99999999951 health 58
+Location (-421.8054, 0.000399, -52.67532) idx 351 / 398 t 1169.99999999948 health 58
+COMPLETE 14 t 1199.0
+LOAN job 15 t 1199.0
+Leg 15.0 drive car false t 1199.1 from (-422.28, 0.0, -183.7) to (-422.28, 0.0, -183.7)
+Leg 15.1 drive car false t 1199.1 from (-422.28, 0.0, -183.7) to (-763.65, 0.0, -323.86)
+Location (-422.618, 0.0, -181.2671) idx 3 / 766 t 1199.99999999946 health 58
+Location (-432.1942, 0.0, 64.40498) idx 120 / 766 t 1229.99999999943 health 58
+Location (-497.4998, 0.0, 446.467) idx 264 / 766 t 1259.9999999994 health 58
+Location (-820.0545, 0.0, 590.2672) idx 432 / 766 t 1289.99999999937 health 58
+Location (-645.2227, 0.0, 153.9881) idx 601 / 766 t 1319.99999999935 health 58
+Location (-760.9022, 0.0, -313.945) idx 762 / 766 t 1349.99999999932 health 58
+COMPLETE 15 t 1351.1
+Leg 16.0 escape car false t 1351.2 from (-763.3135, 0.0, -323.0101) to (-763.65, 0.0, -323.86)
+Leg 16.1 escape car false t 1351.2 from (-763.3135, 0.0, -323.0101) to (-305.06, 0.0, -423.62)
+Location (-670.3535, 0.0, 34.01331) idx 126 / 836 t 1379.99999999929 health 58
+Location (-791.5447, 0.0, 472.8293) idx 293 / 836 t 1409.99999999927 health 58
+Location (-609.1736, 0.0, 536.0673) idx 453 / 836 t 1439.99999999924 health 100
+Location (-488.8015, 0.0, 155.9745) idx 610 / 836 t 1469.99999999921 health 100
+Location (-383.2292, 0.0, -206.8361) idx 749 / 836 t 1499.99999999918 health 91
+COMPLETE 16 t 1521.4
+Leg 17.0 choice car false t 1521.4 from (-305.377, 0.0, -422.358) to (-305.06, 0.0, -423.62)
+Leg 17.0 choice car false t 1521.5 from (-303.3634, 0.0, -421.6046) to (-305.06, 0.0, -423.62)
+Leg 17.1 choice car false t 1533.5 from (-303.3634, 0.0, -421.6046) to (-128.9, 0.0, -198.97)
+Location (-267.1956, 0.000776, -316.5759) idx 195 / 291 t 1559.99999999913 health 91
+Location (-179.1067, 0.000776, -228.7416) idx 290 / 291 t 1589.9999999991 health 91
+COMPLETE 17 t 1602.4
+Leg 18.0 walk car false t 1602.4 from (-132.4784, 0.0, -201.0919) to (-128.9, 0.0, -198.97)
+Leg 18.1 walk car false t 1614.4 from (-132.4784, 0.0, -201.0919) to (-107.02, 0.0, -241.46)
+Location (-142.9406, 0.000776, -219.5222) idx 35 / 72 t 1619.99999999907 health 91
+Leg 18.1 walk car false t 1630.1 from (-110.8472, 0.0, -240.6975) to (-70.06, 0.0, -24.45)
+Location (-67.81725, 0.000776, -177.7459) idx 151 / 240 t 1649.99999999905 health 91
+Location (-60.35424, 0.000776, -49.61836) idx 239 / 240 t 1679.99999999902 health 91
+COMPLETE 18 t 1685.2
+Leg 19.0 foot car false t 1685.2 from (-68.58656, 0.0, -28.27072) to (-70.06, 0.0, -24.45)
+Leg 19.1 foot car false t 1697.2 from (-68.58656, 0.0, -28.27072) to (61.83, 0.0, -120.76)
+Location (-25.39696, 0.000942, -61.26657) idx 96 / 147 t 1709.99999999899 health 91
+Leg 19.1 foot car false t 1734.4 from (57.8934, 0.0, -119.743) to (0.0, 0.0, 4.0)
+Location (60.00991, 0.000942, -95.2045) idx 60 / 142 t 1739.99999999897 health 91
+COMPLETE 19 t 1768.1
+LOAN job 20 t 1768.2
+Leg 20.0 timed car false t 1768.2 from (0.26, 0.0, 4.34) to (0.0, 0.0, 4.0)
+Leg 20.1 timed car false t 1768.3 from (0.26, 0.0, 4.34) to (-158.24, 0.0, 441.04)
+Location (0.867185, 0.0, 14.66216) idx 6 / 215 t 1769.99999999894 health 91
+Location (-123.7469, 0.0, 238.3109) idx 131 / 215 t 1799.99999999891 health 82
+State (42, 0, 0, 8) fuel 48.5 timer 194.5 attempt 1
+Contact StaticBody3D at 188 driving true job 20
+Obstacle (-120.3876, 0.0, 403.1439) aim (-126.5, 0.0, 401.05) t 1813.8999999989
+State (52, 0, 0, 10) fuel 47.8 timer 185.9 attempt 1
+Contact StaticBody3D at 203 driving true job 20
+Obstacle (-161.8792, 0.0, 404.6711) aim (-160.55, 0.0, 411.26) t 1822.44999999889
+COMPLETE 20 t 1828.1
+Leg 21.0 drive car false t 1828.2 from (-158.5116, 0.0, 439.5858) to (-158.24, 0.0, 441.04)
+Leg 21.1 drive car false t 1828.2 from (-158.5116, 0.0, 439.5858) to (-276.33, 0.0, 538.19)
+Location (-157.8444, 0.0, 448.2502) idx 4 / 136 t 1829.99999999888 health 82
+Location (-313.1208, 0.0, 495.9308) idx 94 / 136 t 1859.99999999886 health 82
+COMPLETE 21 t 1873.7
+Leg 22.0 fight car false t 1873.7 from (-277.4377, 0.0, 538.99) to (-276.33, 0.0, 538.19)
+Leg 22.0 fight car false t 1873.8 from (-276.0458, 0.0, 540.6285) to (-276.33, 0.0, 538.19)
+Leg 22.1 fight car false t 1885.8 from (-276.0458, 0.0, 540.6285) to (-545.47, 0.0, 647.7)
+Location (-295.9754, -0.000688, 555.0192) idx 86 / 271 t 1889.99999999883 health 82
+Location (-418.7562, -0.000688, 614.8168) idx 240 / 271 t 1919.9999999988 health 82
+Location (-541.5208, -0.000688, 648.6631) idx 270 / 271 t 1949.99999999877 health 58
+COMPLETE 22 t 1954.6
+LOAN job 23 t 1954.7
+Leg 23.0 escape car false t 1954.7 from (-545.47, 0.0, 647.7) to (-545.47, 0.0, 647.7)
+Leg 23.1 escape car false t 1954.8 from (-545.47, 0.0, 647.7) to (-567.06, 0.0, 327.06)
+Location (-523.8511, 0.0, 466.626) idx 119 / 199 t 1979.99999999875 health 61
+COMPLETE 23 t 1999.3
+Leg 24.0 choice car false t 1999.4 from (-565.691, 0.0, 326.6911) to (-567.06, 0.0, 327.06)
+Leg 24.0 choice car false t 1999.4 from (-566.0037, 0.0, 324.564) to (-567.06, 0.0, 327.06)
+Leg 24.1 choice car false t 2011.4 from (-566.0037, 0.0, 324.564) to (-314.47, 0.0, 213.13)
+Location (-443.9657, -0.000172, 262.6526) idx 159 / 280 t 2039.99999999869 health 61
+Location (-348.5015, -0.000172, 202.5047) idx 279 / 280 t 2069.99999999876 health 61
+COMPLETE 24 t 2077.2
+Leg 25.0 walk car false t 2077.3 from (-318.3095, 0.0, 211.9312) to (-314.47, 0.0, 213.13)
+Leg 25.1 walk car false t 2089.3 from (-318.3095, 0.0, 211.9312) to (-276.33, 0.0, 538.19)
+Location (-324.1731, -0.000172, 256.5204) idx 66 / 334 t 2099.99999999887 health 61
+Location (-311.7676, -0.000172, 378.0179) idx 180 / 334 t 2129.99999999898 health 61
+Location (-293.576, -0.000172, 507.0355) idx 333 / 334 t 2159.99999999909 health 61
+Leg 25.1 walk car false t 2167.2 from (-278.3198, 0.0, 534.595) to (-140.19, 0.0, 47.53)
+Location (-301.754, -0.000172, 440.0558) idx 113 / 496 t 2189.9999999992 health 61
+Location (-243.8429, -0.000172, 328.4038) idx 218 / 496 t 2219.99999999931 health 61
+Location (-196.5268, -0.000172, 213.1038) idx 392 / 496 t 2249.99999999942 health 61
+Location (-136.7768, -0.000172, 106.5706) idx 495 / 496 t 2279.99999999953 health 61
+COMPLETE 25 t 2292.5
+LOAN job 26 t 2292.6
+Leg 26.0 timed car false t 2292.6 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 26.1 timed car false t 2292.7 from (-140.19, 0.0, 47.53) to (-107.02, 0.0, -241.46)
+Location (-127.6583, 0.0, -128.4229) idx 81 / 165 t 2309.99999999964 health 61
+COMPLETE 26 t 2331.9
+Leg 27.0 fight car false t 2331.9 from (-105.5422, 0.0, -241.2219) to (-107.02, 0.0, -241.46)
+Leg 27.0 fight car false t 2332.0 from (-105.0144, 0.0, -243.3061) to (-107.02, 0.0, -241.46)
+Leg 27.1 fight car false t 2344.0 from (-105.0144, 0.0, -243.3061) to (-176.44, 0.0, -314.18)
+Location (-174.0401, 0.000582, -313.6183) idx 115 / 116 t 2369.99999999986 health 78
+COMPLETE 27 t 2373.0
+LOAN job 28 t 2373.1
+Leg 28.0 escape car false t 2373.1 from (-176.44, 0.0, -314.18) to (-176.44, 0.0, -314.18)
+Leg 28.1 escape car false t 2373.2 from (-176.44, 0.0, -314.18) to (61.83, 0.0, -120.76)
+State (0, 0, 0, 0) fuel 54.4 timer 240.0 attempt 1
+Contact StaticBody3D at 18 driving true job 28
+Obstacle (-189.0771, 0.0, -262.2247) aim (-182.84, 0.0, -269.86) t 2381.7499999999
+Location (-56.92404, 0.0, -226.332) idx 74 / 148 t 2399.99999999997 health 95
+COMPLETE 28 t 2419.4
+Leg 29.0 walk car false t 2419.5 from (61.62849, 0.0, -122.002) to (61.83, 0.0, -120.76)
+Leg 29.0 walk car false t 2419.5 from (59.48008, 0.0, -121.92) to (61.83, 0.0, -120.76)
+Leg 29.1 walk car false t 2431.5 from (59.48008, 0.0, -121.92) to (-176.44, 0.0, -314.18)
+Location (5.187552, 0.000273, -241.2229) idx 191 / 307 t 2460.00000000018 health 85
+Location (-110.1668, 0.000273, -302.8664) idx 286 / 307 t 2490.00000000029 health 85
+Leg 29.1 walk car false t 2504.4 from (-172.3489, 0.0, -313.493) to (-11.13, 0.0, -47.19)
+Location (-121.5295, 0.000943, -285.8323) idx 91 / 321 t 2520.0000000004 health 85
+Location (-65.20821, 0.000943, -178.8151) idx 240 / 321 t 2550.00000000051 health 85
+Location (-16.94726, 0.000943, -57.80709) idx 320 / 321 t 2580.00000000062 health 85
+COMPLETE 29 t 2581.8
+Leg 30.0 foot car false t 2581.9 from (-13.13199, 0.0, -50.84385) to (-11.13, 0.0, -47.19)
+Leg 30.1 foot car false t 2593.9 from (-13.13199, 0.0, -50.84385) to (0.0, 0.0, 4.0)
+COMPLETE 30 t 2605.9
+Leg 31.0 foot car false t 2605.9 from (-0.954562, 0.0, -0.067124) to (0.0, 0.0, 4.0)
+Leg 31.1 foot car false t 2617.9 from (-0.954562, 0.0, -0.067124) to (-11.13, 0.0, -47.19)
+COMPLETE 31 t 2628.1
+Leg 32.0 walk car false t 2628.1 from (-10.2922, 0.0, -43.23784) to (-11.13, 0.0, -47.19)
+Leg 32.1 walk car false t 2640.1 from (-10.2922, 0.0, -43.23784) to (-140.19, 0.0, 47.53)
+Location (-97.41653, 0.000943, 43.49098) idx 153 / 154 t 2670.00000000095 health 85
+Leg 32.1 walk car false t 2678.9 from (-136.1744, 0.0, 47.15081) to (-70.06, 0.0, -24.45)
+Location (-92.15405, 0.000943, -12.24239) idx 110 / 111 t 2700.00000000106 health 85
+COMPLETE 32 t 2704.9
+Leg 33.0 walk car false t 2704.9 from (-73.51073, 0.0, -22.5434) to (-70.06, 0.0, -24.45)
+Leg 33.1 walk car false t 2716.9 from (-73.51073, 0.0, -22.5434) to (-128.9, 0.0, -198.97)
+Location (-79.19617, 0.000943, -79.31635) idx 78 / 211 t 2730.00000000117 health 85
+Location (-147.2292, 0.000732, -171.9834) idx 189 / 211 t 2760.00000000128 health 85
+COMPLETE 33 t 2767.0
+Leg 34.0 choice car false t 2767.1 from (-130.1809, 0.0, -195.1107) to (-128.9, 0.0, -198.97)
+Leg 34.1 choice car false t 2779.1 from (-130.1809, 0.0, -195.1107) to (-107.02, 0.0, -241.46)
+Location (-136.5179, 0.000732, -235.0652) idx 50 / 74 t 2790.00000000138 health 85
+COMPLETE 34 t 2796.1
+LOAN job 35 t 2796.1
+Leg 35.0 drive car false t 2796.2 from (-107.02, 0.0, -241.46) to (-107.02, 0.0, -241.46)
+Leg 35.1 drive car false t 2796.2 from (-107.02, 0.0, -241.46) to (-176.44, 0.0, -314.18)
+COMPLETE 35 t 2812.2
+Leg 36.0 timed car false t 2812.3 from (-176.861, 0.0, -312.9196) to (-176.44, 0.0, -314.18)
+Leg 36.1 timed car false t 2812.3 from (-176.861, 0.0, -312.9196) to (-305.06, 0.0, -423.62)
+State (10, 0, 0, 2) fuel 53.2 timer 235.7 attempt 1
+Contact StaticBody3D at 4 driving true job 36
+Obstacle (-178.6161, 0.0, -308.3038) aim (-179.47, 0.0, -303.31) t 2816.70000000148
+Location (-180.431, 0.0, -300.83) idx 7 / 110 t 2820.00000000149 health 85
+COMPLETE 36 t 2849.5
+Leg 37.0 foot car false t 2849.5 from (-305.7483, 0.0, -422.2417) to (-305.06, 0.0, -423.62)
+Leg 37.0 foot car false t 2849.6 from (-303.732, 0.0, -421.4954) to (-305.06, 0.0, -423.62)
+Leg 37.1 foot car false t 2861.6 from (-303.732, 0.0, -421.4954) to (-461.27, 0.0, -130.83)
+Location (-340.9041, -0.000392, -337.0801) idx 136 / 301 t 2880.00000000171 health 75
+Location (-417.0058, -0.000392, -232.9702) idx 300 / 301 t 2910.00000000182 health 75
+Leg 37.1 foot car false t 2934.5 from (-459.6085, 0.0, -134.664) to (-128.9, 0.0, -198.97)
+Location (-435.5046, -0.000392, -131.9693) idx 75 / 368 t 2940.00000000193 health 75
+Location (-313.0805, -0.000392, -104.3713) idx 181 / 368 t 2970.00000000204 health 75
+Location (-183.5687, -0.000392, -128.3873) idx 289 / 368 t 3000.00000000215 health 75
+COMPLETE 37 t 3020.3
+Leg 38.0 walk car false t 3020.3 from (-130.1622, 0.0, -195.1714) to (-128.9, 0.0, -198.97)
+Leg 38.1 walk car false t 3032.3 from (-130.1622, 0.0, -195.1714) to (-11.13, 0.0, -47.19)
+Location (-55.83785, -0.000392, -132.1956) idx 177 / 207 t 3060.00000000237 health 75
+COMPLETE 38 t 3081.0
+Leg 39.0 fight car false t 3081.0 from (-13.10782, 0.0, -50.82829) to (-11.13, 0.0, -47.19)
+Leg 39.1 fight car false t 3093.0 from (-13.10782, 0.0, -50.82829) to (-140.19, 0.0, 47.53)
+Location (-77.4465, -0.000392, 41.41333) idx 161 / 162 t 3120.00000000258 health 75
+COMPLETE 39 t 3138.1
+Leg 40.0 walk car false t 3138.1 from (-137.5615, 0.0, 47.27376) to (-140.19, 0.0, 47.53)
+Leg 40.1 walk car false t 3150.1 from (-137.5615, 0.0, 47.27376) to (-422.28, 0.0, -183.7)
+Location (-201.1913, -0.000392, -62.1972) idx 134 / 403 t 3180.0000000028 health 68
+Location (-315.2831, 0.000942, -102.2756) idx 263 / 403 t 3210.00000000291 health 68
+Location (-425.4397, 0.000942, -147.2821) idx 402 / 403 t 3240.00000000302 health 68
+Leg 40.1 walk car false t 3247.5 from (-422.6245, 0.0, -179.7294) to (-235.52, 0.0, 118.06)
+Location (-417.8638, 0.000942, -81.51718) idx 137 / 373 t 3270.00000000313 health 68
+Location (-363.5771, 0.000942, 32.58691) idx 233 / 373 t 3300.00000000324 health 68
+Location (-261.4895, 0.000942, 109.617) idx 354 / 373 t 3330.00000000335 health 68
+COMPLETE 40 t 3337.2
+Leg 41.0 foot car false t 3337.2 from (-239.2738, 0.0, 119.8681) to (-235.52, 0.0, 118.06)
+Leg 41.1 foot car false t 3349.2 from (-239.2738, 0.0, 119.8681) to (-314.47, 0.0, 213.13)
+Location (-277.3055, 0.000942, 143.9944) idx 75 / 134 t 3360.00000000346 health 68
+COMPLETE 41 t 3379.9
+Leg 42.0 walk car false t 3380.0 from (-310.7757, 0.0, 211.1321) to (-314.47, 0.0, 213.13)
+Leg 42.1 walk car false t 3392.0 from (-310.7757, 0.0, 211.1321) to (-305.06, 0.0, -423.62)
+Location (-302.9685, 0.000942, 96.08152) idx 304 / 639 t 3420.00000000368 health 68
+Location (-328.5569, 0.000942, -33.18071) idx 304 / 639 t 3450.00000000379 health 68
+Location (-337.9942, 0.000942, -161.9604) idx 402 / 639 t 3480.00000000389 health 68
+Location (-319.8854, 0.000942, -291.691) idx 619 / 639 t 3510.000000004 health 68
+Leg 42.1 walk car false t 3539.4 from (-305.2809, 0.0, -419.4988) to (-235.52, 0.0, 118.06)
+Location (-305.9813, 0.000732, -416.9017) idx 17 / 539 t 3540.00000000411 health 68
+Location (-304.7396, 0.000732, -285.7881) idx 265 / 539 t 3570.00000000422 health 68
+Location (-295.0039, 0.000732, -154.4501) idx 384 / 539 t 3600.00000000433 health 68
+Location (-266.1449, 0.000732, -26.01616) idx 538 / 539 t 3630.00000000444 health 68
+Location (-238.7481, 0.000732, 102.8738) idx 538 / 539 t 3660.00000000455 health 68
+COMPLETE 42 t 3662.6
+LOAN job 43 t 3662.7
+Leg 43.0 drive car false t 3662.7 from (-235.52, 0.0, 118.06) to (-235.52, 0.0, 118.06)
+Leg 43.1 drive car false t 3662.8 from (-235.52, 0.0, 118.06) to (-140.19, 0.0, 47.53)
+COMPLETE 43 t 3682.8
+Leg 44.0 choice car false t 3682.8 from (-140.4934, 0.0, 46.75897) to (-140.19, 0.0, 47.53)
+Leg 44.0 choice car false t 3682.9 from (-142.6104, 0.0, 47.13455) to (-140.19, 0.0, 47.53)
+Leg 44.1 choice car false t 3694.9 from (-142.6104, 0.0, 47.13455) to (-11.13, 0.0, -47.19)
+Contact none at 2 driving false job 44
+Obstacle (-142.0661, 0.0, 45.28408) aim (-141.0, 0.0, 45.0) t 3696.90000000468
+Contact StaticBody3D at 20 driving false job 44
+Obstacle (-138.8719, 0.0, 41.37994) aim (-123.0, 0.0, 43.0) t 3700.6000000047
+Location (-56.16171, 0.000944, 22.82046) idx 105 / 161 t 3720.00000000477 health 68
+COMPLETE 44 t 3738.6
+Leg 45.0 foot car false t 3738.7 from (-11.58124, 0.0, -43.25347) to (-11.13, 0.0, -47.19)
+Leg 45.1 foot car false t 3750.7 from (-11.58124, 0.0, -43.25347) to (0.0, 0.0, 4.0)
+COMPLETE 45 t 3761.0
+JOURNEY 45/45 in 3761.0 seconds Puertas abiertas · Las familias recuperan la escuela y el archivo.

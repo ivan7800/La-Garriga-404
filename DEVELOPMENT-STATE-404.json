@@ -4,7 +4,7 @@
   "gold": false,
   "baseline": "663dafa8973233174e93544823fc0c983826e7a0",
   "branch": "omega-404-overdrive",
-  "gate": "G4/G5 piloto aislado",
+  "gate": "G0 verificado. G1 abierto, G2 bloqueado y G3–G5 pendientes. G6 en espera.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "base": 479,
@@ -15,7 +15,7 @@
     "prologue_save": 25,
     "contracts_consecutive": 80,
     "story": 45,
-    "simulated_pilot_laps": 373,
+    "simulated_pilot_laps": 94,
     "slice_seconds": [
       707.3,
       707.3,
@@ -26,11 +26,26 @@
     "ending_count": 5,
     "contracts_attempts": [
       32,
-      55
+      55,
+      80
     ],
     "static_contacts": "32 errores antes y cero tras filtrar el tipo. qa/omega/collisions.log",
     "contracts_seconds": 20681.7,
-    "contracts_warnings": 176
+    "contracts_warnings": 176,
+    "contracts_log": "qa/routes/1-80-after.log",
+    "contracts_driver": "5c829e3",
+    "prior_long_run_laps": 373,
+    "real_stress_sha": "ce49ec7",
+    "candidate_accelerated_seconds": 1815,
+    "render_600_log": "qa/omega/render.log",
+    "render_600_sha": "ce49ec7",
+    "render_600_avg_fps": 8.40791531345079,
+    "render_device": "llvmpipe compartido",
+    "human_duration": null,
+    "physical_devices": [],
+    "commands": "QA-404.md",
+    "timings": "PERFORMANCE_BUDGET.json",
+    "visual": "VERTICAL_SLICE.md"
   },
   "previous": {
     "version": "0.13",
@@ -82,15 +97,40 @@
     ],
     "edition": "Realism"
   },
-  "next": "Verificar leyendas y retorno a inicio en Chromium. Repetir empaquetado y QA con la fuente corregida.",
-  "current": "03a2e383d7f2fd39f0cc7849338dabf2f29e5423",
+  "next": "Ejecutar HUMAN_PLAYTEST.md con el ZIP de 187f9c0 en Intel UHD a 1280 × 720. Conservar cuatro informes de Medir-GPU y aplicar python3 qa/omega/physical.py con esos cuatro JSON. Repetir La consigna y revisar los cruces de 56, 61, 66, 68 y 72 antes de cerrar G1 y G5.",
+  "current": "25b3e6182cde1d06ced94e4ac93e3ba2de6c2216",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/omega/",
   "blockers": [
-    "Intel UHD física",
-    "mando y audio físicos",
-    "aceptación humana",
-    "Vulkan"
+    "Intel UHD física y GPU con Vulkan",
+    "mando, escucha y pruebas físicas de las plataformas",
+    "aceptación humana y artística de G5",
+    "Windows nativo, NSIS y AppImage sin validar",
+    "CI del candidato y autorización para publicación o fusión"
   ],
-  "artifacts": "ce49ec7/SHA256.txt en el directorio local omega-404"
+  "artifacts": {
+    "local": "../omega-404/187f9c0/",
+    "manifest": "qa/omega/SHA256.txt",
+    "archive_check": "qa/omega/archives.log",
+    "linux": "Instalación temporal y 490/490",
+    "windows": "ZIP verificado sin ejecución nativa",
+    "web": "Chromium SwiftShader táctil y retorno de piloto"
+  },
+  "current_scope": "Último lote de código y evidencias antes del commit de continuidad. Consultar git rev-parse HEAD para incluir este archivo.",
+  "phase": "Estabilización y aceptación del piloto aislado",
+  "game_code": "187f9c064ee3e22bdbda5b7a72713aa077763ed1",
+  "gates": "ACCEPTANCE_GATES.md",
+  "publication": {
+    "main_changed": false,
+    "pushed": false,
+    "base_actions": 50869562357,
+    "candidate_actions": null
+  },
+  "verify_before_resume": [
+    "git status -sb",
+    "git rev-parse HEAD",
+    "git ls-remote origin refs/heads/main",
+    "python3 qa/omega/verify.py",
+    "python3 qa/omega/archives.py ../omega-404/187f9c0"
+  ]
 }

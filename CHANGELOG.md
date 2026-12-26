@@ -4,6 +4,10 @@
 
 La revisión 395306d introduce suspensión con transferencia de carga, frenada por eje, cámara reactiva, impactos, respuesta de combate, captura policial con visión directa y seguimiento progresivo del tráfico. [Pruebas y limitaciones](qa/014/README.md).
 
+## Seguimiento publicado en main
+
+La web instalable quedó en `9c464e5` y la puntuación arcade de rebotes cómicos en `82b99e5`. `ac4943c` convierte el incidente de emergencia existente en una interacción opcional: acercarse, ayudar, cobrar 125 CR una vez y oír la sirena atenuada por distancia. No añade mapa ni encargos. La campaña completa sigue pendiente de revisión humana y de las puertas G1–G5.
+
 ## Historial anterior
 
 

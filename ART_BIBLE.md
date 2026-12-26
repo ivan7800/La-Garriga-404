@@ -1,0 +1,2 @@
+# Passeig
+Una unidad por metro. Cámara a altura humana en exploración y horizonte libre en conducción. Piedra #B9A58A, terracota #A16C50, verde #626D52, asfalto #363C40, acentos cálidos #D5AE69. Conservar lectura del carril bajo lluvia. Rugosidad alta en muros y reflejo selectivo en vidrio. Objetivo de detalle de fachada cercana 128 px/m, mitad a media distancia. Tres coches como máximo en el piloto. Fuente de interfaz incorporada en Godot, contraste sobre fondo opaco. Evitar luces puntuales por baliza.

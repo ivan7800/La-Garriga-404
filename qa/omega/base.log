@@ -1,0 +1,13 @@
+LG404_BOOT ms=1704 preset=1 cached=true
+LG404_ROUTE story 23.43 km
+LG404_ROUTE contracts 98.42 km
+LG404_FACADES 247103 -> 93545
+LG404_QA 479/479 passed
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5616.401465

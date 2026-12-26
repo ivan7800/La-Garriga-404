@@ -1,0 +1,2 @@
+# Alcance congelado
+Obligatorio para 1.0: conservar el mundo y sistemas de Alpha 0.13.1, 45 capítulos, 80 encargos, cinco finales y compatibilidad de partidas. Exigir los controles de estabilidad, arte, rendimiento, jugabilidad, accesibilidad, idiomas, distribución y aceptación física de G0–G11. La matriz ACCEPTANCE_GATES.md rige la entrega. Carrera y huida son pilotos aislados. Sin barrios ni misiones nuevas. Arena, repetición y otros modos opcionales quedan aplazados hasta aceptación. Sin doblaje sin autorización.

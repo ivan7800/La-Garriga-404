@@ -164,8 +164,8 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Repetir qa/routes-404.sh en el SHA actualizado y clasificar los avisos del piloto. Revisar la respuesta humana del nuevo evento de emergencias y continuar G1–G5; las pruebas físicas de Intel UHD, mando y aceptación humana siguen pendientes.",
-  "current": "ac4943c9864edbf21f3562735477ab65ca1a6e60",
+  "next": "Revisar la maniobra del conductor automático frente al coche detenido en el encargo 72 y repetir los 80 encargos desde cero. Probar los cruces a mano, Intel UHD, mando y aceptación humana antes de cerrar G1–G5.",
+  "current": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
   "blockers": [
@@ -178,14 +178,14 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "El evento opcional de emergencias, la sirena atenuada y sus pruebas están publicados en main. El SHA de código es ac4943c; G1–G5 siguen sin aceptación completa.",
+  "current_scope": "El filtro lateral de tráfico y el diagnóstico de contacto del encargo 72 están publicados en main. El SHA de código es d97e082; G1–G5 siguen sin aceptación completa.",
   "phase": "Estabilización y aceptación del piloto aislado",
-  "game_code": "ac4943c9864edbf21f3562735477ab65ca1a6e60",
+  "game_code": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {
     "target": "main",
     "authorized": true,
-    "published_commit": "ac4943c9864edbf21f3562735477ab65ca1a6e60",
+    "published_commit": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
     "base_actions": 51940957684,
     "verify": "https://github.com/ivan7800/La-Garriga-404/actions"
   },

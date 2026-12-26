@@ -8,6 +8,8 @@ La revisión 395306d introduce suspensión con transferencia de carga, frenada p
 
 La web instalable quedó en `9c464e5` y la puntuación arcade de rebotes cómicos en `82b99e5`. `ac4943c` convierte el incidente de emergencia existente en una interacción opcional: acercarse, ayudar, cobrar 125 CR una vez y oír la sirena atenuada por distancia. No añade mapa ni encargos. La campaña completa sigue pendiente de revisión humana y de las puertas G1–G5.
 
+`d97e082` limita la frenada del tráfico a obstáculos que ocupan su carril y registra la identidad de los contactos del conductor automático. La repetición preparada del encargo 72 terminó; sus 18 avisos procedían del mismo coche detenido. El atasco del piloto sigue bajo investigación y G1 permanece abierta.
+
 ## Historial anterior
 
 

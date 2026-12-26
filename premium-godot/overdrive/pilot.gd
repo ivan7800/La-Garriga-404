@@ -333,7 +333,7 @@ func update_view(dt:=0.0):
 	elif not started:
 		ui.hint.text=ui.t("Escapa de la patrulla","Escapa de la patrulla") if chase else ui.t("Llega primero","Arriba primer")
 		if wet:ui.hint.text+="   ·   "+ui.t("Mojado","Mullat")
-		if ui.touch:ui.hint.text+="   ·   "+ui.t("Gas para acelerar   /   Freno para derrapar","Gas per accelerar   /   Fre per derrapar")
+		if ui.touch:ui.hint.text+="   ·   "+ui.t("Gas para acelerar   /   FRENO derrapa","Gas per accelerar   /   FRE frena")
 		elif not Input.get_connected_joypads().is_empty():ui.hint.text+="   ·   RT / LT    ·    A " + ui.t("Freno","Fre") + "    ·    B N₂O"
 		else:ui.hint.text+="   ·   WASD   /   "+ui.t("Mayús · N₂O   /   Espacio · freno","Maj · N₂O   /   Espai · fre")
 	else:
@@ -360,13 +360,13 @@ func exercise():
 	var success:=ui.axis(0.15)==0 and is_equal_approx(ui.axis(-1),-1)
 	if ui.touch:
 		for glyph in ["←","→","↑","↓","▣"]:
-			if glyph in ui.hint.text or ui.pads[glyph].text==glyph:
+			if glyph in ui.hint.text:
 				push_error("Unsupported web control glyph")
 				success=false
-		for i in 2:
+		for role in ["gas","steer_left"]:
 			var finger:=InputEventScreenTouch.new()
-			finger.index=i
-			finger.position=ui.pads[["←","↑"][i]].get_rect().get_center()
+			finger.index=ui.pads.keys().find(role)
+			finger.position=ui.mobile_rects[role].get_center()
 			finger.pressed=true
 			ui._input(finger)
 		success=success and ui.sample().slice(0,2)==[1.0,-1.0]

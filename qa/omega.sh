@@ -17,4 +17,5 @@ check 'LG404_MODES true$' -s res://qa_modes.gd
 check 'LG404_FEEDBACK true$' -s "$PWD/../qa/014/feedback.gd"
 check 'FOLLOWING 5/5$' -s "$PWD/../qa/014/traffic.gd"
 check 'LG404_CONTACTS true$' -s "$PWD/../qa/omega/collisions.gd"
+check 'LG404_MOBILE true$' -s "$PWD/../qa/014/mobile_controls.gd"
 check 'LG404_PILOT ok=true laps=6 ' res://overdrive/pilot.tscn -- --pilot-test --touch

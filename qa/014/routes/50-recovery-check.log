@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1370 preset=1 cached=true
+FIXTURE initial errands 49
+START 50 to 50 at (0.0, 0.0, 4.0)
+Leg 50.0 drive car true t 0.1 from (0.0, 0.0, 4.0) to (-140.19, 0.0, 47.53)
+LOAN job 50 t 29.7
+Leg 50.0 drive car false t 29.7 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 50.1 drive car false t 29.8 from (-140.19, 0.0, 47.53) to (-176.44, 0.0, -314.18)
+Location (-140.2502, 0.0, 47.18521) idx 2 / 189 t 30.0000000000003 health 100
+Location (-242.6016, 0.0, -276.2868) idx 145 / 189 t 59.9999999999987 health 100
+Leg 50.1 drive car false t 71.7 from (-176.9554, 0.0, -312.7794) to (-64.92, 0.0, 198.78)
+Location (-240.6563, 0.0, -288.5616) idx 40 / 255 t 89.999999999997 health 100
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 1
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6535, 0.0, -288.5692) aim (-240.24, 0.0, -283.45) t 90.249999999997
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 2
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6736, 0.0, -288.5253) aim (-240.24, 0.0, -283.45) t 92.0499999999969
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 3
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6595, 0.0, -288.5551) aim (-240.24, 0.0, -283.45) t 93.8499999999968
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 4
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6772, 0.0, -288.5199) aim (-240.24, 0.0, -283.45) t 95.6499999999967
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 5
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6772, 0.0, -288.52) aim (-240.24, 0.0, -283.45) t 97.4499999999966
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 6
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6457, 0.0, -288.5545) aim (-240.24, 0.0, -283.45) t 99.2499999999965
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 7
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6716, 0.0, -288.5264) aim (-240.24, 0.0, -283.45) t 101.049999999996
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 8
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6225, 0.0, -288.575) aim (-240.24, 0.0, -283.45) t 102.849999999996
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 9
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6087, 0.0, -288.5861) aim (-240.24, 0.0, -283.45) t 104.649999999996
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 10
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.7007, 0.0, -288.7005) aim (-240.24, 0.0, -283.45) t 106.449999999996
+Collider world id 56136566799 pos (0.0, 0.0, 0.0)
+State (0, 0, 12, 2) fuel 92.2 timer 660.0 attempt 11
+Contact none at 40 driving true job 50
+Obstacle (-243.5049, 0.0, -289.8359) aim (-241.052, 0.0, -281.1624) t 110.899999999996
+Location (-261.5667, 0.0, -219.5146) idx 66 / 255 t 119.999999999995 health 100
+Location (-170.0915, 0.0, 203.7628) idx 218 / 255 t 150.0 health 100
+COMPLETE 50 t 157.3
+CONTRACTS 50/50 in 157.3 seconds 
+FIXTURE 50 50 recoveries 11

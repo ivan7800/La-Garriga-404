@@ -34,6 +34,8 @@ var idle:=0.0
 var attempts:=0
 var incident:=Vector3.INF
 var straight_reverse:=0.0
+var escape_turn:=0.0
+var escape_steer:="left"
 var reverse_lane:=false
 
 # Exclude the blocked junction from this one query, never from police or GPS.
@@ -214,9 +216,15 @@ func steer(time:float):
 				contact_body=collision.get_collider()
 				contact=contact_body.get_class()
 		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
-			# Back away far enough to release traffic waiting for clearance.
-			# Repeating a tight steering arc keeps both drivers in the conflict.
-			if attempts%3==0:
+			var behind:bool=contact_body is AnimatableBody3D and g.population.motors.has(contact_body) and (contact_body.global_position-p).dot(-g.car.basis.z)<-1.0
+			if behind:
+				# A reversing pilot can pin a following car. Turn forwards to make
+				# room, then let the usual route steering acquire the target again.
+				escape_turn=3.2
+				escape_steer="left" if (contact_body.global_position-p).dot(g.car.basis.x)>0 else "right"
+				straight_reverse=0.0
+				avoidance=0.0
+			elif attempts%3==0:
 				if attempts>=6:bypass(p,target)
 				straight_reverse=2.8
 				avoidance=0
@@ -243,8 +251,11 @@ func steer(time:float):
 		if g.driving:print("State ",g.condition.parts(g.car)," fuel ",snappedf(g.venues.fuel,0.1)," timer ",snappedf(c.timer,0.1)," attempt ",attempts)
 		print("Contact ",contact," at ",idx," driving ",g.driving," job ",done_count()+1)
 		print("Obstacle ",p," aim ",target," t ",elapsed)
-		if is_instance_valid(contact_body):
-			var source:="traffic" if contact_body in g.population.motors else ("pedestrian" if contact_body.has_meta("street_pedestrian") else "world")
+		if contact_body!=null and is_instance_valid(contact_body):
+			var source:="world"
+			if contact_body is AnimatableBody3D:
+				if g.population.motors.has(contact_body):source="traffic"
+				elif contact_body.has_meta("street_pedestrian"):source="pedestrian"
 			print("Collider ",source," id ",contact_body.get_instance_id()," pos ",contact_body.global_position)
 			if source=="traffic":
 				for actor in g.population.actors:
@@ -253,6 +264,11 @@ func steer(time:float):
 						break
 	if avoidance>0:avoidance-=time
 	if g.driving:
+		if escape_turn>0:
+			escape_turn-=time
+			Input.action_press("forward")
+			Input.action_press(escape_steer)
+			return
 		if straight_reverse>0:
 			straight_reverse-=time
 			Input.action_press("back")

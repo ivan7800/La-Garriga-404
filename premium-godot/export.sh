@@ -26,6 +26,7 @@ grep -q LG404_BAKED "$temp/bake"
 timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp/qa"
 grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
+GODOT="$editor" bash ../qa/omega.sh
 "$editor" --headless --export-release Web "$root/dist/premium/index.html"
 "$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
 "$editor" --headless --export-release Linux "$temp/linux/LaGarriga.x86_64"
@@ -37,7 +38,7 @@ timeout 150 "$temp/linux/LaGarriga.x86_64" --headless --fixed-fps 60 -- --self-t
 grep -q LG404_QA "$temp/linux-qa"
 grep -q "cached=true" "$temp/linux-qa"
 ! grep -qE 'ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/linux-qa" || exit 1
-cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd JUGAR-LIGERO.cmd "$temp/win/"
+cp README.md ../ATTRIBUTION.md Instalar.cmd Medir-GPU.cmd PC-Ultra.cmd JUGAR.cmd JUGAR-ULTRA.cmd JUGAR-LIGERO.cmd "$temp/win/"
 cp README.md ../ATTRIBUTION.md instalar.sh medir-gpu.sh pc-ultra.sh jugar-ligero.sh "$temp/linux/"
 (cd "$temp/linux" && bash instalar.sh && cmp LaGarriga.pck "$XDG_DATA_HOME/LaGarrigaVice404/Alpha013/LaGarriga.pck")
 (cd "$temp/win" && zip -q "$root/dist/downloads/Windows.zip" *)

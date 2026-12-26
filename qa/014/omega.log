@@ -1,0 +1,155 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1452 preset=1 cached=true
+PASS: private fixture profile
+PASS: legacy JSON upgrade
+PASS: changed JSON generation discards damaged snapshot
+PASS: invalid checksum type ignored without script error
+PASS: failed JSON write preserves both slots
+PASS: first campaign snapshot
+PASS: second campaign snapshot
+PASS: ConfigFile compatibility
+PASS: ownership, choices, bank and garage
+PASS: contract 17 route and timer
+PASS: parseable damage falls back to previous balance
+PASS: interrupted campaign write falls back
+PASS: invalid legacy field chapter falls back
+PASS: invalid legacy field mode falls back
+PASS: invalid legacy field fuel falls back
+PASS: invalid legacy field hour falls back
+PASS: invalid legacy field weather falls back
+PASS: invalid legacy field health falls back
+PASS: invalid legacy field truth falls back
+PASS: invalid legacy field ammo falls back
+PASS: invalid legacy field n falls back
+PASS: malformed legacy route keeps valid inventory without resuming
+PASS: legacy campaign migration
+PASS: failed campaign write preserves both slots
+PASS: successful retry after interruption
+LG404_SAVE_QA 25/25
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: stationary steering
+PASS: progressive acceleration and load transfer
+PASS: controlled braking to rest
+CUSTOM_3S speed_m_s=23.6839686241149 distance_m=35.7505530296325 braking_m=20.5066276780445
+VEHICLE_BODY_3S speed_m_s=20.6160678863525 distance_m=32.4522018432617 braking_m=15.5313301086426
+PASS: VehicleBody3D comparison moved and braked
+PASS: reverse steering
+PASS: less traction in rain
+PASS: right turn with visual roll
+PASS: real lateral slip earns charge
+PASS: recover after handbrake release
+PASS: nitro consumes charge
+PASS: boost cooldown
+PASS: nitro exhaustion
+PASS: one reward per pass
+PASS: per-vehicle cooldown
+PASS: nitro cap
+PASS: boost speed cap
+PASS: full-speed wall cannot earn a takedown
+PASS: remove velocity into wall
+PASS: no vertical launch from curb
+PASS: rear-ended driver gets no points
+PASS: deduplicate contacts without losing separate zones
+PASS: separating contact ignored
+PASS: attributed rival hit
+PASS: no double takedown
+PASS: reset motion, damage and points
+PASS: reset heading and pass history
+PASS: input saturation
+PASS: faster oncoming rival cannot credit the player
+PASS: rearward load under acceleration
+PASS: front load under braking
+PASS: springs settle at rest
+PASS: outside wheels loaded in turn
+PASS: reset restores wheel loads
+PASS: common braking entry speed
+PASS: common braking entry speed
+PASS: common braking entry speed
+PASS: common braking entry speed
+LG404_BRAKE speed_m_s=28.0 clean_m=28.7618710085855 front_m=38.6182695380828 rear_handbrake_m=47.0881498312648 side_m=32.4857985947791
+PASS: damaged front brakes increase stopping distance
+PASS: rear damage impairs handbrake without disabling it
+PASS: damaged tyre loses grip
+PASS: suspension distribution changes available traction
+PASS: 108000 isolated physics steps with bounded events, motion and damage
+LG404_DRIVE 42/42 passed
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1187 preset=1 cached=true
+LG404_PILOT_BOOT ms=708 cached=true
+LG404_BOOT ms=1261 preset=0 cached=true
+LG404_MODES true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1264 preset=1 cached=true
+PASS: attack telegraphed before damage
+PASS: cover mitigates incoming strike
+PASS: melee sound
+PASS: queue tap without premature damage
+PASS: consume once with opposite arm
+LG404_PILOT_BOOT ms=772 cached=true
+PASS: impact feedback
+PASS: comfort and mute
+PASS: reset clears impulse
+LG404_FEEDBACK true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+(0.0, 0.0, -4.0) target=0.0
+(0.0, 0.0, -7.0) target=3.36
+(-3.0, 0.0, -4.0) target=7.2
+(0.0, 0.0, 4.0) target=7.2
+(0.0, 0.0, -11.0) target=7.2
+FOLLOWING 5/5
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_PILOT_BOOT ms=801 cached=true
+PASS: front physical collision
+PASS: front visual damage, no points or launch
+PASS: full boost stopped at bollard, smoke enabled
+PASS: resting against same post does not compound damage
+PASS: front reset mesh, smoke and wear
+PASS: back physical collision
+PASS: back visual damage, no points or launch
+PASS: back reset mesh, smoke and wear
+PASS: right physical collision
+PASS: right visual damage, no points or launch
+PASS: right reset mesh, smoke and wear
+PASS: left physical collision
+PASS: left visual damage, no points or launch
+PASS: left reset mesh, smoke and wear
+PASS: attributed takedown through real body
+PASS: change mode clears contact
+LG404_CONTACTS true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_PILOT_BOOT ms=804 cached=true
+LG404_LOSS Interceptado
+LG404_LOSS Ganó el rival
+TRACE (22.72671, 0.0, 234.7334) 11.2225659404755 rival (20.44193, 0.0, 236.9558)
+TRACE (21.51198, 0.0, 217.2701) 23.5825009822845 rival (19.87814, 0.0, 227.9237)
+TRACE (20.01791, 0.0, 192.4591) 24.8873710397382 rival (18.94193, 0.0, 212.9032)
+TRACE (18.56408, 0.0, 167.5792) 24.8392840501097 rival (17.82736, 0.0, 194.9384)
+TRACE (17.12496, 0.0, 142.699) 24.912246091314 rival (16.76897, 0.0, 176.9702)
+TRACE (15.6773, 0.0, 117.8171) 24.9255216078171 rival (15.73114, 0.0, 159.0006)
+TRACE (14.41097, 0.0, 95.42287) 16.8361793021438 rival (15.19333, 0.0, 141.0293)
+TRACE (13.82364, 0.0, 81.8725) 13.0000618454759 rival (16.28527, 0.0, 123.0773)
+TRACE (12.78613, 0.0, 73.12722) 7.00119625155558 rival (15.16999, 0.0, 105.115)
+TRACE (11.96365, 0.0, 66.17754) 7.00000000495683 rival (14.12541, 0.0, 87.15685)
+TRACE (11.66038, 0.0, 59.18471) 7.00000000000002 rival (12.79172, 0.0, 75.64397)
+TRACE (10.96041, 0.0, 52.2308) 7.0 rival (12.17234, 0.0, 68.67309)
+TRACE (7.318421, 0.0, 46.41616) 7.0 rival (11.86358, 0.0, 61.68026)
+TRACE (1.681704, 0.0, 42.35796) 7.0 rival (11.30666, 0.0, 54.7089)
+TRACE (0.54301, 0.0, 35.57958) 7.0 rival (8.412931, 0.0, 48.4839)
+TRACE (1.486886, 0.0, 28.64403) 7.0 rival (3.469363, 0.0, 43.64293)
+TRACE (1.429587, 0.0, 18.39177) 14.1054748458862 rival (1.891618, 0.0, 36.87729)
+TRACE (-0.037707, 0.0, 0.337703) 21.9910042161941 rival (0.914924, 0.0, 28.36618)
+TRACE (-1.457103, 0.0, -24.02307) 24.8824318617047 rival (-0.545351, 0.0, 14.0969)
+LG404_LAP 1 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57043, 0.0, -26.09751) mem=171350879 nodes=900
+LG404_LAP 2 chase=true wet=false Meta · 19.10 s  /  Récord 19.10 s gates=6 pos=(-1.570217, 0.0, -26.09527) mem=171353363 nodes=900
+LG404_LAP 3 chase=false wet=true Meta · 19.85 s  /  Récord 19.85 s gates=6 pos=(-1.538048, 0.0, -26.22856) mem=171351283 nodes=900
+LG404_LAP 4 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570655, 0.0, -26.09917) mem=171354367 nodes=900
+LG404_LAP 5 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570561, 0.0, -26.09909) mem=171352739 nodes=900
+LG404_LAP 6 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.541295, 0.0, -26.26842) mem=171354511 nodes=900
+LG404_PILOT ok=true laps=6 simulated_s=116.033333333333 wall_tick_us p50=301 p95=540 p99=1217

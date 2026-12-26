@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1698 preset=1 cached=true
+lap=0 median_us=701 p95_us=869 heading_median_deg=16.5095354032357 samples=958
+lap=1 median_us=709 p95_us=822 heading_median_deg=16.5097488466472 samples=958
+lap=2 median_us=693 p95_us=843 heading_median_deg=16.5097249409851 samples=960

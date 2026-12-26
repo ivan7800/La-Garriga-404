@@ -1,0 +1,35 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1243 preset=1 cached=true
+Leg 1.0 walk car false t 0.1 from (0.0, 0.0, 4.0) to (0.0, 0.0, 4.0)
+Leg 1.1 walk car false t 12.1 from (0.0, 0.0, 4.0) to (61.83, 0.0, -120.76)
+Contact AnimatableBody3D at 28 driving false job 1
+Obstacle (4.148981, 0.0, 1.978641) aim (28.0, 0.0, -8.0) t 14.7000000000001
+CAFE true t=46.0499999999995
+COMPLETE 1 t 46.1
+Leg 2.0 foot car false t 46.2 from (61.87284, 0.0, -116.9538) to (61.83, 0.0, -120.76)
+Leg 2.1 foot car false t 58.2 from (61.87284, 0.0, -116.9538) to (105.44, 0.0, -159.14)
+COMPLETE 2 t 69.7
+LOAN job 3 t 69.8
+Leg 3.0 drive car false t 69.8 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 3.1 drive car false t 69.9 from (105.44, 0.0, -159.14) to (-176.44, 0.0, -314.18)
+CAMERA from=0 t=70.3999999999981
+CAMERA from=1 t=70.7999999999981
+COMPLETE 3 t 203.4
+Leg 4.0 timed car false t 203.4 from (-176.5425, 0.0, -313.4588) to (-176.44, 0.0, -314.18)
+Leg 4.1 timed car false t 203.5 from (-176.5425, 0.0, -313.4588) to (-305.06, 0.0, -423.62)
+State (0, 0, 0, 0) fuel 79.0 timer 235.7 attempt 1
+Contact StaticBody3D at 4 driving true job 4
+Obstacle (-178.427, 0.0, -308.8752) aim (-179.47, 0.0, -303.31) t 207.850000000013
+COMPLETE 4 t 237.6
+Leg 5.0 fight car false t 237.7 from (-305.5186, 0.0, -421.9654) to (-305.06, 0.0, -423.62)
+Leg 5.0 fight car false t 237.7 from (-303.5028, 0.0, -421.2182) to (-305.06, 0.0, -423.62)
+Leg 5.1 fight car false t 237.8 from (-303.5028, 0.0, -421.2182) to (-107.02, 0.0, -241.46)
+Leg 5.0 fight car false t 310.1 from (-64.92, 0.0, 198.78) to (-305.06, 0.0, -423.62)
+Leg 5.1 fight car false t 478.6 from (-305.9235, 0.0, -419.6142) to (-107.02, 0.0, -241.46)
+Leg 5.0 fight car false t 553.1 from (-64.92, 0.0, 198.78) to (-305.06, 0.0, -423.62)
+Leg 5.1 fight car false t 721.5 from (-305.9275, 0.0, -419.5916) to (-107.02, 0.0, -241.46)
+Leg 5.0 fight car false t 796.1 from (-64.92, 0.0, 198.78) to (-305.06, 0.0, -423.62)
+LG404_BOOT ms=1332 preset=1 cached=true
+SLICE [4, 900.049999999729, true, true, true, true, false, true, true, true, true, true]
+LG404_SLICE false

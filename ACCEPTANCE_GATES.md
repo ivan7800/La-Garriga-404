@@ -1,6 +1,18 @@
 # Puertas de aceptación · Omega 404
 
-**Alpha local, sin autorización de publicación ni fusión.** Rama `omega-404-overdrive` de [La-Garriga-404](https://github.com/ivan7800/La-Garriga-404). Base [663dafa](https://github.com/ivan7800/La-Garriga-404/commit/663dafa8973233174e93544823fc0c983826e7a0). Código empaquetado `187f9c0`. Los cambios de documentación y validación posteriores se consultan con `git log 187f9c0..HEAD`.
+**Alpha 0.14 · Gameplay Revolution.** Base publicada `90f29ad`. Rama de desarrollo `alpha-014-gameplay`, código jugable `395306d`. Se ha autorizado publicar esta Alpha en main. La aprobación comercial sigue pendiente.
+
+| Puerta | Revisión 0.14 en Linux con Godot 4.8 |
+|---|---|
+| G0 | VERIFICADO. Se comprobó el SHA de origen y el éxito de la ejecución 51940957684 de la base |
+| G1 | PENDIENTE. [Diagnóstico de avisos y regresiones](qa/014/README.md). Revisar cruces en ambas direcciones con entrada manual y otros estados de tráfico |
+| G2 | BLOQUEADO para aceptación física. [Medición de población](qa/014/measure.log) sin pantalla. Mantener el presupuesto de 720p, 30 FPS, 24 FPS en el 1 % bajo y p95 hasta 41,7 ms |
+| G3 | PENDIENTE. [Carrera](qa/014/web-race.png) y [huida](qa/014/web-chase.png) en Chromium. Revisar movimiento y cámara con una persona |
+| G4 | PENDIENTE. [Pruebas del motor](qa/014/omega.log) con suspensión, efectos, controles y combate. Faltan mando, escucha y valoración humana |
+| G5 | PENDIENTE. [Tres pasadas](qa/014/slice.log) de 690,4 segundos simulados. Falta aceptación conjunta |
+| G6–G11 | Se conservan las dependencias de la matriz anterior. Sin ampliación de mapa ni modos y sin declaración RC o GOLD |
+
+## Historial de la Alpha anterior
 
 Entorno local para las filas siguientes, salvo indicación distinta, Linux compartido con cuatro CPU virtuales, 32 GiB de límite y Godot 4.8 estable 6b1d9928d. Las pruebas sin pantalla usan perfiles temporales. Las mediciones gráficas locales usan Mesa por software. El [estado de continuidad](DEVELOPMENT-STATE-404.json) y el [registro de cambios](CHANGELOG.md) vinculan revisiones y evidencias.
 

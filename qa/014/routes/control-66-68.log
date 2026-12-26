@@ -1,0 +1,118 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1632 preset=1 cached=true
+FIXTURE initial errands 65
+START 66 to 68 at (0.0, 0.0, 4.0)
+Leg 66.0 escape car true t 0.1 from (0.0, 0.0, 4.0) to (105.44, 0.0, -159.14)
+Contact AnimatableBody3D at 28 driving false job 66
+Obstacle (4.095031, 0.0, 1.894313) aim (28.0, 0.0, -8.0) t 2.65
+Location (77.23455, 0.000857, -96.25027) idx 178 / 181 t 30.0000000000003 health 100
+Contact none at 180 driving false job 66
+Obstacle (97.49648, 0.0, -141.6348) aim (105.44, 0.0, -159.14) t 42.9999999999997
+LOAN job 66 t 46.7
+Leg 66.0 escape car false t 46.7 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 66.1 escape car false t 46.8 from (105.44, 0.0, -159.14) to (-140.19, 0.0, 47.53)
+Location (93.61432, 0.0, 3.426721) idx 61 / 461 t 59.9999999999987 health 100
+Location (257.6934, 0.0, 375.0435) idx 207 / 461 t 89.999999999997 health 100
+State (0, 0, 0, 0) fuel 89.4 timer 660.0 attempt 1
+Contact StaticBody3D at 294 driving true job 66
+Obstacle (14.17961, 0.0, 390.2077) aim (15.97, 0.0, 385.79) t 111.799999999996
+Location (10.97148, 0.0, 305.7758) idx 323 / 461 t 119.999999999995 health 100
+Leg 66.1 escape car false t 149.7 from (-140.2478, 0.0, 48.17689) to (105.44, 0.0, -159.14)
+Location (-140.2019, 0.0, 48.65075) idx 2 / 461 t 150.0 health 100
+State (0, 0, 0, 0) fuel 83.1 timer 660.0 attempt 1
+Contact StaticBody3D at 4 driving true job 66
+Obstacle (-138.6083, 0.0, 54.07358) aim (-138.61, 0.0, 58.69) t 155.750000000001
+Location (6.180047, 0.0, 199.4372) idx 103 / 461 t 180.000000000007 health 100
+Location (249.9159, 0.0, 379.9665) idx 251 / 461 t 210.000000000014 health 100
+Location (96.64159, 0.0, 74.35198) idx 378 / 461 t 240.00000000002 health 100
+COMPLETE 66 t 258.9
+Leg 67.0 escape car false t 258.9 from (104.7577, 0.0, -157.5892) to (-545.47, 0.0, 647.7)
+Location (98.23097, 0.0, -86.998) idx 27 / 604 t 270.000000000027 health 89
+Location (179.2786, 0.0, 268.194) idx 161 / 604 t 300.000000000034 health 89
+Location (14.73569, 0.0, 400.0608) idx 294 / 604 t 330.000000000041 health 89
+State (46, 0, 0, 8) fuel 55.8 timer 0.0 attempt 1
+Contact StaticBody3D at 294 driving true job 67
+Obstacle (14.73494, 0.0, 400.0458) aim (17.04, 0.0, 406.25) t 330.400000000041
+Location (-200.7272, 0.0, 479.9777) idx 404 / 604 t 360.000000000048 health 89
+Location (-417.187, 0.0, 532.1172) idx 506 / 604 t 390.000000000054 health 89
+Leg 67.1 escape car false t 416.8 from (-544.2135, 0.0, 648.3935) to (-70.06, 0.0, -24.45)
+Location (-539.5317, 0.0, 648.4131) idx 4 / 368 t 420.000000000061 health 89
+Location (-418.0504, 0.0, 518.5159) idx 104 / 368 t 450.000000000068 health 89
+Location (-218.2859, 0.0, 224.2146) idx 244 / 368 t 480.000000000075 health 89
+Leg 67.1 escape car false t 509.3 from (-71.41225, 0.0, -22.75347) to (-545.47, 0.0, 647.7)
+Location (-71.77838, 0.0, -21.04558) idx 3 / 367 t 510.000000000082 health 89
+State (56, 0, 0, 10) fuel 29.7 timer 660.0 attempt 1
+Contact StaticBody3D at 46 driving true job 67
+Obstacle (-69.74631, 0.0, 104.3567) aim (-75.78, 0.0, 103.66) t 528.000000000068
+Location (-127.1908, 0.0, 141.8365) idx 79 / 367 t 540.000000000057 health 89
+Location (-346.8459, 0.0, 326.2728) idx 181 / 367 t 570.000000000029 health 80
+Location (-415.6835, 0.0, 561.7198) idx 279 / 367 t 600.000000000002 health 80
+Location (-538.9119, 0.0, 650.835) idx 364 / 367 t 629.999999999975 health 80
+COMPLETE 67 t 630.8
+Leg 68.0 escape car false t 630.9 from (-544.2136, 0.0, 648.424) to (-11.13, 0.0, -47.19)
+Location (-411.7221, 0.0, 626.772) idx 68 / 393 t 659.999999999947 health 80
+Location (-409.4835, 0.0, 376.5587) idx 159 / 393 t 689.99999999992 health 80
+Location (-170.8053, 0.0, 186.8916) idx 265 / 393 t 719.999999999893 health 80
+Location (-69.92345, 0.0, 13.6521) idx 354 / 393 t 749.999999999866 health 80
+Leg 68.0 escape car true t 760.8 from (-21.75423, 0.0, -45.09508) to (-11.13, 0.0, -47.19)
+LOAN job 68 t 761.3
+Leg 68.0 escape car false t 761.4 from (-11.13, 0.0, -47.19) to (-11.13, 0.0, -47.19)
+Leg 68.1 escape car false t 761.4 from (-11.13, 0.0, -47.19) to (-158.24, 0.0, 441.04)
+State (0, 0, 0, 0) fuel 52.6 timer 660.0 attempt 1
+Contact StaticBody3D at 72 driving true job 68
+Obstacle (-69.71967, 0.0, 104.3274) aim (-75.78, 0.0, 103.66) t 779.799999999839
+Location (-69.49747, 0.0, 104.2302) idx 72 / 224 t 779.999999999838 health 80
+Location (-115.2447, 0.0, 397.9836) idx 195 / 224 t 809.999999999811 health 71
+State (57, 0, 0, 10) fuel 48.0 timer 660.0 attempt 1
+Contact StaticBody3D at 197 driving true job 68
+Obstacle (-120.3967, 0.0, 402.9837) aim (-126.5, 0.0, 401.05) t 813.249999999808
+State (67, 0, 0, 12) fuel 47.3 timer 660.0 attempt 1
+Contact StaticBody3D at 212 driving true job 68
+Obstacle (-162.0665, 0.0, 404.5869) aim (-160.55, 0.0, 411.26) t 821.9999999998
+Leg 68.1 escape car false t 828.0 from (-158.3668, 0.0, 440.2794) to (-11.13, 0.0, -47.19)
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 1
+Contact none at 5 driving true job 68
+Obstacle (-159.0821, 0.0, 432.7443) aim (-159.39, 0.0, 426.15) t 832.69999999979
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 2
+Contact StaticBody3D at 5 driving true job 68
+Obstacle (-158.3775, 0.0, 432.8376) aim (-159.39, 0.0, 426.15) t 834.499999999789
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 3
+Contact StaticBody3D at 5 driving true job 68
+Obstacle (-159.1944, 0.0, 432.0823) aim (-159.39, 0.0, 426.15) t 836.299999999787
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 4
+Contact none at 5 driving true job 68
+Obstacle (-159.0155, 0.0, 431.6331) aim (-159.39, 0.0, 426.15) t 838.399999999785
+Location (-159.2757, 0.0, 431.1622) idx 5 / 224 t 839.999999999784 health 71
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 5
+Contact none at 5 driving true job 68
+Obstacle (-159.2503, 0.0, 431.1274) aim (-159.39, 0.0, 426.15) t 840.199999999784
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 6
+Contact none at 5 driving true job 68
+Obstacle (-158.8562, 0.0, 431.052) aim (-159.39, 0.0, 426.15) t 842.599999999781
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 7
+Contact StaticBody3D at 5 driving true job 68
+Obstacle (-159.3215, 0.0, 430.438) aim (-159.39, 0.0, 426.15) t 844.39999999978
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 8
+Contact none at 6 driving true job 68
+Obstacle (-159.1927, 0.0, 429.9638) aim (-159.62, 0.0, 423.17) t 847.799999999777
+State (67, 0, 0, 12) fuel 46.7 timer 660.0 attempt 9
+Contact StaticBody3D at 6 driving true job 68
+Obstacle (-158.5177, 0.0, 429.9236) aim (-159.62, 0.0, 423.17) t 849.599999999775
+State (67, 0, 0, 12) fuel 46.6 timer 660.0 attempt 10
+Contact StaticBody3D at 6 driving true job 68
+Obstacle (-158.6167, 0.0, 429.7596) aim (-159.62, 0.0, 423.17) t 851.399999999773
+State (67, 0, 0, 12) fuel 46.6 timer 660.0 attempt 11
+Contact none at 6 driving true job 68
+Obstacle (-158.9686, 0.0, 429.865) aim (-159.62, 0.0, 423.17) t 853.199999999772
+State (67, 0, 0, 12) fuel 46.6 timer 660.0 attempt 12
+Contact StaticBody3D at 6 driving true job 68
+Obstacle (-159.4069, 0.0, 429.9715) aim (-159.62, 0.0, 423.17) t 854.99999999977
+State (67, 0, 0, 12) fuel 46.6 timer 660.0 attempt 13
+Contact StaticBody3D at 6 driving true job 68
+Obstacle (-158.7105, 0.0, 429.3937) aim (-159.62, 0.0, 423.17) t 856.799999999768
+Location (-114.344, 0.0, 398.5056) idx 32 / 224 t 869.999999999756 health 71
+Location (-101.7072, 0.0, 106.8665) idx 143 / 224 t 899.999999999729 health 71
+COMPLETE 68 t 924.9
+CONTRACTS 68/68 in 924.9 seconds
+FIXTURE 66 68 recoveries 22

@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1658 preset=1 cached=true
+PASS: attack telegraphed before damage
+PASS: cover mitigates incoming strike
+PASS: melee sound
+PASS: queue tap without premature damage
+PASS: consume once with opposite arm
+LG404_PILOT_BOOT ms=716 cached=true
+PASS: impact feedback
+PASS: comfort and mute
+PASS: reset clears impulse
+LG404_FEEDBACK true

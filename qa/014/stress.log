@@ -1,0 +1,120 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2027 preset=1 cached=true
+LG404_PILOT_BOOT ms=1010 cached=true
+LG404_LOSS Interceptado
+LG404_LOSS Ganó el rival
+TRACE (22.72671, 0.0, 234.7334) 11.2225659404755 rival (20.44193, 0.0, 236.9558)
+TRACE (21.51198, 0.0, 217.2701) 23.5825009822845 rival (19.87814, 0.0, 227.9237)
+TRACE (20.01791, 0.0, 192.4591) 24.8873710397382 rival (18.94193, 0.0, 212.9032)
+TRACE (18.56408, 0.0, 167.5792) 24.8392840501097 rival (17.82736, 0.0, 194.9384)
+TRACE (17.12496, 0.0, 142.699) 24.912246091314 rival (16.76897, 0.0, 176.9702)
+TRACE (15.6773, 0.0, 117.8171) 24.9255216078171 rival (15.73114, 0.0, 159.0006)
+TRACE (14.41097, 0.0, 95.42287) 16.8361793021438 rival (15.19333, 0.0, 141.0293)
+TRACE (13.82364, 0.0, 81.8725) 13.0000618454759 rival (16.28527, 0.0, 123.0773)
+TRACE (12.78613, 0.0, 73.12722) 7.00119625155558 rival (15.16999, 0.0, 105.115)
+TRACE (11.96365, 0.0, 66.17754) 7.00000000495683 rival (14.12541, 0.0, 87.15685)
+TRACE (11.66038, 0.0, 59.18471) 7.00000000000002 rival (12.79172, 0.0, 75.64397)
+TRACE (10.96041, 0.0, 52.2308) 7.0 rival (12.17234, 0.0, 68.67309)
+TRACE (7.318421, 0.0, 46.41616) 7.0 rival (11.86358, 0.0, 61.68026)
+TRACE (1.681704, 0.0, 42.35796) 7.0 rival (11.30666, 0.0, 54.7089)
+TRACE (0.54301, 0.0, 35.57958) 7.0 rival (8.412931, 0.0, 48.4839)
+TRACE (1.486886, 0.0, 28.64403) 7.0 rival (3.469363, 0.0, 43.64293)
+TRACE (1.429587, 0.0, 18.39177) 14.1054748458862 rival (1.891618, 0.0, 36.87729)
+TRACE (-0.037707, 0.0, 0.337703) 21.9910042161941 rival (0.914924, 0.0, 28.36618)
+TRACE (-1.457103, 0.0, -24.02307) 24.8824318617047 rival (-0.545351, 0.0, 14.0969)
+LG404_LAP 1 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57043, 0.0, -26.09751) mem=0 nodes=893
+LG404_LAP 2 chase=true wet=false Meta · 19.10 s  /  Récord 19.10 s gates=6 pos=(-1.570217, 0.0, -26.09527) mem=0 nodes=893
+LG404_LAP 3 chase=false wet=true Meta · 19.85 s  /  Récord 19.85 s gates=6 pos=(-1.538048, 0.0, -26.22856) mem=0 nodes=893
+LG404_LAP 4 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570655, 0.0, -26.09917) mem=0 nodes=893
+LG404_LAP 5 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570561, 0.0, -26.09909) mem=0 nodes=893
+LG404_LAP 6 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.541295, 0.0, -26.26842) mem=0 nodes=893
+LG404_LAP 7 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570698, 0.0, -26.09995) mem=0 nodes=893
+LG404_LAP 8 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570487, 0.0, -26.09784) mem=0 nodes=893
+LG404_LAP 9 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.54192, 0.0, -26.27566) mem=0 nodes=893
+LG404_LAP 10 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570599, 0.0, -26.09807) mem=0 nodes=893
+LG404_LAP 11 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570396, 0.0, -26.09739) mem=0 nodes=893
+LG404_LAP 12 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540565, 0.0, -26.25971) mem=0 nodes=893
+LG404_LAP 13 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570011, 0.0, -26.0924) mem=0 nodes=893
+LG404_LAP 14 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570394, 0.0, -26.09752) mem=0 nodes=893
+LG404_LAP 15 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539014, 0.0, -26.24082) mem=0 nodes=893
+LG404_LAP 16 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570578, 0.0, -26.09901) mem=0 nodes=893
+LG404_LAP 17 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570169, 0.0, -26.09432) mem=0 nodes=893
+LG404_LAP 18 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.542024, 0.0, -26.27676) mem=0 nodes=893
+LG404_LAP 19 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570445, 0.0, -26.09771) mem=0 nodes=893
+LG404_LAP 20 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570256, 0.0, -26.09595) mem=0 nodes=893
+LG404_LAP 21 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.53845, 0.0, -26.23372) mem=0 nodes=893
+LG404_LAP 22 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570485, 0.0, -26.09793) mem=0 nodes=893
+LG404_LAP 23 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570543, 0.0, -26.0981) mem=0 nodes=893
+LG404_LAP 24 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.541486, 0.0, -26.27065) mem=0 nodes=893
+LG404_LAP 25 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570577, 0.0, -26.09914) mem=0 nodes=893
+LG404_LAP 26 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570462, 0.0, -26.09804) mem=0 nodes=893
+LG404_LAP 27 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.541559, 0.0, -26.27147) mem=0 nodes=893
+LG404_LAP 28 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570012, 0.0, -26.09242) mem=0 nodes=893
+LG404_LAP 29 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570498, 0.0, -26.0984) mem=0 nodes=893
+LG404_LAP 30 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.54175, 0.0, -26.2737) mem=0 nodes=893
+LG404_LAP 31 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.5704, 0.0, -26.09697) mem=0 nodes=893
+LG404_LAP 32 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570279, 0.0, -26.09601) mem=0 nodes=893
+LG404_LAP 33 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 34 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_LAP 35 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570421, 0.0, -26.09722) mem=0 nodes=893
+LG404_LAP 36 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540842, 0.0, -26.26306) mem=0 nodes=893
+LG404_LAP 37 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570488, 0.0, -26.09809) mem=0 nodes=893
+LG404_LAP 38 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570405, 0.0, -26.09711) mem=0 nodes=893
+LG404_LAP 39 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540363, 0.0, -26.25733) mem=0 nodes=893
+LG404_LAP 40 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57048, 0.0, -26.09788) mem=0 nodes=893
+LG404_LAP 41 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57068, 0.0, -26.09961) mem=0 nodes=893
+LG404_LAP 42 chase=true wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539729, 0.0, -26.24963) mem=0 nodes=893
+LG404_LAP 43 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570126, 0.0, -26.0941) mem=0 nodes=893
+LG404_LAP 44 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570467, 0.0, -26.0977) mem=0 nodes=893
+LG404_LAP 45 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 46 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_LAP 47 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570421, 0.0, -26.09722) mem=0 nodes=893
+LG404_LAP 48 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540842, 0.0, -26.26306) mem=0 nodes=893
+LG404_LAP 49 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570488, 0.0, -26.09809) mem=0 nodes=893
+LG404_LAP 50 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570405, 0.0, -26.09711) mem=0 nodes=893
+LG404_LAP 51 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540363, 0.0, -26.25733) mem=0 nodes=893
+LG404_LAP 52 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57048, 0.0, -26.09788) mem=0 nodes=893
+LG404_LAP 53 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57068, 0.0, -26.09961) mem=0 nodes=893
+LG404_LAP 54 chase=true wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539729, 0.0, -26.24963) mem=0 nodes=893
+LG404_LAP 55 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570126, 0.0, -26.0941) mem=0 nodes=893
+LG404_LAP 56 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570467, 0.0, -26.0977) mem=0 nodes=893
+LG404_LAP 57 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 58 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_LAP 59 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570421, 0.0, -26.09722) mem=0 nodes=893
+LG404_LAP 60 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540842, 0.0, -26.26306) mem=0 nodes=893
+LG404_LAP 61 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570488, 0.0, -26.09809) mem=0 nodes=893
+LG404_LAP 62 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570405, 0.0, -26.09711) mem=0 nodes=893
+LG404_LAP 63 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540363, 0.0, -26.25733) mem=0 nodes=893
+LG404_LAP 64 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57048, 0.0, -26.09788) mem=0 nodes=893
+LG404_LAP 65 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57068, 0.0, -26.09961) mem=0 nodes=893
+LG404_LAP 66 chase=true wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539729, 0.0, -26.24963) mem=0 nodes=893
+LG404_LAP 67 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570126, 0.0, -26.0941) mem=0 nodes=893
+LG404_LAP 68 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570467, 0.0, -26.0977) mem=0 nodes=893
+LG404_LAP 69 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 70 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_LAP 71 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570421, 0.0, -26.09722) mem=0 nodes=893
+LG404_LAP 72 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540842, 0.0, -26.26306) mem=0 nodes=893
+LG404_LAP 73 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570488, 0.0, -26.09809) mem=0 nodes=893
+LG404_LAP 74 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570405, 0.0, -26.09711) mem=0 nodes=893
+LG404_LAP 75 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540363, 0.0, -26.25733) mem=0 nodes=893
+LG404_LAP 76 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57048, 0.0, -26.09788) mem=0 nodes=893
+LG404_LAP 77 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57068, 0.0, -26.09961) mem=0 nodes=893
+LG404_LAP 78 chase=true wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539729, 0.0, -26.24963) mem=0 nodes=893
+LG404_LAP 79 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570126, 0.0, -26.0941) mem=0 nodes=893
+LG404_LAP 80 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570467, 0.0, -26.0977) mem=0 nodes=893
+LG404_LAP 81 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 82 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_LAP 83 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570421, 0.0, -26.09722) mem=0 nodes=893
+LG404_LAP 84 chase=true wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540842, 0.0, -26.26306) mem=0 nodes=893
+LG404_LAP 85 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570488, 0.0, -26.09809) mem=0 nodes=893
+LG404_LAP 86 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570405, 0.0, -26.09711) mem=0 nodes=893
+LG404_LAP 87 chase=false wet=true Meta · 19.83 s  /  Récord 19.83 s gates=6 pos=(-1.540363, 0.0, -26.25733) mem=0 nodes=893
+LG404_LAP 88 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57048, 0.0, -26.09788) mem=0 nodes=893
+LG404_LAP 89 chase=false wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.57068, 0.0, -26.09961) mem=0 nodes=893
+LG404_LAP 90 chase=true wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539729, 0.0, -26.24963) mem=0 nodes=893
+LG404_LAP 91 chase=false wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570126, 0.0, -26.0941) mem=0 nodes=893
+LG404_LAP 92 chase=true wet=false Meta · 19.10 s  /  Récord 19.08 s gates=6 pos=(-1.570467, 0.0, -26.0977) mem=0 nodes=893
+LG404_LAP 93 chase=false wet=true Meta · 19.85 s  /  Récord 19.83 s gates=6 pos=(-1.539597, 0.0, -26.24804) mem=0 nodes=893
+LG404_LAP 94 chase=true wet=false Meta · 19.08 s  /  Récord 19.08 s gates=6 pos=(-1.570342, 0.0, -26.09619) mem=0 nodes=893
+LG404_PILOT ok=true laps=94 simulated_s=1817.66666666667 wall_tick_us p50=308 p95=945 p99=4023

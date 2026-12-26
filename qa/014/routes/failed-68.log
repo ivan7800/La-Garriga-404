@@ -1,0 +1,1046 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=3761 preset=1 cached=true
+FIXTURE initial errands 65
+START 66 to 68 at (0.0, 0.0, 4.0)
+Leg 66.0 escape car true t 0.1 from (0.0, 0.0, 4.0) to (105.44, 0.0, -159.14)
+Contact AnimatableBody3D at 28 driving false job 66
+Obstacle (4.095031, 0.0, 1.894313) aim (28.0, 0.0, -8.0) t 2.65
+Location (77.23455, 0.000857, -96.25027) idx 178 / 181 t 30.0000000000003 health 100
+Contact AnimatableBody3D at 180 driving false job 66
+Obstacle (97.56236, 0.0, -141.7843) aim (105.44, 0.0, -159.14) t 42.9999999999997
+LOAN job 66 t 46.7
+Leg 66.0 escape car false t 46.7 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 66.1 escape car false t 46.8 from (105.44, 0.0, -159.14) to (-140.19, 0.0, 47.53)
+Location (93.45419, 0.0, 0.438171) idx 60 / 461 t 59.9999999999987 health 100
+Location (257.3932, 0.0, 378.3094) idx 209 / 461 t 89.999999999997 health 100
+Location (5.583315, 0.0, 220.1672) idx 352 / 461 t 119.999999999995 health 100
+Leg 66.1 escape car false t 143.3 from (-139.991, 0.0, 48.20117) to (105.44, 0.0, -159.14)
+Location (-135.0478, 0.0, 83.83752) idx 15 / 461 t 150.0 health 100
+Location (-80.76772, 0.0, 199.2876) idx 72 / 461 t 180.000000000007 health 100
+State (0, 0, 39, 7) fuel 80.9 timer 660.0 attempt 1
+Contact AnimatableBody3D at 79 driving true job 66
+Obstacle (-63.62226, 0.0, 198.7092) aim (-56.56, 0.0, 198.39) t 184.900000000008
+Location (19.55478, 0.0, 394.0974) idx 171 / 461 t 210.000000000014 health 100
+Location (152.7888, 0.0, 233.363) idx 316 / 461 t 240.00000000002 health 100
+Location (99.71385, 0.0, -143.0071) idx 455 / 461 t 270.000000000027 health 100
+COMPLETE 66 t 271.6
+Leg 67.0 escape car false t 271.6 from (105.1094, 0.0, -158.2549) to (-545.47, 0.0, 647.7)
+Location (103.0542, 0.0, 160.6494) idx 114 / 605 t 300.000000000034 health 100
+Location (159.5673, 0.0, 386.4649) idx 243 / 605 t 330.000000000041 health 100
+State (10, 0, 39, 9) fuel 56.2 timer 0.0 attempt 1
+Contact StaticBody3D at 295 driving true job 67
+Obstacle (14.67063, 0.0, 400.043) aim (17.04, 0.0, 406.25) t 342.250000000044
+Location (-90.70477, 0.0, 494.2411) idx 364 / 605 t 360.000000000048 health 100
+Location (-349.5996, 0.0, 512.9042) idx 473 / 605 t 390.000000000054 health 100
+Location (-489.3508, 0.0, 666.8804) idx 584 / 605 t 420.000000000061 health 100
+Leg 67.1 escape car false t 424.3 from (-544.7365, 0.0, 648.1384) to (-70.06, 0.0, -24.45)
+Location (-414.9285, 0.0, 581.2946) idx 83 / 368 t 450.000000000068 health 100
+Location (-231.6994, 0.0, 234.9305) idx 238 / 368 t 480.000000000075 health 100
+Leg 67.1 escape car false t 507.9 from (-71.63795, 0.0, -24.17724) to (-545.47, 0.0, 647.7)
+Location (-71.46513, 0.0, -15.32675) idx 5 / 367 t 510.000000000082 health 100
+Location (-86.77449, 0.0, 104.3664) idx 52 / 367 t 540.000000000057 health 100
+Location (-167.4514, 0.0, 184.4091) idx 103 / 367 t 570.000000000029 health 100
+Location (-272.6873, 0.0, 267.1926) idx 149 / 367 t 600.000000000002 health 100
+Location (-377.0352, 0.0, 351.1024) idx 195 / 367 t 629.999999999975 health 100
+Location (-421.9931, 0.0, 458.5) idx 242 / 367 t 659.999999999947 health 100
+Location (-414.134, 0.0, 591.4223) idx 289 / 367 t 689.99999999992 health 100
+Location (-471.8521, 0.0, 670.713) idx 340 / 367 t 719.999999999893 health 100
+COMPLETE 67 t 736.8
+Leg 68.0 escape car false t 736.9 from (-542.4442, 0.0, 649.2117) to (-11.13, 0.0, -47.19)
+Location (-467.9613, 0.0, 628.926) idx 45 / 392 t 749.999999999866 health 100
+Location (-382.5244, 0.0, 355.0021) idx 171 / 392 t 779.999999999838 health 100
+Location (-101.8903, 0.0, 107.1585) idx 311 / 392 t 809.999999999811 health 100
+LOAN job 68 t 830.0
+Leg 68.1 escape car false t 830.1 from (-11.13, 0.0, -47.19) to (-158.24, 0.0, 441.04)
+Location (-69.29403, 0.0, 29.3225) idx 46 / 224 t 839.999999999784 health 100
+Location (-115.4841, 0.0, 393.1094) idx 192 / 224 t 869.999999999756 health 100
+Leg 68.1 escape car false t 879.9 from (-158.1469, 0.0, 440.1952) to (-11.13, 0.0, -47.19)
+Location (-117.3624, 0.0, 361.8845) idx 44 / 224 t 899.999999999729 health 100
+Location (-125.4481, 0.0, 201.659) idx 99 / 224 t 929.999999999702 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 1
+Contact AnimatableBody3D at 102 driving true job 68
+Obstacle (-125.5859, 0.0, 194.3646) aim (-125.52, 0.0, 187.42) t 932.949999999699
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 2
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.5972, 0.0, 194.2395) aim (-125.52, 0.0, 187.42) t 934.749999999698
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 3
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.5978, 0.0, 194.2364) aim (-123.7888, 0.0, 199.1684) t 936.549999999696
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 4
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6047, 0.0, 194.2047) aim (-123.7888, 0.0, 199.1684) t 938.349999999694
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 5
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6053, 0.0, 194.2023) aim (-125.52, 0.0, 187.42) t 940.149999999693
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6025, 0.0, 194.2138) aim (-125.52, 0.0, 187.42) t 941.949999999691
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 7
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6025, 0.0, 194.2138) aim (-123.7888, 0.0, 199.1684) t 943.749999999689
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 8
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6093, 0.0, 194.1882) aim (-123.7888, 0.0, 199.1684) t 945.549999999688
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 9
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6099, 0.0, 194.1864) aim (-125.52, 0.0, 187.42) t 947.349999999686
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 10
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6065, 0.0, 194.1983) aim (-125.52, 0.0, 187.42) t 949.149999999684
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 11
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6065, 0.0, 194.1983) aim (-123.7888, 0.0, 199.1684) t 950.949999999683
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 12
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6123, 0.0, 194.1791) aim (-123.7888, 0.0, 199.1684) t 952.749999999681
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 13
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6127, 0.0, 194.178) aim (-125.52, 0.0, 187.42) t 954.54999999968
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 14
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6097, 0.0, 194.1874) aim (-125.52, 0.0, 187.42) t 956.349999999678
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 15
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6097, 0.0, 194.1874) aim (-123.7888, 0.0, 199.1684) t 958.149999999676
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 16
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6147, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 959.949999999675
+Location (-125.6147, 0.0, 194.1724) idx 2 / 124 t 959.999999999675 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 17
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6151, 0.0, 194.1713) aim (-125.52, 0.0, 187.42) t 961.749999999673
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 18
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6129, 0.0, 194.1775) aim (-125.52, 0.0, 187.42) t 963.549999999671
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 19
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6124, 0.0, 194.179) aim (-123.7888, 0.0, 199.1684) t 965.34999999967
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 20
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6149, 0.0, 194.172) aim (-123.7888, 0.0, 199.1684) t 967.149999999668
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 21
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6149, 0.0, 194.172) aim (-125.52, 0.0, 187.42) t 968.949999999666
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 22
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6121, 0.0, 194.1802) aim (-125.52, 0.0, 187.42) t 970.749999999665
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 23
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6118, 0.0, 194.1813) aim (-123.7888, 0.0, 199.1684) t 972.549999999663
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 24
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1711) aim (-123.7888, 0.0, 199.1684) t 974.349999999662
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 25
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1711) aim (-125.52, 0.0, 187.42) t 976.14999999966
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 26
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6129, 0.0, 194.178) aim (-125.52, 0.0, 187.42) t 977.949999999658
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 27
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6124, 0.0, 194.1795) aim (-123.7888, 0.0, 199.1684) t 979.749999999657
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 28
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 981.549999999655
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 29
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 983.349999999653
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 30
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6124, 0.0, 194.1798) aim (-125.52, 0.0, 187.42) t 985.149999999652
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 31
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6124, 0.0, 194.1798) aim (-123.7888, 0.0, 199.1684) t 986.94999999965
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 32
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6153, 0.0, 194.1717) aim (-123.7888, 0.0, 199.1684) t 988.749999999648
+Location (-125.6153, 0.0, 194.1717) idx 2 / 124 t 989.999999999647 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 33
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6153, 0.0, 194.1717) aim (-125.52, 0.0, 187.42) t 990.549999999647
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 34
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6126, 0.0, 194.1793) aim (-125.52, 0.0, 187.42) t 992.349999999645
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 35
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6121, 0.0, 194.1808) aim (-123.7888, 0.0, 199.1684) t 994.149999999644
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 36
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1715) aim (-123.7888, 0.0, 199.1684) t 995.949999999642
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 37
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1715) aim (-125.52, 0.0, 187.42) t 997.74999999964
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 38
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6129, 0.0, 194.1787) aim (-125.52, 0.0, 187.42) t 999.549999999639
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 39
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6125, 0.0, 194.1798) aim (-123.7888, 0.0, 199.1684) t 1001.34999999964
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 40
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1723) aim (-123.7888, 0.0, 199.1684) t 1003.14999999964
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 41
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1723) aim (-125.52, 0.0, 187.42) t 1004.94999999963
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 42
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.613, 0.0, 194.1785) aim (-125.52, 0.0, 187.42) t 1006.74999999963
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 43
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6125, 0.0, 194.18) aim (-123.7888, 0.0, 199.1684) t 1008.54999999963
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 44
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1715) aim (-123.7888, 0.0, 199.1684) t 1010.34999999963
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 45
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1715) aim (-125.52, 0.0, 187.42) t 1012.14999999963
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 46
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6132, 0.0, 194.1781) aim (-125.52, 0.0, 187.42) t 1013.94999999963
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 47
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6129, 0.0, 194.1792) aim (-123.7888, 0.0, 199.1684) t 1015.74999999962
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 48
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 1017.54999999962
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 49
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 1019.34999999962
+Location (-125.6156, 0.0, 194.1716) idx 2 / 124 t 1019.99999999962 health 100
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 50
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.613, 0.0, 194.1789) aim (-125.52, 0.0, 187.42) t 1021.14999999962
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 51
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6126, 0.0, 194.1804) aim (-123.7888, 0.0, 199.1684) t 1022.94999999962
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 52
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1723) aim (-123.7888, 0.0, 199.1684) t 1024.74999999962
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 53
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1723) aim (-125.52, 0.0, 187.42) t 1026.54999999961
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 54
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.613, 0.0, 194.1794) aim (-125.52, 0.0, 187.42) t 1028.34999999961
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 55
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6125, 0.0, 194.1809) aim (-123.7888, 0.0, 199.1684) t 1030.14999999961
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 56
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6158, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 1031.94999999961
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 57
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6158, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 1033.74999999961
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 58
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6128, 0.0, 194.1802) aim (-125.52, 0.0, 187.42) t 1035.54999999961
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 59
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6128, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1037.3499999996
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 60
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1722) aim (-123.7888, 0.0, 199.1684) t 1039.1499999996
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 61
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1722) aim (-125.52, 0.0, 187.42) t 1040.9499999996
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 62
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6132, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1042.7499999996
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 63
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6127, 0.0, 194.1806) aim (-123.7888, 0.0, 199.1684) t 1044.5499999996
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 64
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6157, 0.0, 194.1721) aim (-123.7888, 0.0, 199.1684) t 1046.3499999996
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 65
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6157, 0.0, 194.1721) aim (-125.52, 0.0, 187.42) t 1048.14999999959
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 66
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6134, 0.0, 194.1787) aim (-125.52, 0.0, 187.42) t 1049.94999999959
+Location (-125.613, 0.0, 194.1799) idx 2 / 141 t 1049.99999999959 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 67
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.613, 0.0, 194.1799) aim (-123.7888, 0.0, 199.1684) t 1051.74999999959
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 68
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 1053.54999999959
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 69
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.616, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 1055.34999999959
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 70
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6138, 0.0, 194.1777) aim (-125.52, 0.0, 187.42) t 1057.14999999959
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 71
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6134, 0.0, 194.179) aim (-123.7888, 0.0, 199.1684) t 1058.94999999958
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 72
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6158, 0.0, 194.1722) aim (-123.7888, 0.0, 199.1684) t 1060.74999999958
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 73
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1733) aim (-125.52, 0.0, 187.42) t 1062.54999999958
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 74
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6125, 0.0, 194.1818) aim (-125.52, 0.0, 187.42) t 1064.34999999958
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 75
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6125, 0.0, 194.1818) aim (-123.7888, 0.0, 199.1684) t 1066.14999999958
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 76
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6162, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 1067.94999999958
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 77
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6162, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 1069.74999999957
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 78
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6137, 0.0, 194.1785) aim (-125.52, 0.0, 187.42) t 1071.54999999957
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 79
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6133, 0.0, 194.1797) aim (-123.7888, 0.0, 199.1684) t 1073.34999999957
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 80
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1718) aim (-123.7888, 0.0, 199.1684) t 1075.14999999957
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 81
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1718) aim (-125.52, 0.0, 187.42) t 1076.94999999957
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 82
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6135, 0.0, 194.1795) aim (-125.52, 0.0, 187.42) t 1078.74999999957
+Location (-125.6135, 0.0, 194.1795) idx 2 / 141 t 1079.99999999957 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 83
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6135, 0.0, 194.1795) aim (-123.7888, 0.0, 199.1684) t 1080.54999999956
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 84
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6163, 0.0, 194.1716) aim (-123.7888, 0.0, 199.1684) t 1082.34999999956
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 85
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6163, 0.0, 194.1716) aim (-125.52, 0.0, 187.42) t 1084.14999999956
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 86
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6134, 0.0, 194.1798) aim (-125.52, 0.0, 187.42) t 1085.94999999956
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 87
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.613, 0.0, 194.1811) aim (-123.7888, 0.0, 199.1684) t 1087.74999999956
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 88
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6162, 0.0, 194.1721) aim (-123.7888, 0.0, 199.1684) t 1089.54999999956
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 89
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6162, 0.0, 194.1721) aim (-125.52, 0.0, 187.42) t 1091.34999999956
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 90
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6137, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1093.14999999955
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 91
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6133, 0.0, 194.1804) aim (-123.7888, 0.0, 199.1684) t 1094.94999999955
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 92
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1728) aim (-123.7888, 0.0, 199.1684) t 1096.74999999955
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 93
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.616, 0.0, 194.1728) aim (-125.52, 0.0, 187.42) t 1098.54999999955
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 94
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6137, 0.0, 194.1794) aim (-125.52, 0.0, 187.42) t 1100.34999999955
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 95
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6133, 0.0, 194.1806) aim (-123.7888, 0.0, 199.1684) t 1102.14999999955
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 96
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1729) aim (-123.7888, 0.0, 199.1684) t 1103.94999999954
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 97
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.616, 0.0, 194.1729) aim (-125.52, 0.0, 187.42) t 1105.74999999954
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 98
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6135, 0.0, 194.1801) aim (-125.52, 0.0, 187.42) t 1107.54999999954
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 99
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6131, 0.0, 194.1812) aim (-123.7888, 0.0, 199.1684) t 1109.34999999954
+Location (-125.6131, 0.0, 194.1812) idx 2 / 141 t 1109.99999999954 health 100
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 100
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6164, 0.0, 194.172) aim (-123.7888, 0.0, 199.1684) t 1111.14999999954
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 101
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6164, 0.0, 194.172) aim (-125.52, 0.0, 187.42) t 1112.94999999954
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 102
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6139, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1114.74999999953
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 103
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6135, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1116.54999999953
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 104
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6165, 0.0, 194.1718) aim (-123.7888, 0.0, 199.1684) t 1118.34999999953
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 105
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6165, 0.0, 194.1718) aim (-125.52, 0.0, 187.42) t 1120.14999999953
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 106
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.614, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1121.94999999953
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 107
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6135, 0.0, 194.1806) aim (-123.7888, 0.0, 199.1684) t 1123.74999999953
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 108
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6163, 0.0, 194.1726) aim (-123.7888, 0.0, 199.1684) t 1125.54999999952
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 109
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6163, 0.0, 194.1726) aim (-125.52, 0.0, 187.42) t 1127.34999999952
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 110
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6141, 0.0, 194.1789) aim (-125.52, 0.0, 187.42) t 1129.14999999952
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 111
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6137, 0.0, 194.1801) aim (-123.7888, 0.0, 199.1684) t 1130.94999999952
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 112
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6166, 0.0, 194.1721) aim (-123.7888, 0.0, 199.1684) t 1132.74999999952
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 113
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6166, 0.0, 194.1721) aim (-125.52, 0.0, 187.42) t 1134.54999999952
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 114
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6134, 0.0, 194.1815) aim (-125.52, 0.0, 187.42) t 1136.34999999951
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 115
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6134, 0.0, 194.1815) aim (-123.7888, 0.0, 199.1684) t 1138.14999999951
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 116
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6165, 0.0, 194.1726) aim (-123.7888, 0.0, 199.1684) t 1139.94999999951
+Location (-125.6165, 0.0, 194.1726) idx 2 / 124 t 1139.99999999951 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 117
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6165, 0.0, 194.1726) aim (-125.52, 0.0, 187.42) t 1141.74999999951
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 118
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6142, 0.0, 194.1792) aim (-125.52, 0.0, 187.42) t 1143.54999999951
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 119
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6138, 0.0, 194.1805) aim (-123.7888, 0.0, 199.1684) t 1145.34999999951
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 120
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6167, 0.0, 194.1722) aim (-123.7888, 0.0, 199.1684) t 1147.1499999995
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 121
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6167, 0.0, 194.1722) aim (-125.52, 0.0, 187.42) t 1148.9499999995
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 122
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6139, 0.0, 194.1805) aim (-125.52, 0.0, 187.42) t 1150.7499999995
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 123
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6139, 0.0, 194.1805) aim (-123.7888, 0.0, 199.1684) t 1152.5499999995
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 124
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6167, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1154.3499999995
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 125
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6167, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1156.1499999995
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 126
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6146, 0.0, 194.1785) aim (-125.52, 0.0, 187.42) t 1157.94999999949
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 127
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6142, 0.0, 194.1797) aim (-123.7888, 0.0, 199.1684) t 1159.74999999949
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 128
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.617, 0.0, 194.1719) aim (-123.7888, 0.0, 199.1684) t 1161.54999999949
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 129
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.617, 0.0, 194.1719) aim (-125.52, 0.0, 187.42) t 1163.34999999949
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 130
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6142, 0.0, 194.1799) aim (-125.52, 0.0, 187.42) t 1165.14999999949
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 131
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6142, 0.0, 194.1799) aim (-123.7888, 0.0, 199.1684) t 1166.94999999949
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 132
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.617, 0.0, 194.1722) aim (-123.7888, 0.0, 199.1684) t 1168.74999999948
+Location (-125.617, 0.0, 194.1722) idx 2 / 124 t 1169.99999999948 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 133
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.617, 0.0, 194.1722) aim (-125.52, 0.0, 187.42) t 1170.54999999948
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 134
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6139, 0.0, 194.1809) aim (-125.52, 0.0, 187.42) t 1172.34999999948
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 135
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6139, 0.0, 194.1809) aim (-123.7888, 0.0, 199.1684) t 1174.14999999948
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 136
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6172, 0.0, 194.1718) aim (-123.7888, 0.0, 199.1684) t 1175.94999999948
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 137
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6172, 0.0, 194.1718) aim (-125.52, 0.0, 187.42) t 1177.74999999948
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 138
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1784) aim (-125.52, 0.0, 187.42) t 1179.54999999947
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 139
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6144, 0.0, 194.1797) aim (-123.7888, 0.0, 199.1684) t 1181.34999999947
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 140
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6172, 0.0, 194.172) aim (-123.7888, 0.0, 199.1684) t 1183.14999999947
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 141
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6172, 0.0, 194.172) aim (-125.52, 0.0, 187.42) t 1184.94999999947
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 142
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1787) aim (-125.52, 0.0, 187.42) t 1186.74999999947
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 143
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6144, 0.0, 194.18) aim (-123.7888, 0.0, 199.1684) t 1188.54999999947
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 144
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6173, 0.0, 194.1717) aim (-123.7888, 0.0, 199.1684) t 1190.34999999947
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 145
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6173, 0.0, 194.1717) aim (-125.52, 0.0, 187.42) t 1192.14999999946
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 146
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6145, 0.0, 194.1798) aim (-125.52, 0.0, 187.42) t 1193.94999999946
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 147
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6145, 0.0, 194.1798) aim (-123.7888, 0.0, 199.1684) t 1195.74999999946
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 148
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6171, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1197.54999999946
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 149
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6171, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1199.34999999946
+Location (-125.6171, 0.0, 194.1724) idx 2 / 124 t 1199.99999999946 health 100
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 150
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6146, 0.0, 194.1797) aim (-125.52, 0.0, 187.42) t 1201.14999999946
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 151
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6142, 0.0, 194.1809) aim (-123.7888, 0.0, 199.1684) t 1202.94999999945
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 152
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6172, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1204.74999999945
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 153
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6172, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1206.54999999945
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 154
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1793) aim (-125.52, 0.0, 187.42) t 1208.34999999945
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 155
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1793) aim (-123.7888, 0.0, 199.1684) t 1210.14999999945
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 156
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6173, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1211.94999999945
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 157
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6173, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1213.74999999944
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 158
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6143, 0.0, 194.1809) aim (-125.52, 0.0, 187.42) t 1215.54999999944
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 159
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6138, 0.0, 194.1824) aim (-123.7888, 0.0, 199.1684) t 1217.34999999944
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 160
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6171, 0.0, 194.1731) aim (-123.7888, 0.0, 199.1684) t 1219.14999999944
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 161
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6171, 0.0, 194.1731) aim (-125.52, 0.0, 187.42) t 1220.94999999944
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 162
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6146, 0.0, 194.1802) aim (-125.52, 0.0, 187.42) t 1222.74999999944
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 163
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6146, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1224.54999999943
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 164
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6176, 0.0, 194.1719) aim (-123.7888, 0.0, 199.1684) t 1226.34999999943
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 165
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6176, 0.0, 194.1719) aim (-125.52, 0.0, 187.42) t 1228.14999999943
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 166
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6147, 0.0, 194.1802) aim (-125.52, 0.0, 187.42) t 1229.94999999943
+Location (-125.6147, 0.0, 194.1802) idx 2 / 141 t 1229.99999999943 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 167
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6147, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1231.74999999943
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 168
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6174, 0.0, 194.1726) aim (-123.7888, 0.0, 199.1684) t 1233.54999999943
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 169
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6174, 0.0, 194.1726) aim (-125.52, 0.0, 187.42) t 1235.34999999942
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 170
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.615, 0.0, 194.1793) aim (-125.52, 0.0, 187.42) t 1237.14999999942
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 171
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.615, 0.0, 194.1793) aim (-123.7888, 0.0, 199.1684) t 1238.94999999942
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 172
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6175, 0.0, 194.1723) aim (-123.7888, 0.0, 199.1684) t 1240.74999999942
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 173
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6175, 0.0, 194.1723) aim (-125.52, 0.0, 187.42) t 1242.54999999942
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 174
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6144, 0.0, 194.1815) aim (-125.52, 0.0, 187.42) t 1244.34999999942
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 175
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6144, 0.0, 194.1815) aim (-123.7888, 0.0, 199.1684) t 1246.14999999941
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 176
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6176, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1247.94999999941
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 177
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6176, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1249.74999999941
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 178
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1803) aim (-125.52, 0.0, 187.42) t 1251.54999999941
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 179
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1803) aim (-123.7888, 0.0, 199.1684) t 1253.34999999941
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 180
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6175, 0.0, 194.1729) aim (-123.7888, 0.0, 199.1684) t 1255.14999999941
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 181
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6175, 0.0, 194.1729) aim (-125.52, 0.0, 187.42) t 1256.9499999994
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 182
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6145, 0.0, 194.1814) aim (-125.52, 0.0, 187.42) t 1258.7499999994
+Location (-125.6145, 0.0, 194.1814) idx 2 / 141 t 1259.9999999994 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 183
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6145, 0.0, 194.1814) aim (-123.7888, 0.0, 199.1684) t 1260.5499999994
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 184
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6177, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1262.3499999994
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 185
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6177, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1264.1499999994
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 186
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6153, 0.0, 194.1793) aim (-125.52, 0.0, 187.42) t 1265.9499999994
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 187
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6149, 0.0, 194.1804) aim (-123.7888, 0.0, 199.1684) t 1267.74999999939
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 188
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6178, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1269.54999999939
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 189
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6178, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1271.34999999939
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 190
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6148, 0.0, 194.1809) aim (-125.52, 0.0, 187.42) t 1273.14999999939
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 191
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6145, 0.0, 194.1819) aim (-123.7888, 0.0, 199.1684) t 1274.94999999939
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 192
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6179, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1276.74999999939
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 193
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6179, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1278.54999999938
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 194
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6155, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1280.34999999938
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 195
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1801) aim (-123.7888, 0.0, 199.1684) t 1282.14999999938
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 196
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6177, 0.0, 194.173) aim (-123.7888, 0.0, 199.1684) t 1283.94999999938
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 197
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6177, 0.0, 194.173) aim (-125.52, 0.0, 187.42) t 1285.74999999938
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 198
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1801) aim (-125.52, 0.0, 187.42) t 1287.54999999938
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 199
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6149, 0.0, 194.1812) aim (-123.7888, 0.0, 199.1684) t 1289.34999999938
+Location (-125.6149, 0.0, 194.1812) idx 2 / 141 t 1289.99999999937 health 100
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 200
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.618, 0.0, 194.1726) aim (-123.7888, 0.0, 199.1684) t 1291.14999999937
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 201
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.618, 0.0, 194.1726) aim (-125.52, 0.0, 187.42) t 1292.94999999937
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 202
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1792) aim (-125.52, 0.0, 187.42) t 1294.74999999937
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 203
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1804) aim (-123.7888, 0.0, 199.1684) t 1296.54999999937
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 204
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.618, 0.0, 194.1727) aim (-123.7888, 0.0, 199.1684) t 1298.34999999937
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 205
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.618, 0.0, 194.1727) aim (-125.52, 0.0, 187.42) t 1300.14999999937
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 206
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6151, 0.0, 194.181) aim (-125.52, 0.0, 187.42) t 1301.94999999936
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 207
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6151, 0.0, 194.181) aim (-123.7888, 0.0, 199.1684) t 1303.74999999936
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 208
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6182, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1305.54999999936
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 209
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6182, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1307.34999999936
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 210
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1802) aim (-125.52, 0.0, 187.42) t 1309.14999999936
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 211
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1310.94999999936
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 212
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6181, 0.0, 194.1726) aim (-123.7888, 0.0, 199.1684) t 1312.74999999935
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 213
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6181, 0.0, 194.1726) aim (-125.52, 0.0, 187.42) t 1314.54999999935
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 214
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.18) aim (-125.52, 0.0, 187.42) t 1316.34999999935
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 215
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6151, 0.0, 194.1815) aim (-123.7888, 0.0, 199.1684) t 1318.14999999935
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 216
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6184, 0.0, 194.1723) aim (-123.7888, 0.0, 199.1684) t 1319.94999999935
+Location (-125.6184, 0.0, 194.1723) idx 2 / 124 t 1319.99999999935 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 217
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6184, 0.0, 194.1723) aim (-125.52, 0.0, 187.42) t 1321.74999999935
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 218
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.179) aim (-125.52, 0.0, 187.42) t 1323.54999999934
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 219
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6156, 0.0, 194.18) aim (-123.7888, 0.0, 199.1684) t 1325.34999999934
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 220
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6184, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1327.14999999934
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 221
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.618, 0.0, 194.1736) aim (-125.52, 0.0, 187.42) t 1328.94999999934
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 222
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6154, 0.0, 194.181) aim (-125.52, 0.0, 187.42) t 1330.74999999934
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 223
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6151, 0.0, 194.182) aim (-123.7888, 0.0, 199.1684) t 1332.54999999934
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 224
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1728) aim (-123.7888, 0.0, 199.1684) t 1334.34999999933
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 225
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1728) aim (-125.52, 0.0, 187.42) t 1336.14999999933
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 226
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1793) aim (-125.52, 0.0, 187.42) t 1337.94999999933
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 227
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6157, 0.0, 194.1803) aim (-123.7888, 0.0, 199.1684) t 1339.74999999933
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 228
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1731) aim (-123.7888, 0.0, 199.1684) t 1341.54999999933
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 229
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6178, 0.0, 194.1744) aim (-125.52, 0.0, 187.42) t 1343.34999999933
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 230
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6149, 0.0, 194.1827) aim (-125.52, 0.0, 187.42) t 1345.14999999932
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 231
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6149, 0.0, 194.1827) aim (-123.7888, 0.0, 199.1684) t 1346.94999999932
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 232
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6186, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1348.74999999932
+Location (-125.6186, 0.0, 194.1724) idx 2 / 124 t 1349.99999999932 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 233
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6186, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1350.54999999932
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 234
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1798) aim (-125.52, 0.0, 187.42) t 1352.34999999932
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 235
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6156, 0.0, 194.181) aim (-123.7888, 0.0, 199.1684) t 1354.14999999932
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 236
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6184, 0.0, 194.1729) aim (-123.7888, 0.0, 199.1684) t 1355.94999999931
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 237
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6184, 0.0, 194.1729) aim (-125.52, 0.0, 187.42) t 1357.74999999931
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 238
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6155, 0.0, 194.1815) aim (-125.52, 0.0, 187.42) t 1359.54999999931
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 239
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6151, 0.0, 194.1828) aim (-123.7888, 0.0, 199.1684) t 1361.34999999931
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 240
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1735) aim (-123.7888, 0.0, 199.1684) t 1363.14999999931
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 241
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1735) aim (-125.52, 0.0, 187.42) t 1364.94999999931
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 242
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6157, 0.0, 194.1809) aim (-125.52, 0.0, 187.42) t 1366.7499999993
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 243
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6157, 0.0, 194.1809) aim (-123.7888, 0.0, 199.1684) t 1368.5499999993
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 244
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6185, 0.0, 194.1731) aim (-123.7888, 0.0, 199.1684) t 1370.3499999993
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 245
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6185, 0.0, 194.1731) aim (-125.52, 0.0, 187.42) t 1372.1499999993
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 246
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6156, 0.0, 194.1816) aim (-125.52, 0.0, 187.42) t 1373.9499999993
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 247
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6152, 0.0, 194.1828) aim (-123.7888, 0.0, 199.1684) t 1375.7499999993
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 248
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1377.54999999929
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 249
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1379.34999999929
+Location (-125.6189, 0.0, 194.1725) idx 2 / 124 t 1379.99999999929 health 100
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 250
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6165, 0.0, 194.1791) aim (-125.52, 0.0, 187.42) t 1381.14999999929
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 251
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1802) aim (-123.7888, 0.0, 199.1684) t 1382.94999999929
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 252
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6185, 0.0, 194.1735) aim (-123.7888, 0.0, 199.1684) t 1384.74999999929
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 253
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6185, 0.0, 194.1735) aim (-125.52, 0.0, 187.42) t 1386.54999999929
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 254
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.616, 0.0, 194.1808) aim (-125.52, 0.0, 187.42) t 1388.34999999929
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 255
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6155, 0.0, 194.1823) aim (-123.7888, 0.0, 199.1684) t 1390.14999999928
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 256
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.619, 0.0, 194.1724) aim (-123.7888, 0.0, 199.1684) t 1391.94999999928
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 257
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.619, 0.0, 194.1724) aim (-125.52, 0.0, 187.42) t 1393.74999999928
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 258
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6166, 0.0, 194.1792) aim (-125.52, 0.0, 187.42) t 1395.54999999928
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 259
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1806) aim (-123.7888, 0.0, 199.1684) t 1397.34999999928
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 260
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1729) aim (-123.7888, 0.0, 199.1684) t 1399.14999999928
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 261
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1729) aim (-125.52, 0.0, 187.42) t 1400.94999999927
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 262
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6164, 0.0, 194.1799) aim (-125.52, 0.0, 187.42) t 1402.74999999927
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 263
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6159, 0.0, 194.1814) aim (-123.7888, 0.0, 199.1684) t 1404.54999999927
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 264
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.619, 0.0, 194.1727) aim (-123.7888, 0.0, 199.1684) t 1406.34999999927
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 265
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.619, 0.0, 194.1727) aim (-125.52, 0.0, 187.42) t 1408.14999999927
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 266
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6168, 0.0, 194.1789) aim (-125.52, 0.0, 187.42) t 1409.94999999927
+Location (-125.6168, 0.0, 194.1789) idx 2 / 141 t 1409.99999999927 health 100
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 267
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6168, 0.0, 194.1789) aim (-123.7888, 0.0, 199.1684) t 1411.74999999926
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 268
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6188, 0.0, 194.1735) aim (-123.7888, 0.0, 199.1684) t 1413.54999999926
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 269
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6183, 0.0, 194.1746) aim (-125.52, 0.0, 187.42) t 1415.34999999926
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 270
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6159, 0.0, 194.1817) aim (-125.52, 0.0, 187.42) t 1417.14999999926
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 271
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6154, 0.0, 194.1832) aim (-123.7888, 0.0, 199.1684) t 1418.94999999926
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 272
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1732) aim (-123.7888, 0.0, 199.1684) t 1420.74999999926
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 273
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6189, 0.0, 194.1732) aim (-125.52, 0.0, 187.42) t 1422.54999999925
+DETOUR job 68 blocked (-125.52, 0.0, 187.42) next (-125.44, 0.0, 195.7) points 141
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 274
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1814) aim (-125.52, 0.0, 187.42) t 1424.34999999925
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 275
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6161, 0.0, 194.1814) aim (-123.7888, 0.0, 199.1684) t 1426.14999999925
+DETOUR job 68 blocked (-123.7888, 0.0, 199.1684) next (-125.49, 0.0, 190.18) points 124
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 276
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6193, 0.0, 194.1725) aim (-123.7888, 0.0, 199.1684) t 1427.94999999925
+State (0, 0, 35, 6) fuel 43.6 timer 660.0 attempt 277
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6193, 0.0, 194.1725) aim (-125.52, 0.0, 187.42) t 1429.74999999925
+CONTRACTS 67/68 in 1430.0 seconds

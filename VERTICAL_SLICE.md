@@ -1,5 +1,8 @@
 # El Passeig · La consigna
 
+La [repetición 0.14](qa/014/slice.log) terminó tres veces en 690,4 segundos simulados tras separar la curación del golpe en el conductor de prueba. Ver el [intento fallido](qa/014/slice-before.log). Los datos inferiores corresponden a la versión inicial.
+
+
 **Estado de G5** — Implementación parcial con recorrido automático verificado. Falta la aceptación de una persona y la prueba en equipo real.
 
 Se conserva el tramo de 300 m de El Passeig. La misión inicial de Historia es La consigna. Para probar también el coche y la primera huida, la ruta automática continúa hasta completar el capítulo 10. Se usa el mapa, el protagonista, el tráfico, los interiores, la interfaz y el audio de la campaña. El piloto OVERDRIVE comparte el escenario y usa una sesión independiente con tres coches, seis controles y unos 266 m entre salida y meta. No sustituye a la persecución de la historia.

@@ -1,5 +1,12 @@
 # Cambios de Omega 404 v3.2 · Alpha local
 
+## Alpha 0.14 · Gameplay Revolution
+
+La revisión 395306d introduce suspensión con transferencia de carga, frenada por eje, cámara reactiva, impactos, respuesta de combate, captura policial con visión directa y seguimiento progresivo del tráfico. [Pruebas y limitaciones](qa/014/README.md).
+
+## Historial anterior
+
+
 La versión jugable de esta entrega es `187f9c064ee3e22bdbda5b7a72713aa077763ed1`, sobre [main 663dafa](https://github.com/ivan7800/La-Garriga-404/commit/663dafa8973233174e93544823fc0c983826e7a0). Los enlaces públicos anteriores del juego corresponden a otra compilación. No se ha publicado esta rama.
 
 | Cambio | Revisión | Comprobación y decisión |

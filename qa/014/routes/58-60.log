@@ -1,0 +1,67 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2150 preset=1 cached=true
+FIXTURE initial errands 57
+START 58 to 60 at (0.0, 0.0, 4.0)
+LOAN job 58 t 0.1
+Leg 58.0 timed car false t 0.1 from (0.26, 0.0, 4.34) to (0.0, 0.0, 4.0)
+Leg 58.1 timed car false t 0.2 from (0.26, 0.0, 4.34) to (-140.19, 0.0, 47.53)
+Leg 58.1 timed car false t 14.6 from (-138.8161, 0.0, 47.47639) to (-305.06, 0.0, -423.62)
+Location (-223.7451, 0.0, -17.36331) idx 54 / 225 t 30.0000000000003 health 100
+Location (-322.9574, 0.0, -360.5291) idx 199 / 225 t 59.9999999999987 health 100
+COMPLETE 58 t 67.3
+Leg 59.0 timed car false t 67.3 from (-305.489, 0.0, -422.0198) to (-128.9, 0.0, -198.97)
+Location (-242.5957, 0.0, -307.9626) idx 68 / 190 t 89.999999999997 health 100
+Leg 59.1 timed car false t 120.0 from (-128.1091, 0.0, -199.095) to (-70.06, 0.0, -24.45)
+Location (-128.1091, 0.0, -199.095) idx 2 / 104 t 119.999999999995 health 100
+State (11, 0, 0, 2) fuel 82.0 timer 639.6 attempt 1
+Contact StaticBody3D at 63 driving true job 59
+Obstacle (-107.6436, 0.0, -127.5818) aim (-104.17, 0.0, -124.51) t 140.349999999998
+Location (-71.87104, 0.0, -39.41441) idx 98 / 104 t 150.0 health 100
+Leg 59.1 timed car false t 151.5 from (-70.12782, 0.0, -25.3669) to (-422.28, 0.0, -183.7)
+Location (-150.5137, 0.0, -126.0187) idx 59 / 219 t 180.000000000007 health 100
+Location (-295.689, 0.0, -103.9459) idx 112 / 219 t 210.000000000014 health 100
+State (11, 0, 34, 8) fuel 75.3 timer 548.9 attempt 1
+Contact AnimatableBody3D at 146 driving true job 59
+Obstacle (-392.2184, 0.0, -81.74062) aim (-398.74, 0.0, -80.42) t 231.100000000018
+State (11, 0, 34, 8) fuel 75.3 timer 547.1 attempt 2
+Contact AnimatableBody3D at 146 driving true job 59
+Obstacle (-392.3157, 0.0, -81.71136) aim (-398.74, 0.0, -80.42) t 232.900000000019
+State (11, 0, 34, 8) fuel 75.3 timer 545.3 attempt 3
+Contact AnimatableBody3D at 146 driving true job 59
+Obstacle (-392.2572, 0.0, -81.73048) aim (-398.74, 0.0, -80.42) t 234.700000000019
+State (11, 0, 34, 8) fuel 75.3 timer 543.5 attempt 4
+Contact AnimatableBody3D at 146 driving true job 59
+Obstacle (-392.2582, 0.0, -81.73019) aim (-398.74, 0.0, -80.42) t 236.50000000002
+State (11, 0, 34, 8) fuel 75.3 timer 541.7 attempt 5
+Contact AnimatableBody3D at 146 driving true job 59
+Obstacle (-392.2985, 0.0, -81.7174) aim (-398.74, 0.0, -80.42) t 238.30000000002
+Location (-392.3558, 0.0, -81.69234) idx 146 / 219 t 240.00000000002 health 100
+DETOUR job 59 blocked (-398.74, 0.0, -80.42) next (-389.99, 0.0, -82.39) points 143
+State (11, 0, 34, 8) fuel 75.3 timer 539.9 attempt 6
+Contact AnimatableBody3D at 0 driving true job 59
+Obstacle (-392.3575, 0.0, -81.69143) aim (-398.74, 0.0, -80.42) t 240.10000000002
+State (11, 0, 34, 8) fuel 75.3 timer 538.1 attempt 7
+Contact AnimatableBody3D at 2 driving true job 59
+Obstacle (-392.3586, 0.0, -81.69078) aim (-387.07, 0.0, -83.05) t 241.900000000021
+State (11, 0, 34, 8) fuel 75.3 timer 536.3 attempt 8
+Contact AnimatableBody3D at 2 driving true job 59
+Obstacle (-392.3472, 0.0, -81.6968) aim (-387.07, 0.0, -83.05) t 243.700000000021
+Location (-397.7358, 0.0, -200.4234) idx 94 / 143 t 270.000000000027 health 100
+COMPLETE 59 t 281.5
+Leg 60.0 timed car true t 281.6 from (-420.1596, 0.0, -182.5408) to (-314.47, 0.0, 213.13)
+Location (-424.3749, 0.000234, -89.98168) idx 113 / 170 t 300.000000000034 health 100
+Location (-417.6071, 0.000234, 41.45275) idx 135 / 170 t 330.000000000041 health 100
+Location (-391.5582, 0.000234, 170.5438) idx 141 / 170 t 360.000000000048 health 100
+LOAN job 60 t 379.0
+Leg 60.0 timed car false t 379.0 from (-314.47, 0.0, 213.13) to (-314.47, 0.0, 213.13)
+Leg 60.1 timed car false t 379.1 from (-314.47, 0.0, 213.13) to (-158.24, 0.0, 441.04)
+Location (-264.1991, 0.0, 316.5509) idx 46 / 117 t 390.000000000054 health 100
+Leg 60.1 timed car false t 406.9 from (-158.5077, 0.0, 439.5834) to (-763.65, 0.0, -323.86)
+Location (-202.2449, 0.0, 481.7878) idx 41 / 661 t 420.000000000061 health 100
+Location (-541.2029, 0.0, 498.3282) idx 179 / 661 t 450.000000000068 health 100
+Location (-817.3846, 0.0, 542.0466) idx 344 / 661 t 480.000000000075 health 100
+Location (-651.734, 0.0, 105.6372) idx 513 / 661 t 510.000000000082 health 100
+COMPLETE 60 t 538.1
+CONTRACTS 60/60 in 538.1 seconds
+FIXTURE 58 60 recoveries 9

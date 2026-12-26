@@ -1,0 +1,1554 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=2033 preset=1 cached=true
+START 1 to 80 at (0.0, 0.0, 4.0)
+Leg 1.0 walk car false t 0.1 from (0.0, 0.0, 4.0) to (0.0, 0.0, 4.0)
+Leg 1.1 walk car false t 0.1 from (0.0, 0.0, 4.0) to (-422.28, 0.0, -183.7)
+Contact AnimatableBody3D at 120 driving false job 1
+Obstacle (-71.61107, 0.0, -6.883163) aim (-120.0, 0.0, -5.0) t 15.6500000000001
+Contact none at 120 driving false job 1
+Obstacle (-85.67698, 0.0, -1.790208) aim (-120.0, 0.0, -5.0) t 21.3000000000002
+Location (-118.0082, -0.00073, -1.582985) idx 145 / 507 t 30.0000000000003 health 100
+Location (-212.3426, -0.00073, -72.14517) idx 255 / 507 t 59.9999999999987 health 100
+Location (-330.4484, -0.00073, -102.7915) idx 367 / 507 t 89.999999999997 health 100
+Location (-424.1552, -0.00073, -162.6311) idx 506 / 507 t 119.999999999995 health 100
+COMPLETE 1 t 123.9
+Leg 2.0 walk car false t 123.9 from (-422.6339, 0.0, -179.7231) to (-545.47, 0.0, 647.7)
+Location (-445.3227, -0.00073, -67.91895) idx 352 / 830 t 150.0 health 100
+Location (-469.4241, -0.00073, 61.49623) idx 352 / 830 t 180.000000000007 health 100
+Location (-489.0522, -0.00073, 191.4315) idx 438 / 830 t 210.000000000014 health 100
+Location (-499.7599, -0.00073, 322.0079) idx 539 / 830 t 240.00000000002 health 100
+Location (-498.6882, -0.00073, 452.2199) idx 703 / 830 t 270.000000000027 health 100
+Location (-519.4745, -0.00073, 582.1785) idx 772 / 830 t 300.000000000034 health 100
+Leg 2.1 walk car false t 315.2 from (-543.8671, 0.0, 643.8934) to (-176.44, 0.0, -314.18)
+Location (-518.0326, -0.00073, 584.4086) idx 223 / 980 t 330.000000000041 health 100
+Location (-435.8166, -0.00073, 481.4273) idx 240 / 980 t 360.000000000048 health 100
+Location (-369.4322, -0.00073, 371.4179) idx 297 / 980 t 390.000000000054 health 100
+Location (-284.0989, -0.00073, 276.1932) idx 458 / 980 t 420.000000000061 health 100
+Location (-196.691, -0.00073, 183.341) idx 484 / 980 t 450.000000000068 health 100
+Location (-205.807, -0.00073, 55.85196) idx 610 / 980 t 480.000000000075 health 100
+Location (-163.2006, -0.00073, -62.61893) idx 853 / 980 t 510.000000000082 health 100
+Location (-185.1245, -0.00073, -192.4714) idx 877 / 980 t 540.000000000057 health 100
+COMPLETE 2 t 567.1
+Leg 3.0 walk car false t 567.2 from (-177.3503, 0.0, -310.1034) to (-107.02, 0.0, -241.46)
+Location (-164.9562, -0.00073, -309.8409) idx 57 / 119 t 570.000000000029 health 100
+Leg 3.1 walk car false t 594.3 from (-109.4622, 0.0, -244.7087) to (-64.92, 0.0, 198.78)
+Location (-87.7514, 0.000944, -232.1188) idx 37 / 461 t 600.000000000002 health 100
+Location (-58.45347, 0.000944, -109.1694) idx 189 / 461 t 629.999999999975 health 100
+Location (-63.32294, 0.000944, 19.51265) idx 363 / 461 t 659.999999999947 health 100
+Location (-64.71638, 0.000944, 151.2715) idx 460 / 461 t 689.99999999992 health 100
+COMPLETE 3 t 699.9
+Leg 4.0 walk car false t 699.9 from (-64.90244, 0.0, 194.6815) to (-763.65, 0.0, -323.86)
+Location (-152.7657, 0.000944, 200.3892) idx 100 / 767 t 719.999999999893 health 100
+Location (-237.0026, 0.000944, 126.7521) idx 223 / 767 t 749.999999999866 health 100
+Location (-332.8449, 0.000944, 49.7947) idx 361 / 767 t 779.999999999838 health 100
+Location (-441.0492, 0.000944, -18.22725) idx 766 / 767 t 809.999999999811 health 100
+Location (-536.7056, 0.000944, -108.8537) idx 766 / 767 t 839.999999999784 health 100
+Location (-632.2676, 0.000944, -199.3889) idx 766 / 767 t 869.999999999756 health 100
+Location (-727.924, 0.000944, -290.013) idx 766 / 767 t 899.999999999729 health 100
+Leg 4.1 walk car false t 910.3 from (-760.7072, 0.0, -321.0716) to (-70.06, 0.0, -24.45)
+Location (-696.9147, 0.000944, -262.9581) idx 345 / 693 t 929.999999999702 health 100
+Location (-599.8522, 0.000944, -173.83) idx 345 / 693 t 959.999999999675 health 100
+Location (-502.7929, 0.000944, -84.70328) idx 345 / 693 t 989.999999999647 health 100
+Location (-402.0645, 0.000944, -2.819537) idx 418 / 693 t 1019.99999999962 health 100
+Location (-271.4838, 0.000944, 1.62825) idx 536 / 693 t 1049.99999999959 health 100
+Location (-145.3948, 0.000944, 7.976964) idx 643 / 693 t 1079.99999999957 health 100
+COMPLETE 4 t 1097.8
+Leg 5.0 walk car false t 1097.8 from (-73.92439, 0.0, -23.05914) to (-567.06, 0.0, 327.06)
+Location (-122.718, 0.000944, -1.536628) idx 129 / 585 t 1109.99999999954 health 100
+Location (-246.402, 0.000944, 43.24861) idx 305 / 585 t 1139.99999999951 health 100
+Location (-371.1516, 0.000944, 85.66975) idx 312 / 585 t 1169.99999999948 health 100
+Location (-450.5962, 0.000944, 179.9865) idx 455 / 585 t 1199.99999999946 health 100
+Location (-518.5147, 0.000944, 284.1494) idx 584 / 585 t 1229.99999999943 health 100
+Leg 5.1 walk car false t 1243.9 from (-564.1242, 0.0, 324.4646) to (-314.47, 0.0, 213.13)
+Location (-501.6733, 0.000944, 291.661) idx 157 / 278 t 1259.9999999994 health 100
+Location (-396.6377, 0.000944, 219.9747) idx 205 / 278 t 1289.99999999937 health 100
+COMPLETE 5 t 1311.9
+Leg 6.0 walk car false t 1311.9 from (-318.4456, 0.0, 211.9047) to (-305.06, 0.0, -423.62)
+Location (-294.2923, 0.000944, 187.1865) idx 51 / 646 t 1319.99999999935 health 100
+Location (-310.2259, 0.000944, 58.69835) idx 311 / 646 t 1349.99999999932 health 100
+Location (-335.9314, 0.000944, -70.54057) idx 311 / 646 t 1379.99999999929 health 100
+Location (-332.9886, 0.000944, -200.1574) idx 626 / 646 t 1409.99999999927 health 100
+Location (-317.748, 0.000944, -330.9105) idx 626 / 646 t 1439.99999999924 health 100
+Leg 6.1 walk car false t 1460.4 from (-305.8774, 0.0, -419.612) to (-276.33, 0.0, 538.19)
+Location (-309.112, 0.000944, -378.0027) idx 77 / 966 t 1469.99999999921 health 100
+Location (-301.5399, 0.000944, -246.7707) idx 299 / 966 t 1499.99999999918 health 100
+Location (-288.1049, 0.000944, -115.9176) idx 422 / 966 t 1529.99999999916 health 100
+Location (-263.3779, 0.000944, 13.36632) idx 610 / 966 t 1559.99999999913 health 100
+Location (-234.0883, 0.000944, 141.8399) idx 611 / 966 t 1589.9999999991 health 100
+Location (-236.4294, 0.000944, 270.5259) idx 747 / 966 t 1619.99999999907 health 100
+Location (-280.091, 0.000944, 386.3289) idx 831 / 966 t 1649.99999999905 health 100
+Location (-292.1385, 0.000944, 509.5867) idx 965 / 966 t 1679.99999999902 health 100
+COMPLETE 6 t 1686.5
+Leg 7.0 walk car false t 1686.6 from (-278.2212, 0.0, 534.7682) to (-158.24, 0.0, 441.04)
+Location (-222.7224, 0.000944, 459.7807) idx 109 / 163 t 1709.99999999899 health 100
+Leg 7.1 walk car false t 1725.5 from (-162.3824, 0.0, 441.332) to (0.0, 0.0, 4.0)
+Location (-132.6329, 0.000944, 399.0309) idx 77 / 471 t 1739.99999999897 health 100
+Location (-119.8774, 0.000944, 275.9114) idx 268 / 471 t 1769.99999999894 health 100
+Location (-81.70604, 0.000944, 156.4234) idx 338 / 471 t 1799.99999999891 health 100
+Location (-4.919387, 0.000944, 50.42983) idx 470 / 471 t 1829.99999999888 health 100
+COMPLETE 7 t 1839.7
+Leg 8.0 walk car false t 1839.8 from (-0.413006, 0.0, 7.898008) to (61.83, 0.0, -120.76)
+Location (59.01453, 0.000944, -55.22964) idx 81 / 143 t 1859.99999999886 health 100
+Leg 8.1 walk car false t 1874.2 from (61.86713, 0.0, -116.6185) to (-545.47, 0.0, 647.7)
+Location (54.96508, 0.000944, -49.56307) idx 123 / 851 t 1889.99999999883 health 100
+Location (-35.66283, 0.000944, 42.50367) idx 180 / 851 t 1919.9999999988 health 100
+Location (-129.8742, 0.000944, 125.4548) idx 316 / 851 t 1949.99999999877 health 100
+Location (-215.2564, 0.000944, 219.9686) idx 558 / 851 t 1979.99999999875 health 100
+Location (-315.2687, 0.000944, 305.7616) idx 558 / 851 t 2009.99999999872 health 100
+Location (-381.1006, 0.000944, 411.6109) idx 789 / 851 t 2039.99999999869 health 100
+Location (-462.3368, 0.000944, 515.1935) idx 791 / 851 t 2069.99999999876 health 100
+Location (-534.5723, 0.000944, 624.5551) idx 850 / 851 t 2099.99999999887 health 100
+COMPLETE 8 t 2104.9
+Leg 9.0 drive car true t 2104.9 from (-543.7184, 0.0, 643.9801) to (-176.44, 0.0, -314.18)
+Location (-490.0233, 0.000944, 549.2512) idx 240 / 980 t 2129.99999999898 health 100
+Location (-407.7821, 0.000944, 446.2942) idx 240 / 980 t 2159.99999999909 health 100
+Location (-349.0764, 0.000944, 333.7774) idx 458 / 980 t 2189.9999999992 health 100
+Location (-250.5292, 0.000944, 246.3015) idx 458 / 980 t 2219.99999999931 health 100
+Location (-192.3486, 0.000944, 141.5066) idx 609 / 980 t 2249.99999999942 health 100
+Location (-185.248, 0.000944, 16.104) idx 656 / 980 t 2279.99999999953 health 100
+Location (-171.4068, 0.000944, -107.0386) idx 853 / 980 t 2309.99999999964 health 100
+Location (-188.4991, 0.000944, -237.3794) idx 918 / 980 t 2339.99999999975 health 100
+LOAN job 9 t 2356.0
+Leg 9.0 drive car false t 2356.1 from (-176.44, 0.0, -314.18) to (-176.44, 0.0, -314.18)
+Leg 9.1 drive car false t 2356.1 from (-176.44, 0.0, -314.18) to (-11.13, 0.0, -47.19)
+Location (-114.3592, 0.0, -242.196) idx 50 / 167 t 2369.99999999986 health 100
+State (23, 0, 0, 4) fuel 95.4 timer 240.0 attempt 1
+Contact AnimatableBody3D at 152 driving true job 9
+Obstacle (-30.48432, 0.0, -62.08395) aim (-24.88, 0.0, -62.38) t 2393.74999999994
+State (39, 0, 0, 7) fuel 95.3 timer 240.0 attempt 2
+Contact AnimatableBody3D at 152 driving true job 9
+Obstacle (-30.54368, 0.0, -62.18322) aim (-24.88, 0.0, -62.38) t 2398.04999999996
+Location (-35.14461, 0.0, -58.93646) idx 152 / 167 t 2399.99999999997 health 100
+COMPLETE 9 t 2407.3
+Leg 10.0 drive car false t 2407.3 from (-12.94985, 0.0, -50.12363) to (-64.92, 0.0, 198.78)
+Location (2.997916, 0.0, 176.1141) idx 88 / 118 t 2430.00000000007 health 100
+Leg 10.1 drive car false t 2439.2 from (-63.30418, 0.0, 198.8703) to (-461.27, 0.0, -130.83)
+Location (-201.7827, 0.0, 86.54091) idx 86 / 251 t 2460.00000000018 health 100
+Location (-369.8634, 0.0, -86.87754) idx 201 / 251 t 2490.00000000029 health 100
+State (84, 0, 0, 15) fuel 83.1 timer 240.0 attempt 1
+Contact AnimatableBody3D at 218 driving true job 10
+Obstacle (-419.3246, 0.0, -80.54513) aim (-423.44, 0.0, -82.43999) t 2496.70000000032
+State (94, 0, 0, 17) fuel 83.1 timer 240.0 attempt 2
+Contact AnimatableBody3D at 218 driving true job 10
+Obstacle (-419.2793, 0.0, -80.55527) aim (-423.44, 0.0, -82.43999) t 2500.75000000033
+COMPLETE 10 t 2517.3
+Leg 11.0 drive car false t 2517.4 from (-464.7643, 0.0, -130.4907) to (-70.06, 0.0, -24.45)
+Location (-464.9845, 0.0, -128.615) idx 3 / 186 t 2520.0000000004 health 100
+Location (-276.5434, 0.0, -107.9718) idx 84 / 186 t 2550.00000000051 health 100
+Location (-74.55052, 0.0, -61.01672) idx 173 / 186 t 2580.00000000062 health 100
+Leg 11.0 drive car true t 2583.1 from (-73.70567, 0.0, -36.03079) to (-70.06, 0.0, -24.45)
+LOAN job 11 t 2583.8
+Leg 11.0 drive car false t 2583.9 from (-70.06, 0.0, -24.45) to (-70.06, 0.0, -24.45)
+Leg 11.1 drive car false t 2583.9 from (-70.06, 0.0, -24.45) to (105.44, 0.0, -159.14)
+Location (20.60222, 0.0, 221.4701) idx 117 / 462 t 2610.00000000073 health 100
+Location (252.5746, 0.0, 365.9084) idx 261 / 462 t 2640.00000000084 health 100
+Location (92.72079, 0.0, -9.798065) idx 407 / 462 t 2670.00000000095 health 100
+COMPLETE 11 t 2682.1
+Leg 12.0 drive car false t 2682.1 from (105.0644, 0.0, -158.233) to (-314.47, 0.0, 213.13)
+Location (92.95648, 0.0, -9.263027) idx 57 / 456 t 2700.00000000106 health 100
+Location (251.7592, 0.0, 366.7977) idx 203 / 456 t 2730.00000000117 health 100
+Location (-156.8614, 0.0, 402.0725) idx 352 / 456 t 2760.00000000128 health 100
+Leg 12.1 drive car false t 2782.5 from (-312.9592, 0.0, 211.4111) to (-235.52, 0.0, 118.06)
+Location (-289.8188, 0.0, 244.5473) idx 19 / 93 t 2790.00000000138 health 100
+COMPLETE 12 t 2807.3
+Leg 13.0 drive car false t 2807.3 from (-235.235, 0.0, 119.1846) to (-276.33, 0.0, 538.19)
+State (0, 0, 0, 0) fuel 39.1 timer 0.0 attempt 1
+Contact none at 5 driving true job 13
+Obstacle (-233.4032, 0.0, 126.3472) aim (-232.27, 0.0, 132.59) t 2811.05000000146
+State (10, 0, 0, 2) fuel 39.1 timer 0.0 attempt 2
+Contact StaticBody3D at 5 driving true job 13
+Obstacle (-235.684, 0.0, 126.8465) aim (-232.27, 0.0, 132.59) t 2814.60000000147
+State (10, 0, 11, 4) fuel 39.1 timer 0.0 attempt 3
+Contact StaticBody3D at 5 driving true job 13
+Obstacle (-235.5666, 0.0, 127.2793) aim (-232.27, 0.0, 132.59) t 2818.55000000149
+Location (-233.5224, 0.0, 122.739) idx 5 / 208 t 2820.00000000149 health 100
+Location (-317.6262, 0.0, 418.2339) idx 128 / 208 t 2850.0000000016 health 100
+Leg 13.1 drive car false t 2874.4 from (-277.5161, 0.0, 539.0255) to (-422.28, 0.0, -183.7)
+Location (-286.8971, 0.0, 551.2286) idx 7 / 330 t 2880.00000000171 health 100
+Location (-388.5003, 0.0, 283.1942) idx 135 / 330 t 2910.00000000182 health 100
+Location (-468.6813, 0.0, -106.5228) idx 288 / 330 t 2940.00000000193 health 100
+COMPLETE 13 t 2951.3
+Leg 14.0 drive car false t 2951.4 from (-422.5139, 0.0, -182.5942) to (0.0, 0.0, 4.0)
+State (10, 0, 11, 4) fuel 19.9 timer 0.0 attempt 1
+Contact StaticBody3D at 4 driving true job 14
+Obstacle (-422.8202, 0.0, -176.7409) aim (-423.87, 0.0, -172.18) t 2957.60000000199
+Location (-468.0249, 0.0, -123.3607) idx 38 / 266 t 2970.00000000204 health 100
+Location (-100.8264, 0.0, -121.3431) idx 182 / 266 t 3000.00000000215 health 100
+LOAN job 14 t 3020.8
+Leg 14.1 drive car false t 3020.9 from (0.26, 0.0, 4.34) to (-176.44, 0.0, -314.18)
+Location (-11.31894, 0.0, -59.95659) idx 32 / 189 t 3030.00000000226 health 100
+State (0, 0, 0, 0) fuel 54.1 timer 240.0 attempt 1
+Contact AnimatableBody3D at 32 driving true job 14
+Obstacle (-11.01461, 0.0, -59.61242) aim (-17.11, 0.0, -62.23) t 3031.90000000226
+State (0, 0, 0, 0) fuel 54.0 timer 240.0 attempt 2
+Contact AnimatableBody3D at 32 driving true job 14
+Obstacle (-10.15917, 0.0, -57.11172) aim (-17.11, 0.0, -62.23) t 3036.00000000228
+Location (-62.11453, 0.0, -227.0793) idx 121 / 189 t 3060.00000000237 health 100
+COMPLETE 14 t 3077.3
+Leg 15.0 drive car false t 3077.4 from (-176.6865, 0.0, -312.7611) to (-545.47, 0.0, 647.7)
+State (0, 0, 0, 0) fuel 48.9 timer 0.0 attempt 1
+Contact StaticBody3D at 3 driving true job 15
+Obstacle (-178.6178, 0.0, -308.302) aim (-179.47, 0.0, -303.31) t 3081.60000000245
+Location (-201.305, 0.0, -274.5439) idx 22 / 484 t 3090.00000000248 health 100
+State (0, 0, 0, 0) fuel 47.5 timer 0.0 attempt 1
+Contact StaticBody3D at 39 driving true job 15
+Obstacle (-242.2205, 0.0, -289.2672) aim (-239.28, 0.0, -286.17) t 3096.2000000025
+Location (-392.9037, 0.0, -168.0408) idx 124 / 484 t 3120.00000000258 health 100
+Location (-513.7258, 0.0, 206.6925) idx 269 / 484 t 3150.00000000269 health 100
+Location (-483.1226, 0.0, 560.6799) idx 415 / 484 t 3180.0000000028 health 100
+Leg 15.1 drive car false t 3195.1 from (-544.1682, 0.0, 648.435) to (-64.92, 0.0, 198.78)
+Location (-472.0282, 0.0, 637.6236) idx 42 / 300 t 3210.00000000291 health 100
+Location (-371.5196, 0.0, 346.8243) idx 176 / 300 t 3240.00000000302 health 100
+COMPLETE 15 t 3264.4
+Leg 16.0 drive car false t 3264.5 from (-66.14658, 0.0, 198.9915) to (-107.02, 0.0, -241.46)
+Location (-0.364707, 0.0, 195.1591) idx 24 / 231 t 3270.00000000313 health 100
+State (10, 0, 0, 2) fuel 17.2 timer 0.0 attempt 1
+Contact AnimatableBody3D at 121 driving true job 16
+Obstacle (-14.32442, 0.0, -56.59905) aim (-11.66, 0.0, -60.79) t 3295.15000000322
+State (20, 0, 0, 4) fuel 17.1 timer 0.0 attempt 2
+Contact AnimatableBody3D at 125 driving true job 16
+Obstacle (-16.14208, 0.0, -57.17089) aim (-17.11, 0.0, -62.23) t 3299.65000000324
+Location (-16.13978, 0.0, -56.58305) idx 125 / 231 t 3300.00000000324 health 100
+State (31, 0, 0, 6) fuel 16.9 timer 0.0 attempt 3
+Contact AnimatableBody3D at 126 driving true job 16
+Obstacle (-16.43953, 0.0, -57.0988) aim (-19.63, 0.0, -62.24) t 3304.75000000326
+State (31, 0, 0, 6) fuel 16.6 timer 0.0 attempt 4
+Contact AnimatableBody3D at 126 driving true job 16
+Obstacle (-17.71108, 0.0, -56.09285) aim (-19.63, 0.0, -62.24) t 3312.85000000329
+State (31, 0, 0, 6) fuel 16.5 timer 0.0 attempt 5
+Contact AnimatableBody3D at 126 driving true job 16
+Obstacle (-18.82592, 0.0, -57.24924) aim (-19.63, 0.0, -62.24) t 3317.6000000033
+Leg 16.0 drive car true t 3317.7 from (-16.69447, 0.0, -57.53068) to (-107.02, 0.0, -241.46)
+Location (-47.58579, 0.000844, -114.1796) idx 77 / 202 t 3330.00000000335 health 100
+Location (-90.1973, 0.000844, -232.6417) idx 201 / 202 t 3360.00000000346 health 100
+LOAN job 16 t 3362.6
+Leg 16.0 drive car false t 3362.7 from (-107.02, 0.0, -241.46) to (-107.02, 0.0, -241.46)
+Leg 16.1 drive car false t 3362.7 from (-107.02, 0.0, -241.46) to (-70.06, 0.0, -24.45)
+State (10, 0, 0, 2) fuel 52.7 timer 240.0 attempt 1
+Contact StaticBody3D at 81 driving true job 16
+Obstacle (-107.9488, 0.0, -127.7632) aim (-104.17, 0.0, -124.51) t 3383.90000000354
+Location (-77.4931, 0.0, -90.92487) idx 98 / 122 t 3390.00000000357 health 100
+COMPLETE 16 t 3394.9
+Leg 17.0 timed car false t 3394.9 from (-70.05126, 0.0, -25.31151) to (-11.13, 0.0, -47.19)
+Leg 17.1 timed car false t 3404.2 from (-13.76566, 0.0, -49.06122) to (-276.33, 0.0, 538.19)
+State (10, 0, 0, 2) fuel 50.1 timer 233.9 attempt 1
+Contact StaticBody3D at 4 driving true job 17
+Obstacle (-15.36716, 0.0, -42.30284) aim (-22.9312, 0.0, -47.0356) t 3410.20000000364
+Location (-71.66176, 0.0, -17.25596) idx 28 / 318 t 3420.00000000368 health 100
+Location (-256.2385, 0.0, 254.0426) idx 166 / 318 t 3450.00000000379 health 100
+Location (-334.7622, 0.0, 518.9099) idx 288 / 318 t 3480.00000000389 health 100
+COMPLETE 17 t 3488.7
+Leg 18.0 timed car false t 3488.7 from (-277.5181, 0.0, 539.0287) to (-461.27, 0.0, -130.83)
+Location (-285.0022, 0.0, 472.443) idx 56 / 298 t 3510.000000004 health 100
+Location (-429.1087, 0.0, 63.99555) idx 212 / 298 t 3540.00000000411 health 100
+Leg 18.1 timed car false t 3559.3 from (-464.8708, 0.0, -130.2942) to (0.0, 0.0, 4.0)
+Location (-450.5964, 0.0, -91.83428) idx 21 / 233 t 3570.00000000422 health 100
+Location (-74.76476, 0.0, -62.87747) idx 172 / 233 t 3600.00000000433 health 100
+COMPLETE 18 t 3614.9
+Leg 19.0 timed car false t 3615.0 from (0.01164, 0.0, 2.549011) to (105.44, 0.0, -159.14)
+Location (18.15716, 0.0, 179.7346) idx 67 / 426 t 3630.00000000444 health 100
+Location (255.3024, 0.0, 379.6126) idx 219 / 426 t 3660.00000000455 health 100
+Location (95.99164, 0.0, 64.82067) idx 346 / 426 t 3690.00000000466 health 100
+LOAN job 19 t 3706.6
+Leg 19.1 timed car false t 3706.7 from (105.44, 0.0, -159.14) to (-545.47, 0.0, 647.7)
+Location (93.36378, 0.0, -1.786436) idx 59 / 605 t 3720.00000000477 health 100
+Location (257.183, 0.0, 379.665) idx 209 / 605 t 3750.00000000488 health 100
+Location (-37.81256, 0.0, 491.0306) idx 345 / 605 t 3780.00000000499 health 100
+Location (-336.5456, 0.0, 513.9137) idx 469 / 605 t 3810.00000000509 health 100
+Location (-507.5524, 0.0, 663.3369) idx 591 / 605 t 3840.0000000052 health 100
+COMPLETE 19 t 3843.0
+Leg 20.0 timed car false t 3843.0 from (-544.2518, 0.0, 648.3917) to (-235.52, 0.0, 118.06)
+Location (-414.3946, 0.0, 588.6653) idx 80 / 281 t 3870.00000000531 health 100
+Location (-254.622, 0.0, 253.1409) idx 228 / 281 t 3900.00000000542 health 100
+Leg 20.1 timed car false t 3912.0 from (-235.0814, 0.0, 119.478) to (-107.02, 0.0, -241.46)
+Location (-151.7736, 0.0, -15.0518) idx 75 / 215 t 3930.00000000553 health 100
+Location (-86.63044, 0.0, -235.4785) idx 208 / 215 t 3960.00000000564 health 100
+COMPLETE 20 t 3961.7
+Leg 21.0 timed car false t 3961.8 from (-105.5352, 0.0, -241.2225) to (-422.28, 0.0, -183.7)
+Location (-378.308, 0.0, -367.813) idx 119 / 187 t 3990.00000000575 health 100
+LOAN job 21 t 4004.6
+Leg 21.1 timed car false t 4004.7 from (-422.28, 0.0, -183.7) to (-763.65, 0.0, -323.86)
+Location (-449.9156, 0.0, -91.70862) idx 54 / 766 t 4020.00000000586 health 100
+Location (-511.1791, 0.0, 266.9148) idx 200 / 766 t 4050.00000000597 health 100
+Location (-711.9454, 0.0, 618.8536) idx 361 / 766 t 4080.00000000608 health 100
+Location (-732.95, 0.0, 383.7995) idx 513 / 766 t 4110.00000000619 health 100
+Location (-697.1194, 0.0, -69.36469) idx 678 / 766 t 4140.0000000063 health 100
+COMPLETE 21 t 4156.8
+Leg 22.0 timed car false t 4156.8 from (-763.3622, 0.0, -322.4896) to (-176.44, 0.0, -314.18)
+Location (-735.7057, 0.0, -217.7967) idx 39 / 858 t 4170.0000000064 health 100
+Location (-656.5214, 0.0, 252.0565) idx 202 / 858 t 4200.00000000651 health 100
+Location (-813.6919, 0.0, 653.4035) idx 366 / 858 t 4230.00000000662 health 100
+Location (-492.1366, 0.0, 389.2262) idx 525 / 858 t 4260.00000000673 health 100
+Location (-435.6283, 0.0, -5.364549) idx 675 / 858 t 4290.00000000684 health 100
+Location (-257.4796, 0.0, -235.3202) idx 799 / 858 t 4320.00000000695 health 100
+Leg 22.0 timed car true t 4344.9 from (-177.9619, 0.0, -301.1389) to (-176.44, 0.0, -314.18)
+LOAN job 22 t 4345.8
+Leg 22.0 timed car false t 4345.9 from (-176.44, 0.0, -314.18) to (-176.44, 0.0, -314.18)
+Leg 22.1 timed car false t 4345.9 from (-176.44, 0.0, -314.18) to (-567.06, 0.0, 327.06)
+Location (-188.7735, 0.0, -273.8323) idx 18 / 332 t 4350.00000000706 health 100
+State (10, 0, 0, 2) fuel 53.7 timer 227.9 attempt 1
+Contact StaticBody3D at 41 driving true job 22
+Obstacle (-241.3555, 0.0, -288.8775) aim (-240.24, 0.0, -283.45) t 4357.95000000709
+Location (-386.1698, 0.0, -169.2619) idx 122 / 332 t 4380.00000000717 health 100
+State (31, 0, 0, 6) fuel 49.7 timer 195.3 attempt 1
+Contact AnimatableBody3D at 156 driving true job 22
+Obstacle (-417.4315, 0.0, -81.83071) aim (-421.7124, 0.0, -77.086) t 4390.50000000721
+Location (-461.7358, 0.0, 103.8145) idx 230 / 332 t 4410.00000000728 health 100
+COMPLETE 22 t 4431.3
+Leg 23.0 timed car false t 4431.3 from (-566.2054, 0.0, 326.8297) to (-64.92, 0.0, 198.78)
+Location (-542.0294, 0.0, 322.8745) idx 10 / 208 t 4440.00000000739 health 100
+Location (-231.9185, 0.0, 235.1012) idx 145 / 208 t 4470.0000000075 health 100
+Leg 23.1 timed car false t 4484.4 from (-65.55374, 0.0, 198.7849) to (-305.06, 0.0, -423.62)
+Location (-182.0341, 0.0, 195.5983) idx 47 / 292 t 4500.00000000761 health 100
+Location (-246.7837, 0.0, -264.5729) idx 208 / 292 t 4530.00000000771 health 100
+COMPLETE 23 t 4551.3
+Leg 24.0 timed car false t 4551.4 from (-305.4364, 0.0, -422.1384) to (-70.06, 0.0, -24.45)
+Location (-319.5444, 0.0, -387.8318) idx 16 / 228 t 4560.00000000782 health 100
+Location (-242.9718, 0.0, -115.1802) idx 139 / 228 t 4590.00000000793 health 100
+LOAN job 24 t 4610.2
+Leg 24.1 timed car false t 4610.3 from (-70.06, 0.0, -24.45) to (-158.24, 0.0, 441.04)
+Location (-67.56015, 0.0, 97.9315) idx 44 / 199 t 4620.00000000804 health 100
+Location (-144.4842, 0.0, 401.5476) idx 180 / 199 t 4650.00000000815 health 100
+COMPLETE 24 t 4655.8
+Leg 25.0 escape car false t 4655.9 from (-158.1914, 0.0, 439.6443) to (-305.06, 0.0, -423.62)
+State (0, 0, 0, 0) fuel 48.0 timer 0.0 attempt 1
+Contact none at 5 driving true job 25
+Obstacle (-158.5493, 0.0, 432.3815) aim (-159.39, 0.0, 426.15) t 4659.60000000819
+State (0, 0, 0, 0) fuel 48.0 timer 0.0 attempt 2
+Contact StaticBody3D at 5 driving true job 25
+Obstacle (-159.2688, 0.0, 432.4369) aim (-159.39, 0.0, 426.15) t 4661.40000000819
+State (0, 0, 0, 0) fuel 47.9 timer 0.0 attempt 3
+Contact StaticBody3D at 5 driving true job 25
+Obstacle (-158.5959, 0.0, 431.1016) aim (-159.39, 0.0, 426.15) t 4663.9000000082
+State (0, 0, 0, 0) fuel 47.9 timer 0.0 attempt 4
+Contact StaticBody3D at 5 driving true job 25
+Obstacle (-159.3871, 0.0, 430.9225) aim (-159.39, 0.0, 426.15) t 4666.30000000821
+State (0, 0, 0, 0) fuel 47.9 timer 0.0 attempt 5
+Contact StaticBody3D at 5 driving true job 25
+Obstacle (-159.388, 0.0, 430.61) aim (-159.39, 0.0, 426.15) t 4668.10000000822
+Leg 25.0 escape car true t 4668.3 from (-159.867, 0.0, 428.5144) to (-305.06, 0.0, -423.62)
+Location (-173.1173, 0.000234, 366.5725) idx 227 / 855 t 4680.00000000826 health 100
+Location (-205.1666, 0.000234, 238.7803) idx 617 / 855 t 4710.00000000837 health 100
+Location (-235.0567, 0.000234, 110.5781) idx 621 / 855 t 4740.00000000848 health 100
+Location (-264.3007, 0.000234, -17.90476) idx 628 / 855 t 4770.00000000859 health 100
+Location (-293.1651, 0.000234, -146.3413) idx 628 / 855 t 4800.0000000087 health 100
+Location (-304.0685, 0.000234, -277.496) idx 783 / 855 t 4830.00000000881 health 100
+Location (-308.2616, 0.000234, -408.9039) idx 854 / 855 t 4860.00000000891 health 100
+LOAN job 25 t 4861.7
+Leg 25.0 escape car false t 4861.7 from (-305.06, 0.0, -423.62) to (-305.06, 0.0, -423.62)
+Leg 25.1 escape car false t 4861.8 from (-305.06, 0.0, -423.62) to (-107.02, 0.0, -241.46)
+Location (-118.8037, 0.0, -244.0824) idx 125 / 129 t 4890.00000000902 health 100
+COMPLETE 25 t 4891.8
+Leg 26.0 escape car false t 4891.9 from (-108.3187, 0.0, -241.2311) to (-158.24, 0.0, 441.04)
+State (0, 0, 0, 0) fuel 47.7 timer 0.0 attempt 1
+Contact StaticBody3D at 103 driving true job 26
+Obstacle (-174.9859, 0.0, -124.4156) aim (-171.3, 0.0, -121.74) t 4918.35000000913
+Location (-173.5197, 0.0, -129.7592) idx 103 / 317 t 4920.00000000913 health 100
+Location (-119.0351, 0.0, 333.4926) idx 265 / 317 t 4950.00000000924 health 100
+State (10, 0, 0, 2) fuel 40.8 timer 0.0 attempt 1
+Contact StaticBody3D at 290 driving true job 26
+Obstacle (-120.3748, 0.0, 403.0818) aim (-126.5, 0.0, 401.05) t 4957.85000000927
+State (21, 0, 0, 4) fuel 40.2 timer 0.0 attempt 1
+Contact StaticBody3D at 305 driving true job 26
+Obstacle (-161.9287, 0.0, 404.6252) aim (-160.55, 0.0, 411.26) t 4966.4500000093
+Leg 26.1 escape car false t 4972.1 from (-158.533, 0.0, 439.4207) to (-763.65, 0.0, -323.86)
+Location (-178.7678, 0.0, 497.8225) idx 30 / 662 t 4980.00000000935 health 100
+Location (-460.7034, 0.0, 504.0352) idx 150 / 662 t 5010.00000000946 health 100
+Location (-823.571, 0.0, 626.0388) idx 315 / 662 t 5040.00000000957 health 100
+Location (-645.8527, 0.0, 192.1779) idx 483 / 662 t 5070.00000000968 health 100
+Location (-751.0128, 0.0, -276.5098) idx 645 / 662 t 5100.00000000979 health 100
+COMPLETE 26 t 5103.5
+Leg 27.0 escape car false t 5103.5 from (-763.2307, 0.0, -322.5984) to (61.83, 0.0, -120.76)
+Location (-680.6295, 0.0, -5.01694) idx 112 / 827 t 5130.0000000099 health 100
+Location (-771.2905, 0.0, 437.3952) idx 278 / 827 t 5160.00000001001 health 100
+Location (-624.8314, 0.0, 548.4401) idx 446 / 827 t 5190.00000001012 health 100
+Location (-464.3965, 0.0, 419.8354) idx 518 / 827 t 5220.00000001022 health 100
+Location (-321.0113, 0.0, 305.3077) idx 584 / 827 t 5250.00000001033 health 100
+Location (-176.851, 0.0, 191.7372) idx 647 / 827 t 5280.00000001044 health 100
+Location (-65.30611, 0.0, 96.84122) idx 711 / 827 t 5310.00000001055 health 100
+Location (-18.25315, 0.0, -49.43011) idx 774 / 827 t 5340.00000001066 health 100
+State (21, 0, 0, 4) fuel 0.0 timer 0.0 attempt 1
+Contact AnimatableBody3D at 779 driving true job 27
+Obstacle (-12.67761, 0.0, -57.68661) aim (-9.55, 0.0, -62.19) t 5343.85000001068
+State (31, 0, 0, 6) fuel 0.0 timer 0.0 attempt 2
+Contact AnimatableBody3D at 779 driving true job 27
+Obstacle (-12.79428, 0.0, -57.77918) aim (-9.55, 0.0, -62.19) t 5348.40000001069
+State (31, 0, 0, 6) fuel 0.0 timer 0.0 attempt 3
+Contact AnimatableBody3D at 779 driving true job 27
+Obstacle (-12.24887, 0.0, -57.89866) aim (-9.55, 0.0, -62.19) t 5354.60000001071
+State (31, 0, 0, 6) fuel 0.0 timer 0.0 attempt 4
+Contact AnimatableBody3D at 779 driving true job 27
+Obstacle (-12.1217, 0.0, -57.85036) aim (-9.55, 0.0, -62.19) t 5362.30000001074
+State (31, 0, 0, 6) fuel 0.0 timer 0.0 attempt 5
+Contact AnimatableBody3D at 779 driving true job 27
+Obstacle (-12.12795, 0.0, -57.80356) aim (-9.55, 0.0, -62.19) t 5366.40000001076
+Leg 27.0 escape car true t 5366.5 from (-10.14392, 0.0, -56.97546) to (61.83, 0.0, -120.76)
+Location (-1.173116, -0.000344, -75.81312) idx 53 / 104 t 5370.00000001077 health 100
+LOAN job 27 t 5386.7
+Leg 27.0 escape car false t 5386.8 from (61.83, 0.0, -120.76) to (61.83, 0.0, -120.76)
+Leg 27.1 escape car false t 5386.8 from (61.83, 0.0, -120.76) to (-567.06, 0.0, 327.06)
+Location (-5.598515, 0.0, -62.20077) idx 47 / 349 t 5400.00000001088 health 100
+State (0, 0, 0, 0) fuel 53.5 timer 240.0 attempt 1
+Contact none at 47 driving true job 27
+Obstacle (-6.375003, 0.0, -61.96346) aim (-12.4832, 0.0, -58.8916) t 5400.55000001088
+State (10, 0, 0, 2) fuel 53.3 timer 240.0 attempt 2
+Contact AnimatableBody3D at 49 driving true job 27
+Obstacle (-11.05079, 0.0, -60.62724) aim (-14.29, 0.0, -56.52) t 5405.7500000109
+Location (-95.77464, 0.0, 104.7424) idx 130 / 349 t 5430.00000001099 health 100
+Location (-379.7704, 0.0, 341.5909) idx 272 / 349 t 5460.0000000111 health 100
+COMPLETE 27 t 5476.7
+Leg 28.0 escape car false t 5476.8 from (-565.4203, 0.0, 326.841) to (-140.19, 0.0, 47.53)
+Location (-504.1046, 0.0, 304.4156) idx 28 / 228 t 5490.00000001121 health 100
+Location (-224.0218, 0.0, 36.73195) idx 187 / 228 t 5520.00000001132 health 100
+Leg 28.1 escape car false t 5530.4 from (-140.4198, 0.0, 46.99324) to (-305.06, 0.0, -423.62)
+State (10, 0, 0, 2) fuel 34.2 timer 240.0 attempt 1
+Contact StaticBody3D at 4 driving true job 28
+Obstacle (-140.8723, 0.0, 41.94501) aim (-142.1, 0.0, 36.53) t 5534.80000001137
+Leg 28.0 escape car true t 5537.0 from (-128.9, 0.0, -198.97) to (-140.19, 0.0, 47.53)
+Location (-159.7627, 0.0, -141.1098) idx 88 / 258 t 5550.00000001143 health 100
+Contact AnimatableBody3D at 257 driving false job 28
+Obstacle (-161.286, 0.0, -79.87581) aim (-140.19, 0.0, 47.53) t 5565.95000001148
+Contact AnimatableBody3D at 257 driving false job 28
+Obstacle (-160.6065, 0.0, -79.95787) aim (-140.19, 0.0, 47.53) t 5567.75000001149
+Location (-156.4064, 0.000944, -29.73353) idx 257 / 258 t 5580.00000001153 health 100
+LOAN job 28 t 5596.3
+Leg 28.0 escape car false t 5596.3 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 28.1 escape car false t 5596.4 from (-140.19, 0.0, 47.53) to (-305.06, 0.0, -423.62)
+Location (-224.5895, 0.0, -21.80864) idx 55 / 225 t 5610.00000001164 health 100
+Location (-321.3949, 0.0, -362.9535) idx 200 / 225 t 5640.00000001175 health 100
+COMPLETE 28 t 5646.8
+Leg 29.0 escape car false t 5646.8 from (-305.3714, 0.0, -422.3452) to (-128.9, 0.0, -198.97)
+Location (-241.572, 0.0, -306.8113) idx 69 / 191 t 5670.00000001186 health 100
+Leg 29.1 escape car false t 5699.7 from (-127.171, 0.0, -199.034) to (-158.24, 0.0, 441.04)
+Location (-126.6965, 0.0, -198.9954) idx 2 / 298 t 5700.00000001197 health 100
+LOAN job 29 t 5705.3
+Leg 29.0 escape car false t 5705.4 from (-128.9, 0.0, -198.97) to (-128.9, 0.0, -198.97)
+Leg 29.1 escape car false t 5705.4 from (-128.9, 0.0, -198.97) to (-158.24, 0.0, 441.04)
+Location (-156.3822, 0.0, -40.29417) idx 115 / 299 t 5730.00000001208 health 100
+Location (-125.6707, 0.0, 401.7179) idx 274 / 299 t 5760.00000001219 health 100
+COMPLETE 29 t 5767.2
+Leg 30.0 escape car false t 5767.2 from (-158.1749, 0.0, 439.7543) to (-11.13, 0.0, -47.19)
+State (0, 0, 0, 0) fuel 44.5 timer 0.0 attempt 1
+Contact none at 5 driving true job 30
+Obstacle (-158.5347, 0.0, 432.5302) aim (-159.39, 0.0, 426.15) t 5770.95000001223
+State (0, 0, 0, 0) fuel 44.5 timer 0.0 attempt 2
+Contact StaticBody3D at 5 driving true job 30
+Obstacle (-159.233, 0.0, 432.576) aim (-159.39, 0.0, 426.15) t 5772.75000001224
+State (0, 0, 0, 0) fuel 44.5 timer 0.0 attempt 3
+Contact none at 5 driving true job 30
+Obstacle (-158.6115, 0.0, 431.2738) aim (-159.39, 0.0, 426.15) t 5775.55000001225
+State (0, 0, 0, 0) fuel 44.5 timer 0.0 attempt 4
+Contact StaticBody3D at 5 driving true job 30
+Obstacle (-159.3822, 0.0, 431.1437) aim (-159.39, 0.0, 426.15) t 5778.05000001225
+State (0, 0, 0, 0) fuel 44.5 timer 0.0 attempt 5
+Contact StaticBody3D at 5 driving true job 30
+Obstacle (-159.4147, 0.0, 430.8773) aim (-159.39, 0.0, 426.15) t 5779.85000001226
+Leg 30.0 escape car true t 5780.0 from (-159.7483, 0.0, 428.7535) to (-11.13, 0.0, -47.19)
+Location (-126.9418, -0.000146, 397.5469) idx 63 / 509 t 5790.0000000123 health 100
+Location (-119.9757, -0.000146, 269.8503) idx 254 / 509 t 5820.00000001241 health 100
+Location (-78.75857, -0.000146, 151.2003) idx 399 / 509 t 5850.00000001252 health 100
+Location (-30.09425, -0.000146, 29.97908) idx 475 / 509 t 5880.00000001263 health 100
+LOAN job 30 t 5897.0
+Leg 30.0 escape car false t 5897.0 from (-11.13, 0.0, -47.19) to (-11.13, 0.0, -47.19)
+Leg 30.1 escape car false t 5897.1 from (-11.13, 0.0, -47.19) to (61.83, 0.0, -120.76)
+Location (26.72159, 0.0, -114.5597) idx 42 / 55 t 5910.00000001273 health 92
+COMPLETE 30 t 5912.8
+Leg 31.0 escape car false t 5912.8 from (60.96585, 0.0, -120.632) to (-461.27, 0.0, -130.83)
+State (57, 0, 0, 10) fuel 51.8 timer 0.0 attempt 1
+Contact StaticBody3D at 48 driving true job 31
+Obstacle (4.520294, 0.0, -193.2986) aim (4.23, 0.0, -188.28) t 5927.5000000128
+Location (-85.43282, 0.0, -141.3226) idx 87 / 241 t 5940.00000001284 health 92
+Location (-433.5984, 0.0, -86.44489) idx 214 / 241 t 5970.00000001295 health 84
+Leg 31.0 escape car true t 5978.0 from (-464.3819, 0.0, -120.8625) to (-461.27, 0.0, -130.83)
+LOAN job 31 t 5978.5
+Leg 31.0 escape car false t 5978.5 from (-461.27, 0.0, -130.83) to (-461.27, 0.0, -130.83)
+Leg 31.1 escape car false t 5978.6 from (-461.27, 0.0, -130.83) to (-140.19, 0.0, 47.53)
+Location (-279.8646, 0.0, -72.44051) idx 94 / 183 t 6000.00000001306 health 84
+COMPLETE 31 t 6020.1
+Leg 32.0 escape car false t 6020.2 from (-140.2676, 0.0, 46.11716) to (105.44, 0.0, -159.14)
+Location (-125.3896, 0.0, 187.3321) idx 53 / 462 t 6030.00000001317 health 84
+Location (34.92314, 0.0, 393.2467) idx 178 / 462 t 6060.00000001328 health 84
+Location (138.8917, 0.0, 215.1154) idx 324 / 462 t 6090.00000001339 health 84
+Location (102.2515, 0.0, -150.3089) idx 459 / 462 t 6120.0000000135 health 84
+Leg 32.1 escape car false t 6121.1 from (104.9814, 0.0, -157.9135) to (-128.9, 0.0, -198.97)
+Location (103.4858, 0.0, 169.8148) idx 117 / 543 t 6150.00000001361 health 84
+Location (120.3948, 0.0, 389.0945) idx 257 / 543 t 6180.00000001372 health 84
+Location (7.140043, 0.0, 46.28303) idx 408 / 543 t 6210.00000001383 health 84
+State (0, 0, 0, 0) fuel 16.0 timer 240.0 attempt 1
+Contact AnimatableBody3D at 454 driving true job 32
+Obstacle (-13.50184, 0.0, -57.27771) aim (-16.7348, 0.0, -62.2452) t 6223.05000001387
+State (0, 0, 0, 0) fuel 15.8 timer 240.0 attempt 2
+Contact AnimatableBody3D at 455 driving true job 32
+Obstacle (-16.51688, 0.0, -56.19428) aim (-19.2856, 0.0, -62.272) t 6229.3500000139
+State (0, 0, 0, 0) fuel 15.6 timer 240.0 attempt 3
+Contact AnimatableBody3D at 456 driving true job 32
+Obstacle (-13.25129, 0.0, -58.66991) aim (-19.63, 0.0, -62.24) t 6235.75000001392
+Location (-4.101603, 0.0, -48.72071) idx 456 / 543 t 6240.00000001394 health 84
+State (14, 0, 0, 3) fuel 15.2 timer 240.0 attempt 4
+Contact AnimatableBody3D at 456 driving true job 32
+Obstacle (-12.70143, 0.0, -56.57855) aim (-19.63, 0.0, -62.24) t 6242.95000001395
+State (24, 0, 0, 5) fuel 15.1 timer 240.0 attempt 5
+Contact AnimatableBody3D at 456 driving true job 32
+Obstacle (-12.63461, 0.0, -56.60051) aim (-19.63, 0.0, -62.24) t 6246.65000001396
+Location (-123.1351, 0.0, -198.8964) idx 541 / 543 t 6270.00000001404 health 84
+COMPLETE 32 t 6270.8
+Leg 33.0 fight car false t 6270.9 from (-127.9247, 0.0, -201.246) to (0.0, 0.0, 4.0)
+Location (-48.41337, -0.00073, -113.5504) idx 247 / 256 t 6300.00000001415 health 84
+Leg 33.1 fight car false t 6328.1 from (-1.3471, 0.0, 0.227873) to (-461.27, 0.0, -130.83)
+Location (-9.369993, -0.00073, -1.562007) idx 52 / 493 t 6330.00000001426 health 84
+Location (-139.239, -0.00073, 4.376233) idx 144 / 493 t 6360.00000001437 health 84
+Location (-233.1427, -0.00073, -79.36543) idx 255 / 493 t 6390.00000001448 health 84
+Location (-347.9211, -0.00073, -113.2123) idx 391 / 493 t 6420.00000001459 health 84
+Location (-458.8712, -0.00073, -130.6546) idx 492 / 493 t 6450.0000000147 health 76
+COMPLETE 33 t 6450.7
+Leg 34.0 fight car false t 6450.7 from (-458.8712, 0.0, -130.6546) to (-545.47, 0.0, 647.7)
+Location (-472.6845, -0.00073, -3.169316) idx 306 / 781 t 6480.00000001481 health 76
+Location (-485.4326, -0.00073, 127.983) idx 307 / 781 t 6510.00000001492 health 76
+Location (-488.6464, -0.00073, 259.3701) idx 453 / 781 t 6540.00000001503 health 76
+Location (-495.126, -0.00073, 389.9904) idx 565 / 781 t 6570.00000001514 health 76
+Location (-509.7631, -0.00073, 519.4702) idx 723 / 781 t 6600.00000001524 health 76
+Leg 34.1 fight car false t 6629.7 from (-543.8747, 0.0, 643.9078) to (105.44, 0.0, -159.14)
+Location (-543.1213, -0.00073, 642.7394) idx 37 / 889 t 6630.00000001535 health 76
+Location (-475.4327, -0.00073, 531.2349) idx 251 / 889 t 6660.00000001546 health 76
+Location (-393.2668, -0.00073, 428.3855) idx 251 / 889 t 6690.00000001557 health 76
+Location (-331.5949, -0.00073, 318.671) idx 486 / 889 t 6720.00000001568 health 76
+Location (-232.0591, -0.00073, 232.5194) idx 486 / 889 t 6750.00000001579 health 76
+Location (-133.7779, -0.00073, 145.8486) idx 565 / 889 t 6780.0000000159 health 76
+Location (-50.87947, -0.00073, 56.66324) idx 685 / 889 t 6810.00000001601 health 76
+Location (43.54804, -0.00073, -32.07692) idx 847 / 889 t 6840.00000001612 health 76
+Location (103.1576, -0.00073, -146.6465) idx 888 / 889 t 6870.00000001623 health 76
+COMPLETE 34 t 6876.8
+Leg 35.0 fight car false t 6876.8 from (105.0141, 0.0, -156.8085) to (-107.02, 0.0, -241.46)
+Location (11.63634, -0.00073, -196.8084) idx 142 / 214 t 6900.00000001634 health 55
+Leg 35.1 fight car false t 6928.0 from (-103.1446, 0.0, -240.0556) to (-235.52, 0.0, 118.06)
+Location (-111.9623, -0.00073, -239.007) idx 34 / 417 t 6930.00000001645 health 55
+Location (-159.4283, -0.00073, -142.9467) idx 160 / 417 t 6960.00000001655 health 55
+Location (-180.9459, -0.00073, -22.33602) idx 298 / 417 t 6990.00000001666 health 55
+Location (-236.6506, -0.00073, 86.96713) idx 387 / 417 t 7020.00000001677 health 55
+COMPLETE 35 t 7031.2
+Leg 36.0 fight car false t 7031.2 from (-235.8848, 0.0, 115.5054) to (-763.65, 0.0, -323.86)
+Location (-294.3244, -0.00073, 80.12566) idx 85 / 548 t 7050.00000001688 health 100
+Location (-405.2125, -0.00073, 15.62654) idx 323 / 548 t 7080.00000001699 health 100
+Location (-501.5805, -0.00073, -74.24072) idx 323 / 548 t 7110.0000000171 health 100
+Location (-597.4875, -0.00073, -164.3474) idx 547 / 548 t 7140.00000001721 health 100
+Location (-692.542, -0.00073, -255.5985) idx 547 / 548 t 7170.00000001732 health 100
+Leg 36.1 fight car false t 7191.6 from (-760.6534, 0.0, -320.9839) to (-422.28, 0.0, -183.7)
+Location (-727.4421, -0.00073, -305.4537) idx 340 / 341 t 7200.00000001743 health 100
+Location (-605.0568, -0.00073, -256.6258) idx 340 / 341 t 7230.00000001754 health 100
+Location (-482.6697, -0.00073, -207.7935) idx 340 / 341 t 7260.00000001765 health 100
+COMPLETE 36 t 7278.6
+Leg 37.0 fight car false t 7278.6 from (-424.6269, 0.0, -184.6363) to (-567.06, 0.0, 327.06)
+Location (-433.7944, -0.00073, -135.6596) idx 433 / 514 t 7290.00000001776 health 79
+Location (-463.6098, -0.00073, -7.439932) idx 433 / 514 t 7320.00000001786 health 79
+Location (-493.4509, -0.00073, 120.9063) idx 433 / 514 t 7350.00000001797 health 79
+Location (-528.9183, -0.00073, 247.2597) idx 513 / 514 t 7380.00000001808 health 79
+Leg 37.1 fight car false t 7399.3 from (-565.254, 0.0, 323.2812) to (-176.44, 0.0, -314.18)
+Location (-554.6133, -0.00073, 277.5714) idx 275 / 702 t 7410.00000001819 health 79
+Location (-530.0214, -0.00073, 148.1184) idx 275 / 702 t 7440.0000000183 health 79
+Location (-491.337, -0.00073, 25.03383) idx 449 / 702 t 7470.00000001841 health 79
+Location (-412.2476, -0.00073, -80.3614) idx 449 / 702 t 7500.00000001852 health 79
+Location (-327.4514, -0.00073, -179.9572) idx 606 / 702 t 7530.00000001863 health 79
+Location (-240.3563, -0.00073, -278.6883) idx 616 / 702 t 7560.00000001874 health 79
+COMPLETE 37 t 7585.4
+Leg 38.0 fight car false t 7585.4 from (-177.3101, 0.0, -311.8486) to (-305.06, 0.0, -423.62)
+Location (-171.645, -0.00073, -331.0893) idx 49 / 231 t 7590.00000001885 health 58
+Location (-250.4867, 0.000922, -397.327) idx 194 / 231 t 7620.00000001896 health 58
+Leg 38.1 fight car false t 7638.5 from (-305.9307, 0.0, -419.6048) to (-64.92, 0.0, 198.78)
+Location (-308.7709, 0.000922, -369.2357) idx 126 / 643 t 7650.00000001906 health 58
+Location (-278.988, 0.000922, -241.6026) idx 303 / 643 t 7680.00000001917 health 58
+Location (-240.6012, 0.000922, -116.0401) idx 329 / 643 t 7710.00000001928 health 58
+Location (-156.4209, 0.000922, -16.39842) idx 465 / 643 t 7740.00000001939 health 58
+Location (-129.4053, 0.000922, 112.5664) idx 585 / 643 t 7770.0000000195 health 58
+Contact none at 585 driving false job 38
+Obstacle (-128.3708, 0.0, 117.539) aim (-121.0, 0.0, 153.0) t 7772.95000001951
+Location (-66.856, -0.000731, 197.1912) idx 642 / 643 t 7800.00000001961 health 62
+COMPLETE 38 t 7801.8
+Leg 39.0 fight car false t 7801.9 from (-66.856, 0.0, 197.1912) to (-158.24, 0.0, 441.04)
+Location (-103.2633, -0.000731, 309.2486) idx 131 / 290 t 7830.00000001972 health 100
+Location (-158.209, -0.000731, 405.3751) idx 254 / 290 t 7860.00000001983 health 100
+Leg 39.1 fight car false t 7867.3 from (-158.283, 0.0, 436.9078) to (-70.06, 0.0, -24.45)
+Location (-121.4068, -0.000731, 365.42) idx 262 / 493 t 7890.00000001994 health 100
+Location (-119.4323, -0.000731, 233.7955) idx 262 / 493 t 7920.00000002005 health 100
+Location (-68.11685, -0.000731, 116.7326) idx 372 / 493 t 7950.00000002016 health 100
+Location (-69.93687, -0.000731, -14.89149) idx 492 / 493 t 7980.00000002027 health 100
+COMPLETE 39 t 7986.0
+Leg 40.0 fight car false t 7986.1 from (-70.02871, 0.0, -22.02091) to (61.83, 0.0, -120.76)
+Location (0.781344, 0.000732, -92.71668) idx 103 / 148 t 8010.00000002037 health 79
+Leg 40.1 fight car false t 8025.1 from (57.78027, 0.0, -119.7286) to (-314.47, 0.0, 213.13)
+Location (-2.957114, 0.000944, -97.54205) idx 115 / 504 t 8040.00000002048 health 79
+Location (-107.3443, 0.000944, -17.7435) idx 197 / 504 t 8070.00000002059 health 79
+Location (-224.7011, 0.000944, 39.71798) idx 287 / 504 t 8100.0000000207 health 79
+Location (-277.5503, 0.000944, 143.7025) idx 445 / 504 t 8130.00000002081 health 79
+COMPLETE 40 t 8154.7
+Leg 41.0 walk car false t 8154.8 from (-312.2774, 0.0, 211.9624) to (61.83, 0.0, -120.76)
+Location (-292.0887, 0.000944, 201.165) idx 32 / 506 t 8160.00000002092 health 72
+Location (-239.7425, 0.000944, 100.5885) idx 161 / 506 t 8190.00000002103 health 72
+Location (-163.5752, 0.000944, 16.00306) idx 307 / 506 t 8220.00000002063 health 72
+Location (-58.22281, 0.000944, -61.36766) idx 389 / 506 t 8250.00000002019 health 72
+Leg 41.1 walk car false t 8280.0 from (57.7731, 0.0, -119.7125) to (-128.9, 0.0, -198.97)
+Location (57.7731, 0.000944, -119.7125) idx 19 / 235 t 8280.00000001976 health 72
+Location (-52.07613, 0.000944, -151.6723) idx 141 / 235 t 8310.00000001932 health 72
+Leg 41.1 walk car false t 8332.9 from (-124.7317, 0.0, -198.9093) to (-314.47, 0.0, 213.13)
+Location (-142.7333, 0.000745, -174.5972) idx 40 / 479 t 8340.00000001888 health 72
+Location (-160.0507, 0.000745, -50.26435) idx 168 / 479 t 8370.00000001845 health 72
+Location (-228.2296, 0.000745, 51.88242) idx 301 / 479 t 8400.00000001801 health 72
+Location (-275.4986, 0.00094, 157.1293) idx 420 / 479 t 8430.00000001757 health 72
+COMPLETE 41 t 8446.9
+Leg 42.0 walk car false t 8447.0 from (-310.8456, 0.0, 211.194) to (-64.92, 0.0, 198.78)
+Location (-280.6735, 0.00094, 259.9309) idx 53 / 268 t 8460.00000001714 health 72
+Location (-165.3694, 0.00094, 206.396) idx 267 / 268 t 8490.0000000167 health 72
+Leg 42.1 walk car false t 8512.1 from (-68.83708, 0.0, 199.0771) to (-314.47, 0.0, 213.13)
+Location (-103.2783, 0.00094, 202.0327) idx 129 / 264 t 8520.00000001626 health 72
+Location (-228.0001, 0.00094, 232.4995) idx 208 / 264 t 8550.00000001583 health 72
+Leg 42.1 walk car false t 8576.6 from (-311.5252, 0.0, 215.7967) to (61.83, 0.0, -120.76)
+Location (-299.0967, 0.00094, 207.2305) idx 32 / 506 t 8580.00000001539 health 72
+Location (-247.9254, 0.00094, 124.957) idx 131 / 506 t 8610.00000001495 health 72
+Location (-203.4189, 0.000732, 31.04504) idx 307 / 506 t 8640.00000001452 health 72
+Location (-90.1571, 0.000732, -32.98973) idx 389 / 506 t 8670.00000001408 health 72
+Location (16.67441, 0.000732, -109.1199) idx 505 / 506 t 8700.00000001364 health 72
+COMPLETE 42 t 8709.7
+Leg 43.0 walk car false t 8709.8 from (57.926, 0.0, -119.7536) to (-305.06, 0.0, -423.62)
+Location (35.30433, 0.000732, -202.4688) idx 110 / 476 t 8730.00000001321 health 72
+Location (-62.56638, 0.000732, -286.8572) idx 299 / 476 t 8760.00000001277 health 72
+Location (-169.6395, 0.000732, -363.0764) idx 329 / 476 t 8790.00000001233 health 72
+Location (-287.8777, 0.000732, -394.8581) idx 439 / 476 t 8820.0000000119 health 72
+Leg 43.1 walk car false t 8829.9 from (-305.9352, 0.0, -419.5221) to (61.83, 0.0, -120.76)
+Location (-242.437, 0.000732, -397.7574) idx 111 / 471 t 8850.00000001146 health 72
+Location (-132.4131, 0.000732, -337.5577) idx 296 / 471 t 8880.00000001102 health 72
+Location (-25.93934, 0.000732, -259.9595) idx 358 / 471 t 8910.00000001059 health 72
+Location (56.47707, 0.000732, -163.3247) idx 470 / 471 t 8940.00000001015 health 72
+Leg 43.1 walk car false t 8948.9 from (61.33462, 0.0, -124.6992) to (-64.92, 0.0, 198.78)
+Location (46.5102, 0.000732, -36.92577) idx 155 / 326 t 8970.00000000972 health 72
+Location (-19.16924, 0.000732, 76.46672) idx 249 / 326 t 9000.00000000928 health 72
+COMPLETE 43 t 9029.2
+Leg 44.0 walk car false t 9029.2 from (-63.88733, 0.0, 194.7726) to (-422.28, 0.0, -183.7)
+Location (-66.53583, 0.000732, 192.4973) idx 60 / 566 t 9030.00000000884 health 72
+Location (-134.1696, 0.000732, 89.44681) idx 229 / 566 t 9060.00000000841 health 72
+Location (-173.4724, 0.000732, -32.38504) idx 264 / 566 t 9090.00000000797 health 72
+Location (-280.7634, 0.000732, -89.27561) idx 377 / 566 t 9120.00000000753 health 72
+Location (-397.139, 0.000732, -128.4572) idx 517 / 566 t 9150.0000000071 health 72
+Leg 44.1 walk car false t 9166.7 from (-422.6425, 0.0, -179.6488) to (-64.92, 0.0, 198.78)
+Location (-410.6844, 0.000732, -133.0919) idx 84 / 561 t 9180.00000000666 health 72
+Location (-289.6072, 0.000732, -100.6624) idx 201 / 561 t 9210.00000000622 health 72
+Location (-183.5952, 0.000732, -42.48483) idx 316 / 561 t 9240.00000000579 health 72
+Location (-137.0422, 0.000732, 75.48521) idx 503 / 561 t 9270.00000000535 health 72
+Location (-79.94229, 0.000732, 186.3688) idx 560 / 561 t 9300.00000000491 health 72
+Leg 44.1 walk car false t 9303.6 from (-68.06232, 0.0, 196.1839) to (-305.06, 0.0, -423.62)
+Location (-130.2032, 0.000732, 105.604) idx 225 / 644 t 9330.00000000448 health 72
+Location (-161.0447, 0.000732, -21.37794) idx 259 / 644 t 9360.00000000404 health 72
+Location (-244.2702, 0.000732, -121.7886) idx 424 / 644 t 9390.0000000036 health 72
+Location (-282.8667, 0.000732, -247.1283) idx 564 / 644 t 9420.00000000317 health 72
+Location (-309.2527, 0.000732, -375.5907) idx 623 / 644 t 9450.00000000273 health 72
+COMPLETE 44 t 9460.1
+Leg 45.0 walk car false t 9460.2 from (-305.9325, 0.0, -419.6071) to (-763.65, 0.0, -323.86)
+Location (-390.1662, 0.000732, -399.4009) idx 459 / 460 t 9480.00000000229 health 72
+Location (-519.1918, 0.000732, -373.3065) idx 459 / 460 t 9510.00000000186 health 72
+Location (-648.3515, 0.000732, -347.1838) idx 459 / 460 t 9540.00000000142 health 72
+Leg 45.1 walk car false t 9565.9 from (-759.6031, 0.0, -324.6786) to (-305.06, 0.0, -423.62)
+Location (-743.0073, 0.000732, -330.2743) idx 379 / 457 t 9570.00000000098 health 72
+Location (-614.0928, 0.000732, -357.5585) idx 456 / 457 t 9600.00000000055 health 72
+Location (-485.3537, 0.000732, -385.0789) idx 456 / 457 t 9630.00000000011 health 72
+Location (-356.5019, 0.000732, -412.6234) idx 456 / 457 t 9659.99999999967 health 72
+Leg 45.1 walk car false t 9671.1 from (-309.0858, 0.0, -422.7594) to (-422.28, 0.0, -183.7)
+Location (-341.226, 0.000732, -346.2531) idx 138 / 250 t 9689.99999999924 health 72
+Location (-412.3051, 0.000732, -240.1251) idx 249 / 250 t 9719.9999999988 health 72
+COMPLETE 45 t 9732.1
+Leg 46.0 walk car false t 9732.1 from (-421.5491, 0.0, -187.8353) to (105.44, 0.0, -159.14)
+Location (-394.3106, 0.000732, -250.0181) idx 218 / 588 t 9749.99999999836 health 72
+Location (-263.3639, 0.000732, -260.9274) idx 226 / 588 t 9779.99999999793 health 72
+Location (-144.9997, 0.000732, -262.0498) idx 348 / 588 t 9809.99999999749 health 72
+Location (-23.78209, 0.000732, -210.936) idx 472 / 588 t 9839.99999999706 health 72
+Location (97.61487, 0.000732, -161.2951) idx 587 / 588 t 9869.99999999662 health 72
+Leg 46.1 walk car false t 9870.9 from (101.4423, 0.0, -160.241) to (-422.28, 0.0, -183.7)
+Location (-15.85311, 0.000944, -174.0447) idx 214 / 586 t 9899.99999999618 health 72
+Location (-138.7217, 0.000944, -129.5306) idx 373 / 586 t 9929.99999999575 health 72
+Location (-269.0856, 0.000944, -110.332) idx 418 / 586 t 9959.99999999531 health 72
+Location (-391.0752, 0.000944, -126.711) idx 537 / 586 t 9989.99999999487 health 72
+Leg 46.1 walk car false t 10008.0 from (-422.6298, 0.0, -179.5562) to (-763.65, 0.0, -323.86)
+Location (-470.2217, 0.000944, -201.0414) idx 342 / 343 t 10019.9999999944 health 72
+Location (-591.6501, 0.000944, -251.8698) idx 342 / 343 t 10049.999999994 health 72
+Location (-713.1946, 0.000944, -302.745) idx 342 / 343 t 10079.9999999936 health 72
+COMPLETE 46 t 10091.5
+Leg 47.0 walk car false t 10091.5 from (-759.8127, 0.0, -322.2541) to (-545.47, 0.0, 647.7)
+Location (-752.5552, 0.000944, -241.7324) idx 912 / 993 t 10109.9999999931 health 72
+Location (-732.4546, 0.000944, -111.6393) idx 912 / 993 t 10139.9999999927 health 72
+Location (-712.3305, 0.000944, 18.58416) idx 912 / 993 t 10169.9999999923 health 72
+Location (-692.2202, 0.000944, 148.6789) idx 912 / 993 t 10199.9999999918 health 72
+Location (-672.0904, 0.000944, 278.9001) idx 912 / 993 t 10229.9999999914 health 72
+Location (-651.9804, 0.000944, 408.9929) idx 912 / 993 t 10259.9999999909 health 72
+Location (-631.85, 0.000944, 539.218) idx 912 / 993 t 10289.9999999905 health 72
+Location (-558.7602, 0.000944, 637.799) idx 992 / 993 t 10319.9999999901 health 72
+Leg 47.1 walk car false t 10322.9 from (-548.7992, 0.0, 645.2195) to (-763.65, 0.0, -323.86)
+Location (-633.2106, 0.000944, 565.8689) idx 604 / 991 t 10349.9999999896 health 72
+Location (-653.0693, 0.000944, 435.6364) idx 990 / 991 t 10379.9999999892 health 72
+Location (-672.0266, 0.000944, 305.3737) idx 990 / 991 t 10409.9999999888 health 72
+Location (-691.0026, 0.000944, 174.9788) idx 990 / 991 t 10439.9999999883 health 72
+Location (-709.9612, 0.000944, 44.71173) idx 990 / 991 t 10469.9999999879 health 72
+Location (-728.9542, 0.000944, -85.68232) idx 990 / 991 t 10499.9999999875 health 72
+Location (-747.949, 0.000944, -216.0764) idx 990 / 991 t 10529.999999987 health 72
+Leg 47.1 walk car false t 10553.9 from (-763.0731, 0.0, -319.8994) to (105.44, 0.0, -159.14)
+Location (-737.6764, 0.000944, -313.7681) idx 391 / 870 t 10559.9999999866 health 72
+Location (-606.6326, 0.000944, -299.8786) idx 391 / 870 t 10589.9999999861 health 72
+Location (-475.719, 0.000944, -285.9992) idx 391 / 870 t 10619.9999999857 health 72
+Location (-345.4601, 0.000944, -283.1234) idx 501 / 870 t 10649.9999999853 health 72
+Location (-220.5452, 0.000944, -286.4567) idx 581 / 870 t 10679.9999999848 health 72
+Location (-96.92709, 0.000944, -242.1162) idx 749 / 870 t 10709.9999999844 health 72
+Location (22.81846, 0.000944, -187.5585) idx 820 / 870 t 10739.999999984 health 72
+COMPLETE 47 t 10759.0
+Leg 48.0 walk car false t 10759.1 from (101.5879, 0.0, -160.2095) to (-11.13, 0.0, -47.19)
+Location (64.63731, 0.000944, -130.5527) idx 54 / 156 t 10769.9999999835 health 72
+Leg 48.1 walk car false t 10797.1 from (-9.616241, 0.0, -51.05257) to (105.44, 0.0, -159.14)
+Location (-4.578579, 0.000944, -62.77589) idx 59 / 155 t 10799.9999999831 health 72
+Contact AnimatableBody3D at 105 driving false job 48
+Obstacle (48.44273, 0.0, -120.2451) aim (59.0, 0.0, -124.0) t 10821.4499999828
+Location (75.59717, 0.000944, -141.5544) idx 136 / 155 t 10829.9999999826 health 72
+Leg 48.1 walk car false t 10837.1 from (101.7254, 0.0, -157.559) to (-545.47, 0.0, 647.7)
+Location (67.94459, 0.000944, -66.31435) idx 165 / 892 t 10859.9999999822 health 72
+Location (-17.08743, 0.000944, 32.36852) idx 220 / 892 t 10889.9999999818 health 72
+Location (-116.9861, 0.000944, 111.1751) idx 324 / 892 t 10919.9999999813 health 72
+Location (-198.9257, -0.00073, 205.9606) idx 599 / 892 t 10949.9999999809 health 72
+Location (-298.8399, -0.00073, 291.6696) idx 599 / 892 t 10979.9999999805 health 72
+Location (-373.1096, -0.00073, 392.3694) idx 650 / 892 t 11009.99999998 health 72
+Location (-448.9915, -0.00073, 498.1501) idx 832 / 892 t 11039.9999999796 health 72
+Location (-525.3891, -0.00073, 604.9426) idx 891 / 892 t 11069.9999999792 health 72
+COMPLETE 48 t 11079.8
+Leg 49.0 drive car true t 11079.8 from (-543.6978, 0.0, 643.9267) to (-276.33, 0.0, 538.19)
+Location (-461.6847, -0.00073, 634.7946) idx 238 / 270 t 11099.9999999787 health 72
+Location (-340.7039, -0.00073, 582.5883) idx 239 / 270 t 11129.9999999783 health 72
+LOAN job 49 t 11146.1
+Leg 49.0 drive car false t 11146.2 from (-276.33, 0.0, 538.19) to (-276.33, 0.0, 538.19)
+Leg 49.1 drive car false t 11146.2 from (-276.33, 0.0, 538.19) to (-158.24, 0.0, 441.04)
+Location (-297.228, 0.0, 482.909) idx 51 / 136 t 11159.9999999778 health 72
+Leg 49.1 drive car false t 11185.1 from (-158.2533, 0.0, 442.2912) to (61.83, 0.0, -120.76)
+Location (-156.6131, 0.0, 401.8553) idx 17 / 273 t 11189.9999999774 health 72
+Location (-99.37784, 0.0, 105.992) idx 144 / 273 t 11219.999999977 health 72
+State (44, 0, 0, 8) fuel 42.5 timer 660.0 attempt 1
+Contact AnimatableBody3D at 226 driving true job 49
+Obstacle (-11.40533, 0.0, -58.99643) aim (-7.04, 0.0, -62.96) t 11241.2499999767
+State (44, 0, 0, 8) fuel 42.4 timer 660.0 attempt 2
+Contact AnimatableBody3D at 226 driving true job 49
+Obstacle (-11.45935, 0.0, -58.96543) aim (-7.04, 0.0, -62.96) t 11245.4999999766
+Location (-11.44936, 0.0, -59.07378) idx 226 / 273 t 11249.9999999765 health 72
+State (44, 0, 0, 8) fuel 42.3 timer 660.0 attempt 3
+Contact AnimatableBody3D at 226 driving true job 49
+Obstacle (-11.45299, 0.0, -59.06759) aim (-7.04, 0.0, -62.96) t 11250.4499999765
+State (44, 0, 0, 8) fuel 42.0 timer 660.0 attempt 4
+Contact AnimatableBody3D at 226 driving true job 49
+Obstacle (-11.01713, 0.0, -58.73495) aim (-7.04, 0.0, -62.96) t 11257.9499999764
+State (44, 0, 0, 8) fuel 41.9 timer 660.0 attempt 5
+Contact AnimatableBody3D at 226 driving true job 49
+Obstacle (-11.05547, 0.0, -58.86844) aim (-7.04, 0.0, -62.96) t 11261.6499999764
+DETOUR job 49 blocked (-7.04, 0.0, -62.96) next (-13.29, 0.0, -58.85) points 65
+State (44, 0, 0, 8) fuel 41.8 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 49
+Obstacle (-11.09734, 0.0, -58.77153) aim (-7.04, 0.0, -62.96) t 11265.9999999763
+Location (6.490692, 0.0, -75.17809) idx 30 / 65 t 11279.9999999761 health 72
+COMPLETE 49 t 11289.5
+Leg 50.0 drive car true t 11289.6 from (61.59462, 0.0, -118.5201) to (-140.19, 0.0, 47.53)
+Location (-30.07588, 0.000941, -80.14248) idx 119 / 244 t 11309.9999999757 health 72
+Location (-131.8968, 0.000941, 3.115799) idx 207 / 244 t 11339.9999999752 health 72
+Contact AnimatableBody3D at 208 driving false job 50
+Obstacle (-143.0565, 0.0, 12.83564) aim (-144.0, 0.0, 14.0) t 11345.0999999752
+Contact AnimatableBody3D at 208 driving false job 50
+Obstacle (-143.0566, 0.0, 12.83535) aim (-144.0, 0.0, 14.0) t 11346.8999999751
+LOAN job 50 t 11354.1
+Leg 50.0 drive car false t 11354.1 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 50.1 drive car false t 11354.2 from (-140.19, 0.0, 47.53) to (-176.44, 0.0, -314.18)
+Location (-230.3446, 0.0, -50.53949) idx 65 / 189 t 11369.9999999748 health 72
+Leg 50.1 drive car false t 11396.2 from (-176.9554, 0.0, -312.7794) to (-64.92, 0.0, 198.78)
+Location (-182.5435, 0.0, -292.7895) idx 9 / 255 t 11399.9999999744 health 72
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 1
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6535, 0.0, -288.5692) aim (-240.24, 0.0, -283.45) t 11414.6999999741
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 2
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6736, 0.0, -288.5253) aim (-240.24, 0.0, -283.45) t 11416.4999999741
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 3
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6595, 0.0, -288.5551) aim (-240.24, 0.0, -283.45) t 11418.2999999741
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 4
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6772, 0.0, -288.5199) aim (-240.24, 0.0, -283.45) t 11420.0999999741
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 5
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6772, 0.0, -288.52) aim (-240.24, 0.0, -283.45) t 11421.899999974
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 6
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6457, 0.0, -288.5545) aim (-240.24, 0.0, -283.45) t 11423.699999974
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 7
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6716, 0.0, -288.5264) aim (-240.24, 0.0, -283.45) t 11425.499999974
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 8
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6225, 0.0, -288.575) aim (-240.24, 0.0, -283.45) t 11427.299999974
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 9
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6087, 0.0, -288.5861) aim (-240.24, 0.0, -283.45) t 11429.0999999739
+Location (-240.5618, 0.0, -288.6207) idx 40 / 255 t 11429.9999999739 health 72
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 10
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-240.6821, 0.0, -288.6955) aim (-240.24, 0.0, -283.45) t 11430.8999999739
+State (0, 0, 12, 2) fuel 47.2 timer 660.0 attempt 11
+Contact none at 40 driving true job 50
+Obstacle (-241.9759, 0.0, -289.2332) aim (-240.24, 0.0, -283.45) t 11433.6499999739
+State (11, 0, 12, 4) fuel 47.1 timer 660.0 attempt 12
+Contact StaticBody3D at 40 driving true job 50
+Obstacle (-236.399, 0.0, -286.3784) aim (-240.24, 0.0, -283.45) t 11439.1499999738
+Location (-228.3256, 0.0, -40.09113) idx 128 / 255 t 11459.9999999735 health 72
+COMPLETE 50 t 11486.0
+Leg 51.0 drive car true t 11486.1 from (-66.14542, 0.0, 200.9765) to (-70.06, 0.0, -24.45)
+Contact none at 2 driving false job 51
+Obstacle (-67.83296, 0.0, 200.1785) aim (-68.0, 0.0, 199.0) t 11488.0999999731
+Location (-73.44879, -0.000731, 193.2743) idx 85 / 227 t 11489.999999973 health 72
+Location (-69.09368, -0.000731, 52.72876) idx 226 / 227 t 11519.9999999726 health 72
+LOAN job 51 t 11535.8
+Leg 51.0 drive car false t 11535.8 from (-70.06, 0.0, -24.45) to (-70.06, 0.0, -24.45)
+Leg 51.1 drive car false t 11535.9 from (-70.06, 0.0, -24.45) to (-567.06, 0.0, 327.06)
+Location (-103.672, 0.0, 106.8695) idx 59 / 275 t 11549.9999999722 health 72
+Location (-379.7979, 0.0, 339.2245) idx 199 / 275 t 11579.9999999717 health 72
+Leg 51.1 drive car false t 11596.4 from (-565.423, 0.0, 326.7372) to (-305.06, 0.0, -423.62)
+Location (-505.5799, 0.0, 299.2902) idx 29 / 309 t 11609.9999999713 health 72
+Location (-476.2837, 0.0, 130.008) idx 92 / 309 t 11639.9999999709 health 72
+Location (-430.1299, 0.0, -34.04633) idx 159 / 309 t 11669.9999999704 health 72
+Location (-385.4222, 0.0, -199.8914) idx 219 / 309 t 11699.99999997 health 72
+Location (-325.3083, 0.0, -355.9685) idx 281 / 309 t 11729.9999999696 health 72
+COMPLETE 51 t 11742.5
+Leg 52.0 drive car false t 11742.6 from (-306.0441, 0.0, -420.5641) to (-158.24, 0.0, 441.04)
+Location (-242.9503, 0.0, -308.2803) idx 68 / 340 t 11759.9999999691 health 72
+Location (-192.5561, 0.0, 132.5718) idx 224 / 340 t 11789.9999999687 health 72
+Leg 52.1 drive car false t 11816.2 from (-158.4564, 0.0, 439.621) to (-235.52, 0.0, 118.06)
+State (0, 0, 16, 3) fuel 22.7 timer 660.0 attempt 1
+Contact none at 5 driving true job 52
+Obstacle (-159.1505, 0.0, 432.3155) aim (-159.39, 0.0, 426.15) t 11819.9499999682
+Location (-159.1705, 0.0, 432.3109) idx 5 / 117 t 11819.9999999682 health 72
+State (0, 0, 16, 3) fuel 22.7 timer 660.0 attempt 2
+Contact StaticBody3D at 5 driving true job 52
+Obstacle (-158.3163, 0.0, 432.3338) aim (-159.39, 0.0, 426.15) t 11823.2499999682
+State (0, 0, 16, 3) fuel 22.7 timer 660.0 attempt 3
+Contact none at 5 driving true job 52
+Obstacle (-158.6172, 0.0, 432.3067) aim (-159.39, 0.0, 426.15) t 11825.0499999682
+State (0, 0, 16, 3) fuel 22.6 timer 660.0 attempt 4
+Contact StaticBody3D at 5 driving true job 52
+Obstacle (-159.2703, 0.0, 432.3261) aim (-159.39, 0.0, 426.15) t 11826.8499999681
+State (0, 0, 16, 3) fuel 22.6 timer 660.0 attempt 5
+Contact StaticBody3D at 5 driving true job 52
+Obstacle (-158.5582, 0.0, 431.6786) aim (-159.39, 0.0, 426.15) t 11828.6499999681
+State (0, 0, 16, 3) fuel 22.6 timer 660.0 attempt 6
+Contact StaticBody3D at 5 driving true job 52
+Obstacle (-158.5449, 0.0, 431.5094) aim (-159.39, 0.0, 426.15) t 11830.4499999681
+State (0, 0, 16, 3) fuel 22.6 timer 660.0 attempt 7
+Contact none at 5 driving true job 52
+Obstacle (-158.6426, 0.0, 432.2456) aim (-159.39, 0.0, 426.15) t 11832.2499999681
+Location (-206.1503, 0.0, 224.1277) idx 79 / 117 t 11849.9999999678 health 72
+Leg 52.1 drive car false t 11859.1 from (-235.1048, 0.0, 119.3835) to (-422.28, 0.0, -183.7)
+Location (-346.6514, 0.0, -92.14559) idx 102 / 191 t 11879.9999999674 health 72
+COMPLETE 52 t 11901.8
+Leg 53.0 drive car false t 11901.8 from (-422.518, 0.0, -182.6234) to (-176.44, 0.0, -314.18)
+Location (-402.2873, 0.0, -295.5122) idx 41 / 167 t 11909.9999999669 health 72
+Location (-181.1179, 0.0, -298.2133) idx 161 / 167 t 11939.9999999665 health 72
+LOAN job 53 t 11941.1
+Leg 53.1 drive car false t 11941.2 from (-176.44, 0.0, -314.18) to (-107.02, 0.0, -241.46)
+Leg 53.1 drive car false t 11956.0 from (-108.2456, 0.0, -241.2071) to (-763.65, 0.0, -323.86)
+Location (-63.06008, 0.0, -162.6887) idx 56 / 871 t 11969.9999999661 health 72
+Location (-127.1259, 0.0, 145.1279) idx 200 / 871 t 11999.9999999656 health 72
+Location (-482.4154, 0.0, 434.2469) idx 363 / 871 t 12029.9999999652 health 72
+Location (-818.8873, 0.0, 609.8788) idx 530 / 871 t 12059.9999999647 health 72
+Location (-645.0966, 0.0, 173.7575) idx 699 / 871 t 12089.9999999643 health 72
+Location (-756.0131, 0.0, -294.8209) idx 861 / 871 t 12119.9999999639 health 72
+COMPLETE 53 t 12122.2
+Leg 54.0 drive car false t 12122.3 from (-763.4346, 0.0, -322.4384) to (-567.06, 0.0, 327.06)
+Location (-675.0189, 0.0, 15.56348) idx 119 / 572 t 12149.9999999634 health 72
+Location (-782.7968, 0.0, 455.3821) idx 286 / 572 t 12179.999999963 health 72
+Location (-609.3743, 0.0, 536.3369) idx 453 / 572 t 12209.9999999626 health 72
+LOAN job 54 t 12235.8
+Leg 54.1 drive car false t 12235.9 from (-567.06, 0.0, 327.06) to (-461.27, 0.0, -130.83)
+Location (-518.7032, 0.0, 319.9634) idx 18 / 209 t 12239.9999999621 health 72
+Location (-428.4289, 0.0, -41.46975) idx 162 / 209 t 12269.9999999617 health 72
+Leg 54.1 drive car false t 12282.1 from (-464.8895, 0.0, -130.1516) to (105.44, 0.0, -159.14)
+Location (-425.8213, 0.0, -56.74817) idx 41 / 611 t 12299.9999999613 health 72
+Location (-385.4986, 0.0, 82.73629) idx 107 / 611 t 12329.9999999608 health 72
+Location (-293.3162, 0.0, 234.1465) idx 171 / 611 t 12359.9999999604 health 72
+Location (-233.1247, 0.0, 403.6642) idx 234 / 611 t 12389.9999999599 health 72
+Location (-54.35656, 0.0, 398.6748) idx 296 / 611 t 12419.9999999595 health 72
+Location (125.3593, 0.0, 388.6539) idx 358 / 611 t 12449.9999999591 health 72
+Location (227.104, 0.0, 333.2709) idx 424 / 611 t 12479.9999999586 health 72
+Location (94.21857, 0.0, -41.44901) idx 568 / 611 t 12509.9999999582 health 72
+COMPLETE 54 t 12519.3
+Leg 55.0 drive car false t 12519.4 from (104.9511, 0.0, -157.7679) to (-235.52, 0.0, 118.06)
+Location (94.65875, 0.0, 33.97328) idx 71 / 455 t 12539.9999999578 health 72
+Location (254.2235, 0.0, 383.3999) idx 209 / 455 t 12569.9999999573 health 72
+Location (-164.4586, 0.0, 392.0615) idx 356 / 455 t 12599.9999999569 health 72
+LOAN job 55 t 12620.4
+Leg 55.1 drive car false t 12620.5 from (-235.52, 0.0, 118.06) to (0.0, 0.0, 4.0)
+Location (-220.3221, 0.0, 35.56598) idx 38 / 139 t 12629.9999999565 health 72
+Leg 55.1 drive car false t 12654.0 from (0.164852, 0.0, 5.275773) to (-545.47, 0.0, 647.7)
+Location (2.1651, 0.0, 37.52095) idx 14 / 384 t 12659.999999956 health 72
+Location (-109.9749, 0.0, 109.632) idx 78 / 384 t 12689.9999999556 health 72
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 1
+Contact AnimatableBody3D at 82 driving true job 55
+Obstacle (-120.5616, 0.0, 111.4516) aim (-126.14, 0.0, 112.14) t 12693.6999999555
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 2
+Contact AnimatableBody3D at 82 driving true job 55
+Obstacle (-120.6722, 0.0, 111.4763) aim (-126.14, 0.0, 112.14) t 12695.4999999555
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 3
+Contact AnimatableBody3D at 82 driving true job 55
+Obstacle (-120.6162, 0.0, 111.4618) aim (-126.14, 0.0, 112.14) t 12697.2999999555
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 4
+Contact AnimatableBody3D at 82 driving true job 55
+Obstacle (-120.6162, 0.0, 111.4618) aim (-126.14, 0.0, 112.14) t 12699.0999999554
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 5
+Contact AnimatableBody3D at 82 driving true job 55
+Obstacle (-120.6558, 0.0, 111.4717) aim (-126.14, 0.0, 112.14) t 12700.8999999554
+DETOUR job 55 blocked (-126.14, 0.0, 112.14) next (-118.05, 0.0, 110.92) points 387
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 55
+Obstacle (-120.7164, 0.0, 111.4936) aim (-126.14, 0.0, 112.14) t 12702.6999999554
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 7
+Contact AnimatableBody3D at 2 driving true job 55
+Obstacle (-120.7177, 0.0, 111.4942) aim (-115.35, 0.0, 110.52) t 12704.4999999554
+State (0, 13, 17, 13) fuel 47.5 timer 660.0 attempt 8
+Contact AnimatableBody3D at 2 driving true job 55
+Obstacle (-120.7038, 0.0, 111.4881) aim (-115.35, 0.0, 110.52) t 12706.2999999553
+Location (-83.99121, 0.0, 43.91735) idx 47 / 387 t 12719.9999999551 health 72
+Location (-335.6185, 0.0, 316.9988) idx 196 / 387 t 12749.9999999547 health 72
+Location (-469.4964, 0.0, 632.9459) idx 344 / 387 t 12779.9999999543 health 72
+COMPLETE 55 t 12791.9
+Leg 56.0 drive car true t 12792.0 from (-543.5151, 0.0, 646.3665) to (-107.02, 0.0, -241.46)
+Location (-502.3692, 0.0, 565.7803) idx 241 / 944 t 12809.9999999538 health 72
+Location (-420.5483, 0.0, 462.4963) idx 241 / 944 t 12839.9999999534 health 72
+Location (-364.4431, 0.0, 347.5506) idx 318 / 944 t 12869.999999953 health 72
+Location (-266.0244, 0.0, 259.9449) idx 460 / 944 t 12899.9999999525 health 72
+Location (-189.2304, 0.0, 162.1041) idx 611 / 944 t 12929.9999999521 health 72
+Location (-194.8812, 0.0, 34.48638) idx 658 / 944 t 12959.9999999517 health 72
+Location (-163.872, 0.0, -87.05782) idx 786 / 944 t 12989.9999999512 health 72
+Location (-141.3731, 0.0, -205.7208) idx 885 / 944 t 13019.9999999508 health 72
+LOAN job 56 t 13032.5
+Leg 56.0 drive car false t 13032.6 from (-107.02, 0.0, -241.46) to (-107.02, 0.0, -241.46)
+Leg 56.1 drive car false t 13032.6 from (-107.02, 0.0, -241.46) to (-128.9, 0.0, -198.97)
+Leg 56.1 drive car false t 13047.8 from (-127.3052, 0.0, -199.0426) to (-11.13, 0.0, -47.19)
+Location (-116.1567, 0.0, -198.6335) idx 6 / 97 t 13049.9999999503 health 72
+Location (-43.48621, 0.0, -67.90036) idx 75 / 97 t 13079.9999999499 health 72
+State (0, 0, 12, 2) fuel 50.5 timer 660.0 attempt 1
+Contact none at 91 driving true job 56
+Obstacle (-16.10344, 0.0, -61.82478) aim (-14.29, 0.0, -56.52) t 13086.4999999498
+COMPLETE 56 t 13090.9
+Leg 57.0 timed car false t 13090.9 from (-13.72706, 0.0, -48.82743) to (-461.27, 0.0, -130.83)
+State (0, 0, 12, 2) fuel 50.2 timer 0.0 attempt 1
+Contact StaticBody3D at 4 driving true job 57
+Obstacle (-15.75523, 0.0, -43.15611) aim (-20.75, 0.0, -48.08) t 13095.0499999497
+Location (-77.9831, 0.0, -90.37148) idx 48 / 211 t 13109.9999999495 health 72
+Location (-468.0477, 0.0, -97.37479) idx 197 / 211 t 13139.999999949 health 72
+Leg 57.1 timed car false t 13144.2 from (-464.7994, 0.0, -130.3984) to (-276.33, 0.0, 538.19)
+Location (-420.5912, 0.0, 99.34052) idx 99 / 297 t 13169.9999999486 health 72
+Location (-318.9214, 0.0, 500.4959) idx 258 / 297 t 13199.9999999482 health 72
+Leg 57.1 timed car false t 13211.4 from (-277.3937, 0.0, 538.9113) to (-64.92, 0.0, 198.78)
+Location (-320.8088, 0.0, 502.1415) idx 40 / 228 t 13229.9999999477 health 72
+Location (-276.328, 0.0, 380.6743) idx 101 / 228 t 13259.9999999473 health 72
+Location (-240.2079, 0.0, 241.7272) idx 161 / 228 t 13289.9999999469 health 72
+Location (-83.29543, 0.0, 199.5937) idx 222 / 228 t 13319.9999999464 health 72
+COMPLETE 57 t 13322.8
+Leg 58.0 timed car false t 13322.9 from (-67.96983, 0.0, 199.0045) to (0.0, 0.0, 4.0)
+Location (0.324303, 0.0, 8.381086) idx 95 / 96 t 13349.999999946 health 72
+Leg 58.1 timed car false t 13350.6 from (0.148557, 0.0, 5.392792) to (-140.19, 0.0, 47.53)
+Leg 58.1 timed car false t 13369.6 from (-139.0497, 0.0, 47.52262) to (-305.06, 0.0, -423.62)
+Location (-171.5672, 0.0, -17.85581) idx 34 / 225 t 13379.9999999455 health 72
+Location (-295.0361, 0.0, -334.1678) idx 180 / 225 t 13409.9999999451 health 72
+COMPLETE 58 t 13422.3
+Leg 59.0 timed car false t 13422.3 from (-305.1171, 0.0, -423.0151) to (-128.9, 0.0, -198.97)
+Location (-309.1366, 0.0, -341.0706) idx 42 / 191 t 13439.9999999447 health 72
+Location (-73.91035, 0.0, -201.798) idx 171 / 191 t 13469.9999999442 health 72
+LOAN job 59 t 13474.5
+Leg 59.1 timed car false t 13474.6 from (-128.9, 0.0, -198.97) to (-70.06, 0.0, -24.45)
+State (29, 0, 0, 5) fuel 53.0 timer 643.3 attempt 1
+Contact StaticBody3D at 63 driving true job 59
+Obstacle (-107.6142, 0.0, -127.5203) aim (-104.17, 0.0, -124.51) t 13491.2999999439
+Location (-74.65334, 0.0, -61.83828) idx 90 / 104 t 13499.9999999438 health 72
+Leg 59.1 timed car false t 13502.8 from (-70.29456, 0.0, -25.69104) to (-422.28, 0.0, -183.7)
+Location (-126.1939, 0.0, -128.8583) idx 49 / 218 t 13529.9999999434 health 72
+Location (-258.3512, 0.0, -112.2813) idx 96 / 218 t 13559.9999999429 health 72
+Location (-390.6781, 0.0, -82.16212) idx 144 / 218 t 13589.9999999425 health 72
+State (29, 0, 18, 8) fuel 46.3 timer 541.2 attempt 1
+Contact AnimatableBody3D at 147 driving true job 59
+Obstacle (-397.939, 0.0, -80.49684) aim (-404.57, 0.0, -79.11) t 13593.3999999424
+State (29, 0, 18, 8) fuel 46.3 timer 539.4 attempt 2
+Contact AnimatableBody3D at 147 driving true job 59
+Obstacle (-398.0426, 0.0, -80.46458) aim (-404.57, 0.0, -79.11) t 13595.1999999424
+State (29, 0, 18, 8) fuel 46.3 timer 537.6 attempt 3
+Contact AnimatableBody3D at 147 driving true job 59
+Obstacle (-397.9829, 0.0, -80.48501) aim (-404.57, 0.0, -79.11) t 13596.9999999424
+State (29, 0, 18, 8) fuel 46.3 timer 535.8 attempt 4
+Contact AnimatableBody3D at 147 driving true job 59
+Obstacle (-397.9829, 0.0, -80.48501) aim (-404.57, 0.0, -79.11) t 13598.7999999424
+State (29, 0, 18, 8) fuel 46.3 timer 534.0 attempt 5
+Contact AnimatableBody3D at 147 driving true job 59
+Obstacle (-398.0219, 0.0, -80.47227) aim (-404.57, 0.0, -79.11) t 13600.5999999423
+DETOUR job 59 blocked (-404.57, 0.0, -79.11) next (-395.82, 0.0, -81.08) points 145
+State (29, 0, 18, 8) fuel 46.3 timer 532.2 attempt 6
+Contact AnimatableBody3D at 0 driving true job 59
+Obstacle (-398.0867, 0.0, -80.44297) aim (-404.57, 0.0, -79.11) t 13602.3999999423
+State (29, 0, 18, 8) fuel 46.3 timer 530.4 attempt 7
+Contact AnimatableBody3D at 2 driving true job 59
+Obstacle (-398.0876, 0.0, -80.44242) aim (-392.9, 0.0, -81.74) t 13604.1999999423
+State (29, 0, 18, 8) fuel 46.3 timer 528.6 attempt 8
+Contact AnimatableBody3D at 2 driving true job 59
+Obstacle (-398.0726, 0.0, -80.45045) aim (-392.9, 0.0, -81.74) t 13605.9999999423
+Location (-368.3055, 0.0, -173.0591) idx 53 / 145 t 13619.999999942 health 72
+COMPLETE 59 t 13645.0
+Leg 60.0 timed car true t 13645.1 from (-420.2942, 0.0, -182.0683) to (-314.47, 0.0, 213.13)
+Location (-424.1484, 0.000234, -153.8511) idx 30 / 170 t 13649.9999999416 health 72
+Location (-421.4102, 0.000234, -18.12743) idx 113 / 170 t 13679.9999999412 health 72
+Location (-404.1373, 0.000234, 112.1595) idx 141 / 170 t 13709.9999999407 health 72
+Location (-331.652, 0.000234, 205.2982) idx 169 / 170 t 13739.9999999403 health 72
+LOAN job 60 t 13742.5
+Leg 60.0 timed car false t 13742.5 from (-314.47, 0.0, 213.13) to (-314.47, 0.0, 213.13)
+Leg 60.1 timed car false t 13742.6 from (-314.47, 0.0, 213.13) to (-158.24, 0.0, 441.04)
+Location (-158.6191, 0.0, 438.24) idx 116 / 117 t 13769.9999999399 health 72
+Leg 60.1 timed car false t 13770.4 from (-158.5072, 0.0, 439.5894) to (-763.65, 0.0, -323.86)
+Location (-341.9724, 0.0, 514.1555) idx 107 / 661 t 13799.9999999394 health 72
+Location (-756.8721, 0.0, 649.6669) idx 276 / 661 t 13829.999999939 health 72
+Location (-674.9095, 0.0, 299.5739) idx 443 / 661 t 13859.9999999386 health 72
+Location (-722.983, 0.0, -168.6927) idx 607 / 661 t 13889.9999999381 health 72
+COMPLETE 60 t 13900.3
+Leg 61.0 timed car false t 13900.4 from (-763.1299, 0.0, -322.4638) to (61.83, 0.0, -120.76)
+Location (-707.5114, 0.0, -109.0371) idx 76 / 827 t 13919.9999999377 health 72
+Location (-708.2203, 0.0, 351.0946) idx 241 / 827 t 13949.9999999372 health 72
+Location (-708.3753, 0.0, 615.9206) idx 409 / 827 t 13979.9999999368 health 72
+Location (-331.8478, 0.0, 314.185) idx 579 / 827 t 14009.9999999364 health 72
+Location (-65.62438, 0.0, 95.37537) idx 711 / 827 t 14039.9999999359 health 72
+Location (20.8307, 0.0, -113.7607) idx 811 / 827 t 14069.9999999355 health 72
+Leg 61.0 timed car true t 14074.6 from (49.42672, 0.0, -116.3499) to (61.83, 0.0, -120.76)
+LOAN job 61 t 14075.5
+Leg 61.0 timed car false t 14075.5 from (61.83, 0.0, -120.76) to (61.83, 0.0, -120.76)
+Leg 61.1 timed car false t 14075.6 from (61.83, 0.0, -120.76) to (-176.44, 0.0, -314.18)
+Location (-127.1667, 0.0, -253.8989) idx 107 / 148 t 14099.9999999351 health 72
+Leg 61.1 timed car false t 14110.8 from (-176.6625, 0.0, -312.9445) to (105.44, 0.0, -159.14)
+Location (-132.8176, 0.0, -260.5656) idx 39 / 612 t 14129.9999999346 health 72
+Location (-62.84143, 0.0, -162.2925) idx 108 / 612 t 14159.9999999342 health 72
+State (22, 0, 10, 6) fuel 45.6 timer 550.0 attempt 1
+Contact AnimatableBody3D at 160 driving true job 61
+Obstacle (-17.0186, 0.0, -62.17566) aim (-13.5308, 0.0, -56.7696) t 14185.5999999338
+State (22, 0, 10, 6) fuel 45.6 timer 548.2 attempt 2
+Contact AnimatableBody3D at 160 driving true job 61
+Obstacle (-17.13012, 0.0, -62.20331) aim (-13.5308, 0.0, -56.7696) t 14187.3999999338
+Location (-16.42423, 0.0, -63.04686) idx 160 / 612 t 14189.9999999338 health 72
+State (22, 0, 10, 6) fuel 45.6 timer 545.3 attempt 3
+Contact AnimatableBody3D at 160 driving true job 61
+Obstacle (-16.33462, 0.0, -63.13981) aim (-13.5308, 0.0, -56.7696) t 14190.2999999337
+State (22, 0, 10, 6) fuel 45.6 timer 542.9 attempt 4
+Contact AnimatableBody3D at 160 driving true job 61
+Obstacle (-15.90758, 0.0, -63.63143) aim (-13.29, 0.0, -58.85) t 14192.6999999337
+State (22, 0, 10, 6) fuel 45.6 timer 541.1 attempt 5
+Contact AnimatableBody3D at 160 driving true job 61
+Obstacle (-15.91509, 0.0, -63.66852) aim (-13.29, 0.0, -58.85) t 14194.4999999337
+DETOUR job 61 blocked (-13.29, 0.0, -58.85) next (-14.59, 0.0, -62.22) points 458
+State (22, 0, 10, 6) fuel 45.6 timer 539.3 attempt 6
+Contact AnimatableBody3D at 0 driving true job 61
+Obstacle (-16.02358, 0.0, -63.67259) aim (-13.29, 0.0, -58.85) t 14196.2999999337
+State (22, 0, 10, 6) fuel 45.6 timer 537.5 attempt 7
+Contact AnimatableBody3D at 2 driving true job 61
+Obstacle (-16.02947, 0.0, -63.67234) aim (-12.07, 0.0, -62.2) t 14198.0999999336
+State (22, 0, 10, 6) fuel 45.6 timer 535.7 attempt 8
+Contact AnimatableBody3D at 2 driving true job 61
+Obstacle (-16.08176, 0.0, -63.66826) aim (-12.07, 0.0, -62.2) t 14199.8999999336
+Location (4.599443, 0.0, 45.23039) idx 51 / 458 t 14219.9999999333 health 72
+Location (88.89167, 0.0, 390.4911) idx 192 / 458 t 14249.9999999329 health 72
+Location (113.4587, 0.0, 183.8593) idx 335 / 458 t 14279.9999999324 health 72
+COMPLETE 61 t 14307.9
+Leg 62.0 timed car true t 14308.0 from (106.8984, 0.0, -156.9661) to (-64.92, 0.0, 198.78)
+Location (101.4128, 0.000622, -146.3307) idx 37 / 358 t 14309.999999932 health 72
+Location (36.56224, 0.000622, -22.35633) idx 174 / 358 t 14339.9999999316 health 72
+Location (-28.99337, 0.000941, 90.9669) idx 286 / 358 t 14369.9999999311 health 72
+LOAN job 62 t 14394.4
+Leg 62.0 timed car false t 14394.4 from (-64.92, 0.0, 198.78) to (-64.92, 0.0, 198.78)
+Leg 62.1 timed car false t 14394.5 from (-64.92, 0.0, 198.78) to (-567.06, 0.0, 327.06)
+Location (-137.0514, 0.0, 201.7854) idx 27 / 208 t 14399.9999999307 health 72
+Location (-423.5875, 0.0, 306.7654) idx 159 / 208 t 14429.9999999303 health 72
+Leg 62.1 timed car false t 14439.5 from (-565.8184, 0.0, 326.844) to (-545.47, 0.0, 647.7)
+Location (-494.0206, 0.0, 376.4286) idx 44 / 199 t 14459.9999999298 health 72
+Location (-500.2794, 0.0, 516.0743) idx 113 / 199 t 14489.9999999294 health 72
+Location (-490.1515, 0.0, 666.9674) idx 178 / 199 t 14519.999999929 health 72
+COMPLETE 62 t 14529.5
+Leg 63.0 timed car false t 14529.6 from (-542.8567, 0.0, 649.0106) to (-305.06, 0.0, -423.62)
+Location (-518.8669, 0.0, 501.0864) idx 98 / 462 t 14549.9999999285 health 72
+Location (-474.634, 0.0, 127.1387) idx 246 / 462 t 14579.9999999281 health 72
+Location (-359.9341, 0.0, -282.1404) idx 402 / 462 t 14609.9999999276 health 72
+Leg 63.1 timed car false t 14622.9 from (-305.3992, 0.0, -422.2846) to (-235.52, 0.0, 118.06)
+Location (-304.6356, 0.0, -338.8143) idx 43 / 229 t 14639.9999999272 health 72
+Location (-219.8996, 0.0, 35.75378) idx 193 / 229 t 14669.9999999268 health 72
+Leg 63.1 timed car false t 14679.2 from (-235.8025, 0.0, 116.5825) to (-11.13, 0.0, -47.19)
+Location (-202.7926, 0.0, 29.90371) idx 44 / 150 t 14699.9999999263 health 72
+Location (-69.66582, 0.0, 23.24998) idx 108 / 150 t 14729.9999999259 health 72
+COMPLETE 63 t 14748.4
+Leg 64.0 timed car false t 14748.4 from (-13.68456, 0.0, -48.94409) to (-422.28, 0.0, -183.7)
+Location (-77.71992, 0.0, -87.6677) idx 48 / 242 t 14759.9999999255 health 72
+Location (-464.2967, 0.0, -95.60503) idx 195 / 242 t 14789.999999925 health 72
+LOAN job 64 t 14804.2
+Leg 64.1 timed car false t 14804.3 from (-422.28, 0.0, -183.7) to (-107.02, 0.0, -241.46)
+Location (-372.2818, 0.0, -365.4159) idx 72 / 186 t 14819.9999999246 health 72
+Leg 64.1 timed car false t 14846.2 from (-108.5712, 0.0, -241.2462) to (-276.33, 0.0, 538.19)
+Location (-66.64313, 0.0, -228.1403) idx 19 / 414 t 14849.9999999241 health 72
+Location (-147.1197, 0.0, 8.589087) idx 152 / 414 t 14879.9999999237 health 72
+Location (-252.0226, 0.0, 356.7305) idx 303 / 414 t 14909.9999999233 health 72
+COMPLETE 64 t 14938.6
+Leg 65.0 escape car false t 14938.6 from (-276.9928, 0.0, 538.5546) to (-763.65, 0.0, -323.86)
+Location (-282.6107, 0.0, 539.6677) idx 4 / 589 t 14939.9999999228 health 72
+Location (-578.327, 0.0, 511.1766) idx 125 / 589 t 14969.9999999224 health 72
+Location (-799.9353, 0.0, 491.2676) idx 291 / 589 t 14999.999999922 health 72
+Location (-665.3857, 0.0, 53.50838) idx 459 / 589 t 15029.9999999215 health 72
+LOAN job 65 t 15054.3
+Leg 65.1 escape car false t 15054.4 from (-763.65, 0.0, -323.86) to (-276.33, 0.0, 538.19)
+Location (-743.6091, 0.0, -247.1705) idx 29 / 589 t 15059.9999999211 health 72
+Location (-648.5753, 0.0, 222.9614) idx 191 / 589 t 15089.9999999207 health 72
+Location (-822.6879, 0.0, 647.1506) idx 359 / 589 t 15119.9999999202 health 72
+Location (-424.6761, 0.0, 506.5345) idx 526 / 589 t 15149.9999999198 health 72
+Leg 65.1 escape car false t 15164.8 from (-277.491, 0.0, 538.9929) to (-763.65, 0.0, -323.86)
+Location (-340.8383, 0.0, 514.0095) idx 34 / 589 t 15179.9999999193 health 72
+Location (-520.1939, 0.0, 501.3056) idx 99 / 589 t 15209.9999999189 health 72
+Location (-669.3041, 0.0, 584.6985) idx 165 / 589 t 15239.9999999185 health 72
+Location (-823.8751, 0.0, 644.9594) idx 233 / 589 t 15269.999999918 health 72
+Location (-791.0944, 0.0, 471.8912) idx 298 / 589 t 15299.9999999176 health 72
+Location (-688.8755, 0.0, 324.0869) idx 361 / 589 t 15329.9999999172 health 72
+Location (-645.1916, 0.0, 152.512) idx 424 / 589 t 15359.9999999167 health 72
+Location (-685.2057, 0.0, -22.58169) idx 485 / 589 t 15389.9999999163 health 72
+Location (-730.3483, 0.0, -196.8189) idx 545 / 589 t 15419.9999999159 health 72
+COMPLETE 65 t 15441.5
+Leg 66.0 escape car false t 15441.6 from (-762.8536, 0.0, -320.9271) to (105.44, 0.0, -159.14)
+Location (-732.6725, 0.0, -205.9864) idx 42 / 1010 t 15449.9999999154 health 72
+Location (-660.2958, 0.0, 263.7576) idx 205 / 1010 t 15479.999999915 health 72
+Location (-796.657, 0.0, 653.6279) idx 372 / 1010 t 15509.9999999145 health 72
+State (10, 0, 0, 2) fuel 0.0 timer 0.0 attempt 1
+Contact AnimatableBody3D at 388 driving true job 66
+Obstacle (-753.9782, 0.0, 648.5382) aim (-748.63, 0.0, 646.49) t 15515.1499999145
+Location (-639.1336, 0.0, 560.2421) idx 438 / 1010 t 15539.9999999141 health 72
+Location (-485.3673, 0.0, 436.4944) idx 508 / 1010 t 15569.9999999137 health 72
+Location (-339.1619, 0.0, 358.1634) idx 577 / 1010 t 15599.9999999132 health 72
+Location (-205.5268, 0.0, 404.9388) idx 643 / 1010 t 15629.9999999128 health 72
+Location (-8.423607, 0.0, 395.8693) idx 710 / 1010 t 15659.9999999124 health 72
+Location (188.6143, 0.0, 384.3018) idx 779 / 1010 t 15689.9999999119 health 72
+Location (190.5067, 0.0, 282.9212) idx 844 / 1010 t 15719.9999999115 health 72
+Location (100.7318, 0.0, 128.8426) idx 908 / 1010 t 15749.9999999111 health 72
+Location (98.5786, 0.0, -61.31934) idx 975 / 1010 t 15779.9999999106 health 72
+Leg 66.0 escape car true t 15793.3 from (103.2971, 0.0, -146.4029) to (105.44, 0.0, -159.14)
+LOAN job 66 t 15794.2
+Leg 66.0 escape car false t 15794.3 from (105.44, 0.0, -159.14) to (105.44, 0.0, -159.14)
+Leg 66.1 escape car false t 15794.3 from (105.44, 0.0, -159.14) to (-140.19, 0.0, 47.53)
+Location (94.44183, 0.0, 36.65843) idx 73 / 461 t 15809.9999999102 health 72
+Location (246.9637, 0.0, 381.7896) idx 213 / 461 t 15839.9999999097 health 72
+Location (2.129388, 0.0, 196.9449) idx 361 / 461 t 15869.9999999093 health 72
+Leg 66.1 escape car false t 15891.3 from (-139.8997, 0.0, 48.97033) to (105.44, 0.0, -159.14)
+Location (-133.5396, 0.0, 93.9599) idx 18 / 460 t 15899.9999999089 health 72
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 1
+Contact AnimatableBody3D at 50 driving true job 66
+Obstacle (-125.4131, 0.0, 183.3372) aim (-125.49, 0.0, 190.18) t 15918.2499999086
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 2
+Contact AnimatableBody3D at 50 driving true job 66
+Obstacle (-125.4025, 0.0, 183.4512) aim (-125.49, 0.0, 190.18) t 15920.0499999086
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 3
+Contact AnimatableBody3D at 50 driving true job 66
+Obstacle (-125.4104, 0.0, 183.3878) aim (-125.49, 0.0, 190.18) t 15921.8499999086
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 4
+Contact AnimatableBody3D at 50 driving true job 66
+Obstacle (-125.4103, 0.0, 183.3889) aim (-125.49, 0.0, 190.18) t 15923.6499999085
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 5
+Contact AnimatableBody3D at 50 driving true job 66
+Obstacle (-125.4061, 0.0, 183.4272) aim (-125.49, 0.0, 190.18) t 15925.4499999085
+DETOUR job 66 blocked (-125.49, 0.0, 190.18) next (-125.58, 0.0, 181.91) points 464
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 66
+Obstacle (-125.3916, 0.0, 183.4932) aim (-125.49, 0.0, 190.18) t 15927.2499999085
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 7
+Contact AnimatableBody3D at 2 driving true job 66
+Obstacle (-125.3916, 0.0, 183.4932) aim (-125.61, 0.0, 179.15) t 15929.0499999084
+Location (-125.3916, 0.0, 183.4932) idx 2 / 464 t 15929.9999999084 health 72
+State (15, 0, 16, 6) fuel 36.9 timer 660.0 attempt 8
+Contact AnimatableBody3D at 2 driving true job 66
+Obstacle (-125.3961, 0.0, 183.4775) aim (-125.61, 0.0, 179.15) t 15930.8499999084
+Location (6.640159, 0.0, 239.1754) idx 120 / 464 t 15959.999999908 health 72
+Location (252.2212, 0.0, 365.6491) idx 263 / 464 t 15989.9999999076 health 72
+Location (92.75027, 0.0, -10.26056) idx 409 / 464 t 16019.9999999071 health 72
+COMPLETE 66 t 16032.1
+Leg 67.0 escape car true t 16032.2 from (107.0883, 0.0, -157.4184) to (-545.47, 0.0, 647.7)
+Location (74.2915, 0.000372, -75.38703) idx 164 / 891 t 16049.9999999067 health 72
+Location (-7.244659, 0.000372, 27.24866) idx 219 / 891 t 16079.9999999063 health 72
+Location (-107.1763, 0.000372, 107.0979) idx 323 / 891 t 16109.9999999058 health 72
+Location (-190.739, -0.000731, 198.9857) idx 598 / 891 t 16139.9999999054 health 72
+Location (-290.7668, -0.000731, 284.7642) idx 598 / 891 t 16169.9999999049 health 72
+Location (-371.1504, -0.000731, 381.9528) idx 649 / 891 t 16199.9999999045 health 72
+Location (-442.4715, -0.000731, 489.799) idx 831 / 891 t 16229.9999999041 health 72
+Location (-520.8723, -0.000731, 595.3621) idx 890 / 891 t 16259.9999999036 health 72
+LOAN job 67 t 16271.4
+Leg 67.0 escape car false t 16271.4 from (-545.47, 0.0, 647.7) to (-545.47, 0.0, 647.7)
+Leg 67.1 escape car false t 16271.5 from (-545.47, 0.0, 647.7) to (-70.06, 0.0, -24.45)
+Location (-412.6604, 0.0, 614.0319) idx 72 / 368 t 16289.9999999032 health 72
+Location (-258.9153, 0.0, 256.4817) idx 226 / 368 t 16319.9999999028 health 72
+Location (-71.49583, 0.0, -22.81256) idx 367 / 368 t 16349.9999999023 health 72
+Leg 67.1 escape car false t 16350.0 from (-71.49583, 0.0, -22.81256) to (-545.47, 0.0, 647.7)
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 1
+Contact AnimatableBody3D at 49 driving true job 67
+Obstacle (-77.26033, 0.0, 104.4953) aim (-84.48, 0.0, 104.19) t 16374.349999902
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 2
+Contact AnimatableBody3D at 49 driving true job 67
+Obstacle (-77.33405, 0.0, 104.4984) aim (-84.48, 0.0, 104.19) t 16376.1499999019
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 3
+Contact AnimatableBody3D at 49 driving true job 67
+Obstacle (-77.30639, 0.0, 104.4964) aim (-84.48, 0.0, 104.19) t 16377.9499999019
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 4
+Contact AnimatableBody3D at 49 driving true job 67
+Obstacle (-77.30745, 0.0, 104.4964) aim (-84.48, 0.0, 104.19) t 16379.7499999019
+Location (-77.30745, 0.0, 104.4964) idx 49 / 367 t 16379.9999999019 health 72
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 5
+Contact AnimatableBody3D at 49 driving true job 67
+Obstacle (-77.33009, 0.0, 104.498) aim (-84.48, 0.0, 104.19) t 16381.5499999019
+DETOUR job 67 blocked (-84.48, 0.0, 104.19) next (-75.78, 0.0, 103.66) points 371
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 67
+Obstacle (-77.32422, 0.0, 104.4957) aim (-84.48, 0.0, 104.19) t 16383.3499999018
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 7
+Contact AnimatableBody3D at 2 driving true job 67
+Obstacle (-77.32272, 0.0, 104.4953) aim (-72.87, 0.0, 103.48) t 16385.1499999018
+State (0, 0, 17, 3) fuel 40.5 timer 660.0 attempt 8
+Contact AnimatableBody3D at 2 driving true job 67
+Obstacle (-77.33337, 0.0, 104.4981) aim (-72.87, 0.0, 103.48) t 16386.9499999018
+Location (-127.6116, 0.0, 150.0068) idx 88 / 371 t 16409.9999999015 health 72
+Location (-423.2993, 0.0, 450.0277) idx 243 / 371 t 16439.999999901 health 72
+COMPLETE 67 t 16469.5
+Leg 68.0 escape car true t 16469.6 from (-543.6198, 0.0, 646.3248) to (-11.13, 0.0, -47.19)
+Location (-542.8742, 0.810827, 644.3659) idx 38 / 762 t 16469.9999999006 health 72
+Location (-469.5453, 0.000808, 523.2159) idx 242 / 762 t 16499.9999999001 health 72
+Location (-387.2174, 0.000808, 420.4935) idx 242 / 762 t 16529.9999998997 health 72
+Location (-324.1517, 0.000808, 312.0952) idx 488 / 762 t 16559.9999998993 health 72
+Location (-224.5723, 0.000808, 225.9972) idx 488 / 762 t 16589.9999998988 health 72
+Location (-132.0772, 0.000808, 136.0332) idx 567 / 762 t 16619.9999998984 health 72
+Location (-51.82359, 0.000808, 44.06163) idx 731 / 762 t 16649.999999898 health 72
+LOAN job 68 t 16671.4
+Leg 68.0 escape car false t 16671.4 from (-11.13, 0.0, -47.19) to (-11.13, 0.0, -47.19)
+Leg 68.1 escape car false t 16671.5 from (-11.13, 0.0, -47.19) to (-158.24, 0.0, 441.04)
+Location (-70.1823, 0.0, 7.610203) idx 39 / 224 t 16679.9999998975 health 72
+Location (-116.726, 0.0, 372.3061) idx 185 / 224 t 16709.9999998971 health 72
+Leg 68.1 escape car false t 16721.3 from (-158.1469, 0.0, 440.1952) to (-11.13, 0.0, -47.19)
+Location (-116.8814, 0.0, 369.9701) idx 42 / 224 t 16739.9999998966 health 72
+Location (-125.6338, 0.0, 190.1943) idx 103 / 224 t 16769.9999998962 health 72
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 1
+Contact AnimatableBody3D at 104 driving true job 68
+Obstacle (-125.6578, 0.0, 188.0444) aim (-125.58, 0.0, 181.91) t 16771.9999998962
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 2
+Contact AnimatableBody3D at 104 driving true job 68
+Obstacle (-125.6702, 0.0, 187.9118) aim (-125.58, 0.0, 181.91) t 16773.7999998962
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 3
+Contact AnimatableBody3D at 104 driving true job 68
+Obstacle (-125.6609, 0.0, 187.9858) aim (-125.58, 0.0, 181.91) t 16775.5999998961
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 4
+Contact AnimatableBody3D at 104 driving true job 68
+Obstacle (-125.661, 0.0, 187.9845) aim (-125.58, 0.0, 181.91) t 16777.3999998961
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 5
+Contact AnimatableBody3D at 104 driving true job 68
+Obstacle (-125.6663, 0.0, 187.938) aim (-125.58, 0.0, 181.91) t 16779.1999998961
+DETOUR job 68 blocked (-125.58, 0.0, 181.91) next (-125.49, 0.0, 190.18) points 143
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 68
+Obstacle (-125.6846, 0.0, 187.8578) aim (-125.58, 0.0, 181.91) t 16780.9999998961
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 7
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.6852, 0.0, 187.8562) aim (-125.46, 0.0, 192.94) t 16782.799999896
+State (0, 0, 14, 3) fuel 43.6 timer 660.0 attempt 8
+Contact AnimatableBody3D at 2 driving true job 68
+Obstacle (-125.68, 0.0, 187.8732) aim (-125.46, 0.0, 192.94) t 16784.599999896
+Location (3.719994, 0.0, 181.7113) idx 56 / 143 t 16799.9999998958 health 72
+COMPLETE 68 t 16817.8
+Leg 69.0 escape car true t 16817.9 from (-7.440097, 0.0, -48.21614) to (-276.33, 0.0, 538.19)
+Contact none at 2 driving false job 69
+Obstacle (-7.355401, 0.0, -47.15203) aim (-8.0, 0.0, -46.0) t 16820.0999998955
+Location (-15.50191, -0.00073, 2.562978) idx 119 / 644 t 16829.9999998953 health 72
+Location (-54.39747, -0.00073, 126.591) idx 260 / 644 t 16859.9999998949 health 72
+Location (-120.7696, -0.00073, 235.6074) idx 356 / 644 t 16889.9999998945 health 72
+Location (-181.5933, -0.00073, 327.4169) idx 428 / 644 t 16919.999999894 health 72
+Location (-229.3336, -0.00073, 436.2186) idx 557 / 644 t 16949.9999998936 health 72
+LOAN job 69 t 16976.5
+Leg 69.0 escape car false t 16976.5 from (-276.33, 0.0, 538.19) to (-276.33, 0.0, 538.19)
+Leg 69.1 escape car false t 16976.6 from (-276.33, 0.0, 538.19) to (-176.44, 0.0, -314.18)
+Location (-305.203, 0.0, 557.3845) idx 14 / 396 t 16979.9999998932 health 72
+Location (-272.8495, 0.0, 292.3472) idx 137 / 396 t 17009.9999998927 health 72
+Location (-237.7614, 0.0, -83.08449) idx 284 / 396 t 17039.9999998923 health 72
+Leg 69.1 escape car false t 17064.2 from (-176.8334, 0.0, -313.3011) to (-276.33, 0.0, 538.19)
+Location (-185.5452, 0.0, -282.0349) idx 14 / 396 t 17069.9999998918 health 72
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 1
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6615, 0.0, -288.5929) aim (-240.24, 0.0, -283.45) t 17082.9499998917
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 2
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.684, 0.0, -288.539) aim (-240.24, 0.0, -283.45) t 17084.7499998916
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 3
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6659, 0.0, -288.5818) aim (-240.24, 0.0, -283.45) t 17086.5499998916
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 4
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.689, 0.0, -288.5309) aim (-240.24, 0.0, -283.45) t 17088.3499998916
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 5
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6905, 0.0, -288.5286) aim (-240.24, 0.0, -283.45) t 17090.1499998916
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 6
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6723, 0.0, -288.5501) aim (-240.24, 0.0, -283.45) t 17091.9499998915
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 7
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6891, 0.0, -288.5302) aim (-240.24, 0.0, -283.45) t 17093.7499998915
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 8
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6535, 0.0, -288.5686) aim (-240.24, 0.0, -283.45) t 17095.5499998915
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 9
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.6412, 0.0, -288.5794) aim (-240.24, 0.0, -283.45) t 17097.3499998914
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 10
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-240.5783, 0.0, -288.6815) aim (-240.24, 0.0, -283.45) t 17099.1499998914
+Location (-241.2401, 0.0, -288.9772) idx 41 / 396 t 17099.9999998914 health 72
+State (0, 0, 12, 2) fuel 39.7 timer 660.0 attempt 11
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-242.4299, 0.0, -289.4189) aim (-240.24, 0.0, -283.45) t 17102.0999998914
+State (11, 0, 12, 4) fuel 39.6 timer 660.0 attempt 12
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-236.0436, 0.0, -286.4859) aim (-240.24, 0.0, -283.45) t 17107.7499998913
+State (22, 0, 12, 6) fuel 39.5 timer 660.0 attempt 13
+Contact StaticBody3D at 41 driving true job 69
+Obstacle (-236.1711, 0.0, -286.5548) aim (-240.24, 0.0, -283.45) t 17111.5499998912
+Location (-229.4749, 0.0, -45.10452) idx 127 / 396 t 17129.999999891 health 72
+Location (-260.403, 0.0, 327.6567) idx 274 / 396 t 17159.9999998905 health 72
+Location (-289.4398, 0.0, 550.3311) idx 390 / 396 t 17189.9999998901 health 72
+COMPLETE 69 t 17191.6
+Leg 70.0 escape car true t 17191.7 from (-275.9266, 0.0, 540.4703) to (-140.19, 0.0, 47.53)
+Location (-230.8662, 0.000273, 424.7354) idx 162 / 505 t 17219.9999998897 health 72
+Location (-193.2973, 0.000273, 307.0458) idx 330 / 505 t 17249.9999998892 health 72
+Location (-172.1427, 0.000273, 188.0446) idx 401 / 505 t 17279.9999998888 health 72
+Location (-138.7742, 0.000273, 71.77359) idx 504 / 505 t 17309.9999998884 health 72
+LOAN job 70 t 17313.7
+Leg 70.0 escape car false t 17313.8 from (-140.19, 0.0, 47.53) to (-140.19, 0.0, 47.53)
+Leg 70.1 escape car false t 17313.8 from (-140.19, 0.0, 47.53) to (-567.06, 0.0, 327.06)
+State (19, 0, 0, 3) fuel 54.5 timer 660.0 attempt 1
+Contact StaticBody3D at 16 driving true job 70
+Obstacle (-149.2961, 0.0, 11.48215) aim (-154.67, 0.0, 14.41) t 17319.5499998882
+Location (-416.6232, 0.0, 101.4894) idx 114 / 229 t 17339.9999998879 health 72
+Leg 70.1 escape car false t 17364.7 from (-565.8387, 0.0, 326.8404) to (-140.19, 0.0, 47.53)
+Location (-539.6909, 0.0, 322.859) idx 11 / 229 t 17369.9999998875 health 72
+Location (-508.9053, 0.0, 196.3824) idx 68 / 229 t 17399.999999887 health 72
+Location (-399.2827, 0.0, 94.38396) idx 124 / 229 t 17429.9999998866 health 72
+Location (-247.9709, 0.0, 44.27063) idx 179 / 229 t 17459.9999998862 health 72
+COMPLETE 70 t 17486.0
+Leg 71.0 escape car false t 17486.0 from (-140.8954, 0.0, 44.28366) to (-70.06, 0.0, -24.45)
+Location (-141.08, 0.0, 40.67726) idx 3 / 51 t 17489.9999998857 health 72
+State (19, 0, 0, 3) fuel 38.7 timer 0.0 attempt 1
+Contact StaticBody3D at 3 driving true job 71
+Obstacle (-141.1024, 0.0, 40.50767) aim (-134.24, 0.0, 47.19) t 17490.4499998857
+Leg 71.1 escape car false t 17506.4 from (-71.36196, 0.0, -21.70421) to (-235.52, 0.0, 118.06)
+Location (-108.8319, 0.0, 45.61472) idx 37 / 124 t 17519.9999998853 health 72
+Leg 71.1 escape car false t 17541.9 from (-235.7816, 0.0, 116.6105) to (-70.06, 0.0, -24.45)
+Location (-245.1322, 0.0, 76.34758) idx 16 / 126 t 17549.9999998849 health 72
+Location (-142.7396, 0.0, 33.12359) idx 73 / 126 t 17579.9999998844 health 72
+COMPLETE 71 t 17607.6
+Leg 72.0 escape car false t 17607.7 from (-71.58119, 0.0, -21.41611) to (-158.24, 0.0, 441.04)
+Location (-70.89835, 0.0, -2.125549) idx 8 / 197 t 17609.999999884 health 72
+State (30, 0, 0, 5) fuel 26.5 timer 0.0 attempt 1
+Contact StaticBody3D at 45 driving true job 72
+Obstacle (-69.70518, 0.0, 104.4052) aim (-75.78, 0.0, 103.66) t 17619.5999998838
+Location (-121.6041, 0.0, 283.8334) idx 128 / 197 t 17639.9999998836 health 72
+State (40, 0, 0, 7) fuel 21.9 timer 0.0 attempt 1
+Contact StaticBody3D at 170 driving true job 72
+Obstacle (-120.4058, 0.0, 403.0017) aim (-126.5, 0.0, 401.05) t 17650.9499998834
+State (40, 0, 0, 7) fuel 21.3 timer 0.0 attempt 1
+Contact StaticBody3D at 185 driving true job 72
+Obstacle (-162.0154, 0.0, 404.614) aim (-160.55, 0.0, 411.26) t 17659.4499998833
+Leg 72.1 escape car false t 17665.1 from (-158.5185, 0.0, 439.69) to (-107.02, 0.0, -241.46)
+State (40, 0, 0, 7) fuel 20.6 timer 660.0 attempt 1
+Contact StaticBody3D at 4 driving true job 72
+Obstacle (-159.0879, 0.0, 433.4516) aim (-159.16, 0.0, 429.13) t 17668.7499998831
+Location (-159.1364, 0.0, 433.0328) idx 5 / 317 t 17669.9999998831 health 72
+State (40, 0, 0, 7) fuel 20.6 timer 660.0 attempt 2
+Contact none at 5 driving true job 72
+Obstacle (-159.0612, 0.0, 433.0343) aim (-159.39, 0.0, 426.15) t 17670.8999998831
+Leg 72.0 escape car true t 17672.0 from (-128.9, 0.0, -198.97) to (-158.24, 0.0, 441.04)
+Location (-161.2716, 0.0, -76.69629) idx 307 / 676 t 17699.9999998827 health 72
+Location (-143.2568, 0.0, 53.70527) idx 307 / 676 t 17729.9999998822 health 72
+Location (-132.3151, 0.0, 184.9703) idx 574 / 676 t 17759.9999998818 health 72
+Location (-125.4802, 0.0, 316.4313) idx 574 / 676 t 17789.9999998814 health 72
+Location (-160.0831, 0.0, 420.9179) idx 675 / 676 t 17819.9999998809 health 72
+LOAN job 72 t 17822.8
+Leg 72.0 escape car false t 17822.9 from (-158.24, 0.0, 441.04) to (-158.24, 0.0, 441.04)
+Leg 72.1 escape car false t 17822.9 from (-158.24, 0.0, 441.04) to (-107.02, 0.0, -241.46)
+Location (-126.9503, 0.0, 144.068) idx 120 / 317 t 17849.9999998805 health 72
+Location (-64.62541, 0.0, -151.3969) idx 258 / 317 t 17879.9999998801 health 72
+Leg 72.1 escape car false t 17895.6 from (-105.5646, 0.0, -241.2202) to (-158.24, 0.0, 441.04)
+Location (-63.12517, 0.0, -207.9494) idx 35 / 316 t 17909.9999998796 health 72
+Location (-145.3719, 0.0, -126.3426) idx 92 / 316 t 17939.9999998792 health 72
+Location (-149.8174, 0.0, -5.115974) idx 145 / 316 t 17969.9999998787 health 72
+Location (-127.9223, 0.0, 137.2574) idx 196 / 316 t 17999.9999998783 health 72
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 1
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7038, 0.0, 148.2152) aim (-126.3, 0.0, 154.1) t 18004.0999998783
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 2
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7108, 0.0, 148.1748) aim (-126.3, 0.0, 154.1) t 18005.8999998782
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 3
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7049, 0.0, 148.2065) aim (-126.3, 0.0, 154.1) t 18007.6999998782
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 4
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7049, 0.0, 148.2065) aim (-126.3, 0.0, 154.1) t 18009.4999998782
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 5
+Contact AnimatableBody3D at 200 driving true job 72
+Obstacle (-126.7082, 0.0, 148.1874) aim (-126.3, 0.0, 154.1) t 18011.2999998781
+DETOUR job 72 blocked (-126.3, 0.0, 154.1) next (-126.71, 0.0, 146.21) points 125
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 6
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7346, 0.0, 148.1002) aim (-126.3, 0.0, 154.1) t 18013.0999998781
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 7
+Contact AnimatableBody3D at 4 driving true job 72
+Obstacle (-126.7356, 0.0, 148.0975) aim (-128.64, 0.0, 152.06) t 18014.8999998781
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 8
+Contact AnimatableBody3D at 4 driving true job 72
+Obstacle (-126.7564, 0.0, 148.0491) aim (-128.64, 0.0, 152.06) t 18016.6999998781
+DETOUR job 72 blocked (-128.64, 0.0, 152.06) next (-126.42, 0.0, 151.52) points 118
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 9
+Contact AnimatableBody3D at 0 driving true job 72
+Obstacle (-126.7667, 0.0, 148.0283) aim (-128.64, 0.0, 152.06) t 18018.499999878
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 10
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7696, 0.0, 148.0225) aim (-126.3, 0.0, 154.1) t 18020.299999878
+State (20, 14, 17, 18) fuel 37.8 timer 660.0 attempt 11
+Contact AnimatableBody3D at 2 driving true job 72
+Obstacle (-126.7504, 0.0, 148.0632) aim (-126.3, 0.0, 154.1) t 18022.099999878
+State (20, 14, 17, 18) fuel 37.7 timer 660.0 attempt 12
+Contact none at 2 driving true job 72
+Obstacle (-125.8689, 0.0, 148.9167) aim (-126.3, 0.0, 154.1) t 18023.899999878
+State (30, 14, 17, 20) fuel 37.6 timer 660.0 attempt 13
+Contact AnimatableBody3D at 4 driving true job 72
+Obstacle (-123.7301, 0.0, 153.6716) aim (-126.07, 0.0, 159.27) t 18028.3499998779
+Location (-119.8445, 0.0, 153.8149) idx 4 / 118 t 18029.9999998779 health 72
+COMPLETE 72 t 18059.2
+Leg 73.0 foot car false t 18059.3 from (-160.3236, 0.0, 440.0125) to (-176.44, 0.0, -314.18)
+Location (-160.4584, -0.000162, 436.1342) idx 58 / 781 t 18059.9999998774 health 72
+Location (-125.6399, -0.000291, 320.3192) idx 368 / 781 t 18089.999999877 health 72
+Location (-132.3348, -0.000291, 188.7204) idx 368 / 781 t 18119.9999998766 health 72
+Location (-142.7696, -0.000291, 57.55133) idx 470 / 781 t 18149.9999998761 health 72
+Location (-165.2793, -0.000291, -72.27685) idx 654 / 781 t 18179.9999998757 health 72
+Location (-185.7456, -0.000291, -202.1948) idx 706 / 781 t 18209.9999998753 health 72
+Leg 73.1 foot car false t 18234.9 from (-177.3486, 0.0, -310.1144) to (-567.06, 0.0, 327.06)
+Location (-185.4109, -0.000291, -289.2367) idx 35 / 702 t 18239.9999998748 health 72
+Location (-281.5024, -0.000291, -230.5539) idx 204 / 702 t 18269.9999998744 health 72
+Location (-367.9439, -0.000291, -131.168) idx 242 / 702 t 18299.9999998739 health 72
+Location (-441.5735, -0.000291, -24.02465) idx 501 / 702 t 18329.9999998735 health 72
+Location (-486.9843, -0.000291, 99.31159) idx 701 / 702 t 18359.9999998731 health 72
+Location (-530.6939, -0.000291, 223.621) idx 701 / 702 t 18389.9999998726 health 72
+Leg 73.1 foot car false t 18414.1 from (-565.705, 0.0, 323.2043) to (105.44, 0.0, -159.14)
+Location (-545.9234, -0.000291, 306.6383) idx 88 / 765 t 18419.9999998722 health 72
+Location (-477.4604, -0.000291, 202.3975) idx 137 / 765 t 18449.9999998718 health 72
+Location (-403.2371, -0.00073, 100.315) idx 255 / 765 t 18479.9999998713 health 72
+Location (-280.0204, -0.00073, 54.229) idx 461 / 765 t 18509.9999998709 health 72
+Location (-155.1241, -0.00073, 12.26845) idx 508 / 765 t 18539.9999998705 health 72
+Location (-53.1922, -0.00073, -69.33465) idx 628 / 765 t 18569.99999987 health 72
+Location (63.07241, 0.000944, -128.7172) idx 751 / 765 t 18599.9999998696 health 72
+COMPLETE 73 t 18611.1
+Leg 74.0 foot car false t 18611.2 from (101.5804, 0.0, -157.5214) to (-567.06, 0.0, 327.06)
+Location (33.13638, 0.000944, -114.9001) idx 94 / 763 t 18629.9999998691 health 72
+Location (-77.00375, 0.000944, -44.42288) idx 229 / 763 t 18659.9999998687 health 72
+Location (-187.6979, 0.000944, 23.15687) idx 483 / 763 t 18689.9999998683 health 72
+Location (-312.493, 0.000944, 65.45728) idx 483 / 763 t 18719.9999998678 health 72
+Location (-413.9133, 0.000944, 132.9644) idx 569 / 763 t 18749.9999998674 health 72
+Location (-483.849, 0.000944, 236.1715) idx 682 / 763 t 18779.999999867 health 72
+Leg 74.1 foot car false t 18807.9 from (-563.9292, 0.0, 324.2949) to (-235.52, 0.0, 118.06)
+Location (-555.6262, 0.000944, 320.9732) idx 157 / 413 t 18809.9999998665 health 72
+Location (-438.7303, 0.000944, 260.4315) idx 157 / 413 t 18839.9999998661 health 72
+Location (-342.4155, 0.000944, 202.118) idx 275 / 413 t 18869.9999998657 health 72
+Location (-269.4159, 0.000944, 136.0185) idx 412 / 413 t 18899.9999998652 health 72
+Leg 74.1 foot car false t 18907.8 from (-239.0893, 0.0, 119.951) to (-545.47, 0.0, 647.7)
+Contact AnimatableBody3D at 42 driving false job 74
+Obstacle (-264.6931, 0.0, 133.9007) aim (-278.0, 0.0, 141.0) t 18916.099999865
+Contact StaticBody3D at 42 driving false job 74
+Obstacle (-266.2971, 0.0, 139.9902) aim (-278.0, 0.0, 141.0) t 18919.3999998649
+Location (-273.3788, -0.000439, 171.9001) idx 76 / 563 t 18929.9999998648 health 72
+Location (-340.3342, -0.000439, 277.4523) idx 212 / 563 t 18959.9999998643 health 72
+Location (-375.2695, -0.000439, 403.4904) idx 365 / 563 t 18989.9999998639 health 72
+Location (-455.5686, -0.000439, 507.5491) idx 503 / 563 t 19019.9999998635 health 72
+Location (-530.2016, -0.000439, 615.1906) idx 562 / 563 t 19049.999999863 health 72
+COMPLETE 74 t 19057.2
+Leg 75.0 foot car false t 19057.3 from (-543.72, 0.0, 643.9739) to (-235.52, 0.0, 118.06)
+Location (-496.9521, -0.000439, 557.1097) idx 251 / 544 t 19079.9999998626 health 72
+Location (-414.4591, -0.000439, 454.515) idx 251 / 544 t 19109.9999998622 health 72
+Location (-356.9537, -0.000439, 340.6847) idx 433 / 544 t 19139.9999998617 health 72
+Location (-259.1705, -0.000439, 252.3536) idx 433 / 544 t 19169.9999998613 health 72
+Location (-232.4352, -0.000439, 136.1253) idx 543 / 544 t 19199.9999998609 health 72
+Leg 75.1 foot car false t 19203.3 from (-234.8421, 0.0, 122.0295) to (-107.02, 0.0, -241.46)
+Location (-216.1289, -0.000439, 12.85946) idx 122 / 417 t 19229.9999998604 health 72
+Location (-164.4465, -0.000439, -93.27013) idx 259 / 417 t 19259.99999986 health 72
+Location (-143.4849, -0.000439, -211.7421) idx 380 / 417 t 19289.9999998595 health 72
+Leg 75.1 foot car false t 19301.9 from (-111.017, 0.0, -240.6876) to (-11.13, 0.0, -47.19)
+Location (-66.52776, -0.000439, -185.8404) idx 175 / 217 t 19319.9999998591 health 72
+Location (-20.25381, -0.000439, -63.95819) idx 216 / 217 t 19349.9999998587 health 72
+COMPLETE 75 t 19353.7
+Leg 76.0 foot car false t 19353.7 from (-13.11688, 0.0, -50.79651) to (-107.02, 0.0, -241.46)
+Location (-59.37495, 0.000732, -151.3925) idx 174 / 209 t 19379.9999998582 health 72
+Leg 76.1 foot car false t 19404.5 from (-103.3798, 0.0, -239.5668) to (-461.27, 0.0, -130.83)
+Location (-123.7687, 0.000732, -252.4942) idx 34 / 368 t 19409.9999998578 health 72
+Location (-244.2151, 0.000732, -272.7801) idx 157 / 368 t 19439.9999998574 health 72
+Location (-337.7109, 0.000732, -180.4131) idx 309 / 368 t 19469.9999998569 health 72
+Leg 76.1 foot car false t 19499.9 from (-457.2271, 0.0, -131.3314) to (-276.33, 0.0, 538.19)
+Location (-457.0238, 0.000732, -131.1108) idx 19 / 671 t 19499.9999998565 health 72
+Location (-428.7672, 0.000732, -2.716387) idx 235 / 671 t 19529.999999856 health 72
+Location (-405.9686, 0.000732, 126.9662) idx 504 / 671 t 19559.9999998556 health 72
+Location (-387.427, 0.000732, 257.423) idx 504 / 671 t 19589.9999998552 health 72
+Location (-346.9844, 0.000732, 379.4368) idx 563 / 671 t 19619.9999998547 health 72
+Location (-297.1816, 0.000732, 500.3216) idx 669 / 671 t 19649.9999998543 health 72
+COMPLETE 76 t 19658.9
+Leg 77.0 foot car false t 19659.0 from (-278.2398, 0.0, 534.7205) to (-461.27, 0.0, -130.83)
+Location (-316.6366, 0.000732, 451.1659) idx 228 / 668 t 19679.9999998539 health 72
+Location (-376.7749, 0.000732, 333.9171) idx 252 / 668 t 19709.9999998534 health 72
+Location (-404.131, 0.000732, 205.1805) idx 499 / 668 t 19739.999999853 health 72
+Location (-439.5689, 0.000732, 78.31956) idx 530 / 668 t 19769.9999998526 health 72
+Location (-455.8052, 0.000732, -51.99747) idx 667 / 668 t 19799.9999998521 health 72
+Leg 77.1 foot car false t 19817.1 from (-461.0161, 0.0, -126.8545) to (0.0, 0.0, 4.0)
+Location (-404.6676, 0.000732, -125.5762) idx 89 / 494 t 19829.9999998517 health 72
+Location (-285.1245, 0.000732, -94.78034) idx 191 / 494 t 19859.9999998512 health 72
+Location (-178.7697, 0.000732, -37.0914) idx 331 / 494 t 19889.9999998508 health 72
+Location (-69.87157, 0.000732, -7.004977) idx 445 / 494 t 19919.9999998504 health 72
+Leg 77.1 foot car false t 19935.3 from (-4.04921, 0.0, 3.074335) to (-140.19, 0.0, 47.53)
+Location (-60.59799, 0.000732, 33.71645) idx 79 / 138 t 19949.9999998499 health 72
+COMPLETE 77 t 19967.6
+Leg 78.0 foot car false t 19967.7 from (-136.0505, 0.0, 47.12) to (0.0, 0.0, 4.0)
+Location (-82.39302, 0.000732, 41.84577) idx 63 / 138 t 19979.9999998495 health 72
+Leg 78.1 foot car false t 19999.9 from (-3.81015, 0.0, 5.22944) to (-128.9, 0.0, -198.97)
+Location (-15.08826, 0.000732, -37.32759) idx 131 / 258 t 20009.9999998491 health 72
+Location (-62.50442, -0.00073, -156.7794) idx 200 / 258 t 20039.9999998486 health 72
+Contact none at 200 driving false job 78
+Obstacle (-64.68402, 0.0, -164.7116) aim (-73.0, 0.0, -195.0) t 20043.3999998486
+Contact StaticBody3D at 200 driving false job 78
+Obstacle (-70.78661, 0.0, -180.3715) aim (-73.0, 0.0, -195.0) t 20050.0999998485
+Leg 78.1 foot car false t 20066.2 from (-124.8738, 0.0, -198.6606) to (-70.06, 0.0, -24.45)
+Location (-132.8113, -0.000733, -183.8316) idx 23 / 210 t 20069.9999998482 health 72
+Location (-81.99086, -0.000733, -96.14922) idx 142 / 210 t 20099.9999998478 health 72
+COMPLETE 78 t 20115.6
+Leg 79.0 foot car false t 20115.7 from (-70.73499, 0.0, -28.52322) to (-128.9, 0.0, -198.97)
+Location (-80.41344, -0.000733, -90.59913) idx 72 / 205 t 20129.9999998473 health 72
+Location (-135.5902, -0.000733, -178.6621) idx 201 / 205 t 20159.9999998469 health 72
+Leg 79.1 foot car false t 20164.0 from (-130.1814, 0.0, -195.1238) to (-314.47, 0.0, 213.13)
+Location (-164.4297, -0.000733, -92.9416) idx 164 / 475 t 20189.9999998464 health 72
+Location (-215.9682, -0.000733, 13.27141) idx 246 / 475 t 20219.999999846 health 72
+Location (-254.614, 0.000922, 127.89) idx 383 / 475 t 20249.9999998456 health 72
+Leg 79.1 foot car false t 20276.6 from (-310.7774, 0.0, 211.1624) to (-158.24, 0.0, 441.04)
+Location (-302.7509, 0.000922, 223.538) idx 54 / 267 t 20279.9999998451 health 72
+Location (-214.491, 0.000922, 315.4156) idx 134 / 267 t 20309.9999998447 health 72
+Location (-160.2282, 0.000922, 423.6161) idx 261 / 267 t 20339.9999998443 health 72
+COMPLETE 79 t 20343.1
+Leg 80.0 foot car false t 20343.1 from (-158.156, 0.0, 436.9733) to (-314.47, 0.0, 213.13)
+Location (-194.4968, 0.000922, 332.896) idx 122 / 263 t 20369.9999998438 health 72
+Location (-288.5969, 0.000922, 246.8731) idx 254 / 263 t 20399.9999998434 health 72
+Leg 80.1 foot car false t 20408.9 from (-311.4774, 0.0, 215.8302) to (61.83, 0.0, -120.76)
+Location (-277.6545, 0.000922, 141.7383) idx 88 / 505 t 20429.999999843 health 72
+Location (-222.5129, 0.000922, 38.79553) idx 306 / 505 t 20459.9999998425 health 72
+Location (-105.4999, 0.000922, -19.44479) idx 388 / 505 t 20489.9999998421 health 72
+Location (-1.166593, 0.000922, -99.07846) idx 470 / 505 t 20519.9999998416 health 72
+Leg 80.1 foot car false t 20534.4 from (57.84227, 0.0, -119.7312) to (-176.44, 0.0, -314.18)
+Location (46.56403, 0.000922, -185.4914) idx 110 / 309 t 20549.9999998412 health 72
+Location (-45.80075, 0.000922, -275.1479) idx 222 / 309 t 20579.9999998408 health 72
+Location (-170.6722, 0.000922, -313.2104) idx 308 / 309 t 20609.9999998403 health 72
+COMPLETE 80 t 20610.4
+CONTRACTS 80/80 in 20610.4 seconds
+CLEAN 1 80 recoveries 172

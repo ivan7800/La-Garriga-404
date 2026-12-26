@@ -1,0 +1,6 @@
+LG404_BOOT ms=6341 preset=0 cached=true
+LG404_READY
+LG404_PILOT_BOOT ms=2900 cached=true
+LG404_BOOT ms=6668 preset=0 cached=true
+LG404_READY
+LG404_WEB_RETURN

@@ -4,7 +4,7 @@
 
 ## Preparación
 
-1. Usar los ZIP de `187f9c0` con [estas sumas](qa/omega/SHA256.txt). Extraer todo en una carpeta nueva. Respaldar LaGarrigaVice404-Premium y elegir un perfil de prueba libre. En Windows abrir JUGAR-LIGERO.cmd y en Linux ejecutar `sh jugar-ligero.sh`. Seleccionar 1280 × 720 y activar FPS. Anotar versión del sistema, CPU, GPU exacta, controlador, RAM, alimentación, pantalla, escala y calidad.
+1. Usar los ZIP de `395306d` con [estas sumas para las compilaciones locales](qa/014/SHA256.txt). Extraer todo en una carpeta nueva. Respaldar LaGarrigaVice404-Premium y elegir un perfil de prueba libre. En Windows abrir JUGAR-LIGERO.cmd y en Linux ejecutar `sh jugar-ligero.sh`. Seleccionar 1280 × 720 y activar FPS. Anotar versión del sistema, CPU, GPU exacta, controlador, RAM, alimentación, pantalla, escala y calidad.
 2. En Intel UHD ejecutar Medir-GPU.cmd o `sh medir-gpu.sh` cuatro veces sin cambiar el tamaño de la ventana ni otras opciones. Mantener el juego en primer plano. Cada ejecución mide cinco tramos de un minuto. Conservar los JSON y CSV de la carpeta de datos. El primer recorrido calienta las cachés. Desde el repositorio, con Python 3, contrastar las medianas de los otros tres mediante `python3 qa/omega/physical.py calentamiento.json vuelta1.json vuelta2.json vuelta3.json`, usando los nombres reales de los informes.
 3. Revisar la media y sus variaciones por tramo, 1 % bajo, p95, p99 y cualquier pausa perceptible. Objetivo propuesto en cada tramo de Intel UHD a 720p con escala 0,60, al menos 30 FPS de media, 24 FPS en el 1 % bajo y p95 de hasta 41,7 ms. La comparación numérica requiere revisar los datos del adaptador, estabilidad y condiciones reales.
 

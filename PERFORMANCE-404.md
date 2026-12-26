@@ -1,4 +1,7 @@
 # Perfilado de Alpha · Omega
+
+Para la Alpha 0.14 se midió el coste de actualizar la población en CPU. Ver [método y límites](qa/014/README.md). Las mediciones gráficas siguientes son históricas.
+
 ## Fachadas
 La línea base vuelve a descomprimir y crear mallas al desandar el camino. La caché FIFO de 7bf9ad9 solo retiene seis mallas ligeras retiradas y las extrae al reactivarlas. No retiene nodos ni toca colisiones. En qa_stream.gd, 150 posiciones de ida y vuelta por vuelta, una de calentamiento y tres medidas, las sumas de sectores visibles coinciden (578). La mediana del p99 de refresh_detail bajó de 14,718 a 0,152 ms. El p95 bajó de 0,662 a 0,072 ms. La mediana de la llamada típica subió de 38 a 40 µs y la memoria estática final subió 1.553.464 bytes. Se conserva por los picos en recorridos de retorno. No acelera la primera carga. Registros en qa/omega/stream-*.log. La máquina compartía CPU con QA.
 

@@ -35,6 +35,7 @@ func populate(owner_game: Node3D) -> void:
 			body.sync_to_physics = false
 			body.collision_layer = 2
 			body.collision_mask = 0
+			if not motor: body.set_meta("street_pedestrian", true)
 			add_child(body)
 			var parts: Array[Node3D] = []
 			var hinges: Array[Node3D] = []
@@ -75,7 +76,7 @@ func populate(owner_game: Node3D) -> void:
 						city.bake_parts(joint,100)
 				city.bake_parts(body,100)
 				for limb in parts:city.bake_parts(limb,100)
-			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"hinges":hinges,"phase":count*2.4,"speed":5.2+count%3 if motor else 1.1+count%3*0.15}
+			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"hinges":hinges,"phase":count*2.4,"speed":5.2+count%3 if motor else 1.1+count%3*0.15,"stun":0.0,"stun_total":0.0,"stun_start":Vector3.ZERO,"stun_dir":Vector3.ZERO,"bonk_cooldown":0.0}
 			if motor:
 				var curve := make_loop(road.points)
 				actor.curve = curve
@@ -144,6 +145,23 @@ func advance(dt:float) -> void:
 	if not game.driving and game.character.visible:obstacles.append(game.character.position)
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
+		if not actor.motor:
+			actor.bonk_cooldown=maxf(0.0,actor.bonk_cooldown-dt)
+			if actor.stun>0.0:
+				actor.stun=maxf(0.0,actor.stun-dt)
+				var progress:float=1.0-float(actor.stun)/float(actor.stun_total)
+				body.position=actor.stun_start+actor.stun_dir*(sin(progress*PI)*2.1)+Vector3.UP*(sin(progress*PI)*0.82)
+				body.rotation.z=sin(progress*PI*2.0)*1.15
+				if actor.stun<=0.0:
+					var safe:Vector3=actor.a if actor.a.distance_to(game.car.position)>actor.b.distance_to(game.car.position) else actor.b
+					var other:Vector3=actor.b if safe==actor.a else actor.a
+					body.position=safe
+					body.rotation.z=0.0
+					actor.a=safe
+					actor.b=other
+					actor.wait=1.1
+					body.collision_layer=2
+				continue
 		if not body.visible:
 			if actor.motor or (hour<6 and actor.routine!=2):continue
 			body.show()
@@ -223,6 +241,23 @@ func advance(dt:float) -> void:
 			actor.hinges[leg+1].rotation.x=1.08 if panic else 0.28+0.12*lift
 			swing=-swing
 			lift=-lift
+
+func bonk_pedestrian(body: Object, force: float, away: Vector3) -> bool:
+	if force<4.2 or not is_instance_valid(body) or not body.has_meta("street_pedestrian"):
+		return false
+	for actor in actors:
+		if actor.motor or actor.body!=body or actor.bonk_cooldown>0.0 or actor.stun>0.0:
+			continue
+		actor.bonk_cooldown=5.0
+		actor.stun=1.15
+		actor.stun_total=1.15
+		actor.stun_start=body.position
+		actor.stun_dir=Vector3(away.x,0.0,away.z).normalized()
+		if actor.stun_dir.length_squared()<0.01:actor.stun_dir=Vector3.FORWARD
+		actor.wait=0.0
+		body.collision_layer=0
+		return true
+	return false
 
 # Low-poly ellipsoids baked into the actor's rigid segments on spawn.
 func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:

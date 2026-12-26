@@ -32,6 +32,9 @@ const Progress=preload("res://progress.gd")
 var progress:Progress
 var save_notice:=""
 var notice_seconds:=0.0
+var arcade_score:=0
+var arcade_notice:=""
+var arcade_notice_time:=0.0
 var film=preload("res://scenes.gd").new()
 var campaign=preload("res://campaign.gd").new()
 var menu=preload("res://dashboard.gd").new()
@@ -396,6 +399,13 @@ func impact(speed:float,normal:=Vector3.ZERO)->void:
 	ambience.impact(speed,true,prefs.gain(1))
 	condition.hit(car,normal,speed)
 	if patrol.level:patrol.level=mini(5,patrol.level+1)
+
+func arcade_bonk(body:Object, force:float, away:Vector3)->void:
+	if not population.bonk_pedestrian(body,force,away):return
+	arcade_score+=100
+	arcade_notice="¡Rebote cómico!  +100"
+	arcade_notice_time=1.6
+	ambience.impact(force,false,prefs.gain(1)-9.0)
 
 func jobs(dt:float)->void:
 	cooldown=maxf(0,cooldown-dt)
@@ -780,6 +790,7 @@ func _physics_process(dt:float)->void:
 	venues.tick(dt)
 	if Input.is_action_just_pressed("visit"):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
+	arcade_notice_time=maxf(0.0,arcade_notice_time-dt)
 	var old_credits:=credits
 	if Input.is_action_just_pressed("interact"):
 		interact()
@@ -872,13 +883,16 @@ func drive(dt:float)->void:
 	if car.get_slide_collision_count()>0:
 		var normal:=Vector3.ZERO
 		var force:=0.0
+		var collider:Object=null
 		for i in car.get_slide_collision_count():
 			var hit:=car.get_slide_collision(i)
 			var closing:float=-(incoming-hit.get_collider_velocity()).dot(hit.get_normal())
 			if closing>force:
 				force=closing
 				normal=hit.get_normal()
+				collider=hit.get_collider()
 		heave=-minf(force*0.064,1.3)
+		arcade_bonk(collider,force,normal)
 		impact(force,normal)
 		var rebound:=smoothstep(1.2,6.0,force)*0.12
 		var recoil:=incoming+normal*force*(1.0+rebound)
@@ -1051,6 +1065,14 @@ func self_test()->void:
 	require(character.position.distance_to(before)>4.5,"player walks via actual physics input")
 	require(traffic_start.distance_to(motors[0].body.position)>1,"traffic advances")
 	require(ped_start.distance_to(walkers[0].body.position)>0.5,"pedestrians advance")
+	var arcade_actor:Dictionary=walkers[0]
+	arcade_score=0
+	arcade_bonk(arcade_actor.body,6.0,Vector3.FORWARD)
+	require(arcade_score==100 and arcade_actor.body.collision_layer==0,"pedestrian bonk awards arcade points and avoids repeat collision")
+	arcade_bonk(arcade_actor.body,8.0,Vector3.FORWARD)
+	require(arcade_score==100,"same bonk cannot award twice")
+	await frames(80)
+	require(arcade_actor.body.collision_layer==2 and arcade_actor.stun==0.0,"pedestrian recovers to a safe route")
 	require(interact(),"nearby car entry succeeds")
 	require(driving and stage==1,"campaign task changes on entry")
 	var start:=car.position

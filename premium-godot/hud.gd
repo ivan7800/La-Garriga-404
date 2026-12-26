@@ -59,6 +59,17 @@ func _draw()->void:
 	line_text(Vector2(43,82),game.objective(),20)
 	line_text(Vector2(43,109),game.street,17,Color("b6c5c6"))
 	line_text(Vector2(43,138),"CR %d  ·  %s"%[game.campaign.money(),"CONDUCCIÓN" if game.driving else "A PIE"],18)
+	if game.driving:
+		var score_box:=Rect2(size.x*0.5-116,25,232,58)
+		draw_rect(score_box,dark)
+		draw_rect(Rect2(score_box.position,Vector2(4,score_box.size.y)),accent)
+		line_text(score_box.position+Vector2(17,23),"PUNTOS DE CARRERA",13,Color("b6c5c6"))
+		line_text(score_box.position+Vector2(17,48),"%06d"%game.arcade_score,22,accent)
+		if game.arcade_notice_time>0.0:
+			var popup_width:=font.get_string_size(game.arcade_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+32
+			var popup:=Rect2((size.x-popup_width)*0.5,91,popup_width,38)
+			draw_rect(popup,dark)
+			line_text(popup.position+Vector2(16,26),game.arcade_notice,20,accent)
 	draw_rect(Rect2(map_origin-Vector2(7,7),map_size+Vector2(14,32)),dark)
 	if not streets:
 		var raster:=Image.create(int(map_size.x),int(map_size.y),false,Image.FORMAT_RGBA8)

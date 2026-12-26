@@ -1,6 +1,6 @@
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-LG404_BOOT ms=1663 preset=1 cached=true
+LG404_BOOT ms=3550 preset=1 cached=true
 PASS: private fixture profile
 PASS: legacy JSON upgrade
 PASS: changed JSON generation discards damaged snapshot
@@ -63,13 +63,33 @@ PASS: 108000 isolated physics steps with bounded events, motion and damage
 LG404_DRIVE 29/29 passed
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-LG404_BOOT ms=1574 preset=1 cached=true
-LG404_PILOT_BOOT ms=856 cached=true
-LG404_BOOT ms=1547 preset=0 cached=true
+LG404_BOOT ms=2208 preset=1 cached=true
+LG404_PILOT_BOOT ms=1998 cached=true
+LG404_BOOT ms=4593 preset=0 cached=true
 LG404_MODES true
 Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
 
-LG404_PILOT_BOOT ms=860 cached=true
+LG404_PILOT_BOOT ms=1392 cached=true
+PASS: front physical collision
+PASS: front visual damage, no points or launch
+PASS: full boost stopped at bollard, smoke enabled
+PASS: resting against same post does not compound damage
+PASS: front reset mesh, smoke and wear
+PASS: back physical collision
+PASS: back visual damage, no points or launch
+PASS: back reset mesh, smoke and wear
+PASS: right physical collision
+PASS: right visual damage, no points or launch
+PASS: right reset mesh, smoke and wear
+PASS: left physical collision
+PASS: left visual damage, no points or launch
+PASS: left reset mesh, smoke and wear
+PASS: attributed takedown through real body
+PASS: change mode clears contact
+LG404_CONTACTS true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_PILOT_BOOT ms=1992 cached=true
 LG404_LOSS Interceptado
 LG404_LOSS Ganó el rival
 TRACE (22.71862, 0.0, 234.6276) 11.52 rival (20.44193, 0.0, 236.9558)
@@ -91,10 +111,10 @@ TRACE (1.496803, 0.0, 28.51819) 7.0 rival (3.469167, 0.0, 43.64278)
 TRACE (1.402395, 0.0, 18.10756) 14.3333333333333 rival (1.891573, 0.0, 36.87712)
 TRACE (-0.074336, 0.0, -0.232892) 22.3333333333333 rival (0.914926, 0.0, 28.36599)
 TRACE (-1.495811, 0.0, -24.71519) 24.8726637134109 rival (-0.545361, 0.0, 14.0967)
-LG404_LAP 1 chase=false wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173128182 nodes=898
-LG404_LAP 2 chase=true wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37549) mem=173130738 nodes=898
-LG404_LAP 3 chase=false wet=true Meta · 19.80 s  /  Récord 19.80 s gates=6 pos=(-1.531161, 0.0, -26.08285) mem=173128658 nodes=898
-LG404_LAP 4 chase=true wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173131670 nodes=898
-LG404_LAP 5 chase=false wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173130042 nodes=898
-LG404_LAP 6 chase=true wet=true Meta · 19.80 s  /  Récord 19.80 s gates=6 pos=(-1.53116, 0.0, -26.08285) mem=173131814 nodes=898
-LG404_PILOT ok=true laps=6 simulated_s=115.866666666667 wall_tick_us p50=309 p95=657 p99=1487
+LG404_LAP 1 chase=false wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173128366 nodes=898
+LG404_LAP 2 chase=true wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37549) mem=173130922 nodes=898
+LG404_LAP 3 chase=false wet=true Meta · 19.80 s  /  Récord 19.80 s gates=6 pos=(-1.531161, 0.0, -26.08285) mem=173128842 nodes=898
+LG404_LAP 4 chase=true wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173131854 nodes=898
+LG404_LAP 5 chase=false wet=false Meta · 19.07 s  /  Récord 19.07 s gates=6 pos=(-1.586731, 0.0, -26.37548) mem=173130226 nodes=898
+LG404_LAP 6 chase=true wet=true Meta · 19.80 s  /  Récord 19.80 s gates=6 pos=(-1.53116, 0.0, -26.08285) mem=173131998 nodes=898
+LG404_PILOT ok=true laps=6 simulated_s=115.866666666667 wall_tick_us p50=377 p95=3404 p99=16721

@@ -290,8 +290,8 @@ func update_view():
 		ui.hint.text=ui.t("Escapa de la patrulla","Escapa de la patrulla") if chase else ui.t("Llega primero","Arriba primer")
 		if wet:ui.hint.text+="   ·   "+ui.t("Mojado","Mullat")
 		if ui.touch:ui.hint.text+="   ·   ↑ "+ui.t("Acelerar   /   ▣ Freno","Accelera   /   ▣ Fre")
-		elif not Input.get_connected_joypads().is_empty():ui.hint.text+="   ·   RT / LT    ·    A / ×    ·    B / ○ N₂O"
-		else:ui.hint.text+="   ·   WASD   /   ⇧ N₂O   /   "+ui.t("Espacio · freno","Espai · fre")
+		elif not Input.get_connected_joypads().is_empty():ui.hint.text+="   ·   RT / LT    ·    A " + ui.t("Freno","Fre") + "    ·    B N₂O"
+		else:ui.hint.text+="   ·   WASD   /   "+ui.t("Mayús · N₂O   /   Espacio · freno","Maj · N₂O   /   Espai · fre")
 	else:
 		ui.hint.text=ui.t("Control","Control")+"  %d m"%maxi(0,roundi(car.position.z-gates[passed].position.z))
 		if chase:ui.hint.text+="    ·    "+ui.t("Patrulla","Patrulla")+" %.0f m    ·    "%car.position.distance_to(cars[1].position)+ui.t("Captura","Captura")+"  %d%%"%int(captured*50)

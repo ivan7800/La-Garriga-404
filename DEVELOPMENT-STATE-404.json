@@ -13,7 +13,7 @@
     "self": 490,
     "drive": 29,
     "prologue_save": 25,
-    "contracts_consecutive": 17,
+    "contracts_consecutive": 80,
     "story": 45,
     "simulated_pilot_laps": 373,
     "slice_seconds": [
@@ -28,7 +28,9 @@
       32,
       55
     ],
-    "static_contacts": "32 errores antes y cero tras filtrar el tipo. qa/omega/collisions.log"
+    "static_contacts": "32 errores antes y cero tras filtrar el tipo. qa/omega/collisions.log",
+    "contracts_seconds": 20681.7,
+    "contracts_warnings": 176
   },
   "previous": {
     "version": "0.13",
@@ -80,8 +82,8 @@
     ],
     "edition": "Realism"
   },
-  "next": "Reconstruir tras corregir el contacto con StaticBody3D. Repetir qa/omega.sh, validación de ZIP y pruebas Linux y web.",
-  "current": "ce49ec7a61ecab0dab471665ebd410ab4594b78a",
+  "next": "Verificar leyendas y retorno a inicio en Chromium. Repetir empaquetado y QA con la fuente corregida.",
+  "current": "03a2e383d7f2fd39f0cc7849338dabf2f29e5423",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/omega/",
   "blockers": [

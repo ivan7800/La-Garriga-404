@@ -51,10 +51,12 @@ func _ready():
 		resize.custom_minimum_size=Vector2(76,48)
 		resize.pressed.connect(func():compact=not compact;layout())
 		footer.add_child(resize)
-		for key in ["←","→","N₂O","▣","↓","↑"]:
+		# Web exports cannot rely on system fallback fonts for arrow glyphs.
+		var captions:={"←":"<","→":">","N₂O":"N₂O","▣":t("Freno","Fre"),"↓":t("Atrás","Enrere"),"↑":"Gas"}
+		for key in captions:
 			var pad:=Label.new()
 			label(pad,Vector2.ZERO,Vector2.ZERO,32,Color("80f0d7"))
-			pad.text=key
+			pad.text=captions[key]
 			pads[key]=pad
 		layout()
 
@@ -63,6 +65,7 @@ func layout():
 	var w:=92 if compact else 136
 	for i in pads.size():
 		var pad:Label=pads[pads.keys()[i]]
+		pad.add_theme_font_size_override("font_size",(22 if compact else 30) if pad.text.length()>2 else 36)
 		pad.size=Vector2(w,w)
 		pad.position=Vector2(30+i*(w+8) if i<3 else 1250-(6-i)*(w+8),620-w)
 

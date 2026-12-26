@@ -199,7 +199,7 @@ func advance(dt:float,controls:Array):
 	for j in car.get_slide_collision_count():
 		var contact:=car.get_slide_collision(j)
 		var other:=contact.get_collider()
-		var i:=cars.find(other)
+		var i:=cars.find(other) if other is CharacterBody3D else -1
 		if i>0:other.set_meta("contact",true)
 		if drive.impact(str(other.get_instance_id()),contact.get_normal(),other.velocity if i>0 else Vector3.ZERO,i==1 and disabled<=0):
 			disabled=2.0

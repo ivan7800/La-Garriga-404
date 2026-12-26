@@ -14,4 +14,5 @@ check() {
 check 'LG404_SAVE_QA ([1-9][0-9]*)/\1$' -s res://qa_saves.gd
 check 'LG404_DRIVE ([1-9][0-9]*)/\1 passed$' -s res://overdrive/drive_test.gd
 check 'LG404_MODES true$' -s res://qa_modes.gd
+check 'LG404_CONTACTS true$' -s "$PWD/../qa/omega/collisions.gd"
 check 'LG404_PILOT ok=true laps=6 ' res://overdrive/pilot.tscn -- --pilot-test --touch

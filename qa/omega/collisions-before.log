@@ -1,0 +1,180 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_PILOT_BOOT ms=1082 cached=true
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+PASS: front physical collision
+PASS: front visual damage, no points or launch
+PASS: full boost stopped at bollard, smoke enabled
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:48)
+PASS: resting against same post does not compound damage
+PASS: front reset mesh, smoke and wear
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+PASS: back physical collision
+PASS: back visual damage, no points or launch
+PASS: back reset mesh, smoke and wear
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+PASS: right physical collision
+PASS: right visual damage, no points or launch
+PASS: right reset mesh, smoke and wear
+ERROR: Attempted to find an object of type 'StaticBody3D' into a TypedArray of incompatible type 'CharacterBody3D'.
+   at: _internal_validate_object (core/variant/container_type_validate.cpp:88)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+ERROR: Parameter "value" is null.
+   at: find (core/variant/array.cpp:387)
+   GDScript backtrace (most recent call first):
+       [0] advance (res://overdrive/pilot.gd:202)
+       [1] run (qa/omega/collisions.gd:40)
+PASS: left physical collision
+PASS: left visual damage, no points or launch
+PASS: left reset mesh, smoke and wear
+PASS: attributed takedown through real body
+PASS: change mode clears contact
+LG404_CONTACTS true

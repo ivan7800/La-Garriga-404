@@ -27,7 +27,8 @@
     "contracts_attempts": [
       32,
       55
-    ]
+    ],
+    "static_contacts": "32 errores antes y cero tras filtrar el tipo. qa/omega/collisions.log"
   },
   "previous": {
     "version": "0.13",
@@ -79,7 +80,7 @@
     ],
     "edition": "Realism"
   },
-  "next": "Validar la nueva pasada de qa/routes-404.sh y contrastar el piloto con imagen. Revisar G1–G5 en ACCEPTANCE_GATES.md.",
+  "next": "Reconstruir tras corregir el contacto con StaticBody3D. Repetir qa/omega.sh, validación de ZIP y pruebas Linux y web.",
   "current": "ce49ec7a61ecab0dab471665ebd410ab4594b78a",
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/omega/",

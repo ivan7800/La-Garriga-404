@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_PILOT_BOOT ms=1303 cached=true
+PASS: front physical collision
+PASS: front visual damage, no points or launch
+PASS: full boost stopped at bollard, smoke enabled
+PASS: resting against same post does not compound damage
+PASS: front reset mesh, smoke and wear
+PASS: back physical collision
+PASS: back visual damage, no points or launch
+PASS: back reset mesh, smoke and wear
+PASS: right physical collision
+PASS: right visual damage, no points or launch
+PASS: right reset mesh, smoke and wear
+PASS: left physical collision
+PASS: left visual damage, no points or launch
+PASS: left reset mesh, smoke and wear
+PASS: attributed takedown through real body
+PASS: change mode clears contact
+LG404_CONTACTS true

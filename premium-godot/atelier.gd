@@ -22,7 +22,7 @@ func piece(p:Vector3,d:Vector3,col:Color,solid:=false)->void:
 		city.attach_shape(furniture,shape,p)
 		solids+=1
 
-func install(c:Node3D,i:int)->void:
+func install(c:Node3D,i:int,private_flat:=false)->void:
 	city=c
 	furniture=StaticBody3D.new()
 	add_child(furniture)
@@ -69,10 +69,13 @@ func install(c:Node3D,i:int)->void:
 		piece(Vector3(off,0.54,z_back),Vector3(5,1.08,1.12),trim,true)
 		piece(Vector3(off,1.12,z_back),Vector3(5.18,0.12,1.25),linen)
 		for j in 9:piece(Vector3(off+0.53*(j-4),0.56,z_back+0.57),Vector3(0.42,0.79,0.04),accent)
-	for s in [-1,1]:
-		for j in range(2+layout%2):
-			var p:=Vector3(s*(span-1.72-0.34*((j+layout)%2)),0,(-1.6+j*(3.25 if layout%2 else 4.5)))
-			station(p,s,i+j)
+	if private_flat:
+		apartment(z_back)
+	else:
+		for s in [-1,1]:
+			for j in range(2+layout%2):
+				var p:=Vector3(s*(span-1.72-0.34*((j+layout)%2)),0,(-1.6+j*(3.25 if layout%2 else 4.5)))
+				station(p,s,i+j)
 	for j in [-1,0,1]:
 		var p:=Vector3(j*2.85,3.54,-1.9 if group!=10 else 2.4)
 		city.cylinder(self,0.021,0.021,0.89,p+Vector3.UP*0.44,brass)
@@ -198,3 +201,25 @@ func signature_space(back:float)->void:
 						var ht:=0.13+0.23*absf(sin(tower+k*j))
 						piece(p+Vector3(tower*0.13-0.2,-print_h+0.08+ht*0.5,0.027),Vector3(0.13,ht,0.012),ink)
 					piece(p+Vector3(0,0,0.039),Vector3(0.068,0.18,0.064),brass)
+
+func apartment(back:float)->void:
+	station(Vector3(-4.3,0,-0.6),-1,14)
+	# Writing desk, drawer and three framed prints.
+	piece(Vector3(0,0.42,back+0.65),Vector3(2.5,0.84,0.85),trim,true)
+	piece(Vector3(0,0.88,back+0.65),Vector3(2.62,0.09,0.94),ink)
+	piece(Vector3(0,0.63,back+1.09),Vector3(1.34,0.29,0.04),accent)
+	piece(Vector3(0,0.64,back+1.13),Vector3(0.25,0.04,0.07),brass)
+	for i in [-1,0,1]:
+		var p:=Vector3(i*0.52,1.18,back+0.53)
+		piece(p,Vector3(0.43,0.52,0.06),brass)
+		piece(p+Vector3.BACK*0.04,Vector3(0.37,0.46,0.02),linen)
+		piece(p+Vector3.BACK*0.06,Vector3(0.29,0.33,0.02),Color("385464"))
+		city.cylinder(self,0.07,0.07,0.02,p+Vector3(0,0.06,0.08),linen).rotation.x=PI/2
+	# Wardrobe and reading sofa leave the central aisle free.
+	piece(Vector3(5,1.21,-1.7),Vector3(1.18,2.42,2.45),trim,true)
+	for side in [-1,1]:
+		piece(Vector3(4.38,1.22,-1.7+side*0.58),Vector3(0.09,2.18,1.1),accent)
+		piece(Vector3(4.29,1.24,-1.7+side*0.17),Vector3(0.09,0.29,0.045),brass)
+		piece(Vector3(4.2,0.47,2.35+side*0.65),Vector3(1.3,0.32,1.26),Color("34655d"))
+	piece(Vector3(4.2,0.2,2.35),Vector3(1.36,0.4,2.7),trim,true)
+	piece(Vector3(4.78,0.82,2.35),Vector3(0.27,0.8,2.7),Color("214d4a"))

@@ -416,7 +416,11 @@ func open(id:String)->void:
 			text_at(t("Aciertos %d    Intentos %d / 5","Encerts %d    Intents %d / 5")%[hits,beats],490,437,600,70,25,TEAL)
 			btn(t("Golpear","Pica"),punch)
 			btn(t("Salir","Surt"),close)
+		"pont":
+			pont_page()
 		"phone":
+			if g.venues.inside in [14,16,32]:
+				btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			if g.venues.inside in range(15,27) or g.venues.inside>=31:
 				var game_name:String=[t("Archivo","Arxiu"),t("Ritmo","Ritme"),t("Melodía","Melodia"),"",t("Revelado","Revelatge")][(g.venues.inside-15)/4]
 				btn(t("Reto","Repte")+"   /   "+game_name,start_activity)
@@ -496,10 +500,11 @@ func open(id:String)->void:
 			btn(t("Publicar la prueba","Publica la prova"),func():c.decide(true);close())
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
+			btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
 			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;close())
 			btn(t("Volver","Torna"),open.bind("phone"))
-			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,390,350,180,19)
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,420,350,180,19)
 			var map:=Control.new()
 			layer.add_child(map)
 			map.position=Vector2(482,145)
@@ -716,3 +721,73 @@ func print_plate(panel:Control)->void:
 	panel.draw_circle(Vector2(246,73),14,Color(high,high,high))
 	panel.draw_line(Vector2(246,61),Vector2(246,73),Color.BLACK,2)
 	panel.draw_line(Vector2(246,73),Vector2(253,79),Color.BLACK,2)
+
+const PONT_STOPS:=[14,16,32,14,14]
+func pont_page()->void:
+	var step:int=c.pont_step
+	var site:int=PONT_STOPS[step]
+	var here:bool=g.venues.inside==site
+	var lead:=[t("Una carta sin sello","Una carta sense segell"),"Mercè · Casa del Pont","Nil · Arxiu del Nord","Rosa · Taller del Vidre",t("El cuarto del puente","La cambra del pont")]
+	var journal:=[
+		t("Una carta te espera en Casa del Pont. Entra a pie y abre La llave del puente en el teléfono.","T’espera una carta a Casa del Pont. Entra a peu i obre La clau del pont al telèfon."),
+		t("«Tu padre pagaba por una habitación que nunca usaba. El contrato está en el Arxiu del Nord. Pregunta por Nil.»","«El teu pare pagava per una habitació que mai no feia servir. El contracte és a l’Arxiu del Nord. Pregunta per en Nil.»"),
+		t("«En el registro solo figura un espejo. Bajo el azogue hay dos cifras. Rosa, en el Taller del Vidre, sabrá leerlas.»","«Al registre només hi figura un mirall. Sota l’argent hi ha dues xifres. La Rosa, al Taller del Vidre, sabrà llegir-les.»"),
+		t("«En el espejo se lee 71. Para abrir el cajón de Casa del Pont invierte el orden. Tu padre guardó algo dentro.»","«Al mirall s’hi llegeix 71. Per obrir el calaix de Casa del Pont inverteix l’ordre. El teu pare hi va guardar alguna cosa.»"),
+		t("El cajón guarda la llave de tu casa y una foto de mañana. En ella ya estás mirando la foto. Has recibido 350 CR.","El calaix guarda la clau de casa teva i una foto de demà. Ja hi surts mirant la foto. Has rebut 350 CR.")]
+	text_at(t("LA LLAVE DEL PUENTE","LA CLAU DEL PONT")+"    /    %d · 4"%step,480,172,705,48,20,TEAL)
+	text_at(lead[step],480,234,700,70,30,GOLD)
+	text_at(journal[step],480,314,680,200,23)
+	text_at(g.venues.NAMES[site]+"   ·   "+(t("Dentro","A dins") if here else t("Destino","Destí")),480,540,680,55,19,TEAL)
+	if here and step<3:
+		btn([t("Leer la carta","Llegeix la carta"),t("Hablar con Nil","Parla amb en Nil"),t("Hablar con Rosa","Parla amb la Rosa")][step],pont_advance.bind(step,0))
+	elif here and step==3:
+		for key in [71,11,17]:btn(t("Cajón","Calaix")+"   /   "+str(key),pont_advance.bind(step,key))
+	elif here and g.venues.at_home:
+		btn(t("Dormir 6 h · Gratis","Dorm 6 h · De franc"),flat_service.bind(true))
+		btn(t("Cambiar chaqueta","Canvia la jaqueta"),flat_service.bind(false))
+		btn(t("Volver a la habitación","Torna a la cambra"),close)
+	elif here:
+		btn(t("Entrar en mi casa","Entra a casa"),func():g.venues.enter_flat();close())
+	elif g.venues.inside<0 and not g.patrol.level and not g.stolen and not g.cargo and c.phase==0:
+		btn(t("Marcar en exploración libre","Marca en exploració lliure"),venue_pin.bind(site))
+	else:
+		text_at(t("Sal del local y termina el tramo antes de marcar el destino.","Surt del local i acaba el tram abans de marcar el destí."),70,265,350,160,18)
+	btn(t("Volver al teléfono","Torna al telèfon"),open.bind("phone"))
+
+func pont_advance(expected:int,key:int)->void:
+	if page!="pont" or expected!=c.pont_step or expected>=4 or g.venues.inside!=PONT_STOPS[expected]:return
+	if expected==3 and key!=17:
+		message=t("El cajón no cede. Lee de nuevo la pista de Rosa.","El calaix no cedeix. Torna a llegir la pista de la Rosa.")
+		open("pont")
+		return
+	var reward:=350 if expected==3 else 0
+	c.pont_step+=1
+	c.cash+=reward
+	if not c.save():
+		c.pont_step=expected
+		c.cash-=reward
+		message=t("No se pudo guardar. Vuelve a intentarlo.","No s’ha pogut desar. Torna-ho a provar.")
+	elif pinned==20+PONT_STOPS[expected]:
+		pinned=-1
+	open("pont")
+
+func flat_service(rest:bool)->void:
+	if page!="pont" or not g.venues.at_home or c.pont_step!=4:return
+	var old:=[c.health,c.energy,g.climate.hour,g.venues.coat]
+	if rest:
+		c.health=100
+		c.energy=100
+		g.climate.hour=fposmod(g.climate.hour+6,24)
+	else:
+		g.venues.coat=(g.venues.coat+1)%3
+	if not c.save():
+		c.health=old[0]
+		c.energy=old[1]
+		g.climate.hour=old[2]
+		g.venues.coat=old[3]
+		message=t("No se pudo guardar.","No s’ha pogut desar.")
+		open("pont")
+		return
+	g.jacket.material_override.albedo_color=Color(["384f54","b73c2a","264177"][g.venues.coat])
+	close()
+	g.note(t("Descanso completo","Descans complet") if rest else t("Chaqueta cambiada","Jaqueta canviada"))

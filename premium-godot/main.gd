@@ -756,6 +756,7 @@ func prompt()->String:
 		return k[4]+" / Y   ·   "+action
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
+		if venues.at_home:return k[4]+" / Y   ·   "+campaign.tr2("Casa y descanso","Casa i descans")+"    "+k[5]+"   ·   "+campaign.tr2("Salir","Sortir")
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
 		if venues.inside in range(15,27) or venues.inside>=31:return action+campaign.tr2("     J   Reto","     J   Repte")

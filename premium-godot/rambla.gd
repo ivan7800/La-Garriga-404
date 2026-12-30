@@ -32,12 +32,28 @@ func begin(city:Node3D)->void:
 	bulbs.emission=Color("ffb563")
 	bulbs.albedo_color=Color("ffeac2")
 
+const POSTS:=[0,118,244]
+
+static func post(step:int)->Vector3:
+	var z:int=POSTS[step]
+	return Vector3(centre(z)+(4.08 if z==0 else 2.9),0,z)
+
 func shop(front:Vector3,x:Vector3,n:Vector3,label:Label3D)->void:
 	var i:=displays%4
 	displays+=1
 	signs.append(label)
 	label.text=NAMES[i]
 	var p:=front+n*0.065+Vector3.UP*0.052
+	# Planters flanking the display. Keep the centre clear for entrances.
+	for side in [-1,1]:
+		var pot:Vector3=p+x*side*1.12+n*0.14
+		c.ledge(pot,x,n,0.22,0.32,0.32,Color("99543b"))
+		c.ledge(pot+Vector3.UP*0.29,x,n,0.25,0.35,0.07,Color("cf835b"))
+		for j in 3:
+			var sprig:Vector3=pot+x*(j-1)*0.14+Vector3.UP*0.36+n*0.05
+			var h:=0.19 if j==1 else 0.11
+			c.ledge(sprig,x,n,0.082,0.22,h,Color("416436"))
+			c.ledge(sprig+Vector3.UP*h+n*0.08,x,n,0.052,0.11,0.075,Color("e95041") if i%2 else Color("ffc251"))
 	var corners:=[p-x*1.35,p+x*1.35,p+x*1.35+Vector3.UP*1.956,p-x*1.35+Vector3.UP*1.956]
 	var uv:=[Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
 	for k in [0,1,2,0,2,3]:
@@ -99,6 +115,19 @@ func lamp(p:Vector3,side:int)->void:
 	for j in 6:
 		var post:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.187
 		c.cylinder(base,0.014,0.014,0.444,post+Vector3.UP*4.05,iron,5)
+	if side==1 and int(p.z) in POSTS:
+		c.box(base,Vector3(0.13,0.88,0.62),Vector3(-0.1,1.66,0),bronze)
+		c.box(base,Vector3(0.14,0.81,0.55),Vector3(-0.11,1.66,0),iron)
+		var plaque:=Label3D.new()
+		plaque.text="RÀDIO\n404\n• %02d •"%(POSTS.find(int(p.z))+1)
+		plaque.position=Vector3(-0.19,1.66,0)
+		plaque.rotation.y=-PI/2
+		plaque.pixel_size=0.003
+		plaque.font_size=42
+		plaque.modulate=Color("ffdf96")
+		plaque.visibility_range_end=38
+		plaque.outline_modulate=Color("182a2d")
+		base.add_child(plaque)
 	c.bake_parts(base,145)
 	var diffuser:MeshInstance3D=c.cylinder(base,0.181,0.154,0.415,Vector3.UP*4.05,Color.WHITE,6)
 	diffuser.material_override=bulbs

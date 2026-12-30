@@ -106,3 +106,27 @@ func tune()->AudioStreamPlayer:
 	add_child(player)
 	player.play()
 	return player
+
+# A short burst of filtered receiver noise. No external sound assets.
+func receiver(gain_db:float)->void:
+	if muted or gain_db<=-79:return
+	var player:=AudioStreamPlayer.new()
+	var clip:=AudioStreamWAV.new()
+	clip.mix_rate=16000
+	clip.format=AudioStreamWAV.FORMAT_16_BITS
+	var samples:=PackedByteArray()
+	samples.resize(24000)
+	var rng:=RandomNumberGenerator.new()
+	var previous:=0.0
+	for i in 12000:
+		var noise:=rng.randf_range(-1,1)
+		var envelope:=minf(1.0,i/160.0)*(1.0-i/12000.0)
+		if i>3100 and i<4700:envelope*=0.05
+		samples.encode_s16(i*2,int((noise-previous)*envelope*9500))
+		previous=noise
+	clip.data=samples
+	player.stream=clip
+	player.volume_db=gain_db-12
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

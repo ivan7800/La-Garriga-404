@@ -94,8 +94,34 @@ func apply_quality()->void:
 	scaling.reset()
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
+func signal_route()->bool:
+	return campaign.mode==3 and menu.pinned<0 and campaign.signal_step in [1,2]
+
+func near_signal()->bool:
+	return campaign.mode==3 and campaign.signal_step<3 and not driving and venues.inside<0 and patrol.level==0 and character.position.distance_to(city.avenue.post(campaign.signal_step))<3.2
+
+func inspect_signal()->bool:
+	var step:int=campaign.signal_step
+	var reward:=250 if step==2 else 0
+	campaign.signal_step+=1
+	campaign.cash+=reward
+	if not campaign.save():
+		campaign.signal_step=step
+		campaign.cash-=reward
+		note(campaign.tr2("Error al guardar · Reintenta","Error en desar · Torna-ho a provar"))
+		return false
+	var messages:=[
+		campaign.tr2("Una voz entre la estática. «Busca el segundo poste».","Una veu entre sorolls. «Busca el segon pal»."),
+		campaign.tr2("Es tu voz. «En el último poste, corta el cable».","És la teva veu. «A l’últim pal, talla el cable»."),
+		campaign.tr2("Cortas el cable. Tu voz sigue hablando. +250 CR","Talles el cable. La teva veu encara parla. +250 CR")]
+	ambience.receiver(prefs.gain(0))
+	note(messages[step])
+	notice_seconds=6
+	route()
+	return true
+
 func has_target()->bool:
-	return campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
+	return signal_route() or campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
 func clear_hire()->void:
 	if is_instance_valid(hired):
 		hired.hide()
@@ -688,6 +714,7 @@ func create_marker()->void:
 	var loc:=Label3D.new();loc.text="+";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
+	if signal_route():return city.avenue.post(campaign.signal_step)
 	if campaign.active():return campaign.location()
 	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
 		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
@@ -703,6 +730,7 @@ func target_position()->Vector3:
 	return CASELLES
 func objective()->String:
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if signal_route():return campaign.tr2("Radio 404 · Poste %d/3 · A pie","Ràdio 404 · Pal %d/3 · A peu")%(campaign.signal_step+1)
 	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
 	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
@@ -720,6 +748,9 @@ func objective()->String:
 func prompt()->String:
 	var k:String=prefs.letters
 	if scenery.incident_help_available(self):return k[4]+" / Y   ·   "+campaign.tr2("Ayudar a emergencias","Ajudar emergències")
+	if near_signal():
+		var action:=campaign.tr2("Cortar cable","Tallar cable") if campaign.signal_step==2 else campaign.tr2("Escuchar Radio 404","Escoltar Ràdio 404")
+		return k[4]+" / Y   ·   "+action
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
@@ -929,6 +960,7 @@ func drive(dt:float)->void:
 func interact()->bool:
 	if film.remaining>0:return false
 	if scenery.resolve_incident(self):return true
+	if near_signal():return inspect_signal()
 	if campaign.interact():return true
 	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:
 		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))

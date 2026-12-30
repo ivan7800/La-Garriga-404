@@ -9,7 +9,7 @@ on:
       linux_image:
         description: Linux runner image
         type: choice
-        default: ubuntu-24.04
+        default: ubuntu-22.04
         options:
           - ubuntu-24.04
           - ubuntu-22.04
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
-    runs-on: ${{ inputs.linux_image || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     outputs:
       benchmark: ${{ steps.scope.outputs.benchmark }}
     steps:
@@ -89,7 +89,7 @@ jobs:
   render-benchmark:
     needs: test
     if: needs.test.outputs.benchmark == 'true'
-    runs-on: ${{ inputs.linux_image || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     timeout-minutes: 12
     steps:
       - uses: actions/download-artifact@v4
@@ -151,7 +151,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [test, windows]
-    runs-on: ${{ inputs.linux_image || 'ubuntu-24.04' }}
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     permissions:
       contents: read
       pages: write

@@ -685,6 +685,7 @@ func setup_light()->void:
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
 	add_child(climate)
 	climate.setup(city,env,sun)
+	city.avenue.trading(climate.hour,campaign.ca)
 var rig=preload("res://rig.gd").new()
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
@@ -800,7 +801,7 @@ func _physics_process(dt:float)->void:
 		if paused:menu.close()
 		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
 	if paused:
-		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
+		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music,ambience.cups]:sound.volume_db=-80
 		return
 	if prefs.adaptive and not test_mode:
 		var viewport:=get_viewport()
@@ -812,8 +813,9 @@ func _physics_process(dt:float)->void:
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
 	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
+	city.avenue.trading(climate.hour,campaign.ca)
 	scenery.urban_tick(self,dt)
-	ambience.mix(self)
+	ambience.mix(self,dt)
 	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:
 		beam.transform=car.transform

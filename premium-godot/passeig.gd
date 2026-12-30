@@ -34,6 +34,7 @@ func show(g:Node3D,scene:int)->void:
 	c.wetness=1.0 if rainy else 0.0
 	c.env.fog_density=0.010 if rainy else 0.002
 	c.advance(0)
+	g.city.avenue.trading(c.hour,g.campaign.ca)
 	g.cam.position=PLACES[spot]
 	g.cam.look_at(TARGETS[spot])
 	g.cam.fov=61 if spot!=3 else 52
@@ -53,6 +54,7 @@ func finish(g:Node3D,keep_weather:=false)->void:
 		c.elapsed=saved.elapsed
 		c.env.fog_density=saved.fog
 		c.advance(0)
+	g.city.avenue.trading(c.hour,g.campaign.ca)
 	for item in hidden:item.show()
 	hidden.clear()
 	g.city.refresh_detail(g.cam.position,g.quality)

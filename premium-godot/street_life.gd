@@ -91,6 +91,7 @@ func populate(owner_game: Node3D) -> void:
 					if actors.all(func(other): return other.body.position.distance_to(body.position)>10.0): break
 				body.look_at(curve.sample_baked(fposmod(actor.distance+1.0,actor.length)))
 			else:
+				actor.cafe_seen=false
 				body.position = a.lerp(b,0.18+0.12*(count%5))
 				body.look_at(b)
 			actors.append(actor)
@@ -118,13 +119,13 @@ func make_loop(points:Array) -> Curve3D:
 
 # Compare every car against the same snapshot. Hidden, borrowed cars are
 # excluded. Only brake behind traffic in this lane, with a progressive gap.
-func following_speed(pos:Vector3, heading:Vector3, speed:float) -> float:
+func following_speed(pos:Vector3, heading:Vector3, speed:float, wetness:=0.0) -> float:
 	for other in traffic_positions:
 		var gap := other-pos
 		if gap.length_squared()>100.0:continue
 		var forward := gap.dot(heading)
 		if forward>0 and absf(gap.cross(heading).y)<1.9:
-			speed=minf(speed,maxf(0.0,(forward-4.9)*1.6))
+			speed=minf(speed,maxf(0.0,(forward-4.9-wetness*1.25)*1.6))
 	return speed
 
 func obstacle_ahead(pos:Vector3,heading:Vector3,other:Vector3,motor:bool)->bool:
@@ -190,7 +191,7 @@ func advance(dt:float) -> void:
 				blocked = true
 				break
 		if actor.motor:
-			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed)
+			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed*(1.0-0.16*game.climate.wetness),game.climate.wetness)
 			actor.pace=move_toward(actor.pace,target,dt*(12 if target<actor.pace else 3))
 			var amount:float=actor.pace*dt
 			actor.travelled+=amount
@@ -207,6 +208,15 @@ func advance(dt:float) -> void:
 			continue
 		var animate:=body.position.distance_squared_to(eye)<animate_sq
 		if panic:actor.wait=0.0
+		if not actor.cafe_seen and not panic and not wet and not blocked and actor.wait<=0 and not shift and city.avenue.service>0 and absf(body.position.z)<40:
+			var cafe:int=city.avenue.nearest_cafe(body.position,3.8)
+			if cafe>=0:
+				var point:Vector3=city.avenue.cafes[cafe].position
+				point.y=body.position.y
+				if body.position.distance_squared_to(point)>0.1:
+					body.look_at(point)
+					actor.wait=3.6 if lunch else 1.8
+					actor.cafe_seen=true
 		if actor.wait>0 or blocked:
 			actor.wait=maxf(0,actor.wait-dt)
 			if not animate:continue
@@ -219,6 +229,7 @@ func advance(dt:float) -> void:
 				joint.rotation.x=lerpf(joint.rotation.x,1.18 if gesture else 0.0,ease)
 			continue
 		if body.position.distance_squared_to(goal)<0.0144:
+			actor.cafe_seen=false
 			if not panic:
 				var work:bool=hour>=8 and hour<18
 				actor.wait=[0.6,3.8,6.0][actor.routine] if work else [4.0,1.2,2.0][actor.routine]

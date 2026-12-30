@@ -46,6 +46,8 @@ func shop(front:Vector3,x:Vector3,n:Vector3,label:Label3D)->void:
 	displays+=1
 	signs.append(label)
 	label.text=NAMES[i]
+	if i==3 and absf(front.z)<32 and absf(front.x)>8 and absf(n.x)>0.95:
+		terrace(front,n)
 	var p:=front+n*0.065+Vector3.UP*0.052
 	# Planters flanking the display. Keep the centre clear for entrances.
 	for side in [-1,1]:
@@ -225,3 +227,68 @@ func view(camera:Camera3D,wet:float,indoors:bool)->void:
 	if rain.visible:
 		rain.position=camera.global_position
 		rain.multimesh.visible_instance_count=int([0,440,990,1500][level]*wet)
+
+# Only the three broad forecourts at the north end have room for seating.
+var cafes:Array[Node3D]=[]
+var menus:Array[Label3D]=[]
+var service:=-1
+var menu_ca:=false
+const MENU_ES:=["CERRADO","DESAYUNOS","MENÚ DEL DÍA","MERIENDA","TAPAS"]
+const MENU_CA:=["TANCAT","ESMORZARS","MENÚ DEL DIA","BERENAR","TAPES"]
+
+func terrace(front:Vector3,n:Vector3)->void:
+	var patio:=Node3D.new()
+	add_child(patio)
+	patio.position=front+n*1.45
+	patio.rotation.y=atan2(n.x,n.z)
+	cafes.append(patio)
+	var metal:=Color("234342")
+	var wood:=Color("b66a3f")
+	var linen:=Color("f7e6be")
+	for side in [-1,1]:
+		var origin:=Vector3(side*1.17,0.03,0)
+		c.cylinder(patio,0.21,0.24,0.055,origin,metal)
+		c.cylinder(patio,0.036,0.048,0.68,origin+Vector3.UP*0.35,metal)
+		c.cylinder(patio,0.37,0.37,0.065,origin+Vector3.UP*0.71,wood,16)
+		for seat in [-1,1]:
+			var p:Vector3=origin+Vector3.RIGHT*seat*0.61
+			for dx in [-0.15,0.15]:
+				for dz in [-0.14,0.14]:
+					c.box(patio,Vector3(0.035,0.43,0.035),p+Vector3(dx,0.215,dz),metal)
+			c.box(patio,Vector3(0.39,0.05,0.38),p+Vector3.UP*0.44,wood)
+			c.box(patio,Vector3(0.04,0.38,0.36),p+Vector3(seat*0.18,0.63,0),metal)
+			c.cylinder(patio,0.084,0.084,0.014,origin+Vector3(seat*0.21,0.75,0),linen)
+			c.cylinder(patio,0.051,0.032,0.073,origin+Vector3(seat*0.21,0.79,0),linen)
+			c.cylinder(patio,0.042,0.042,0.004,origin+Vector3(seat*0.21,0.828,0),Color("512619"))
+	c.bake_parts(patio,62)
+	var sign:=Label3D.new()
+	add_child(sign)
+	sign.position=front+n*0.18+Vector3.UP*1.46
+	sign.rotation.y=patio.rotation.y
+	sign.font_size=42
+	sign.pixel_size=0.0035
+	sign.modulate=Color("ffe1a0")
+	sign.outline_size=10
+	sign.visibility_range_end=28
+	menus.append(sign)
+
+func trading(hour:float,ca:bool)->void:
+	var slot:=0
+	if hour>=8 and hour<22:
+		slot=1 if hour<13 else (2 if hour<16 else (3 if hour<19 else 4))
+	if slot==service and ca==menu_ca:return
+	service=slot
+	menu_ca=ca
+	for i in cafes.size():
+		cafes[i].visible=slot!=0
+		menus[i].text=(MENU_CA if ca else MENU_ES)[slot]
+
+func nearest_cafe(at:Vector3,radius:float)->int:
+	var best:=radius*radius
+	var index:=-1
+	for i in cafes.size():
+		var d:=at.distance_squared_to(cafes[i].position)
+		if d<best:
+			index=i
+			best=d
+	return index

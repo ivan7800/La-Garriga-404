@@ -5,14 +5,23 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      linux_image:
+        description: Linux runner image
+        type: choice
+        default: ubuntu-22.04
+        options:
+          - ubuntu-24.04
+          - ubuntu-22.04
+          - ubuntu-latest
 permissions:
   contents: read
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     outputs:
       benchmark: ${{ steps.scope.outputs.benchmark }}
     steps:
@@ -80,7 +89,7 @@ jobs:
   render-benchmark:
     needs: test
     if: needs.test.outputs.benchmark == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     timeout-minutes: 12
     steps:
       - uses: actions/download-artifact@v4
@@ -142,7 +151,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [test, windows]
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.linux_image || 'ubuntu-22.04' }}
     permissions:
       contents: read
       pages: write
@@ -157,3 +166,19 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published release
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -eu
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "${SITE%/}/version.json?run=${GITHUB_RUN_ID}-$attempt" -o "$RUNNER_TEMP/release.json" &&
+               jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and (.build | length == 20)' "$RUNNER_TEMP/release.json"; then
+              echo "Pages confirmed $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages did not return the deployed commit"
+          exit 1

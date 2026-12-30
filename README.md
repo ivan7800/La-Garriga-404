@@ -1,8 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.14 · Gameplay Revolution**
+**El precio del silencio · Godot 4.8 · Alpha 0.20 · Casa del Pont**
 
-**Alpha 0.14** · En OVERDRIVE, los daños y la transferencia de peso influyen en la frenada y el agarre. En la campaña, el tráfico frena progresivamente y el indicador del rival avisa antes del ataque. Consulta [las pruebas de esta edición](qa/014/README.md).
+**Alpha 0.20** · Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
+
+**Historial · Alpha 0.14** · En OVERDRIVE, los daños y la transferencia de peso influyen en la frenada y el agarre. En la campaña, el tráfico frena progresivamente y el indicador del rival avisa antes del ataque. Consulta [las pruebas de esta edición](qa/014/README.md).
 
 **Omega 404 · OVERDRIVE.** Desde Inicio elige OVERDRIVE / El Passeig. Usa Tab para alternar carrera y huida, R para reiniciar y Esc para volver. El piloto guarda sus récords por separado. Consulta la [guía de prueba](HUMAN_PLAYTEST.md), los [resultados](QA-404.md) y el [estado de aceptación](ACCEPTANCE_GATES.md).
 **En móvil.** Abre [Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) en el navegador y usa la pantalla horizontal. En OVERDRIVE, mantén GAS o FRENO pulsado; puedes combinar GAS con las flechas para girar. ATRÁS, N₂O y ± completan los controles.

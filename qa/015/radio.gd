@@ -32,6 +32,10 @@ func run():
 		check(c.signal_step==i+1,"restore")
 		if i<2:check(g.target_position()==g.city.avenue.post(i+1),"GPS")
 	check(c.cash==before+250 and not g.signal_route(),"payout")
-	await create_timer(1.2).timeout
+	# The audio mixer runs on wall time even with --fixed-fps.
+	var deadline:=Time.get_ticks_msec()+1200
+	while Time.get_ticks_msec()<deadline:
+		OS.delay_msec(8)
+		await process_frame
 	await g.drain_audio()
 	quit(1 if failed else 0)

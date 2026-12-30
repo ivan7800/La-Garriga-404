@@ -122,6 +122,8 @@ func start(target:Vector3,severity:int,exit:Vector3=Vector3.INF)->void:
 	stop()
 	level=severity
 	last_seen=target
+	intercept=target
+	closure=target
 	sight=true
 	lost=0
 	var origin:=network.get_closest_point(target)
@@ -182,8 +184,9 @@ func advance(target:Vector3,dt:float)->String:
 			if roadblock.visible:closure=junction(target,speed)
 			last_seen=target
 		plan(self,last_seen,trail)
-		if roadblock.visible:plan(roadblock,closure if sight else last_seen,blocking_path)
-		if backup.visible:plan(backup,intercept if sight else last_seen,support_path)
+		# On losing sight, cover the predicted exit instead of stacking all units.
+		if roadblock.visible:plan(roadblock,closure if sight or (lost<2.0 and closure!=Vector3.ZERO) else last_seen,blocking_path)
+		if backup.visible:plan(backup,intercept if sight or (lost<1.2 and intercept!=Vector3.ZERO) else last_seen,support_path)
 		refresh=0.32 if level>=2 else 0.45
 	lost=0.0 if sight else lost+dt
 	chase(self,trail,(6+2*level)*dt)

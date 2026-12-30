@@ -198,6 +198,7 @@ func checkpoint()->void:
 	notice_seconds=4.0
 
 var hud:Control
+var feedback:=preload("res://road_feedback.gd").new()
 var population = preload("res://street_life.gd").new()
 var steering := 0.0
 const KIOSK := Vector3(-6.0,0,-38.7)
@@ -494,6 +495,7 @@ func _ready()->void:
 	if loader:await loader.stage(2,"Preparando vehículos y peatones")
 	add_child(ambience)
 	setup_guide()
+	add_child(feedback)
 	add_child(population)
 	population.populate(self)
 	character.collision_mask=3
@@ -835,7 +837,9 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("swap"):swap()
 	population.advance(dt)
 	if driving:drive(dt)
-	else:walk(dt)
+	else:
+		if feedback.active:feedback.release_car()
+		walk(dt)
 	if campaign.mode==0 and not patrol.level and stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
 	if campaign.mode==0 and not patrol.level and stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
 	if campaign.mode==0 and not patrol.level and stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
@@ -900,11 +904,13 @@ func drive(dt:float)->void:
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else lerpf(4.4,3.3,clampf(absf(car_speed)/21,0,1))))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
 	var angle:=steering*(1.0-wear.y*0.0038)*lerpf(0.54,0.15,speed_ratio)
-	var wheelbase:float=model[5] if not model.is_empty() else 2.77
+	var wheelbase:float=model[5] if not model.is_empty() else (2.65 if car==red else 2.77)
 	car.rotation.y-=car_speed*tan(angle)/wheelbase*dt
-	if not model.is_empty():
+	if not model.is_empty() or car==red or car==blue:
 		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
-		var slip:=maxf(0,absf(lateral)-(9.8-climate.wetness*3.4-wear.w*0.045))
+		var grip:float=9.8-climate.wetness*3.4-wear.w*0.045
+		if Input.is_action_pressed("jump_brake"):grip*=0.58
+		var slip:=maxf(0,absf(lateral)-grip)
 		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
 	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
@@ -943,7 +949,7 @@ func drive(dt:float)->void:
 		w.rotation.x-=car_speed*dt/0.36
 		var spring:=float(w.get_meta("compression",0.0))
 		var velocity:=float(w.get_meta("spring_v",0.0))
-		var load:=suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*body_roll*0.04
+		var load:=feedback.bump(w.global_position)+suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*body_roll*0.04
 		velocity+=((load-spring)*155-velocity*16)*dt
 		spring=clampf(spring+velocity*dt,-0.064,0.058)
 		w.set_meta("compression",spring)
@@ -958,6 +964,8 @@ func drive(dt:float)->void:
 		bonnet.position.z=-1.23+dent*0.14
 		car.get_node("Smoke").visible=dent>=0.65
 		car.get_node("Smoke").position.y=1.44+0.12*sin(climate.elapsed*6)
+	var braking:=Input.is_action_pressed("jump_brake") or throttle*car_speed<0
+	feedback.update_car(car,dt,car_speed,braking,skid.length_squared()>2.25 or (braking and absf(car_speed)>12),wear.z*0.01)
 	yaw=car.rotation.y
 func interact()->bool:
 	if film.remaining>0:return false
@@ -991,6 +999,7 @@ func interact()->bool:
 	elif campaign.mode==0 and stage==4:stage=5
 	return true
 func reset_position()->void:
+	feedback.reset()
 	campaign.cancel()
 	venues.leave()
 	reset_fleet()
@@ -1025,13 +1034,18 @@ func update_camera(dt:float)->void:
 	if venues.inside>=0:
 		dist=minf(dist,3.55)
 		elevation=minf(elevation,1.52)
+	var lead:=Vector3.ZERO
+	if driving and camera_mode in [0,1] and not prefs.calm:
+		var pace:=smoothstep(3,24,absf(car_speed))
+		dist+=0.8*pace
+		lead=(-car.basis.z*car_speed+skid)*0.105*pace
 	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
 	# Check the interpolated position so turning a corner cannot leave the camera behind a wall.
 	desired=cam.position.lerp(desired,1.0-exp(-dt*12.0)) if cam.position.distance_squared_to(origin)<400 else desired
 	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():desired=hit.position+(origin-hit.position).normalized()*0.35
-	cam.position=desired;cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+	cam.position=desired;cam.look_at(origin+lead+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
 # Index segment bounding boxes expanded by a full search radius.
 # If no local result beats the radius, fall back to the full ordered list.
 var blocks:Dictionary={}

@@ -103,6 +103,14 @@ func finish()->void:
 						var bar:Vector3=curb+right*side*(-0.235)+axis*(k-4)*0.046
 						bar.y=0.047
 						c.ledge(bar,axis,right,0.017,0.121,0.009,Color("393836"))
+	# Low segmented speed cushions, sampled by the wheel springs.
+	for z in [-22.0,16.0]:
+		for i in range(-5,6):
+			var at:=Vector3(centre(z+i*0.15),0.05,z+i*0.15)
+			var height:=preload("res://road_feedback.gd").bump(at)
+			for j in 9:
+				var tint:=Color("e9cf87") if j%2==0 and abs(i)>1 else Color("343637")
+				c.ledge(at+Vector3.RIGHT*(j-4)*0.7,Vector3.RIGHT,Vector3.BACK,0.349,0.15,height,tint)
 	c.finish(c.windows,false)
 	setup_halos()
 	setup_rain()

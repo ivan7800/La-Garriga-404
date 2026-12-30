@@ -31,6 +31,9 @@ func setup(game:Node3D)->void:
 		tex.gradient=Gradient.new()
 		tex.gradient.colors=PackedColorArray([Color("153640dd"),Color("081c27aa")])
 		b.texture_normal=tex
+		var pressed:=tex.duplicate(true) as GradientTexture2D
+		pressed.gradient.colors=PackedColorArray([Color("337969ef"),Color("164a49ef")])
+		b.texture_pressed=pressed
 		b.action=d[0]
 		b.position=Vector2(d[2],d[3])
 		var label:=Label.new()
@@ -38,10 +41,45 @@ func setup(game:Node3D)->void:
 		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 		label.text=d[1]
+		b.set_meta("caption",label)
 		label.add_theme_font_size_override("font_size",26)
 		label.mouse_filter=Control.MOUSE_FILTER_IGNORE
 		b.add_child(label)
 	pad.visible=g.touch
+
+func refresh_pad()->void:
+	if not pad.visible:return
+	var fight:bool=c.rival.visible and not g.driving
+	var nearby:int=g.venues.nearby()
+	var special:bool=g.scenery.incident_help_available(g) or c.ready_at_site()
+	var words:Dictionary={
+		"forward":"GAS" if g.driving else "↑","back":t("ATRÁS","ENRERE") if g.driving else "↓",
+		"left":"←","right":"→","interact":t("SALIR","SORTIR") if g.driving else t("ACCIÓN","ACCIÓ"),
+		"jump_brake":t("FRENO","FRE") if g.driving else t("SALTAR","SALT"),
+		"run":t("CORRER","CÓRRER"),"strike":t("GOLPE","COP"),"fire":t("DISPARO","TRET"),
+		"cover":t("CUBRIR","COBRIR"),"visit":"LOCAL" if g.venues.inside<0 else t("SALIR","SORTIR"),
+		"camera":"VISTA","repair":"TALLER","swap":t("GARAJE","GARATGE"),
+		"phone":"TEL","pause_game":"II","heal":"+"}
+	for button in pad.get_children():
+		var action:String=button.action
+		var show_key:=true
+		match action:
+			"strike","fire","cover":show_key=fight
+			"run":show_key=not g.driving
+			"heal":show_key=c.kits>0 and c.health<100
+			"repair":show_key=g.parked(g.SHOP) and not g.patrol.level
+			"swap":show_key=g.parked(g.GARAGE) and g.stage>=7 and not g.cargo and not g.patrol.level
+			"visit":show_key=g.venues.inside>=0 or (nearby>=0 and (not g.driving or nearby==2))
+			"interact":show_key=not g.driving or absf(g.car_speed)<=1.3 or special
+		button.visible=show_key or button.is_pressed()
+		var caption:Label=button.get_meta("caption")
+		var word:String=words[action]
+		if action=="interact" and special:word=t("ACCIÓN","ACCIÓ")
+		if action=="visit" and g.driving:word="GASOL."
+		if caption.text!=word:
+			caption.text=word
+			caption.add_theme_font_size_override("font_size",26 if word.length()<=2 else (14 if word.length()>6 else 17))
+
 var binding:=0
 func capture(i:int)->void:
 	binding=i
@@ -92,14 +130,23 @@ func btn(s:String,fn:Callable)->void:
 	layer.add_child(b)
 	b.position=Vector2(70+((row/8)*365),174+(row%8)*57)
 	b.size=Vector2(350,48)
+	if page in ["phone","settings","access"]:
+		b.position=Vector2(70,150+row*49)
+		b.size=Vector2(365,45)
+	if page=="home" and row==8:
+		b.position=Vector2(522,522)
+		b.size=Vector2(400,55)
 	b.text="  "+s
 	b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_size_override("font_size",18)
+	b.add_theme_font_size_override("font_size",18 if s.length()<=33 else 16)
 	for state in ["normal","hover","focus","pressed"]:
 		var style:=StyleBoxFlat.new()
-		style.bg_color=Color("17323b") if state=="normal" else Color("28685d")
+		style.bg_color=Color("112935ed") if state=="normal" else Color("275b57")
+		style.set_corner_radius_all(7)
+		style.content_margin_left=14
+		style.content_margin_right=6
 		style.border_width_left=4
-		style.border_color=TEAL if state=="normal" else GOLD
+		style.border_color=TEAL if state=="normal" and row!=0 else GOLD
 		b.add_theme_stylebox_override(state,style)
 	b.pressed.connect(fn)
 	if row==0:first=b
@@ -155,6 +202,7 @@ func close()->void:
 	g.paused=false
 	g.hud.show()
 	pad.visible=g.touch
+	refresh_pad()
 	g.input_guard=2
 	if not g.test_mode and not g.touch:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if OS.has_feature("web"):print("LG404_PLAY")
@@ -242,10 +290,33 @@ func open(id:String)->void:
 	var background:=ColorRect.new()
 	layer.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.color=Color("08151ef2") if id!="home" else Color("051923bd")
-	text_at("404   /   LA GARRIGA      +      VALLÈS ORIENTAL",70,36,820,34,16,TEAL)
-	text_at("EL PREU DEL SILENCI" if c.ca else "EL PRECIO DEL SILENCIO",68,73,1090,78,43,GOLD)
-	text_at("CR %d  ·  %s %d"%[c.money(),t("Perfil","Perfil"),g.profile],990,39,280,32,18)
+	background.color=Color("07141cf5") if id!="home" else Color("06141b65")
+	if id=="home":
+		var wash:=TextureRect.new()
+		var fade:=GradientTexture2D.new()
+		fade.gradient=Gradient.new()
+		fade.gradient.colors=PackedColorArray([Color("031018fc"),Color("04131bbd"),Color("04131b24")])
+		fade.gradient.offsets=PackedFloat32Array([0.0,0.44,1.0])
+		wash.texture=fade
+		wash.size=Vector2(1280,720)
+		wash.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		layer.add_child(wash)
+	if id in ["home","pause","phone","settings","access"]:
+		var panel:=Panel.new()
+		panel.position=Vector2(468,150)
+		panel.size=Vector2(750,464)
+		panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		var card:=StyleBoxFlat.new()
+		card.bg_color=Color("0a1d27dd")
+		card.border_width_top=2
+		card.border_color=GOLD
+		card.set_corner_radius_all(12)
+		panel.add_theme_stylebox_override("panel",card)
+		layer.add_child(panel)
+	var headings:={"pause":t("Pausa","Pausa"),"phone":t("Teléfono","Telèfon"),"settings":t("Opciones","Opcions"),"access":t("Accesibilidad y sonido","Accessibilitat i so")}
+	text_at("LA GARRIGA VICE    /    404      •      VALLÈS ORIENTAL",70,31,820,34,16,TEAL)
+	text_at(headings.get(id,t("EL PRECIO DEL SILENCIO","EL PREU DEL SILENCI")),68,63,910,78,43,GOLD)
+	text_at("%d CR   /   Perfil %d"%[c.money(),g.profile],965,39,300,32,18)
 	row=0
 	match id:
 		"confirm_mode":
@@ -264,8 +335,12 @@ func open(id:String)->void:
 			if id=="home":
 				row=8
 				btn("OVERDRIVE  /  El Passeig",launch_pilot)
-			text_at(t("Vuelve a El Passeig. Tu padre ha dejado una llave de consigna y diez años de recibos.","Torna al Passeig. El pare ha deixat una clau de consigna i deu anys de rebuts."),520,222,595,180,28)
-			text_at(t("Prólogo · Sigue el anillo dorado. Para entrar directamente en la historia, abre el teléfono.","Pròleg · Segueix l’anell daurat. Per entrar directament a la història, obre el telèfon."),520,425,570,125,20,TEAL)
+			text_at(g.street.to_upper()+"    /    "+g.climate.status(),522,191,645,48,17,TEAL)
+			var resume:bool=id=="pause" or g.stage>0 or c.started
+			text_at(c.title() if resume else t("La llave de tu padre","La clau del teu pare"),520,253,640,94,32,GOLD)
+			text_at(g.objective() if resume else t("Diez años de recibos. Una llave de consigna. Sigue el anillo dorado de El Passeig.","Deu anys de rebuts. Una clau de consigna. Segueix l’anell daurat del Passeig."),522,354,620,130,23)
+			if id=="pause":
+				text_at(t("Historia","Història")+"  %d / 45     ·     "%c.chapter+t("Encargos","Encàrrecs")+"  %d / 80"%c.errands,522,535,630,56,19,TEAL)
 		"slots":
 			for i in range(1,4):
 				var root:String=g.profile_path(i)
@@ -283,6 +358,8 @@ func open(id:String)->void:
 			btn(t("Restablecer teclas","Restableix tecles"),change_option.bind("reset"))
 			btn(t("Volver","Torna"),open.bind("access"))
 		"access":
+			text_at(t("Controles y mezcla","Controls i mescla"),516,201,610,62,29,GOLD)
+			text_at(t("Cada pulsación cambia el volumen un 25 %. El canal de lluvia incluye el ambiente de las terrazas.","Cada pulsació canvia el volum un 25 %. El canal de pluja inclou l’ambient de les terrasses."),516,300,615,190,22)
 			btn(t("Reasignar teclado","Reassigna el teclat"),open.bind("bindings"))
 			for opt in [["contrast","Contraste HUD","Contrast HUD"],["calm","Sin relámpagos","Sense llamps"],["auto_run","Correr automáticamente","Córrer automàticament"],["invert","Invertir eje Y","Inverteix l'eix Y"]]:
 				btn(t(opt[1],opt[2])+"   ·   "+("ON" if g.prefs.get(opt[0]) else "OFF"),change_option.bind(opt[0]))
@@ -290,6 +367,9 @@ func open(id:String)->void:
 				btn(["Ràdio",t("Motor y sirena","Motor i sirena"),t("Lluvia","Pluja")][i]+"   ·   "+str(g.prefs.levels[i]*25)+"%",change_option.bind(str(i)))
 			btn(t("Volver","Torna"),open.bind("settings"))
 		"settings":
+			text_at(t("Pantalla y sonido","Pantalla i so"),516,201,610,62,29,GOLD)
+			text_at(g.scaling.NAMES[g.render_profile()]+"   /   "+str(roundi(g.get_viewport().scaling_3d_scale*100))+"%",516,288,630,54,23,TEAL)
+			text_at(t("En Accesibilidad y sonido puedes cambiar las teclas, aumentar el contraste y ajustar cada volumen.","A Accessibilitat i so pots canviar les tecles, augmentar el contrast i ajustar cada volum."),516,374,610,168,22)
 			btn(t("Accesibilidad y sonido","Accessibilitat i so"),open.bind("access"))
 			btn("Idioma   ·   "+("Català" if c.ca else "Español"),toggle.bind("ca"))
 			btn(t("Gráficos","Gràfics")+"   ·   "+g.scaling.NAMES[g.render_profile()],toggle.bind("quality"))
@@ -350,6 +430,7 @@ func open(id:String)->void:
 				if not g.dispatch():g.note(t("Ve a pie al contacto de conducción y deja libre la calzada.","Ves a peu al contacte de conducció i deixa lliure el carrer.")))
 			btn(t("Recuperar vehículo","Recupera vehicle"),func():g.reset_position();close())
 			btn("Ecos   ·   "+t("Correspondencia","Correspondència"),open.bind("echoes"))
+			btn(t("Volver al juego","Torna al joc"),close)
 			text_at(t("Historia","Història")+"   %02d h %02d min"%[int(c.play_seconds/3600),int(c.play_seconds/60)%60],500,570,600,45,20,TEAL)
 			if g.driving:
 				var wear:Vector4i=g.condition.parts(g.car)
@@ -509,7 +590,13 @@ func dial_lock(i:int)->void:
 	else:open("archive")
 func beat_position()->float:
 	return pingpong((Time.get_ticks_msec()-beat_start)*0.001*(0.68+0.12*beats),1.0)
+var pad_timer:=0.0
 func _process(_dt:float)->void:
+	if page=="" and g.touch:
+		pad_timer-=_dt
+		if pad_timer<=0.0:
+			refresh_pad()
+			pad_timer=0.08
 	if page=="melody" and is_instance_valid(cue):advance_tune(Time.get_ticks_msec()-beat_start)
 	if page=="training" and is_instance_valid(meter):meter.position.x=492+550*beat_position()
 func punch()->void:

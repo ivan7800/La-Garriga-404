@@ -569,8 +569,8 @@ func capture_qa()->void:
 	quality=2
 	apply_quality()
 	tour.begin(self,"home")
-	for i in 4:
-		tour.spot=[0,2,0,1][i]
+	for i in tour.HOURS.size():
+		tour.spot=[0,2,0,1,0][i]
 		tour.show(self,i)
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw

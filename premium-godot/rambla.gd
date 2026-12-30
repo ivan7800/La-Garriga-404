@@ -10,6 +10,9 @@ var signs:Array[Label3D]=[]
 var windows:=SurfaceTool.new()
 var c:Node3D
 var rain:MultiMeshInstance3D
+var halos:=MultiMeshInstance3D.new()
+var halo_material:=StandardMaterial3D.new()
+var lanterns:=PackedVector3Array()
 var level:=1
 var last_light:=-1.0
 
@@ -99,12 +102,14 @@ func finish()->void:
 						bar.y=0.047
 						c.ledge(bar,axis,right,0.017,0.121,0.009,Color("393836"))
 	c.finish(c.windows,false)
+	setup_halos()
 	setup_rain()
 
 func lamp(p:Vector3,side:int)->void:
 	var base:=Node3D.new()
 	add_child(base)
 	base.position=p
+	lanterns.append(p+Vector3.UP*4.05)
 	var iron:=Color("283d3a")
 	var bronze:=Color("ae8043")
 	for piece in [[0.185,0.205,0.14,0.07],[0.094,0.15,0.59,0.425],[0.124,0.127,0.055,0.75],[0.048,0.08,3.0,2.18],[0.14,0.056,0.18,3.71],[0.185,0.132,0.06,3.82],[0.032,0.312,0.172,4.36],[0.034,0.055,0.11,4.50]]:
@@ -115,6 +120,18 @@ func lamp(p:Vector3,side:int)->void:
 	for j in 6:
 		var post:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.187
 		c.cylinder(base,0.014,0.014,0.444,post+Vector3.UP*4.05,iron,5)
+	# Hanging geraniums face away from the lane, above head height.
+	if int(p.z) not in POSTS and int(p.z)%4==0:
+		var arm:=Vector3(side*0.34,2.95,0)
+		c.box(base,Vector3(0.74,0.042,0.05),arm,iron)
+		var hook:=Vector3(side*0.63,2.95,0)
+		c.cylinder(base,0.014,0.014,0.22,hook-Vector3.UP*0.11,bronze,5)
+		var bowl:=hook-Vector3.UP*0.35
+		c.cylinder(base,0.25,0.125,0.22,bowl,Color("974c34"),8)
+		for j in 6:
+			var fringe:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.21
+			c.cylinder(base,0.12,0.07,0.18,bowl+fringe+Vector3.UP*0.10,Color("385734"),5)
+			c.cylinder(base,0.061,0.046,0.078,bowl+fringe*1.25+Vector3.UP*0.19,Color("cf4051"),5)
 	if side==1 and int(p.z) in POSTS:
 		c.box(base,Vector3(0.13,0.88,0.62),Vector3(-0.1,1.66,0),bronze)
 		c.box(base,Vector3(0.14,0.81,0.55),Vector3(-0.11,1.66,0),iron)
@@ -141,6 +158,36 @@ func lamp(p:Vector3,side:int)->void:
 	glow.distance_fade_begin=34
 	glow.distance_fade_length=16
 	c.lamps.append(glow)
+
+func setup_halos()->void:
+	# One instanced draw, depth tested against buildings. No extra light sources.
+	var ramp:=Gradient.new()
+	ramp.offsets=PackedFloat32Array([0.0,0.21,0.55,1.0])
+	ramp.colors=PackedColorArray([Color(1,1,1,0.75),Color(1,1,1,0.32),Color(1,1,1,0.08),Color(1,1,1,0)])
+	var texture:=GradientTexture2D.new()
+	texture.gradient=ramp
+	texture.fill=GradientTexture2D.FILL_RADIAL
+	texture.fill_from=Vector2(0.5,0.5)
+	texture.fill_to=Vector2(1,0.5)
+	halo_material.albedo_texture=texture
+	halo_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	halo_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	halo_material.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	halo_material.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	var quad:=QuadMesh.new()
+	quad.size=Vector2(2.4,2.4)
+	quad.material=halo_material
+	var batch:=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.mesh=quad
+	batch.instance_count=lanterns.size()
+	for i in lanterns.size():
+		batch.set_instance_transform(i,Transform3D(Basis.IDENTITY,lanterns[i]))
+	halos.multimesh=batch
+	halos.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halos.extra_cull_margin=2
+	halos.hide()
+	add_child(halos)
 
 func setup_rain()->void:
 	rain=MultiMeshInstance3D.new()
@@ -171,6 +218,9 @@ func light(dark:float)->void:
 	for label in signs:label.shaded=dark<0.42
 
 func view(camera:Camera3D,wet:float,indoors:bool)->void:
+	halos.visible=level>0 and last_light>0.08 and not indoors and absf(camera.position.x)<105 and camera.position.z>START-105 and camera.position.z<END+105
+	if halos.visible:
+		halo_material.albedo_color=Color(1.0,0.64,0.31,last_light*(0.62+wet*0.33))
 	rain.visible=not indoors and wet>0.04 and level>0
 	if rain.visible:
 		rain.position=camera.global_position

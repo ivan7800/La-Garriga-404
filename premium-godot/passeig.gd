@@ -1,8 +1,8 @@
 extends RefCounted
-const HOURS:=[12.0,17.55,15.2,22.0]
-const FILES:=["noon","sunset","rain","night"]
-const ES:=["Mediodía","Atardecer","Lluvia","Noche"]
-const CA:=["Migdia","Capvespre","Pluja","Nit"]
+const HOURS:=[12.0,17.55,15.2,22.0,22.0]
+const FILES:=["noon","sunset","rain","night","night-rain"]
+const ES:=["Mediodía","Atardecer","Lluvia","Noche","Noche con lluvia"]
+const CA:=["Migdia","Capvespre","Pluja","Nit","Nit amb pluja"]
 const PLACES:=[Vector3(2.94,1.56,0.3),Vector3(-4.65,1.62,-10.65),Vector3(0.7,1.73,87.0),Vector3(11.9,5.6,244.0)]
 const TARGETS:=[Vector3(-2.95,1.38,-8.1),Vector3(-9.45,1.56,-15.58),Vector3(5.2,1.26,116.0),Vector3(10.3,1.5,204.0)]
 var saved:={}
@@ -29,9 +29,10 @@ func show(g:Node3D,scene:int)->void:
 	var c=g.climate
 	c.hour=HOURS[scene]
 	c.elapsed=0
-	c.weather=1 if scene==2 else 0
-	c.wetness=1.0 if scene==2 else 0.0
-	c.env.fog_density=0.010 if scene==2 else 0.002
+	var rainy:=scene in [2,4]
+	c.weather=1 if rainy else 0
+	c.wetness=1.0 if rainy else 0.0
+	c.env.fog_density=0.010 if rainy else 0.002
 	c.advance(0)
 	g.cam.position=PLACES[spot]
 	g.cam.look_at(TARGETS[spot])

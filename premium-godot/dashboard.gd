@@ -111,17 +111,18 @@ func open_tour()->void:
 	open("passeig")
 
 func select_view(i:int)->void:
-	if i==4:g.tour.spot=(g.tour.spot+1)%4
-	elif i==5:
+	var count:int=g.tour.HOURS.size()
+	if i==count:g.tour.spot=(g.tour.spot+1)%4
+	elif i==count+1:
 		g.tour.finish(g,true)
 		close()
 		return
-	elif i==6:
+	elif i==count+2:
 		open(g.tour.source)
 		return
-	g.tour.show(g,i if i<4 else g.tour.index)
+	g.tour.show(g,i if i<count else g.tour.index)
 	tour_title.text="EL PASSEIG   /   "+str(g.tour.spot+1)+" · 04      "+g.climate.status()
-	for j in 4:tour_buttons[j].modulate=Color("f7c275") if j==g.tour.index else Color.WHITE
+	for j in count:tour_buttons[j].modulate=Color("f7c275") if j==g.tour.index else Color.WHITE
 
 func tour_controls()->void:
 	tour_buttons.clear()
@@ -136,10 +137,10 @@ func tour_controls()->void:
 	for i in labels.size():
 		var b:=Button.new()
 		layer.add_child(b)
-		b.position=Vector2(42+172*i,654)
-		b.size=Vector2(163,48)
+		b.position=Vector2(24+155*i,654)
+		b.size=Vector2(147,48)
 		b.text=labels[i]
-		b.add_theme_font_size_override("font_size",18)
+		b.add_theme_font_size_override("font_size",16)
 		b.pressed.connect(select_view.bind(i))
 		tour_buttons.append(b)
 	first=tour_buttons[0]
@@ -255,7 +256,7 @@ func open(id:String)->void:
 			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
 			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))
 			btn(t("Nueva partida / Cargar","Partida nova / Carrega"),open.bind("slots"))
-			btn(t("El Passeig · 4 ambientes","El Passeig · 4 ambients"),open_tour)
+			btn(t("El Passeig · 5 ambientes","El Passeig · 5 ambients"),open_tour)
 			btn(t("Opciones","Opcions"),open.bind("settings"))
 			btn(t("Controles","Controls"),open.bind("help"))
 			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())

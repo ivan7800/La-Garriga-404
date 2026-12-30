@@ -10,6 +10,9 @@ var signs:Array[Label3D]=[]
 var windows:=SurfaceTool.new()
 var c:Node3D
 var rain:MultiMeshInstance3D
+var halos:=MultiMeshInstance3D.new()
+var halo_material:=StandardMaterial3D.new()
+var lanterns:=PackedVector3Array()
 var level:=1
 var last_light:=-1.0
 
@@ -32,12 +35,30 @@ func begin(city:Node3D)->void:
 	bulbs.emission=Color("ffb563")
 	bulbs.albedo_color=Color("ffeac2")
 
+const POSTS:=[0,118,244]
+
+static func post(step:int)->Vector3:
+	var z:int=POSTS[step]
+	return Vector3(centre(z)+(4.08 if z==0 else 2.9),0,z)
+
 func shop(front:Vector3,x:Vector3,n:Vector3,label:Label3D)->void:
 	var i:=displays%4
 	displays+=1
 	signs.append(label)
 	label.text=NAMES[i]
+	if i==3 and absf(front.z)<32 and absf(front.x)>8 and absf(n.x)>0.95:
+		terrace(front,n)
 	var p:=front+n*0.065+Vector3.UP*0.052
+	# Planters flanking the display. Keep the centre clear for entrances.
+	for side in [-1,1]:
+		var pot:Vector3=p+x*side*1.12+n*0.14
+		c.ledge(pot,x,n,0.22,0.32,0.32,Color("99543b"))
+		c.ledge(pot+Vector3.UP*0.29,x,n,0.25,0.35,0.07,Color("cf835b"))
+		for j in 3:
+			var sprig:Vector3=pot+x*(j-1)*0.14+Vector3.UP*0.36+n*0.05
+			var h:=0.19 if j==1 else 0.11
+			c.ledge(sprig,x,n,0.082,0.22,h,Color("416436"))
+			c.ledge(sprig+Vector3.UP*h+n*0.08,x,n,0.052,0.11,0.075,Color("e95041") if i%2 else Color("ffc251"))
 	var corners:=[p-x*1.35,p+x*1.35,p+x*1.35+Vector3.UP*1.956,p-x*1.35+Vector3.UP*1.956]
 	var uv:=[Vector2(0,1),Vector2(1,1),Vector2(1,0),Vector2(0,0)]
 	for k in [0,1,2,0,2,3]:
@@ -82,13 +103,23 @@ func finish()->void:
 						var bar:Vector3=curb+right*side*(-0.235)+axis*(k-4)*0.046
 						bar.y=0.047
 						c.ledge(bar,axis,right,0.017,0.121,0.009,Color("393836"))
+	# Low segmented speed cushions, sampled by the wheel springs.
+	for z in [-22.0,16.0]:
+		for i in range(-5,6):
+			var at:=Vector3(centre(z+i*0.15),0.05,z+i*0.15)
+			var height:=preload("res://road_feedback.gd").bump(at)
+			for j in 9:
+				var tint:=Color("e9cf87") if j%2==0 and abs(i)>1 else Color("343637")
+				c.ledge(at+Vector3.RIGHT*(j-4)*0.7,Vector3.RIGHT,Vector3.BACK,0.349,0.15,height,tint)
 	c.finish(c.windows,false)
+	setup_halos()
 	setup_rain()
 
 func lamp(p:Vector3,side:int)->void:
 	var base:=Node3D.new()
 	add_child(base)
 	base.position=p
+	lanterns.append(p+Vector3.UP*4.05)
 	var iron:=Color("283d3a")
 	var bronze:=Color("ae8043")
 	for piece in [[0.185,0.205,0.14,0.07],[0.094,0.15,0.59,0.425],[0.124,0.127,0.055,0.75],[0.048,0.08,3.0,2.18],[0.14,0.056,0.18,3.71],[0.185,0.132,0.06,3.82],[0.032,0.312,0.172,4.36],[0.034,0.055,0.11,4.50]]:
@@ -99,6 +130,31 @@ func lamp(p:Vector3,side:int)->void:
 	for j in 6:
 		var post:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.187
 		c.cylinder(base,0.014,0.014,0.444,post+Vector3.UP*4.05,iron,5)
+	# Hanging geraniums face away from the lane, above head height.
+	if int(p.z) not in POSTS and int(p.z)%4==0:
+		var arm:=Vector3(side*0.34,2.95,0)
+		c.box(base,Vector3(0.74,0.042,0.05),arm,iron)
+		var hook:=Vector3(side*0.63,2.95,0)
+		c.cylinder(base,0.014,0.014,0.22,hook-Vector3.UP*0.11,bronze,5)
+		var bowl:=hook-Vector3.UP*0.35
+		c.cylinder(base,0.25,0.125,0.22,bowl,Color("974c34"),8)
+		for j in 6:
+			var fringe:=Vector3(cos(j*PI/3),0,sin(j*PI/3))*0.21
+			c.cylinder(base,0.12,0.07,0.18,bowl+fringe+Vector3.UP*0.10,Color("385734"),5)
+			c.cylinder(base,0.061,0.046,0.078,bowl+fringe*1.25+Vector3.UP*0.19,Color("cf4051"),5)
+	if side==1 and int(p.z) in POSTS:
+		c.box(base,Vector3(0.13,0.88,0.62),Vector3(-0.1,1.66,0),bronze)
+		c.box(base,Vector3(0.14,0.81,0.55),Vector3(-0.11,1.66,0),iron)
+		var plaque:=Label3D.new()
+		plaque.text="RÀDIO\n404\n• %02d •"%(POSTS.find(int(p.z))+1)
+		plaque.position=Vector3(-0.19,1.66,0)
+		plaque.rotation.y=-PI/2
+		plaque.pixel_size=0.003
+		plaque.font_size=42
+		plaque.modulate=Color("ffdf96")
+		plaque.visibility_range_end=38
+		plaque.outline_modulate=Color("182a2d")
+		base.add_child(plaque)
 	c.bake_parts(base,145)
 	var diffuser:MeshInstance3D=c.cylinder(base,0.181,0.154,0.415,Vector3.UP*4.05,Color.WHITE,6)
 	diffuser.material_override=bulbs
@@ -112,6 +168,36 @@ func lamp(p:Vector3,side:int)->void:
 	glow.distance_fade_begin=34
 	glow.distance_fade_length=16
 	c.lamps.append(glow)
+
+func setup_halos()->void:
+	# One instanced draw, depth tested against buildings. No extra light sources.
+	var ramp:=Gradient.new()
+	ramp.offsets=PackedFloat32Array([0.0,0.21,0.55,1.0])
+	ramp.colors=PackedColorArray([Color(1,1,1,0.75),Color(1,1,1,0.32),Color(1,1,1,0.08),Color(1,1,1,0)])
+	var texture:=GradientTexture2D.new()
+	texture.gradient=ramp
+	texture.fill=GradientTexture2D.FILL_RADIAL
+	texture.fill_from=Vector2(0.5,0.5)
+	texture.fill_to=Vector2(1,0.5)
+	halo_material.albedo_texture=texture
+	halo_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	halo_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	halo_material.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	halo_material.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	var quad:=QuadMesh.new()
+	quad.size=Vector2(2.4,2.4)
+	quad.material=halo_material
+	var batch:=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.mesh=quad
+	batch.instance_count=lanterns.size()
+	for i in lanterns.size():
+		batch.set_instance_transform(i,Transform3D(Basis.IDENTITY,lanterns[i]))
+	halos.multimesh=batch
+	halos.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	halos.extra_cull_margin=2
+	halos.hide()
+	add_child(halos)
 
 func setup_rain()->void:
 	rain=MultiMeshInstance3D.new()
@@ -142,7 +228,75 @@ func light(dark:float)->void:
 	for label in signs:label.shaded=dark<0.42
 
 func view(camera:Camera3D,wet:float,indoors:bool)->void:
+	halos.visible=level>0 and last_light>0.08 and not indoors and absf(camera.position.x)<105 and camera.position.z>START-105 and camera.position.z<END+105
+	if halos.visible:
+		halo_material.albedo_color=Color(1.0,0.64,0.31,last_light*(0.62+wet*0.33))
 	rain.visible=not indoors and wet>0.04 and level>0
 	if rain.visible:
 		rain.position=camera.global_position
 		rain.multimesh.visible_instance_count=int([0,440,990,1500][level]*wet)
+
+# Only the three broad forecourts at the north end have room for seating.
+var cafes:Array[Node3D]=[]
+var menus:Array[Label3D]=[]
+var service:=-1
+var menu_ca:=false
+const MENU_ES:=["CERRADO","DESAYUNOS","MENÚ DEL DÍA","MERIENDA","TAPAS"]
+const MENU_CA:=["TANCAT","ESMORZARS","MENÚ DEL DIA","BERENAR","TAPES"]
+
+func terrace(front:Vector3,n:Vector3)->void:
+	var patio:=Node3D.new()
+	add_child(patio)
+	patio.position=front+n*1.45
+	patio.rotation.y=atan2(n.x,n.z)
+	cafes.append(patio)
+	var metal:=Color("234342")
+	var wood:=Color("b66a3f")
+	var linen:=Color("f7e6be")
+	for side in [-1,1]:
+		var origin:=Vector3(side*1.17,0.03,0)
+		c.cylinder(patio,0.21,0.24,0.055,origin,metal)
+		c.cylinder(patio,0.036,0.048,0.68,origin+Vector3.UP*0.35,metal)
+		c.cylinder(patio,0.37,0.37,0.065,origin+Vector3.UP*0.71,wood,16)
+		for seat in [-1,1]:
+			var p:Vector3=origin+Vector3.RIGHT*seat*0.61
+			for dx in [-0.15,0.15]:
+				for dz in [-0.14,0.14]:
+					c.box(patio,Vector3(0.035,0.43,0.035),p+Vector3(dx,0.215,dz),metal)
+			c.box(patio,Vector3(0.39,0.05,0.38),p+Vector3.UP*0.44,wood)
+			c.box(patio,Vector3(0.04,0.38,0.36),p+Vector3(seat*0.18,0.63,0),metal)
+			c.cylinder(patio,0.084,0.084,0.014,origin+Vector3(seat*0.21,0.75,0),linen)
+			c.cylinder(patio,0.051,0.032,0.073,origin+Vector3(seat*0.21,0.79,0),linen)
+			c.cylinder(patio,0.042,0.042,0.004,origin+Vector3(seat*0.21,0.828,0),Color("512619"))
+	c.bake_parts(patio,62)
+	var sign:=Label3D.new()
+	add_child(sign)
+	sign.position=front+n*0.18+Vector3.UP*1.46
+	sign.rotation.y=patio.rotation.y
+	sign.font_size=42
+	sign.pixel_size=0.0035
+	sign.modulate=Color("ffe1a0")
+	sign.outline_size=10
+	sign.visibility_range_end=28
+	menus.append(sign)
+
+func trading(hour:float,ca:bool)->void:
+	var slot:=0
+	if hour>=8 and hour<22:
+		slot=1 if hour<13 else (2 if hour<16 else (3 if hour<19 else 4))
+	if slot==service and ca==menu_ca:return
+	service=slot
+	menu_ca=ca
+	for i in cafes.size():
+		cafes[i].visible=slot!=0
+		menus[i].text=(MENU_CA if ca else MENU_ES)[slot]
+
+func nearest_cafe(at:Vector3,radius:float)->int:
+	var best:=radius*radius
+	var index:=-1
+	for i in cafes.size():
+		var d:=at.distance_squared_to(cafes[i].position)
+		if d<best:
+			index=i
+			best=d
+	return index

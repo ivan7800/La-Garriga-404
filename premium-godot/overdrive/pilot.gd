@@ -3,6 +3,7 @@ extends Node3D
 const Course=preload("res://overdrive/course.gd")
 const Coach=preload("res://coach.gd")
 const Drive=preload("res://overdrive/drive.gd")
+var feedback:=preload("res://road_feedback.gd").new()
 var drive:=Drive.new()
 var city:=preload("res://city.gd").new()
 var audio:=preload("res://ambience.gd").new()
@@ -42,6 +43,7 @@ func _ready():
 	qa="--pilot-test" in args
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 	get_tree().auto_accept_quit=true
+	add_child(feedback)
 	add_child(city)
 	city.build(0)
 	city.surfaces.set_shader_parameter("detail",false)
@@ -151,6 +153,7 @@ func reset(pursuit:bool):
 	sparks.emitting=false
 	sparks.visible=false
 	if audio.impact_player:audio.impact_player.stop()
+	feedback.reset()
 	drive.reset(0.061)
 	condition.repair(car)
 	beacons.visible=chase
@@ -164,7 +167,9 @@ func reset(pursuit:bool):
 		body.set_meta("passed",false)
 		body.set_meta("contact",false)
 		body.get_node("Coachwork").rotation=Vector3.ZERO
-		for wheel in body.get_meta("wheels"):wheel.rotation=Vector3.ZERO
+		for wheel in body.get_meta("wheels"):
+			wheel.rotation=Vector3.ZERO
+			wheel.position.y=0.36
 	for gate in gates:gate.show()
 	update_view()
 
@@ -269,7 +274,11 @@ func advance(dt:float,controls:Array):
 		result=ui.t("Meta","Meta")+" · %.2f s  /  %s %.2f s"%[elapsed,ui.t("Récord","Rècord"),best[mode]]
 		if record and record_path!="" and not preload("res://progress.gd").write_snapshot(record_path,JSON.stringify(best)):
 			result+=ui.t(" · Sin guardar"," · Sense desar")
-	for wheel in wheels:wheel.rotate_x(-drive.speed*dt/0.36)
+	var braking:bool=controls[2] or controls[0]*drive.speed<0
+	feedback.update_car(car,dt,drive.speed,braking,drive.drift>0.22 or (braking and absf(drive.speed)>12),drive.damage.back)
+	for wheel in wheels:
+		wheel.rotate_x(-drive.speed*dt/0.36)
+		wheel.position.y=0.36+feedback.bump(wheel.global_position)
 	var panel:=car.get_node("Coachwork") as Node3D
 	panel.rotation=Vector3(drive.pitch,0,drive.roll)
 

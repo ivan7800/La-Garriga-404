@@ -8,6 +8,7 @@ func address(index:int)->Vector3:
 	return Vector3(700+(index%7)*36,0,500+(index/7)*38)
 var game:Node3D
 var inside:=-1
+var at_home:=false
 var last:=Vector3.ZERO
 var heading:=0.0
 var boost:=0.0
@@ -51,6 +52,7 @@ func leave()->void:
 	sets[inside]=null
 	title=null
 	inside=-1
+	at_home=false
 	game.character.position=last
 	game.character.velocity=Vector3.ZERO
 	game.yaw=heading
@@ -86,7 +88,26 @@ func visit()->void:
 	if i in range(15,27) or i>=31:title.text+=game.campaign.tr2("  ·  J Reto","  ·  J Repte")
 	game.update_camera(1)
 
+func enter_flat()->void:
+	if inside!=14 or at_home or game.campaign.pont_step!=4:return
+	sets[14].free()
+	var room:=Atelier.new()
+	room.position=address(14)
+	add_child(room)
+	room.install(game.city,14,true)
+	sets[14]=room
+	title=room.signboard
+	title.text=game.campaign.tr2("Mi casa · El cuarto del puente","Casa meva · La cambra del pont")
+	at_home=true
+	game.character.position=room.position+Vector3(0,0,1)
+	game.character.velocity=Vector3.ZERO
+	game.yaw=0
+	game.update_camera(1)
+
 func service(i:int)->void:
+	if at_home:
+		game.menu.open("pont")
+		return
 	if i>=3:
 		use_extra(i)
 		return

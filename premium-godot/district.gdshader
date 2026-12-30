@@ -18,6 +18,22 @@ float grain(vec2 p){
 	q+=dot(q,q.yzx+33.33);
 	return fract((q.x+q.y)*q.z);
 }
+// Project a wet road sample towards the mirrored lamp plane.
+// Two grids match rambla.gd. This approximates a highlight, not scene visibility.
+float lantern_glint(vec3 surface,vec3 eye,float jitter){
+	vec2 ray=surface.xz-eye.xz;
+	vec2 hit=surface.xz+ray*(4.005/max(eye.y-surface.y,0.35));
+	bool median=hit.y>48.0;
+	float z=median ? clamp(round((hit.y-64.0)/18.0)*18.0+64.0,64.0,244.0)
+	               : clamp(round(hit.y/16.0)*16.0,-32.0,32.0);
+	float axis=median ? 4.1+(z-55.0)*0.057 : z*0.059;
+	float offset=median ? 2.9 : 4.08;
+	vec2 delta=hit-vec2(axis+(hit.x<axis ? -offset : offset),z);
+	vec2 dir=ray/max(length(ray),0.01);
+	float across=dot(delta,vec2(-dir.y,dir.x))+jitter;
+	float along=dot(delta,dir);
+	return (1.0-smoothstep(0.0,1.45,abs(across)))*(1.0-smoothstep(0.0,7.5,abs(along)));
+}
 void vertex(){
 	pos=VERTEX;
 	facing=NORMAL;
@@ -67,7 +83,9 @@ void fragment(){
 						float grazing=pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),4.0);
 						c=mix(c,vec3(0.33,0.44,0.55),basin*grazing*0.62);
 					}
-					light=basin*dusk*0.14*pow(max(0.0,cos(pos.x*1.5)),8.0);
+					if(basin>0.0 && dusk>0.02 && pos.z> -39.0 && pos.z<261.0 && abs(avenue_axis)<4.0){
+						light=basin*dusk*0.54*lantern_glint(pos,CAMERA_POSITION_WORLD,(n-0.5)*1.3);
+					}
 				}
 				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
 					vec3 panot=material_tile(pos.xz/1.2,vec2(1.0,0.0),length(VERTEX));

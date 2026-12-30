@@ -12,6 +12,8 @@ var echoes=preload("res://echoes.gd").new()
 var mode:=0
 var phase:=0
 var cash:=0
+var signal_step:=0
+var pont_step:=0
 var bank:=0
 var negatives:=0
 var engine_level:=0
@@ -455,6 +457,8 @@ func save()->bool:
 		cfg.set_value("route","seconds",timer)
 		cfg.set_value("route","enemy",enemy_hp)
 		cfg.set_value("route","alert",game.patrol.level)
+	values["signal_step"]=signal_step
+	values["pont_step"]=pont_step
 	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
@@ -484,6 +488,8 @@ func restore()->void:
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
 	echoes.restore(read_int(best,"known",31),read_int(best,"printed",31),read_int(best,"resolved",31))
+	signal_step=read_int(best,"signal_step",3)
+	pont_step=read_int(best,"pont_step",4)
 	medals=read_int(best,"medals",65535)
 	negatives=read_int(best,"negatives",15)
 	bank=read_int(best,"bank",100000000)

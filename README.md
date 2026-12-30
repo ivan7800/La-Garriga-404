@@ -8,11 +8,11 @@
 **En móvil.** Abre [Jugar](https://ivan7800.github.io/La-Garriga-404/premium/) en el navegador y usa la pantalla horizontal. En OVERDRIVE, mantén GAS o FRENO pulsado; puedes combinar GAS con las flechas para girar. ATRÁS, N₂O y ± completan los controles.
 La web también se puede instalar gratis desde el navegador: pulsa **Instalar gratis** en la página principal. En iPhone o iPad, abre el sitio en Safari y elige **Compartir → Añadir a pantalla de inicio**. No requiere tienda ni pago.
 
-**El Passeig · 4 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia o noche. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
+**El Passeig · 5 ambientes** está en inicio y pausa. Selecciona mediodía, atardecer, lluvia, noche o noche con lluvia. «Otra vista» recorre cuatro cámaras. «Volver» restaura la escena y «Usar clima» continúa la partida con ese tiempo y hora. La vista previa pausa la acción. El tramo de 300 m también está en el mundo jugable y se recorre sin teletransporte.
 
 **Perfiles.** El ejecutable normal usa el renderizador de compatibilidad. En PC con soporte Vulkan prueba `PC-Ultra.cmd` o `sh pc-ultra.sh` desde el ZIP extraído para activar Forward+ con oclusión ambiental, reflejos de pantalla y niebla volumétrica. Si falla, abre el ejecutable normal y selecciona Deck. Los perfiles son objetivos visuales sin certificación de rendimiento. La versión web arranca en calidad Web con perfiles nuevos.
 
-**Català.** A inici o pausa, obre «El Passeig · 4 ambients». Tria la llum, prem «Altra vista» per canviar de càmera, «Torna» per recuperar la partida o «Aplica el clima» per continuar amb aquest ambient.
+**Català.** A inici o pausa, obre «El Passeig · 5 ambients». Tria la llum, prem «Altra vista» per canviar de càmera, «Torna» per recuperar la partida o «Aplica el clima» per continuar amb aquest ambient.
 
 **Medición física.** Desde el ZIP descomprimido ejecuta `Medir-GPU.cmd` o `sh medir-gpu.sh`. Mantén la ventana activa durante cinco tramos de 60 segundos. El JSON y CSV se escriben en la carpeta de datos LaGarrigaVice404-Premium. Anota el equipo y confirma que el adaptador del JSON corresponde a tu GPU.
 

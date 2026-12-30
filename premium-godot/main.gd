@@ -94,8 +94,34 @@ func apply_quality()->void:
 	scaling.reset()
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
+func signal_route()->bool:
+	return campaign.mode==3 and menu.pinned<0 and campaign.signal_step in [1,2]
+
+func near_signal()->bool:
+	return campaign.mode==3 and campaign.signal_step<3 and not driving and venues.inside<0 and patrol.level==0 and character.position.distance_to(city.avenue.post(campaign.signal_step))<3.2
+
+func inspect_signal()->bool:
+	var step:int=campaign.signal_step
+	var reward:=250 if step==2 else 0
+	campaign.signal_step+=1
+	campaign.cash+=reward
+	if not campaign.save():
+		campaign.signal_step=step
+		campaign.cash-=reward
+		note(campaign.tr2("Error al guardar · Reintenta","Error en desar · Torna-ho a provar"))
+		return false
+	var messages:=[
+		campaign.tr2("Una voz entre la estática. «Busca el segundo poste».","Una veu entre sorolls. «Busca el segon pal»."),
+		campaign.tr2("Es tu voz. «En el último poste, corta el cable».","És la teva veu. «A l’últim pal, talla el cable»."),
+		campaign.tr2("Cortas el cable. Tu voz sigue hablando. +250 CR","Talles el cable. La teva veu encara parla. +250 CR")]
+	ambience.receiver(prefs.gain(0))
+	note(messages[step])
+	notice_seconds=6
+	route()
+	return true
+
 func has_target()->bool:
-	return campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
+	return signal_route() or campaign.active() or (campaign.mode==0 and stage<11) or menu.pinned>=0
 func clear_hire()->void:
 	if is_instance_valid(hired):
 		hired.hide()
@@ -172,6 +198,7 @@ func checkpoint()->void:
 	notice_seconds=4.0
 
 var hud:Control
+var feedback:=preload("res://road_feedback.gd").new()
 var population = preload("res://street_life.gd").new()
 var steering := 0.0
 const KIOSK := Vector3(-6.0,0,-38.7)
@@ -468,6 +495,7 @@ func _ready()->void:
 	if loader:await loader.stage(2,"Preparando vehículos y peatones")
 	add_child(ambience)
 	setup_guide()
+	add_child(feedback)
 	add_child(population)
 	population.populate(self)
 	character.collision_mask=3
@@ -543,8 +571,8 @@ func capture_qa()->void:
 	quality=2
 	apply_quality()
 	tour.begin(self,"home")
-	for i in 4:
-		tour.spot=[0,2,0,1][i]
+	for i in tour.HOURS.size():
+		tour.spot=[0,2,0,1,0][i]
 		tour.show(self,i)
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -659,6 +687,7 @@ func setup_light()->void:
 	var sun:=DirectionalLight3D.new();add_child(sun);sun.rotation_degrees=Vector3(-37,-34,0);sun.light_color=Color("ffe0b4");sun.light_energy=1.15;sun.shadow_enabled=true;sun.directional_shadow_max_distance=110
 	add_child(climate)
 	climate.setup(city,env,sun)
+	city.avenue.trading(climate.hour,campaign.ca)
 var rig=preload("res://rig.gd").new()
 func create_character()->void:
 	character=CharacterBody3D.new();add_child(character);character.position=START;character.rotation.y=yaw
@@ -688,6 +717,7 @@ func create_marker()->void:
 	var loc:=Label3D.new();loc.text="+";loc.font_size=42;loc.pixel_size=0.015;loc.billboard=BaseMaterial3D.BILLBOARD_ENABLED;loc.position.y=2.8;marker.add_child(loc)
 func active_position()->Vector3:return car.position if driving else character.position
 func target_position()->Vector3:
+	if signal_route():return city.avenue.post(campaign.signal_step)
 	if campaign.active():return campaign.location()
 	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
 		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
@@ -703,6 +733,7 @@ func target_position()->Vector3:
 	return CASELLES
 func objective()->String:
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
+	if signal_route():return campaign.tr2("Radio 404 · Poste %d/3 · A pie","Ràdio 404 · Pal %d/3 · A peu")%(campaign.signal_step+1)
 	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
 	if campaign.mode==3 and menu.pinned>=20:return venues.NAMES[menu.pinned-20]+"  ·  H"
 	if campaign.mode!=0:return campaign.label()
@@ -720,8 +751,12 @@ func objective()->String:
 func prompt()->String:
 	var k:String=prefs.letters
 	if scenery.incident_help_available(self):return k[4]+" / Y   ·   "+campaign.tr2("Ayudar a emergencias","Ajudar emergències")
+	if near_signal():
+		var action:=campaign.tr2("Cortar cable","Tallar cable") if campaign.signal_step==2 else campaign.tr2("Escuchar Radio 404","Escoltar Ràdio 404")
+		return k[4]+" / Y   ·   "+action
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
+		if venues.at_home:return k[4]+" / Y   ·   "+campaign.tr2("Casa y descanso","Casa i descans")+"    "+k[5]+"   ·   "+campaign.tr2("Salir","Sortir")
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
 		if venues.inside in range(15,27) or venues.inside>=31:return action+campaign.tr2("     J   Reto","     J   Repte")
@@ -769,7 +804,7 @@ func _physics_process(dt:float)->void:
 		if paused:menu.close()
 		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
 	if paused:
-		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music]:sound.volume_db=-80
+		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music,ambience.cups]:sound.volume_db=-80
 		return
 	if prefs.adaptive and not test_mode:
 		var viewport:=get_viewport()
@@ -781,8 +816,9 @@ func _physics_process(dt:float)->void:
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
 	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
+	city.avenue.trading(climate.hour,campaign.ca)
 	scenery.urban_tick(self,dt)
-	ambience.mix(self)
+	ambience.mix(self,dt)
 	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:
 		beam.transform=car.transform
@@ -802,7 +838,9 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("swap"):swap()
 	population.advance(dt)
 	if driving:drive(dt)
-	else:walk(dt)
+	else:
+		if feedback.active:feedback.release_car()
+		walk(dt)
 	if campaign.mode==0 and not patrol.level and stage==1 and driving and car.position.distance_to(PARK)<7.8 and absf(car_speed)<1.3:stage=2
 	if campaign.mode==0 and not patrol.level and stage==2 and not driving and character.position.distance_to(DELIVERY)<3.2:stage=3;credits+=450
 	if campaign.mode==0 and not patrol.level and stage==3 and not driving and character.position.distance_to(KIOSK)<2.6:
@@ -867,11 +905,13 @@ func drive(dt:float)->void:
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else lerpf(4.4,3.3,clampf(absf(car_speed)/21,0,1))))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
 	var angle:=steering*(1.0-wear.y*0.0038)*lerpf(0.54,0.15,speed_ratio)
-	var wheelbase:float=model[5] if not model.is_empty() else 2.77
+	var wheelbase:float=model[5] if not model.is_empty() else (2.65 if car==red else 2.77)
 	car.rotation.y-=car_speed*tan(angle)/wheelbase*dt
-	if not model.is_empty():
+	if not model.is_empty() or car==red or car==blue:
 		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
-		var slip:=maxf(0,absf(lateral)-(9.8-climate.wetness*3.4-wear.w*0.045))
+		var grip:float=9.8-climate.wetness*3.4-wear.w*0.045
+		if Input.is_action_pressed("jump_brake"):grip*=0.58
+		var slip:=maxf(0,absf(lateral)-grip)
 		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
 	for index in range(0,wheels.size(),2):
 		wheels[index].rotation.y=-angle
@@ -910,7 +950,7 @@ func drive(dt:float)->void:
 		w.rotation.x-=car_speed*dt/0.36
 		var spring:=float(w.get_meta("compression",0.0))
 		var velocity:=float(w.get_meta("spring_v",0.0))
-		var load:=suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*body_roll*0.04
+		var load:=feedback.bump(w.global_position)+suspension+signf(w.position.z)*acceleration*0.0015+signf(w.position.x)*body_roll*0.04
 		velocity+=((load-spring)*155-velocity*16)*dt
 		spring=clampf(spring+velocity*dt,-0.064,0.058)
 		w.set_meta("compression",spring)
@@ -925,10 +965,13 @@ func drive(dt:float)->void:
 		bonnet.position.z=-1.23+dent*0.14
 		car.get_node("Smoke").visible=dent>=0.65
 		car.get_node("Smoke").position.y=1.44+0.12*sin(climate.elapsed*6)
+	var braking:=Input.is_action_pressed("jump_brake") or throttle*car_speed<0
+	feedback.update_car(car,dt,car_speed,braking,skid.length_squared()>2.25 or (braking and absf(car_speed)>12),wear.z*0.01)
 	yaw=car.rotation.y
 func interact()->bool:
 	if film.remaining>0:return false
 	if scenery.resolve_incident(self):return true
+	if near_signal():return inspect_signal()
 	if campaign.interact():return true
 	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:
 		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))
@@ -957,6 +1000,7 @@ func interact()->bool:
 	elif campaign.mode==0 and stage==4:stage=5
 	return true
 func reset_position()->void:
+	feedback.reset()
 	campaign.cancel()
 	venues.leave()
 	reset_fleet()
@@ -991,13 +1035,18 @@ func update_camera(dt:float)->void:
 	if venues.inside>=0:
 		dist=minf(dist,3.55)
 		elevation=minf(elevation,1.52)
+	var lead:=Vector3.ZERO
+	if driving and camera_mode in [0,1] and not prefs.calm:
+		var pace:=smoothstep(3,24,absf(car_speed))
+		dist+=0.8*pace
+		lead=(-car.basis.z*car_speed+skid)*0.105*pace
 	var desired:=origin+Vector3(0,elevation,dist).rotated(Vector3.UP,heading)
 	# Check the interpolated position so turning a corner cannot leave the camera behind a wall.
 	desired=cam.position.lerp(desired,1.0-exp(-dt*12.0)) if cam.position.distance_squared_to(origin)<400 else desired
 	var query:=PhysicsRayQueryParameters3D.create(origin,desired,1,[car.get_rid(),character.get_rid()])
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():desired=hit.position+(origin-hit.position).normalized()*0.35
-	cam.position=desired;cam.look_at(origin+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
+	cam.position=desired;cam.look_at(origin+lead+Vector3(0,0,-1.25).rotated(Vector3.UP,heading),Vector3.UP)
 # Index segment bounding boxes expanded by a full search radius.
 # If no local result beats the radius, fall back to the full ordered list.
 var blocks:Dictionary={}

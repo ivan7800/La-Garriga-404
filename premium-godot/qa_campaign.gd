@@ -11,14 +11,14 @@ static func run(g:Node3D)->void:
 	var profile_quality:int=g.quality
 	g.menu.open("pause")
 	g.menu.open_tour()
-	g.require(g.menu.page=="passeig" and g.menu.tour_buttons.size()==7,"showcase controls")
-	for scene in 4:
+	g.require(g.menu.page=="passeig" and g.menu.tour_buttons.size()==8,"showcase controls")
+	for scene in g.tour.HOURS.size():
 		g.menu.select_view(scene)
-		g.require(is_equal_approx(g.climate.hour,g.tour.HOURS[scene]) and g.climate.weather==(1 if scene==2 else 0),"preview weather "+str(scene))
+		g.require(is_equal_approx(g.climate.hour,g.tour.HOURS[scene]) and g.climate.weather==(1 if scene in [2,4] else 0),"preview weather "+str(scene))
 		if scene==3:g.require(g.city.lamps[0].visible,"night promenade lamps")
-		g.menu.select_view(4)
+		g.menu.select_view(5)
 		g.require(g.cam.position==g.tour.PLACES[(scene+1)%4],"preview camera "+str(scene))
-	g.menu.select_view(6)
+	g.menu.select_view(7)
 	g.require(g.climate.hour==saved_hour and g.climate.weather==saved_weather and g.cam.transform==saved_camera and g.active_position()==saved_position,"preview restores camera weather and player")
 	for preset in 4:
 		g.quality=preset

@@ -6,6 +6,9 @@ var siren:AudioStreamPlayer
 var rain:AudioStreamPlayer
 var music:AudioStreamPlayer
 var muted:=false
+var cups:AudioStreamPlayer
+var next_clink:=2.0
+var patio_rng:=RandomNumberGenerator.new()
 var station:=0
 const DIAL:=["Congost FM","Fosca","Carretera 17","Vapor","Batec","La Doma"]
 func select_station(id:int)->void:
@@ -31,17 +34,23 @@ func loop(kind:int)->AudioStreamPlayer:
 			1:sample=0.47*sin(690*t+148*sin(t))
 			2:sample=0.33*rng.randf_range(-1,1)
 			3:sample=(0.5*sin(t*(66+45*exp(-t*4)))+0.42*rng.randf_range(-1,1))*exp(-t*3.4)
+			4:
+				# Two damped, inharmonic ceramic impacts.
+				for start in [0.0,0.135]:
+					var age:float=i/float(rate)-start
+					if age<0:continue
+					sample+=(0.32*sin(TAU*1781*age)+0.16*sin(TAU*3290*age))*exp(-age*24)
 		pcm.encode_s16(i*2,int(sample*32767))
 	clip.format=AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate=rate
-	clip.loop_mode=AudioStreamWAV.LOOP_DISABLED if kind==3 else AudioStreamWAV.LOOP_FORWARD
+	clip.loop_mode=AudioStreamWAV.LOOP_DISABLED if kind>=3 else AudioStreamWAV.LOOP_FORWARD
 	clip.loop_end=frames
 	clip.data=pcm
 	var player:=AudioStreamPlayer.new()
 	player.stream=clip
 	player.volume_db=-80
 	add_child(player)
-	if kind!=3:player.play()
+	if kind<3:player.play()
 	return player
 
 func impact(force:float,metal:bool,gain_db:=0.0)->void:
@@ -52,12 +61,30 @@ func impact(force:float,metal:bool,gain_db:=0.0)->void:
 
 func _ready()->void:
 	impact_player=loop(3)
+	cups=loop(4)
 	engine=loop(0)
 	siren=loop(1)
 	rain=loop(2)
 	music=tune()
 
-func mix(game:Node3D)->void:
+func cafe_sound(game:Node3D,dt:float)->void:
+	var street=game.city.avenue
+	var pos:Vector3=game.active_position()
+	var index:int=street.nearest_cafe(pos,16.0) if street.service>0 and not muted and game.venues.inside<0 and not game.patrol.level else -1
+	if index<0 or game.prefs.gain(2)<=-79:
+		if cups.playing:cups.stop()
+		next_clink=2.0
+		return
+	var gap:=pos.distance_to(street.cafes[index].position)
+	cups.volume_db=-15+game.prefs.gain(2)+linear_to_db(maxf(0.001,1.0-gap/16.0))-(8 if game.driving else 0)
+	next_clink-=dt
+	if next_clink<=0:
+		cups.pitch_scale=patio_rng.randf_range(0.88,1.12)
+		cups.play()
+		next_clink=patio_rng.randf_range(4,9) if street.service==2 else patio_rng.randf_range(10,21)
+
+func mix(game:Node3D,dt:=0.0)->void:
+	cafe_sound(game,dt)
 	music.volume_db=-11+game.prefs.gain(0) if (game.driving or game.venues.inside in [23,24,25,26]) and game.campaign.radio and not muted else -80
 	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
 	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted else -80
@@ -73,7 +100,7 @@ func silence()->void:
 	if impact_player:
 		impact_player.stop()
 		impact_player.stream=null
-	for player in [engine,siren,rain,music]:
+	for player in [engine,siren,rain,music,cups]:
 		player.stop()
 		player.stream=null
 func tune()->AudioStreamPlayer:
@@ -106,3 +133,27 @@ func tune()->AudioStreamPlayer:
 	add_child(player)
 	player.play()
 	return player
+
+# A short burst of filtered receiver noise. No external sound assets.
+func receiver(gain_db:float)->void:
+	if muted or gain_db<=-79:return
+	var player:=AudioStreamPlayer.new()
+	var clip:=AudioStreamWAV.new()
+	clip.mix_rate=16000
+	clip.format=AudioStreamWAV.FORMAT_16_BITS
+	var samples:=PackedByteArray()
+	samples.resize(24000)
+	var rng:=RandomNumberGenerator.new()
+	var previous:=0.0
+	for i in 12000:
+		var noise:=rng.randf_range(-1,1)
+		var envelope:=minf(1.0,i/160.0)*(1.0-i/12000.0)
+		if i>3100 and i<4700:envelope*=0.05
+		samples.encode_s16(i*2,int((noise-previous)*envelope*9500))
+		previous=noise
+	clip.data=samples
+	player.stream=clip
+	player.volume_db=gain_db-12
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

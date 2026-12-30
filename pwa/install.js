@@ -4,7 +4,19 @@
   const manifestLink = document.querySelector('link[rel="manifest"]');
   if ("serviceWorker" in navigator && manifestLink) {
     const appRoot = new URL("./", manifestLink.href);
-    navigator.serviceWorker.register(new URL("sw.js", appRoot), {scope: appRoot.href})
+    // Do not reload an active Godot session. A new game uses the new cache.
+    navigator.serviceWorker.addEventListener("controllerchange", async () => {
+      if (!button) return;
+      try {
+        const release = await (await fetch(new URL("version.json", appRoot), {cache:"no-store"})).json();
+        if (release.build !== document.querySelector('meta[name="lg404-build"]')?.content) location.reload();
+      } catch { /* Offline: keep the current portal. */ }
+    });
+    navigator.serviceWorker.register(new URL("sw.js", appRoot), {scope: appRoot.href, updateViaCache: "none"})
+      .then(registration => {
+        if (registration.active) registration.update().catch(() => {});
+        window.addEventListener("online", () => registration.update().catch(() => {}));
+      })
       .catch(() => {
         if (status) {
           status.hidden = false;

@@ -69,6 +69,7 @@ cp "$root/manifest.webmanifest" "$root/sw.js" "$root/dist/"
 mkdir -p "$root/dist/pwa"
 cp -R "$root/pwa/." "$root/dist/pwa/"
 (cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip LaGarriga-Setup-x64.exe LaGarriga-x86_64.AppImage > SHA256.txt)
+python3 "$root/packaging/stamp_pages.py" "$root/dist"
 cp smoke.cjs "$temp/"
 cd "$temp"
 npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1

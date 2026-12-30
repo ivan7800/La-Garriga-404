@@ -12,6 +12,8 @@ const { chromium } = require('playwright-core')
    const link=document.querySelector('link[rel="manifest"]')
    const manifest=await (await fetch(link.href)).json()
    const registration=await navigator.serviceWorker.ready
+   const info=await (await fetch("./version.json",{cache:"no-store"})).json()
+   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.20.0")throw Error("Release mismatch")
    return {name:manifest.short_name,start:manifest.start_url,scope:registration.scope,active:!!registration.active,button:!!document.querySelector('#install-app')}
   })
   if(pwa.name!=='La Garriga 404'||pwa.start!=='./premium/'||!pwa.active||!pwa.button||!pwa.scope.endsWith('/'))throw Error('PWA install setup failed: '+JSON.stringify(pwa))
@@ -28,7 +30,10 @@ const { chromium } = require('playwright-core')
   await Promise.all([signal('LG404_PHONE'),page.touchscreen.tap(1220,394)])
   console.log("LG404_TOUCH_PHONE")
   await page.waitForFunction(async()=>{
-   const cache=await caches.open('la-garriga-404-pwa-v1')
+   const build=document.querySelector('meta[name="lg404-build"]').content
+   const name='la-garriga-404-pwa-'+build
+   if(!await caches.has(name))return false
+   const cache=await caches.open(name)
    return !!await cache.match(new URL('index.pck',location.href))&&!!await cache.match(new URL('index.wasm',location.href))
   },null,{timeout:60000})
   await page.context().setOffline(true)

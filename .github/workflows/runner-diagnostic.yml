@@ -1,0 +1,12 @@
+name: Runner diagnostic
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  availability:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    steps:
+      - name: Confirm runner assignment
+        run: echo 'GitHub-hosted runner assigned successfully'

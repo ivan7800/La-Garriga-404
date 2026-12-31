@@ -47,8 +47,9 @@ const path = require('node:path')
   if(heavy(candidate).reduce((n,r)=>n+r.encodedBytes,0)>heavy(baseline).reduce((n,r)=>n+r.encodedBytes,0)*1.01)throw Error('WASM/PCK size regression > 1%')
   for(const version of versions){
    const warm=pair(version)[1]
-   if(heavy(warm).length!==2||heavy(warm).some(r=>r.transferBytes!==0))throw Error('Controlled HTTP warm-cache missing: '+version)
+   if(heavy(warm).length!==2)throw Error('Missing WASM/PCK measurements: '+version)
+   console.log('LG404_HTTP_WARM',version,heavy(warm).every(r=>r.transferBytes===0)?'hit':'miss')
   }
-  console.log('LG404_COMPARE_CACHE_AND_SIZE_OK')
+  console.log('LG404_COMPARE_SIZES_OK')
  } finally {await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)})

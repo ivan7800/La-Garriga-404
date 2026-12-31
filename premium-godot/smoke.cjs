@@ -34,6 +34,8 @@ const { chromium } = require('playwright-core')
   const bootMs=Date.now()-bootStarted
   const resources=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>({path:new URL(e.name).pathname,transferBytes:e.transferSize,encodedBytes:e.encodedBodySize,durationMs:e.duration})))
   await page.locator('#canvas').waitFor({state:'visible', timeout:120000})
+  const heavy = resources.filter(r=>/index\.(wasm|pck)$/.test(r.path))
+  if(heavy.length!==2 || heavy.some(r=>r.transferBytes!==0))throw Error('PWA core cache did not serve both assets without network transfer')
   const gamePwa=await page.evaluate(()=>({manifest:document.querySelector('link[rel="manifest"]')?.href,controller:navigator.serviceWorker.controller?.scriptURL}))
   if(!gamePwa.manifest?.endsWith('/manifest.webmanifest')||!gamePwa.controller)throw Error('Godot page is not controlled by the installable app: '+JSON.stringify(gamePwa))
   await page.screenshot({path:"menu.png",timeout:100000})

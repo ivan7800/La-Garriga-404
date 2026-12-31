@@ -572,6 +572,26 @@ func capture_qa()->void:
 	var old_quality:=quality
 	quality=2
 	apply_quality()
+	# CI-only viewpoints of the four heritage footprints; never used in gameplay.
+	cam.fov=65
+	for id in city.heritage_points:
+		var centre:Vector3=city.heritage_points[id]
+		city.refresh_detail(centre,quality)
+		cam.position=centre+Vector3(24,11,9)
+		cam.look_at(centre+Vector3.UP*5)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var heritage_image:=get_viewport().get_texture().get_image()
+		if heritage_image.save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-"+id+".png"))!=OK:result=FAILED
+	var plaza:=Vector3(-165,0,-218)
+	city.refresh_detail(plaza,quality)
+	cam.position=plaza+Vector3(-9,6,0)
+	cam.look_at(Vector3(-141,4,-220))
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	if get_viewport().get_texture().get_image().save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-placa.png"))!=OK:result=FAILED
+	cam.fov=75
+	city.refresh_detail(active_position(),quality)
 	tour.begin(self,"home")
 	for i in tour.HOURS.size():
 		tour.spot=[0,2,0,1,0][i]

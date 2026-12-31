@@ -73,6 +73,7 @@ jobs:
           name: godot-preview
           path: |
             dist/passeig.png
+            dist/heritage-*.png
             dist/pilot-*.png
             dist/scene.png
             dist/fleet.png

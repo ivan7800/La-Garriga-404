@@ -31,6 +31,24 @@ func run():
 	samples.sort()
 	print("LG404_STREAM boot_us=%d p95_us=%d worst_us=%d cached=%s cells=%d settle_us=%d"%[boot,samples[142],samples[-1],city.cached,city.chunks.size(),settle])
 	if progressive:
+		assert(city.heritage_points.size()==4)
+		for id in city.HERITAGE:
+			assert(city.heritage_points.has(id))
+			var model:Node3D=city.get_node("heritage_"+id)
+			assert(model.get_child_count()==1 and model.get_child(0) is MeshInstance3D)
+			var footprint=city.data.buildings.filter(func(b):return str(b.id)==id)
+			assert(footprint.size()==1)
+			var centre:=Vector3.ZERO
+			for p in footprint[0].p:centre+=city.point(p)
+			centre/=float(footprint[0].p.size())
+			assert(centre.distance_to(city.heritage_points[id])<0.01)
+			assert(city.data.places.any(func(site):return site.name==city.HERITAGE[id].name))
+		assert(city.has_node("heritage_sant_esteve"))
+		assert(city.data.places.any(func(site):return site.name=="Plaça de l'Església"))
+		var plaza:=PackedVector2Array()
+		for q in city.CHURCH_PLAZA:plaza.append(Vector2(q[0],q[1]))
+		assert(not Geometry2D.triangulate_polygon(plaza).is_empty())
+		print("LG404_HERITAGE_4_OK")
 		var pos:=Vector3(0,0,0)
 		city.refresh_detail(pos,1,1)
 		while not city.pending_detail.is_empty():

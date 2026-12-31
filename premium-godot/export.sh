@@ -27,8 +27,10 @@ timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp
 grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
 GODOT="$editor" bash ../qa/omega.sh
+python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" "$editor" --headless -s "$root/qa/021/stream.gd" | tee "$temp/stream-021"
 grep -q "LG404_021 STREAM_AND_PROFILES OK" "$temp/stream-021"
+grep -q "LG404_HERITAGE_4_OK" "$temp/stream-021"
 "$editor" --headless --export-release Web "$root/dist/premium/index.html"
 python3 "$root/pwa/patch_export.py" "$root/dist/premium/index.html"
 "$editor" --headless --export-release Windows "$temp/win/LaGarriga.exe"
@@ -54,6 +56,9 @@ bash "$root/packaging/desktop.sh" "$root/dist/downloads" "$temp" "$root/packagin
 export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
+for heritage in 920965563 920965564 920965566 920965567 placa; do
+  test -s "$root/dist/heritage-$heritage.png"
+done
 if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
   for quality in deck lite; do
     LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short "--$quality" > "$temp/$quality.log" 2>&1 || { tail -40 "$temp/$quality.log"; exit 1; }

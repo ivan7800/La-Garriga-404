@@ -52,7 +52,7 @@ void fragment(){
 			c=mix(vec3(0.08,0.31,0.34),vec3(0.39,0.68,0.73),0.4+wave*0.32);
 			matte=0.15;
 		}else{
-			if (!detail && lite_detail && dist_fade>0.0 && (abs(pos.y-0.045)<0.0008 || abs(pos.y-0.025)<0.0009)){
+			if (!detail && lite_detail && dist_fade>0.0 && (abs(pos.y-0.045)<0.0008 || abs(pos.y-0.025)<0.0009 || abs(pos.y-0.019)<0.0007)){
 				vec2 cell=abs(pos.y-0.045)<0.0008?vec2(0.0):vec2(1.0,0.0);
 				vec3 tile=material_tile(pos.xz/1.6,cell,length(VERTEX));
 				c*=mix(vec3(1.0),clamp(tile*1.9,vec3(0.55),vec3(1.45)),dist_fade*0.52);
@@ -93,7 +93,7 @@ void fragment(){
 						light=basin*dusk*0.54*lantern_glint(pos,CAMERA_POSITION_WORLD,(n-0.5)*1.3);
 					}
 				}
-				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
+				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009 || abs(pos.y-0.019)<0.0007){
 					vec3 panot=material_tile(pos.xz/1.2,vec2(1.0,0.0),length(VERTEX));
 					c*=mix(vec3(1.0),panot*1.72,dist_fade);
 					vec2 grid=pos.xz/0.30;

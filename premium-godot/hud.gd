@@ -182,7 +182,7 @@ func _draw()->void:
 				nearest=site
 		if not nearest.is_empty():
 			var name:=str(nearest.name)
-			if name in ["Torre Iris","Casa Barbey"]:name="Illa Raspall · "+name
+			if name in ["Torre Iris","Casa Barbey","La Bombonera","Casa Barraquer"]:name="Illa Raspall · "+name
 			draw_rect(Rect2(24,138,502,26),dark)
 			fit(Vector2(43,157),name+"  ·  %d m"%roundi(distance),465,15,accent)
 	if game.notice_seconds>0:

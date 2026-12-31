@@ -23,7 +23,7 @@ const { chromium } = require('playwright-core')
    const manifest=await (await fetch(link.href)).json()
    const registration=await navigator.serviceWorker.ready
    const info=await (await fetch("./version.json",{cache:"no-store"})).json()
-   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.21.0")throw Error("Release mismatch")
+   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.22.0")throw Error("Release mismatch")
    return {name:manifest.short_name,start:manifest.start_url,scope:registration.scope,active:!!registration.active,button:!!document.querySelector('#install-app')}
   })
   if(pwa.name!=='La Garriga 404'||pwa.start!=='./premium/'||!pwa.active||!pwa.button||!pwa.scope.endsWith('/'))throw Error('PWA install setup failed: '+JSON.stringify(pwa))

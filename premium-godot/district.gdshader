@@ -49,7 +49,7 @@ void fragment(){
 	if (facing.y>0.8 && pos.y<0.08){
 		if(abs(pos.y-0.013)<0.0007){
 			float wave=sin(pos.x*3.0+TIME+sin(pos.z*2.7+TIME*0.9))*cos(pos.z*6.0-TIME*3.0);
-			c=mix(vec3(0.08,0.31,0.34),vec3(0.39,0.68,0.73),0.4+wave*0.32);
+			c=mix(vec3(0.055,0.16,0.15),vec3(0.24,0.45,0.39),0.4+wave*0.17);
 			matte=0.15;
 		}else{
 			if (!detail && lite_detail && dist_fade>0.0 && (abs(pos.y-0.045)<0.0008 || abs(pos.y-0.025)<0.0009 || abs(pos.y-0.019)<0.0007)){

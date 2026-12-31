@@ -1,8 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.21 · Authenticity & Performance (candidata) · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.22 · Living Town (candidata) · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-**Alpha 0.21 (candidata)** · Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
+**Alpha 0.22 (candidata)** · Teléfono → Mapa y GPS → Ruta comercial. Recorre Mercat de Caselles, Bar del Silenci, Taller del Vallès y Motors del Passeig en orden durante el horario común de 9 a 21 h. Entra y sal a pie con H, usa E para el servicio. El recorrido de exploración es opcional, paga 180 CR y se reinicia al cerrar el juego. Aparca el Turó GT a menos de 12 m del taller. Los vehículos comprados se recogen en G. Los cuatro establecimientos son ficticios y las entradas son puntos del callejero, con interiores independientes cargados bajo demanda.
+
+**Alpha 0.21** · Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
 
 **Historial · Alpha 0.14** · La suspensión redistribuye la carga entre ruedas y las averías laterales reducen el agarre. En OVERDRIVE, V desactiva el impulso de cámara, las chispas y el cambio dinámico de campo visual. En combate, el aviso de ataque da tiempo a cubrirse. Una pulsación de golpe en los últimos 100 ms de recuperación se conserva hasta que termina el movimiento.
 

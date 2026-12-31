@@ -339,7 +339,9 @@ static func run(g:Node3D)->void:
 	g.reset_position()
 	var rooms:={}
 	var locals_ok:=true
-	for i in 35:
+	g.climate.hour=3
+	g.require(not g.venues.is_open(35) and not g.venues.is_open(38),"commercial hours")
+	for i in g.venues.SITES.size():
 		g.climate.hour=12
 		g.character.position=g.venues.SITES[i]
 		g.venues.visit()
@@ -366,13 +368,34 @@ static func run(g:Node3D)->void:
 				g.menu.punch()
 			g.require(not g.paused and c.medals==17,"training three correct beats")
 		if i>=3:
+			var previous_kits:int=c.kits
+			var previous_balance:int=c.money()
 			g.venues.service(i)
+			if i==35:g.require(c.kits==previous_kits+1 and c.money()==previous_balance-90,"market purchase")
+			if i==36:g.require(g.venues.boost==180 and c.money()==previous_balance-20,"bar purchase")
+			if i==37:g.require(g.menu.page=="services","workshop menu")
+			if i==38:g.require(g.menu.page=="collection","showroom menu")
 			if g.paused:g.menu.close()
 		g.venues.leave()
 		if is_instance_valid(interior) or g.venues.inside!=-1 or g.character.position.distance_to(g.venues.SITES[i])>0.1:locals_ok=false
 		await g.get_tree().process_frame
-	g.require(rooms.size()==35,"independent addresses")
-	g.require(locals_ok and c.negatives==15,"35 venue entrances, service interactions, return and mystery")
+	g.require(rooms.size()==39,"independent addresses")
+	g.require(locals_ok and c.negatives==15,"39 venue entrances, service interactions, return and mystery")
+	var previous_mode:int=c.mode
+	c.mode=3
+	g.menu.pinned=55
+	g.venues.circuit=35
+	var start_money:int=c.money()
+	g.venues.stamp(38)
+	g.require(c.money()==start_money and g.venues.circuit==35,"out of order stamp rejected")
+	for site in range(35,39):
+		g.character.position=g.venues.SITES[site]
+		g.require(g.target_position()==g.venues.SITES[site],"commercial GPS "+str(site))
+		g.venues.visit()
+		g.venues.leave()
+	g.venues.stamp(38)
+	g.require(c.money()==start_money+180 and g.menu.pinned==-1 and g.venues.circuit==-1,"commercial route pays once")
+	c.mode=previous_mode
 	var unique:={}
 	for j in 6:
 		g.ambience.select_station(j)

@@ -1,8 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.21 · Authenticity & Performance**
+**El precio del silencio · Godot 4.8 · Alpha 0.22 · Living Town**
 
-**Alpha 0.21 (candidata)** · perfiles web y fachadas progresivas. Conserva Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
+**Alpha 0.22 (candidata)** · Teléfono → Mapa y GPS → Ruta comercial. Recorre Mercat de Caselles, Bar del Silenci, Taller del Vallès y Motors del Passeig en orden durante el horario común de 9 a 21 h. Entra y sal a pie con H, usa E para el servicio. El recorrido de exploración es opcional, paga 180 CR y se reinicia al cerrar el juego. Aparca el Turó GT a menos de 12 m del taller. Los vehículos comprados se recogen en G. Los cuatro establecimientos son ficticios y las entradas son puntos del callejero, con interiores independientes cargados bajo demanda.
+
+**Alpha 0.21** · perfiles web y fachadas progresivas. Conserva Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
 
 **Historial · Alpha 0.14** · En OVERDRIVE, los daños y la transferencia de peso influyen en la frenada y el agarre. En la campaña, el tráfico frena progresivamente y el indicador del rival avisa antes del ataque. Consulta [las pruebas de esta edición](qa/014/README.md).
 

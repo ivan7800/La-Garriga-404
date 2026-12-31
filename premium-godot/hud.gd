@@ -157,10 +157,13 @@ func _draw()->void:
 		draw_polyline(route,Color("70e3c3"),3.2,true)
 	draw_rect(c,Color("7a897d"),false,1)
 	map_dot(game.car.position,3.6,Color("6dc0ed"))
-	for i in 3:
+	for i in [0,1,2,35,36,37,38]:
 		var site:Vector3=game.venues.SITES[i]
 		var at:=map_point(Vector2(site.x,site.z))
 		if not c.grow(-8).has_point(at) or at.x>c.end.x-36:continue
+		if i>=35:
+			draw_rect(Rect2(at-Vector2(3,3),Vector2(6,6)),Color("efc275") if game.venues.is_open(i) else Color("908379"))
+			continue
 		draw_circle(at,3.8,Color("63ebc6"))
 		line_text(at+Vector2(7,5),["R3","Riu","Gas"][i],13)
 	if game.has_target():

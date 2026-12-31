@@ -218,7 +218,7 @@ func build(initial_quality:=1, progressive:=false) -> void:
 		label.position=point(site.p,5.5)
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 		label.visibility_range_end=100
-		label.pixel_size=0.026
+		label.pixel_size=0.016
 		label.outline_size=8
 		label.outline_modulate=Color("142026")
 		add_child(label)

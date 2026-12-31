@@ -10,6 +10,7 @@ const CROSSINGS:=[Vector3(2.32,0,39.04),Vector3(-422.28,0,-183.7),Vector3(-545.4
 func setup(district:Node3D)->void:
 	city=district
 	services()
+	car_parks()
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=177
 	var mountain:=SurfaceTool.new()
@@ -170,3 +171,28 @@ func urban_tick(game:Node3D,dt:float)->void:
 		if event_time<=0:
 			ambulance.hide()
 			incident.hide()
+
+const LOTS:=[Vector3(85,0,-108),Vector3(-542,0,660),Vector3(-172,0,39),Vector3(-78,0,180)]
+func car_parks()->void:
+	for i in LOTS.size():
+		var lot:=Node3D.new()
+		add_child(lot)
+		lot.position=LOTS[i]
+		city.box(lot,Vector3(8.35,0.03,5.5),Vector3.UP*0.024,Color("696b67"))
+		for k in 4:
+			city.box(lot,Vector3(0.08,0.012,5.15),Vector3(-4.05+k*2.7,0.046,0),Color("eae4c8"))
+		city.box(lot,Vector3(0.09,2.4,0.09),Vector3(-3.95,1.2,-2.62),Color("586467"))
+		city.box(lot,Vector3(0.74,0.74,0.09),Vector3(-3.95,2.4,-2.62),Color("245892"))
+		city.bake_parts(lot,125)
+		var signpost:=Label3D.new()
+		lot.add_child(signpost)
+		signpost.text="P"
+		signpost.position=Vector3(-3.95,2.4,-2.55)
+		signpost.pixel_size=0.018
+		signpost.visibility_range_end=80
+		var parked:=StaticBody3D.new()
+		lot.add_child(parked)
+		parked.position=Vector3(2.7,0.045,0)
+		preload("res://fleet.gd").build(city,parked,i,false)
+		for part in parked.find_children("*","GeometryInstance3D",true,false):
+			part.visibility_range_end=110

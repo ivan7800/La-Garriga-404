@@ -253,6 +253,7 @@ func route()->void:
 		if car.position.distance_to(guide[i])>3:
 			arrow.look_at(guide[i+1]+Vector3.UP*0.12)
 			arrow.show()
+var town=preload("res://town.gd").new()
 var venues=preload("res://venues.gd").new()
 var jacket:MeshInstance3D
 var climate=preload("res://climate.gd").new()
@@ -492,6 +493,7 @@ func _ready()->void:
 	scenery.setup(city)
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
+	town.g=self
 	venues.setup(self)
 	shops=preload("res://storefront.gd").build(self)
 	if loader:await loader.stage(2,"Preparando vehículos y peatones")
@@ -602,6 +604,14 @@ func capture_qa()->void:
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		if get_viewport().get_texture().get_image().save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-"+shot[0]+".png"))!=OK:result=FAILED
+	for view in [["pont",Vector3(-447,0,-130)],["parking",Vector3(85,0,-108)],["jardi",Vector3(-93,0,333)]]:
+		var focus:Vector3=view[1]
+		city.refresh_detail(focus,quality)
+		cam.position=focus+Vector3(3,8,11)
+		cam.look_at(focus)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		if get_viewport().get_texture().get_image().save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-"+view[0]+".png"))!=OK:result=FAILED
 	cam.fov=75
 	city.refresh_detail(active_position(),quality)
 	tour.begin(self,"home")
@@ -766,6 +776,7 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
+	if town.job>=0:return town.goal()
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
 	if signal_route():return campaign.tr2("Radio 404 · Poste %d/3 · A pie","Ràdio 404 · Pal %d/3 · A peu")%(campaign.signal_step+1)
 	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
@@ -820,6 +831,9 @@ func _unhandled_input(event:InputEvent)->void:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+prefs.vertical()*event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if loading or not is_instance_valid(car):return
+	if town.rail_time>0:
+		town.ride(dt)
+		return
 	if campaign.mode==1 and campaign.active() and not paused:campaign.play_seconds+=dt
 	if film.remaining>0:
 		film.advance(self,dt)
@@ -864,6 +878,7 @@ func _physics_process(dt:float)->void:
 		beam.position+=-car.basis.z*2.35+Vector3.UP*0.86
 		beam.rotate_object_local(Vector3.RIGHT,-0.09)
 	venues.tick(dt)
+	town.tick(dt)
 	if Input.is_action_just_pressed("visit"):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
 	arcade_notice_time=maxf(0.0,arcade_notice_time-dt)
@@ -1040,6 +1055,7 @@ func interact()->bool:
 	elif campaign.mode==0 and stage==4:stage=5
 	return true
 func reset_position()->void:
+	town.cancel()
 	feedback.reset()
 	campaign.cancel()
 	venues.leave()

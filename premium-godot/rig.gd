@@ -108,7 +108,8 @@ func animate(dt:float,movement:float,speed:float)->void:
 	set_bone_pose_position(0,Vector3(0.018*cos(phase)*blend+0.006*settle,0.93-0.085*landing-0.18*crouch+swing*swing*0.035+0.006*sin(3*breath),0))
 	roll("Pelvis",0,0.094*swing,-0.038*swing)
 	roll("Spine",-0.17*landing-0.12*blend-0.24*crouch,-0.15*swing+0.32*twist,0.033*swing+0.012*settle)
-	roll("Head",0.08*blend+0.18*crouch,0.11*sin(breath)*(1-blend)+0.07*swing-0.035*settle)
+	var glance:=maxf(0.0,sin(breath*0.81)-0.58)*(1-blend)*(1-recoil)
+	roll("Head",0.08*blend+0.18*crouch+glance*0.13,glance*0.82*sin(breath*1.6)+0.11*sin(breath)*(1-blend)+0.07*swing-0.035*settle)
 	for s in [-1,1]:
 		var id:="L" if s<0 else "R"
 		var hip:float=s*swing*(0.43+0.26*stride)+crouch*0.69+landing*0.26

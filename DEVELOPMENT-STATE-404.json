@@ -1,10 +1,10 @@
 {
-  "version": "0.22.0",
+  "version": "0.30.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "1f81590676d7c1ee5ac06db7c727dd3e222faa4e",
-  "branch": "feature/alpha-022-living-town",
-  "gate": "Alpha 0.22 Living Town en revisión. Pendientes capturas, rendimiento gráfico y aceptación.",
+  "baseline": "e24e1fe8753b3b560cc4d868953ba6e71a8c69e3",
+  "branch": "feature/alpha-030-overdrive",
+  "gate": "Alpha 0.30 Open World Overdrive en revisión. Pendientes capturas, rendimiento gráfico y aceptación.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -26,7 +26,19 @@
     "physical_devices": [],
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
-    "commands": "qa/014/README.md"
+    "commands": "qa/014/README.md",
+    "note": "Métricas heredadas salvo las comprobaciones especificadas en candidate_030.",
+    "candidate_030": {
+      "headless": 520,
+      "town_scripted": 22,
+      "journey_before_final_scenery_changes": 45,
+      "ending": "Puertas abiertas",
+      "pending": [
+        "WebGL",
+        "GPU",
+        "dispositivos físicos"
+      ]
+    }
   },
   "previous": {
     "version": "0.13.1+omega.1",

@@ -28,6 +28,9 @@ grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
 GODOT="$editor" bash ../qa/omega.sh
 python3 "$root/qa/021/heritage_map.py"
+XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
+grep -q "LG404_TOWN true" "$temp/town"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:' "$temp/town" || exit 1
 XDG_DATA_HOME="$(mktemp -d)" "$editor" --headless -s "$root/qa/021/stream.gd" | tee "$temp/stream-021"
 grep -q "LG404_021 STREAM_AND_PROFILES OK" "$temp/stream-021"
 grep -q "LG404_HERITAGE_4_OK" "$temp/stream-021"
@@ -58,7 +61,7 @@ export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
 for room in 35 36 37 38; do test -s "$root/dist/room$room.png"; done
-for heritage in 920965563 920965564 920965566 920965567 placa station congost silenci; do
+for heritage in 920965563 920965564 920965566 920965567 placa station congost silenci pont parking jardi; do
   test -s "$root/dist/heritage-$heritage.png"
 done
 if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then

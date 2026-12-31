@@ -217,6 +217,16 @@ func advance(dt:float) -> void:
 					body.look_at(point)
 					actor.wait=3.6 if lunch else 1.8
 					actor.cafe_seen=true
+		if animate and not panic and not wet and not blocked and not actor.cafe_seen and actor.wait<=0:
+			for site in range(35,game.venues.SITES.size()):
+				var door:Vector3=game.venues.SITES[site]
+				door.y=body.position.y
+				var distance2:=body.position.distance_squared_to(door)
+				if distance2>0.25 and distance2<8 and game.venues.is_open(site):
+					body.look_at(door)
+					actor.wait=4.5 if lunch else 2.2
+					actor.cafe_seen=true
+					break
 		if actor.wait>0 or blocked:
 			actor.wait=maxf(0,actor.wait-dt)
 			if not animate:continue

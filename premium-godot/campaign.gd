@@ -30,7 +30,8 @@ func exchange(amount:int)->bool:
 	cash+=amount
 	return false
 func upgrade(item:int)->String:
-	if not game.parked(game.SHOP) or game.patrol.level or game.car!=game.blue:
+	var local_shop:bool=game.venues.inside==37 and game.blue.position.distance_to(game.venues.SITES[37])<12 and absf(game.car_speed)<0.6
+	if (not local_shop and not game.parked(game.SHOP)) or game.patrol.level or game.car!=game.blue:
 		return tr2("Aparca el Turó GT en T sin alerta.","Aparca el Turó GT a T sense alerta.")
 	if item<0 or item>2:return ""
 	if (item==0 and engine_level>=3) or (item==1 and brake_level>=3):return tr2("Nivel máximo","Nivell màxim")

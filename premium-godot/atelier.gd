@@ -26,7 +26,7 @@ func install(c:Node3D,i:int,private_flat:=false)->void:
 	city=c
 	furniture=StaticBody3D.new()
 	add_child(furniture)
-	group=i if i<3 else 3+(i-3)/4
+	group=[4,3,2,2][i-35] if i>=35 else (i if i<3 else 3+(i-3)/4)
 	layout=i if i<3 else (i-3)%4
 	span=5.1+0.46*layout+0.17*(group%3)
 	depth=6.4+0.41*(group%4)+0.23*layout
@@ -69,7 +69,9 @@ func install(c:Node3D,i:int,private_flat:=false)->void:
 		piece(Vector3(off,0.54,z_back),Vector3(5,1.08,1.12),trim,true)
 		piece(Vector3(off,1.12,z_back),Vector3(5.18,0.12,1.25),linen)
 		for j in 9:piece(Vector3(off+0.53*(j-4),0.56,z_back+0.57),Vector3(0.42,0.79,0.04),accent)
-	if private_flat:
+	if i>=35:
+		trade_display(i)
+	elif private_flat:
 		apartment(z_back)
 	else:
 		for s in [-1,1]:
@@ -81,7 +83,7 @@ func install(c:Node3D,i:int,private_flat:=false)->void:
 		city.cylinder(self,0.021,0.021,0.89,p+Vector3.UP*0.44,brass)
 		city.cylinder(self,0.12,0.44,0.36,p,accent)
 		city.oval(self,p-Vector3.UP*0.16,Vector3(0.26,0.13,0.26),linen)
-	signature_space(z_back)
+	if i<35:signature_space(z_back)
 	city.bake_parts(self,65)
 	for s in [-1,1]:
 		var light:=OmniLight3D.new()
@@ -223,3 +225,36 @@ func apartment(back:float)->void:
 		piece(Vector3(4.2,0.47,2.35+side*0.65),Vector3(1.3,0.32,1.26),Color("34655d"))
 	piece(Vector3(4.2,0.2,2.35),Vector3(1.36,0.4,2.7),trim,true)
 	piece(Vector3(4.78,0.82,2.35),Vector3(0.27,0.8,2.7),Color("214d4a"))
+
+func trade_display(i:int)->void:
+	# Leave the centre aisle and entrance free. Static props join the room mesh.
+	for side in [-1,1]:
+		var x:float=side*(span-1.08)
+		if i==35:
+			piece(Vector3(x,0.84,0),Vector3(1,1.68,5),trim,true)
+			for row in 4:
+				var y:=0.42+row*0.43
+				piece(Vector3(x-side*0.63,y,0),Vector3(0.52,0.06,5),linen)
+				for k in 13:
+					var item:=Vector3(x-side*0.68,y+0.17,k*0.37-2.22)
+					piece(item,Vector3(0.23,0.28,0.24),Color(["bf513a","d7a540","578268","40708a"][(row+k)%4]))
+					piece(item,Vector3(0.24,0.078,0.25),linen)
+		elif i==36:
+			for z in [-1.6,2.1]:
+				var p:=Vector3(x-side*0.85,0,z)
+				piece(p+Vector3.UP*0.4,Vector3(0.25,0.8,0.25),ink,true)
+				city.cylinder(self,0.8,0.8,0.09,p+Vector3.UP*0.82,trim)
+				for d in [-1,1]:
+					piece(p+Vector3(0,0.25,d*0.91),Vector3(0.5,0.5,0.5),accent,true)
+					city.cylinder(self,0.09,0.06,0.16,p+Vector3(0,0.95,d*0.41),linen)
+		elif i==37:
+			piece(Vector3(x,0.55,0),Vector3(1.3,1.1,4),Color("ad4130"),true)
+			for j in 6:
+				piece(Vector3(x-side*0.67,0.16+j*0.16,0),Vector3(0.06,0.035,3.8),brass)
+			for j in 4:city.cylinder(self,0.42,0.42,0.23,Vector3(x,1.24+j*0.25,-1),ink)
+		else:
+			var car:=StaticBody3D.new()
+			add_child(car)
+			car.position=Vector3(side*3.1,0.05,0.8)
+			preload("res://fleet.gd").build(city,car,0 if side<0 else 10,false)
+			piece(car.position-Vector3.UP*0.025,Vector3(2.7,0.08,5.6),ink)

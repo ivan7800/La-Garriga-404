@@ -1,7 +1,45 @@
 extends Node3D
 # Small instanced rooms outside the district, accessed through marked street entrances.
-const SITES:=[Vector3(57,0,-120),Vector3(-420,0,-183),Vector3(-546,0,644),Vector3(-9.55,0,-62.19),Vector3(-140.19,0,47.53),Vector3(-293.86,0,396.51),Vector3(19.5,0,-51.12),Vector3(-113.11,0,-314.18),Vector3(-60.63,0,-146.05),Vector3(-221.28,0,-9.2),Vector3(-90.25,0,172.86),Vector3(-3.91,0,39.01),Vector3(-47.82,0,-237.1),Vector3(-270.64,0,169.66),Vector3(-372.08,0,403.09),Vector3(-128.9,0,-198.97),Vector3(-211.89,0,-400.24),Vector3(-388.35,0,-168.92),Vector3(-56.65,0,306.58),Vector3(-68.8,0,43.49),Vector3(-191.5,0,-234.71),Vector3(-161.24,0,402.32),Vector3(-400.75,0,124.35),Vector3(-70.59,0,-28.95),Vector3(-126.92,0,-263.12),Vector3(-260.57,0,-188.24),Vector3(-279.62,0,272.77),Vector3(-51.85,0,156.73),Vector3(-188.55,0,-270.71),Vector3(-235.52,0,118.06),Vector3(-51.39,0,398.41),Vector3(-131.54,0,112.95),Vector3(-218.71,0,-428.49),Vector3(-432.28,0,394.4),Vector3(-102.34,0,-351.56)]
-const NAMES:=["Cafè de l'Estació","Botiga del Congost","Servei del Polígon","Forn del Silenci", "Can Mel", "La Figuera", "La Tassa Blava", "Farmàcia del Nord", "La Creu Verda", "Dispensari del Riu", "Consultori Sud", "Hostal dels Pins", "Pensió Marina", "Les Voltes", "Casa del Pont", "Sala de Lectura", "Arxiu del Nord", "Ateneu", "Llibreria de la Riera", "Gimnàs Roca", "Club Atlètic", "Centre Esportiu", "Sala Cims", "Discos de Vinil", "Estudi del Vallès", "Ràdio Riu", "El Tocadiscos", "Caixa de la Plaça", "Caixa Calàbria", "Caixa del Centre", "Caixa Sud", "Estudi de Banys", "Taller del Vidre", "Obrador de Paper", "Sala Fosca"]
+const SITES:=[Vector3(57,0,-120),Vector3(-420,0,-183),Vector3(-546,0,644),Vector3(-9.55,0,-62.19),Vector3(-140.19,0,47.53),Vector3(-293.86,0,396.51),Vector3(19.5,0,-51.12),Vector3(-113.11,0,-314.18),Vector3(-60.63,0,-146.05),Vector3(-221.28,0,-9.2),Vector3(-90.25,0,172.86),Vector3(-3.91,0,39.01),Vector3(-47.82,0,-237.1),Vector3(-270.64,0,169.66),Vector3(-372.08,0,403.09),Vector3(-128.9,0,-198.97),Vector3(-211.89,0,-400.24),Vector3(-388.35,0,-168.92),Vector3(-56.65,0,306.58),Vector3(-68.8,0,43.49),Vector3(-191.5,0,-234.71),Vector3(-161.24,0,402.32),Vector3(-400.75,0,124.35),Vector3(-70.59,0,-28.95),Vector3(-126.92,0,-263.12),Vector3(-260.57,0,-188.24),Vector3(-279.62,0,272.77),Vector3(-51.85,0,156.73),Vector3(-188.55,0,-270.71),Vector3(-235.52,0,118.06),Vector3(-51.39,0,398.41),Vector3(-131.54,0,112.95),Vector3(-218.71,0,-428.49),Vector3(-432.28,0,394.4),Vector3(-102.34,0,-351.56),Vector3(-36,0,38),Vector3(-58,0,-35),Vector3(40,0,-58),Vector3(40,0,34)]
+const NAMES:=["Cafè de l'Estació","Botiga del Congost","Servei del Polígon","Forn del Silenci", "Can Mel", "La Figuera", "La Tassa Blava", "Farmàcia del Nord", "La Creu Verda", "Dispensari del Riu", "Consultori Sud", "Hostal dels Pins", "Pensió Marina", "Les Voltes", "Casa del Pont", "Sala de Lectura", "Arxiu del Nord", "Ateneu", "Llibreria de la Riera", "Gimnàs Roca", "Club Atlètic", "Centre Esportiu", "Sala Cims", "Discos de Vinil", "Estudi del Vallès", "Ràdio Riu", "El Tocadiscos", "Caixa de la Plaça", "Caixa Calàbria", "Caixa del Centre", "Caixa Sud", "Estudi de Banys", "Taller del Vidre", "Obrador de Paper", "Sala Fosca","Mercat de Caselles","Bar del Silenci","Taller del Vallès","Motors del Passeig"]
+const TRADE_HOURS:=[[7,22],[6,24],[8,21],[9,21]]
+var circuit:=-1
+var last_hour:=-1
+
+func hours_text(i:int)->String:
+	if i<35:return ""
+	return "  ·  %02d–%02d h"%TRADE_HOURS[i-35]
+
+func stamp(i:int)->void:
+	if circuit!=i or game.campaign.mode!=3 or game.menu.pinned!=20+i:return
+	circuit+=1
+	if circuit==39:
+		circuit=-1
+		game.menu.pinned=-1
+		game.campaign.cash+=180
+		game.campaign.save()
+		game.note(game.campaign.tr2("Ruta completada · +180 CR","Ruta completada · +180 CR"))
+	else:
+		game.menu.pinned=20+circuit
+		game.note("%d / 4   ·   "%(i-34)+NAMES[circuit])
+
+func trade(i:int)->void:
+	var c=game.campaign
+	match i:
+		35:
+			game.note(c.tr2("Botiquín comprado","Farmaciola comprada") if c.buy(0) else c.tr2("Saldo insuficiente","Saldo insuficient"))
+		36:
+			if c.money()<20:
+				game.note(c.tr2("Saldo insuficiente","Saldo insuficient"))
+				return
+			c.cash-=20
+			c.energy=100
+			boost=180
+			c.save()
+			game.note(c.tr2("Energía recuperada · 3 min","Energia recuperada · 3 min"))
+		37:game.menu.open("services")
+		38:game.menu.garage_page(0)
+
 const SERVICES:=["Café · Esprint mejorado durante 2 min","Cambiar chaqueta","Repostar y reparar"]
 const Atelier=preload("res://atelier.gd")
 func address(index:int)->Vector3:
@@ -19,6 +57,9 @@ var fuel:=100.0
 var sets:Array[Node3D]=[]
 const HOURS:=[[6,23],[9,21],[0,24]]
 func is_open(i:int)->bool:
+	if i>=35:
+		var times:Array=TRADE_HOURS[i-35]
+		return game.climate.hour>=times[0] and game.climate.hour<times[1]
 	return i>=3 or (game.climate.hour>=HOURS[i][0] and game.climate.hour<HOURS[i][1])
 func label(where:Vector3,message:String)->Label3D:
 	var text:=Label3D.new()
@@ -65,7 +106,7 @@ func visit()->void:
 	var i:=nearby()
 	if i<0 or game.patrol.level:return
 	if not is_open(i):
-		game.note(game.campaign.tr2("Cerrado","Tancat")+"  ·  %02d–%02d"%HOURS[i])
+		game.note(game.campaign.tr2("Cerrado","Tancat")+(hours_text(i) if i>=35 else "  ·  %02d–%02d"%HOURS[i]))
 		return
 	if game.driving:
 		if i==2 and absf(game.car_speed)<0.6:service(i)
@@ -77,6 +118,13 @@ func visit()->void:
 	add_child(room)
 	room.install(game.city,i)
 	sets[i]=room
+	if i>=35:
+		stamp(i)
+		var clerk:Node3D=game.campaign.actor(room.accent)
+		clerk.reparent(room,false)
+		clerk.position=Vector3(0,0,-room.depth+1.6)
+		clerk.rotation.y=PI
+		clerk.show()
 	title=room.signboard
 	last=game.character.position
 	heading=game.yaw
@@ -85,7 +133,7 @@ func visit()->void:
 	game.yaw=0
 	title.text=NAMES[i]+"\n"+description(i)
 	if game.campaign.echoes.at(i)>=0:title.text+="  ·  J Ecos"
-	if i in range(15,27) or i>=31:title.text+=game.campaign.tr2("  ·  J Reto","  ·  J Repte")
+	if i in range(15,27) or i in range(31,35):title.text+=game.campaign.tr2("  ·  J Reto","  ·  J Repte")
 	game.update_camera(1)
 
 func enter_flat()->void:
@@ -108,6 +156,9 @@ func service(i:int)->void:
 	if at_home:
 		game.menu.open("pont")
 		return
+	if i>=35:
+		trade(i)
+		return
 	if i>=3:
 		use_extra(i)
 		return
@@ -121,6 +172,11 @@ func service(i:int)->void:
 	game.note(SERVICES[i]+" · Gratis")
 
 func tick(dt:float)->void:
+	if last_hour!=int(game.climate.hour):
+		last_hour=int(game.climate.hour)
+		for i in range(35,SITES.size()):
+			panels[i].text=NAMES[i]+hours_text(i)
+			panels[i].modulate=Color("82ebc3") if is_open(i) else Color("e49d84")
 	boost=maxf(0,boost-dt)
 	if game.driving and game.vehicle_kind!=6:fuel=maxf(0,fuel-absf(game.car_speed)*dt/80)
 
@@ -129,6 +185,8 @@ const EXTRA_CA:=["Berenar · 15 CR","Cures · 45 CR","Dormir 6 hores · 65 CR","
 const FILES:=["Las campanas sonaron bajo el agua. La foto está en Banys.","El reflejo carece de torre. Mira el cristal de Calàbria.","En la orilla faltan cuatro sombras. Busca en el obrador.","La última copia se revela a oscuras. Ve a Sala Fosca."]
 const FILES_CA:=["Les campanes van sonar sota l’aigua. La foto és a Banys.","Al reflex hi falta la torre. Mira el vidre de Calàbria.","A la riba falten quatre ombres. Busca a l’obrador.","La darrera còpia es revela a les fosques. Ves a Sala Fosca."]
 func description(i:int)->String:
+	if i>=35:
+		return game.campaign.tr2(["Botiquín · 90 CR","Energía y esprint · 20 CR","Mejoras del vehículo","Catálogo · 25 vehículos"][i-35],["Farmaciola · 90 CR","Energia i esprint · 20 CR","Millores del vehicle","Catàleg · 25 vehicles"][i-35])
 	if i<3:return SERVICES[i]
 	var kind:=(i-3)/4
 	var text:String=(EXTRA_CA if game.campaign.ca else EXTRA)[kind]

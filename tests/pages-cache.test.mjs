@@ -43,7 +43,7 @@ test('Pages stamp, upgrade, failed asset integrity and offline fallback',t=>{
     for(const ext of ['wasm','js','pck'])writeFileSync(join(dir,'premium/index.'+ext),tag)
     execFileSync('python3',['packaging/stamp_pages.py',dir])
     const info=JSON.parse(readFileSync(join(dir,'version.json')))
-    assert.equal(info.version,'0.21.0')
+    assert.equal(info.version,'0.22.0')
     const events={}
     const self={registration:{scope},clients:{claim(){},matchAll:async()=>["","premium/"].map(path=>({url:url(path),navigate:async value=>refreshed.push(value)}))},skipWaiting(){},addEventListener:(k,fn)=>events[k]=fn}
     vm.runInNewContext(readFileSync(join(dir,'sw.js'),'utf8'),{caches,self,URL,Request,fetch:()=>Promise.reject(Error('offline'))})

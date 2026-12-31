@@ -57,6 +57,7 @@ bash "$root/packaging/desktop.sh" "$root/dist/downloads" "$temp" "$root/packagin
 export LG_CAPTURE="$root/dist/passeig.png"
 LIBGL_ALWAYS_SOFTWARE=1 timeout 120 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --capture-qa
 test -s "$LG_CAPTURE"
+for room in 35 36 37 38; do test -s "$root/dist/room$room.png"; done
 for heritage in 920965563 920965564 920965566 920965567 placa station congost silenci; do
   test -s "$root/dist/heritage-$heritage.png"
 done

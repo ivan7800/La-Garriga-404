@@ -681,7 +681,7 @@ func capture_qa()->void:
 	climate.advance(4.0)
 	city.surfaces.set_shader_parameter("wet",0.0)
 	city.surfaces.set_shader_parameter("dusk",0.0)
-	for i in [0,16,34]:
+	for i in [0,16,34,35,36,37,38]:
 		climate.hour=12
 		character.position=venues.SITES[i]
 		venues.visit()
@@ -793,7 +793,7 @@ func prompt()->String:
 		if venues.at_home:return k[4]+" / Y   ·   "+campaign.tr2("Casa y descanso","Casa i descans")+"    "+k[5]+"   ·   "+campaign.tr2("Salir","Sortir")
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
-		if venues.inside in range(15,27) or venues.inside>=31:return action+campaign.tr2("     J   Reto","     J   Repte")
+		if venues.inside in range(15,27) or venues.inside in range(31,35):return action+campaign.tr2("     J   Reto","     J   Repte")
 		return action
 	if venues.nearby()>=0 and not patrol.level:
 		if driving and venues.nearby()==2:return k[5]+" / Arriba mando  ·  Repostar parado     "+k[4]+" / Y  ·  Salir"

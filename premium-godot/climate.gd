@@ -45,7 +45,7 @@ func advance(dt:float)->void:
 	if weather==1 and wetness>0.8:
 		var storm:=fmod(elapsed,23.0)
 		flash=0.0 if reduce_flash else 1.6*maxf(0,1.0-absf(storm-12.0)*6)
-	sun.light_energy=intensity*(0.98-cloud*0.91)+flash
+	sun.light_energy=intensity*(0.86-cloud*0.79)+flash
 	env.ambient_light_energy+=flash*0.28
 	sun.light_color=Color("ffe7c4").lerp(Color("ff9c62"),sunset)
 	city.avenue.light(maxf(1.0-intensity,0.67*twilight))

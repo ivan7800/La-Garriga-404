@@ -423,7 +423,7 @@ func open(id:String)->void:
 		"phone":
 			if g.venues.inside in [14,16,32]:
 				btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
-			if g.venues.inside in range(15,27) or g.venues.inside>=31:
+			if g.venues.inside in range(15,27) or g.venues.inside in range(31,35):
 				var game_name:String=[t("Archivo","Arxiu"),t("Ritmo","Ritme"),t("Melodía","Melodia"),"",t("Revelado","Revelatge")][(g.venues.inside-15)/4]
 				btn(t("Reto","Repte")+"   /   "+game_name,start_activity)
 			btn(t("Historia","Història")+"  ·  %d / 45"%c.chapter,choose_mode.bind(1))
@@ -455,7 +455,7 @@ func open(id:String)->void:
 			btn(t("Emisora","Emissora")+"   /   "+g.ambience.DIAL[c.station],dial)
 			btn(t("Volver","Torna"),open.bind("phone"))
 			text_at(t("Disponible   %d CR     Banco   %d CR","Disponible   %d CR     Banc   %d CR")%[c.money(),c.bank],486,201,708,75,24,GOLD)
-			text_at(t("El taller T instala las mejoras en el Turó GT estacionado. Cambiar de emisora activa la radio del vehículo.","El taller T instal·la les millores al Turó GT aparcat. Canviar d’emissora activa la ràdio del vehicle."),486,300,635,210,22,TEAL)
+			text_at(t("Aparca el Turó GT junto al Taller del Vallès o en T para mejorarlo. Cambiar de emisora activa la radio del vehículo.","Aparca el Turó GT al costat del Taller del Vallès o a T per millorar-lo. Canviar d’emissora activa la ràdio del vehicle."),486,300,635,210,22,TEAL)
 			btn(t("Concesionario","Concessionari")+"  ·  25",garage_page.bind(0))
 		"collection":
 			text_at(["Urbans","Berlina","GT","4×4","Pick-up"][collection]+"    /    %d · 5"%(collection+1),475,185,680,56,28,GOLD)
@@ -504,9 +504,10 @@ func open(id:String)->void:
 		"map":
 			btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
-			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;close())
+			btn(t("Ruta comercial · 180 CR","Ruta comercial · 180 CR"),open.bind("trade_route"))
+			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;g.venues.circuit=-1;close())
 			btn(t("Volver","Torna"),open.bind("phone"))
-			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,420,350,180,19)
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,470,350,150,19)
 			var map:=Control.new()
 			layer.add_child(map)
 			map.position=Vector2(482,145)
@@ -523,11 +524,22 @@ func open(id:String)->void:
 				b.tooltip_text=c.Story.SITES[i]
 				b.position=coords(c.Story.POINTS[i])-Vector2(14,14)
 				b.pressed.connect(pin.bind(i))
+		"trade_route":
+			text_at(t("Ruta comercial","Ruta comercial"),480,162,700,60,30,GOLD)
+			for i in range(35,39):
+				text_at(str(i-34)+"   "+g.venues.NAMES[i]+g.venues.hours_text(i),480,240+54*(i-35),710,48,22,TEAL if g.venues.is_open(i) else GOLD)
+			text_at(t("Entra en los cuatro locales por orden. El GPS cambia al entrar. +180 CR al terminar. Progreso de esta sesión.","Entra als quatre locals per ordre. El GPS canvia en entrar. +180 CR en acabar. Progrés de la sessió."),480,478,680,142,21)
+			if g.venues.inside<0 and not g.patrol.level and not g.cargo and not g.stolen and c.phase==0 and not c.choice:
+				btn(t("Seguir ruta","Segueix la ruta"),func():
+					if g.venues.circuit<0:g.venues.circuit=35
+					venue_pin(g.venues.circuit))
+			else:text_at(t("Sal a pie sin alerta ni carga y termina el tramo.","Surt a peu sense alerta ni càrrega i acaba el tram."),70,330,350,160,20)
+			btn(t("Volver","Torna"),open.bind("map"))
 		"directory":
-			for i in range(directory*6,mini(35,directory*6+6)):
+			for i in range(directory*6,mini(g.venues.SITES.size(),directory*6+6)):
 				btn(g.venues.NAMES[i],venue_pin.bind(i))
-				text_at(g.venues.description(i)+"   ·   %d m"%g.active_position().distance_to(g.venues.SITES[i]),480,187+(i%6)*57,710,42,19,TEAL)
-			btn(t("Siguiente","Següent")+"  %d/6"%(directory+1),browse.bind((directory+1)%6))
+				text_at(g.venues.description(i)+g.venues.hours_text(i)+"   ·   %d m"%(g.active_position() if g.venues.inside<0 else g.venues.last).distance_to(g.venues.SITES[i]),480,187+(i%6)*57,710,42,19,TEAL)
+			btn(t("Siguiente","Següent")+"  %d/7"%(directory+1),browse.bind((directory+1)%7))
 			btn(t("Volver","Torna"),open.bind("map"))
 			text_at(t("Elegir un local activa exploración libre. H para entrar a pie.","Triar un local activa exploració lliure. H per entrar a peu."),480,548,690,82,20,GOLD)
 		"help":

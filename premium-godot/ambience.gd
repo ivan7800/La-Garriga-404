@@ -85,18 +85,20 @@ func cafe_sound(game:Node3D,dt:float)->void:
 
 func mix(game:Node3D,dt:=0.0)->void:
 	cafe_sound(game,dt)
+	chime(game)
 	music.volume_db=-11+game.prefs.gain(0) if (game.driving or game.venues.inside in [23,24,25,26]) and game.campaign.radio and not muted else -80
 	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
 	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted else -80
 	var siren_level:float=-80.0
 	if game.patrol.level:siren_level=-11+game.prefs.gain(1)-minf(game.patrol.gap,50)*0.42
-	if game.scenery.ambulance.visible:
-		var emergency_gap:float=game.active_position().distance_to(game.scenery.ambulance.position)
+	if game.scenery.responder.visible:
+		var emergency_gap:float=game.active_position().distance_to(game.scenery.responder.position)
 		siren_level=maxf(siren_level,-17+game.prefs.gain(1)-minf(emergency_gap,120)*0.2)
 	siren.volume_db=siren_level if not muted else -80
 	rain.volume_db=linear_to_db(maxf(0.0001,game.climate.wetness*0.32))+game.prefs.gain(2) if not muted and game.venues.inside<0 else -80
 
 func silence()->void:
+	if bell:bell.stop()
 	if impact_player:
 		impact_player.stop()
 		impact_player.stream=null
@@ -157,3 +159,34 @@ func receiver(gain_db:float)->void:
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()
+
+# One original, inharmonic bell strike. Gain follows camera position.
+var bell:AudioStreamPlayer3D
+var previous_hour:=-1
+func chime(game:Node3D)->void:
+	var h:=int(game.climate.hour)
+	if bell:bell.volume_db=-80 if muted else -7+game.prefs.gain(2)
+	if previous_hour==h:return
+	var previous:=previous_hour
+	previous_hour=h
+	if previous<0 or muted or h<8 or h>21 or game.sim.active(3) or game.climate.hour-h>0.03:return
+	if game.active_position().distance_to(Vector3(-109,0,-219))>225:return
+	if not bell:
+		bell=AudioStreamPlayer3D.new()
+		game.add_child(bell)
+		bell.position=Vector3(-109,17,-219)
+		bell.max_distance=225
+		bell.unit_size=43
+		var pcm:=PackedByteArray()
+		pcm.resize(66150)
+		for i in 33075:
+			var sec:=i/11025.0
+			var wave:=sin(sec*TAU*324)+0.49*sin(sec*TAU*664.5)+0.24*sin(sec*TAU*886.2)*exp(-sec*2)
+			pcm.encode_s16(i*2,roundi(wave*15700*exp(-sec*2.1)*minf(1,sec*180)))
+		var clip:=AudioStreamWAV.new()
+		clip.format=AudioStreamWAV.FORMAT_16_BITS
+		clip.mix_rate=11025
+		clip.data=pcm
+		bell.stream=clip
+	bell.volume_db=-7+game.prefs.gain(2)
+	bell.play()

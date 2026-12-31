@@ -14,15 +14,20 @@ const TEXT:=[
 ["Del agua sale tu voz de niño, leyendo la frecuencia de Ràdio Riu.","De l’aigua surt la teva veu de petit, llegint la freqüència de Ràdio Riu."],
 ["La emisión lleva treinta años repitiendo el mismo minuto. En el andén esperan una respuesta.","L’emissió fa trenta anys que repeteix el mateix minut. A l’andana esperen una resposta."],
 ["El último tren llega sin vías. El revisor tiene la cara de tu padre. Te ofrece su asiento.","L’últim tren arriba sense vies. El revisor té la cara del teu pare. T’ofereix el seient."]]
+var tune:=""
+const DIGITS:="71492"
 const ENDS:=[
+
 ["Al amanecer, la estación está vacía. En tu bolsillo hay dos billetes de vuelta.","Quan es fa de dia, l’estació és buida. A la butxaca hi ha dos bitllets de tornada."],
-["Las ventanas del tren se encienden una a una. En todas, tú te quedas en el andén.","Les finestres del tren s’encenen una a una. A totes, et quedes a l’andana."]]
+["Las ventanas del tren se encienden una a una. En todas, tú te quedas en el andén.","Les finestres del tren s’encenen una a una. A totes, et quedes a l’andana."],
+["Por primera vez dan las 03:05. El revisor baja del tren y te pide que le enseñes el pueblo.","Per primer cop són les 03:05. El revisor baixa del tren i et demana que li ensenyis el poble."]]
 func t(es:String,ca:String)->String:return g.campaign.tr2(es,ca)
 func target()->Vector3:return g.venues.SITES[SITES[mini(5,g.sim.d["case"])]]
 func goal()->String:
 	if g.sim.d["case"]==6:return t("La decisión · J","La decisió · J")
 	return "%d/6 · %s"%[g.sim.d["case"]+1,g.venues.NAMES[SITES[g.sim.d["case"]]]]
 func begin()->void:
+	tune=""
 	if g.sim.d.ending:
 		g.sim.d["case"]=0
 		g.sim.d.ending=0
@@ -56,7 +61,8 @@ func inspect()->bool:
 	return true
 func decide(n:int)->void:
 	var d:Dictionary=g.sim.d
-	if d["case"]!=6 or not g.sim.active(3):return
+	if d["case"]!=6 or not g.sim.active(3) or n not in [1,2,3]:return
+	if n==3 and tune!=DIGITS.reverse():return
 	d.ending=n
 	d.kind=0
 	if not g.campaign.save():
@@ -76,6 +82,7 @@ func page()->void:
 		m.btn(t("Romper el billete","Trenca el bitllet"),decide.bind(1))
 		m.btn(t("Subir al tren","Puja al tren"),decide.bind(2))
 	else:m.btn(t("Seguir la señal","Segueix el senyal"),m.close)
+	if step>0:m.btn(t("Cuaderno de frecuencias","Quadern de freqüències"),m.open.bind("diary60"))
 	m.btn(t("Salir y conservar pistas","Surt i conserva les pistes"),g.sim.choose.bind(0))
 func build()->void:
 	relic=Node3D.new()
@@ -119,3 +126,24 @@ func tick(dt:float)->void:
 	g.climate.env.fog_density=0.027
 	g.climate.env.ambient_light_color=Color("54b4ac")
 	g.population.hide()
+
+func dial(k:int)->void:
+	if not g.sim.active(3) or g.sim.d["case"]!=6:return
+	tune+=DIGITS[k]
+	if tune.length()==5 and tune!=DIGITS.reverse():
+		tune=""
+		g.menu.message=t("Solo estática. Prueba en sentido contrario.","Només soroll. Prova en sentit contrari.")
+	g.menu.open("diary60")
+func diary()->void:
+	var m=g.menu
+	var step:int=g.sim.d["case"]
+	var body:=""
+	for i in mini(step,5):
+		body+=g.venues.NAMES[SITES[i]]+"     /     "+DIGITS[i]+"\n"
+	if step==6:
+		if tune==DIGITS.reverse():m.btn(t("Emitir el minuto perdido","Emet el minut perdut"),decide.bind(3))
+		else:
+			for i in [3,0,2,4,1]:m.btn("Ràdio Riu   ·   "+DIGITS[i],dial.bind(i))
+			m.btn(t("Borrar","Esborra"),func():tune="";m.open("diary60"))
+	m.btn(t("Volver","Torna"),m.open.bind("beyond"))
+	g.sim.panel("Ràdio Riu   ·   "+tune,body,t("En el cristal del último tren, el viaje empieza por el final.","Al vidre de l’últim tren, el viatge comença pel final."))

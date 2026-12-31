@@ -204,6 +204,7 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	river_gardens()
 	station_platform()
 	silenci_furniture()
+	if not baking:civic_arcade()
 
 func station_platform()->void:
 	var platform:=Node3D.new()
@@ -213,6 +214,10 @@ func station_platform()->void:
 	for z in range(-175,-105,10):
 		var x:=(z+141)*0.058
 		var local_z:=float(z+141)
+		for side in [-1,1]:
+			box(platform,Vector3(0.10,0.17,10),Vector3(x+side*2.12,3.57,local_z),Color("ebcc90"))
+			box(platform,Vector3(2.46,0.12,0.1),Vector3(x+side*1.05,3.14,local_z),Color("244e49")).rotation.z=side*0.43
+			for j in 9:box(platform,Vector3(0.06,0.035,0.36),Vector3(x+side*1.39,0.215,local_z+j-4),Color("efdbad"))
 		box(platform,Vector3(4,0.2,10),Vector3(x,0.1,local_z),Color("cab998"))
 		box(platform,Vector3(4.4,0.24,10),Vector3(x,3.8,local_z),Color("34746e"))
 		cylinder(platform,0.09,0.12,3.8,Vector3(x,1.9,local_z),Color("304249"))
@@ -954,3 +959,32 @@ func civic_front(b:Dictionary,cw:bool)->void:
 	badge.pixel_size=0.012
 	badge.modulate=cream
 	badge.visibility_range_end=80
+
+# Removable plaza layer, keeping the original OSM shells and walkable routes.
+func civic_arcade()->void:
+	var square:=Node3D.new()
+	add_child(square)
+	square.position=Vector3(-165,0,-218)
+	for side in [-1,1]:
+		for i in 3:
+			var p:=Vector3(-9+i*8,0,side*11)
+			street_bench(square,p)
+			var planter:=p+Vector3.RIGHT*2.35
+			cylinder(square,0.82,0.57,0.61,planter+Vector3.UP*0.31,Color("995b41"))
+			cylinder(square,0.86,0.86,0.09,planter+Vector3.UP*0.62,Color("e7bc87"))
+			for j in 9:
+				var pos:=planter+Vector3(cos(j*2.4),0,sin(j*2.4))*sqrt(j)*0.22
+				cylinder(square,0.22,0.24,0.26,pos+Vector3.UP*0.75,Color("42684a"),7)
+				cylinder(square,0.075,0.04,0.12,pos+Vector3.UP*0.92,Color("f6df99") if j%2 else Color("b84968"),6)
+		for j in 3:
+			var p:=Vector3(side*12.7,0,-9+j*9)
+			cylinder(square,0.066,0.13,3.54,p+Vector3.UP*1.77,Color("27403b"))
+			cylinder(square,0.23,0.32,0.56,p+Vector3.UP*0.28,Color("283d38"))
+			cylinder(square,0.49,0.26,0.65,p+Vector3.UP*3.77,Color("ffe6af"),6)
+			cylinder(square,0.04,0.55,0.37,p+Vector3.UP*4.29,Color("2d4640"),6)
+	for i in 3:
+		for j in 24:
+			var p:=Vector3(j-11.5,4.13-0.64*sin(PI*j/23),-9+i*9)
+			box(square,Vector3(1.05,0.03,0.03),p,Color("483f34")).rotation.z=-0.087*cos(PI*j/23)
+			cylinder(square,0.22,0.02,0.46,p-Vector3.UP*0.23,Color(["b63c47","f6c446","317878"][j%3]),3)
+	bake_parts(square,140)

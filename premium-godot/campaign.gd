@@ -467,6 +467,7 @@ func save()->bool:
 	values["shift"]=game.town.progress()
 	values["living"]=game.town.life.snapshot()
 	values["simulation"]=game.sim.d
+	values["valley"]=game.sim.valley.snapshot()
 	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
@@ -499,6 +500,7 @@ func restore()->void:
 	game.town.load_job(best.get_value("life","shift",[]))
 	game.town.life.restore(best.get_value("life","living",[]))
 	game.sim.restore(best.get_value("life","simulation",{}))
+	game.sim.valley.restore(best.get_value("life","valley",[]))
 	echoes.restore(read_int(best,"known",31),read_int(best,"printed",31),read_int(best,"resolved",31))
 	signal_step=read_int(best,"signal_step",3)
 	pont_step=read_int(best,"pont_step",4)

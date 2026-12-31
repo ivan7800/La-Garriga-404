@@ -1,10 +1,10 @@
 {
-  "version": "0.50.0",
+  "version": "0.60.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "0555e6ff551099872107509c66ee5b317cc3a101",
-  "branch": "feature/alpha-050-life",
-  "gate": "Alpha 0.50 Life Simulator. Verificación en GPU, volante y móvil físicos pendiente.",
+  "baseline": "67824a6135a65b1b76927f86ed431c3e6e6e721b",
+  "branch": "feature/alpha-060-valles",
+  "gate": "Alpha 0.60 Vallès. Pendientes equipos físicos, pruebas prolongadas y aceptación.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Métricas históricas salvo las verificadas en candidate_050.",
+    "note": "Métricas históricas salvo las verificadas en candidate_060.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -58,6 +58,12 @@
         "móvil físico",
         "volante físico"
       ]
+    },
+    "candidate_060": {
+      "simulation_scripted": 112,
+      "exercises": 5,
+      "careers": 20,
+      "investigation_endings": 3
     }
   },
   "previous": {

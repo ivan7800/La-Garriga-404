@@ -420,6 +420,10 @@ func open(id:String)->void:
 			btn(t("Salir","Surt"),close)
 		"pont":
 			pont_page()
+		"diary60":g.sim.mystery.diary()
+		"practice":g.sim.practice.page()
+		"course60":g.sim.valley.page()
+		"neighbours60":g.sim.valley.society()
 		"weekend","darts","film50":
 			g.sim.leisure(id)
 		"modes","mode_check","daily","bag50","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
@@ -626,6 +630,7 @@ func _process(_dt:float)->void:
 		if pad_timer<=0.0:
 			refresh_pad()
 			pad_timer=0.08
+	if page=="practice":g.sim.practice.animate()
 	if page=="melody" and is_instance_valid(cue):advance_tune(Time.get_ticks_msec()-beat_start)
 	if page=="training" and is_instance_valid(meter):meter.position.x=492+550*beat_position()
 func punch()->void:

@@ -785,6 +785,7 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
+	if sim.active(2) and sim.valley.checkpoint>=0:return sim.valley.goal()
 	if sim.active(3):return sim.mystery.goal()
 	if sim.active(1) and sim.d.career and menu.pinned==20+sim.office():return sim.Work.title(sim.d.career-1,campaign.ca)+" · "+venues.NAMES[sim.office()]
 	if town.tracking():return town.goal()
@@ -992,6 +993,13 @@ func drive(dt:float)->void:
 		elif absf(target)>absf(car_speed):rate+=campaign.engine_level*0.68
 	if Input.is_action_pressed("jump_brake") or throttle*car_speed<0:rate*=1.0-wear.z*0.0045-wear.w*0.001
 	elif absf(target)>absf(car_speed):rate*=1.0-wear.x*0.004
+	if sim.active(2) and vehicle_kind!=6:
+		var puddle:float=climate.wetness*smoothstep(12,26,absf(car_speed))
+		if Input.is_action_pressed("jump_brake") and not sim.valley.abs_enabled:
+			rate*=0.86-0.31*climate.wetness
+			steer*=0.32
+		elif absf(target)>absf(car_speed) and sim.valley.traction:
+			rate*=1.0-minf(0.65,puddle*0.48+skid.length()*0.12)
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else lerpf(4.4,3.3,clampf(absf(car_speed)/21,0,1))))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)
@@ -1001,7 +1009,8 @@ func drive(dt:float)->void:
 	if not model.is_empty() or car==red or car==blue:
 		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
 		var grip:float=9.8-climate.wetness*(2.2 if campaign.mode==3 and town.life.tyres and car==blue else 3.4)-wear.w*0.045
-		if Input.is_action_pressed("jump_brake"):grip*=0.58
+		if sim.active(2):grip*=1.0-0.37*climate.wetness*smoothstep(14,26,absf(car_speed))
+		if Input.is_action_pressed("jump_brake"):grip*=0.86 if sim.active(2) and sim.valley.abs_enabled else 0.58
 		var slip:=maxf(0,absf(lateral)-grip)
 		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
 	for index in range(0,wheels.size(),2):

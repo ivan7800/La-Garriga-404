@@ -83,9 +83,31 @@ var aid_target:=0
 
 var rng_events:=RandomNumberGenerator.new()
 var event_count:=0
+var rescue:=Node3D.new()
+var municipal:=Node3D.new()
+var responder:Node3D
+var dispatch_kind:=0
+const DEPARTMENTS:=["112 · SEM","112 · Bombers","Brigada municipal"]
+func service_van(van:Node3D,fire:bool)->void:
+	add_child(van)
+	van.hide()
+	var col:=Color("b63025") if fire else Color("32867c")
+	city.box(van,Vector3(2.06,2.1,4.52),Vector3.UP*1.41,col)
+	city.box(van,Vector3(2.11,0.83,1.56),Vector3(0,1.93,-1.56),Color("283d4c"))
+	city.box(van,Vector3(2.12,0.19,4.55),Vector3.UP*1.29,Color("efc647"))
+	for side in [-1,1]:
+		for z in [-1.4,1.4]:city.cylinder(van,0.39,0.39,0.33,Vector3(0.95*side,0.41,z),Color("171b20")).rotation.z=PI/2
+		city.box(van,Vector3(0.1,0.72,2.28),Vector3(side*1.025,1.85,0.73),Color("cccbc1"))
+		city.box(van,Vector3(0.1,0.1,4.0),Vector3(side*0.43,2.62,0),Color("7d8586"))
+	for i in 10:city.box(van,Vector3(0.91,0.08,0.08),Vector3(0,2.62,-1.8+i*0.39),Color("a7aeb1"))
+	city.bake_parts(van,150)
+
 var service_signs:Array[Label3D]=[]
 func services()->void:
 	rng_events.seed=6439
+	service_van(rescue,true)
+	service_van(municipal,false)
+	responder=ambulance
 	add_child(ambulance)
 	add_child(incident)
 	ambulance.hide()
@@ -129,13 +151,17 @@ func dispatch(game:Node3D)->void:
 	var start:=network.get_closest_point(site+Vector3(60,0,80))
 	aid_path=network.get_point_path(start,network.get_closest_point(site))
 	if aid_path.size()<2:return
-	ambulance.position=aid_path[0]
+	dispatch_kind=event_count%3 if game.campaign.mode==3 else 0
+	responder=[ambulance,rescue,municipal][dispatch_kind]
+	beacon.reparent(responder,false)
+	beacon.material_override.albedo_color=Color("f6ae22") if dispatch_kind==2 else Color("3588ff")
+	responder.position=aid_path[0]
 	aid_target=1
 	event_time=32
 	event_count+=1
 	incident.show()
-	ambulance.show()
-	game.note("112  ·  "+game.campaign.Story.SITES[index])
+	responder.show()
+	game.note(DEPARTMENTS[dispatch_kind]+" · "+game.campaign.Story.SITES[index])
 
 func incident_help_available(game:Node3D)->bool:
 	return incident.visible and event_time>0.0 and game.patrol.level==0 and not game.campaign.active() and game.active_position().distance_to(incident.position)<=8.0
@@ -149,7 +175,7 @@ func resolve_incident(game:Node3D)->bool:
 		game.note(game.campaign.tr2("No se pudo guardar la recompensa","No s'ha pogut desar la recompensa"))
 		return false
 	event_time=0.0
-	ambulance.hide()
+	responder.hide()
 	incident.hide()
 	beacon.hide()
 	game.note(game.campaign.tr2("Emergencias asistidas · +125 CR","Emergències assistides · +125 CR"))
@@ -157,7 +183,7 @@ func resolve_incident(game:Node3D)->bool:
 
 func urban_tick(game:Node3D,dt:float)->void:
 	next_event-=dt
-	if next_event<0:
+	if next_event<0 and event_time<=0:
 		next_event=rng_events.randf_range(70,135)
 		if not game.patrol.level:dispatch(game)
 	if event_time>0:
@@ -165,11 +191,11 @@ func urban_tick(game:Node3D,dt:float)->void:
 		beacon.visible=fmod(event_time,0.44)<0.22
 		if aid_target<aid_path.size():
 			var goal:=aid_path[aid_target]
-			if ambulance.position.distance_to(goal)>0.01:ambulance.look_at(goal)
-			ambulance.position=ambulance.position.move_toward(goal,11*dt)
-			if ambulance.position.distance_to(goal)<0.08:aid_target+=1
+			if responder.position.distance_to(goal)>0.01:responder.look_at(goal)
+			responder.position=responder.position.move_toward(goal,11*dt)
+			if responder.position.distance_to(goal)<0.08:aid_target+=1
 		if event_time<=0:
-			ambulance.hide()
+			responder.hide()
 			incident.hide()
 
 const LOTS:=[Vector3(85,0,-108),Vector3(-542,0,660),Vector3(-172,0,39),Vector3(-78,0,180)]

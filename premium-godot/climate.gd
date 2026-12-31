@@ -37,7 +37,8 @@ func advance(dt:float)->void:
 	sky.sun_angle_max=8.0
 	sky.sun_curve=0.09
 	env.fog_light_color=sky.sky_horizon_color
-	env.fog_density=move_toward(env.fog_density,[0.0015,0.008,0.025,0.004][weather],dt*0.004)
+	var mist:=0.0032*(1.0-smoothstep(0.0,1.8,absf(hour-6.75))) if weather in [0,3] else 0.0
+	env.fog_density=move_toward(env.fog_density,[0.0015,0.008,0.025,0.004][weather]+mist,dt*0.004)
 	env.ambient_light_energy=lerpf(0.30,0.51,intensity)+0.07*sunset
 	env.ambient_light_color=Color("738bb6").lerp(Color("dce8f8"),intensity)
 	sun.rotation_degrees=Vector3(-maxf(5,68*sin((hour-6)*PI/12)),(hour-12)*14+24,0)
@@ -48,6 +49,7 @@ func advance(dt:float)->void:
 	sun.light_energy=intensity*(0.86-cloud*0.79)+flash
 	env.ambient_light_energy+=flash*0.28
 	sun.light_color=Color("ffe7c4").lerp(Color("ff9c62"),sunset)
+	city.clock_faces(hour)
 	city.avenue.light(maxf(1.0-intensity,0.67*twilight))
 	city.surfaces.set_shader_parameter("wet",wetness)
 	city.surfaces.set_shader_parameter("dusk",1.0-intensity)

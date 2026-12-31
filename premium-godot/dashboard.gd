@@ -420,9 +420,12 @@ func open(id:String)->void:
 			btn(t("Salir","Surt"),close)
 		"pont":
 			pont_page()
+		"living","neighbour","sell_flat","sell_shop","arcade40","garage40","walk40":
+			g.town.life.page(id)
 		"town","estate","transit":
 			g.town.page(self,id)
 		"phone":
+			if g.venues.inside in [0,36]:btn(t("Recreativa · Señal","Recreativa · Senyal"),g.town.life.play)
 			if g.venues.inside in [14,16,32]:
 				btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			if g.venues.inside in range(15,27) or g.venues.inside in range(31,35):

@@ -155,6 +155,10 @@ func advance(dt:float) -> void:
 		var body: AnimatableBody3D = actor.body
 		if not actor.motor:
 			actor.bonk_cooldown=maxf(0.0,actor.bonk_cooldown-dt)
+			if actor.get("indoors",0.0)>0:
+				actor.indoors=maxf(0,actor.indoors-dt)
+				if actor.indoors>0:continue
+				body.position=actor.doorstep
 			if actor.stun>0.0:
 				actor.stun=maxf(0.0,actor.stun-dt)
 				var progress:float=1.0-float(actor.stun)/float(actor.stun_total)
@@ -179,7 +183,7 @@ func advance(dt:float) -> void:
 			body.collision_layer=0
 			continue
 		var goal: Vector3 = actor.b
-		var panic:bool=not actor.motor and game.patrol.level>0 and body.position.distance_squared_to(player)<484
+		var panic:bool=not actor.motor and ((game.patrol.level>0 and body.position.distance_squared_to(player)<484) or (game.campaign.mode==3 and game.driving and absf(game.car_speed)>9 and body.position.distance_squared_to(player)<49))
 		if panic and goal.distance_squared_to(player)<actor.a.distance_squared_to(player):
 			actor.b=actor.a
 			actor.a=goal
@@ -245,11 +249,23 @@ func advance(dt:float) -> void:
 				actor.wait=[0.6,3.8,6.0][actor.routine] if work else [4.0,1.2,2.0][actor.routine]
 				if lunch and actor.routine==1:actor.wait=14.0
 				if wet:actor.wait*=0.2
+				# A short visit at the end of a route, never through an obstacle.
+				if game.campaign.mode==3 and (lunch or wet or shift) and player.distance_squared_to(goal)>36:
+					for k in game.venues.SITES.size():
+						if goal.distance_squared_to(game.venues.SITES[k])>36 or not game.venues.is_open(k):continue
+						actor.doorstep=goal
+						actor.indoors=18.0 if lunch else 9.0
+						body.hide()
+						body.collision_layer=0
+						break
 			actor.b=actor.a
 			actor.a=goal
 			continue
 		if (-body.basis.z).dot(heading)<0.99999:body.look_at(goal)
 		actor.speed=paces[actor.routine]
+		if game.campaign.mode==3 and not panic and game.scenery.red:
+			for crossing in game.scenery.CROSSINGS:
+				if body.position.distance_squared_to(crossing)<36:actor.speed*=1.24
 		var brisk:bool=wet or (actor.routine==0 and hour<9)
 		var distance:float=actor.speed*dt*(2.5 if panic else (1.45 if brisk else 1.0))
 		var from:=body.position

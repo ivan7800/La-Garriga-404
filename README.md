@@ -1,8 +1,13 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.30 · Open World Overdrive**
+**El precio del silencio · Godot 4.8 · Alpha 0.40 · Living City**
 
-**Alpha 0.30 (candidata)** · Pulsa J → Barrio · Trabajo y transporte. Selecciona Exploración libre y vuelve a abrir Barrio. Elige un turno, conduce el mismo coche a los tres destinos y detente dos segundos en cada uno antes de que pasen cinco minutos. También puedes comprar un piso, gestionar un taller o acercarte a pie a una parada para viajar. El autobús deja el coche en origen. El tren ofrece un trayecto cinematográfico hasta una parada ficticia. El progreso del barrio se guarda, los turnos en curso se reinician al cerrar.
+**Alpha 0.40 · Living City** · Abre J → Barrio → Exploración libre. Vuelve a Barrio y abre Ciudad viva → Pasaporte del Vallès. Acércate a pie al marcador de cada una de las 13 paradas, desde la estación hasta la zona industrial. Cada sello se guarda. Puedes desplazarte en coche entre visitas. La ruta sigue puntos próximos a las referencias de la cartografía local. Las fachadas son interpretaciones artísticas.
+
+- **Trabajo** · Taxi, reparto y asistencia. Detén el mismo coche dos segundos en cada uno de los tres destinos. Tienes cinco minutos. Cambiar la marca pausa el turno. Usa Retomar GPS en Barrio. Se guarda cada parada, sin guardar la posición del vehículo. Al cargar puedes escoger otro coche. Cambiar de modo, ser perseguido o recuperar el vehículo cancela el turno.
+- **Barrio** · Habla con peatones a pie. En Vivienda y taller puedes comprar, gestionar y vender. Los traspasos incluyen la caja. Acércate a pie a una de las seis paradas y abre Bus para elegir Exprés o Panoràmic. El modo panorámico usa la red viaria en una secuencia acelerada. Puedes saltarla con la acción de interacción. El coche se queda en origen. El tren recorre una ruta cinematográfica hasta una parada ficticia.
+- **Ciudad viva** · Consulta y paga multas, localiza servicios y equipa el coche inicial con neumáticos de lluvia desde el interior del Taller del Vallès. Las ventajas de agarre y las multas se limitan a exploración libre. En el café de la estación o en el bar, pulsa J para jugar a Señal.
+- **Pruebas** · Ejecuta el guion premium-godot/export.sh desde la raíz en Linux. Incluye la regresión OMEGA y las pruebas de barrio en un perfil temporal. Las pruebas de barrio simulan posiciones, comprueban los 30 trayectos dirigidos del bus y validan guardado y cobros. No certifican el rendimiento de una GPU física.
 
 **Alpha 0.22** · Teléfono → Mapa y GPS → Ruta comercial. Recorre Mercat de Caselles, Bar del Silenci, Taller del Vallès y Motors del Passeig en orden durante el horario común de 9 a 21 h. Entra y sal a pie con H, usa E para el servicio. El recorrido de exploración es opcional, paga 180 CR y se reinicia al cerrar el juego. Aparca el Turó GT a menos de 12 m del taller. Los vehículos comprados se recogen en G. Los cuatro establecimientos son ficticios y las entradas son puntos del callejero, con interiores independientes cargados bajo demanda.
 

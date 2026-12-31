@@ -431,6 +431,9 @@ func impact(speed:float,normal:=Vector3.ZERO)->void:
 
 func arcade_bonk(body:Object, force:float, away:Vector3)->void:
 	if not population.bonk_pedestrian(body,force,away):return
+	if campaign.mode==3:
+		town.life.witness(body)
+		return
 	arcade_score+=100
 	arcade_notice="¡Rebote cómico!  +100"
 	arcade_notice_time=1.6
@@ -494,6 +497,7 @@ func _ready()->void:
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
 	town.g=self
+	town.life.g=self
 	venues.setup(self)
 	shops=preload("res://storefront.gd").build(self)
 	if loader:await loader.stage(2,"Preparando vehículos y peatones")
@@ -764,6 +768,7 @@ func target_position()->Vector3:
 	if signal_route():return city.avenue.post(campaign.signal_step)
 	if campaign.active():return campaign.location()
 	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
+		if menu.pinned==100:return town.life.walk_point()
 		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
 		return campaign.Story.point(menu.pinned)
 	if stage>=8 and stage<11:return venues.SITES[stage-8]
@@ -776,7 +781,9 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
-	if town.job>=0:return town.goal()
+	if town.tracking():return town.goal()
+	if town.job>=0 and campaign.mode==3 and menu.pinned<0 and not patrol.level:return campaign.tr2("Turno en pausa · J / Barrio","Torn en pausa · J / Barri")
+	if menu.pinned==100 and campaign.mode==3:return town.life.walk_goal()
 	if patrol.level:return campaign.tr2("Huida · Aléjate o rompe el contacto visual","Fugida · Allunya’t o trenca el contacte visual")
 	if signal_route():return campaign.tr2("Radio 404 · Poste %d/3 · A pie","Ràdio 404 · Pal %d/3 · A peu")%(campaign.signal_step+1)
 	if campaign.mode==3 and menu.pinned>=0 and menu.pinned<20:return "GPS  ·  "+campaign.Story.SITES[menu.pinned]
@@ -831,6 +838,9 @@ func _unhandled_input(event:InputEvent)->void:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+prefs.vertical()*event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
 	if loading or not is_instance_valid(car):return
+	if town.life.bus!=null:
+		town.life.advance_bus(dt)
+		return
 	if town.rail_time>0:
 		town.ride(dt)
 		return
@@ -879,6 +889,7 @@ func _physics_process(dt:float)->void:
 		beam.rotate_object_local(Vector3.RIGHT,-0.09)
 	venues.tick(dt)
 	town.tick(dt)
+	town.life.tick(dt)
 	if Input.is_action_just_pressed("visit"):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
 	arcade_notice_time=maxf(0.0,arcade_notice_time-dt)
@@ -964,7 +975,7 @@ func drive(dt:float)->void:
 	car.rotation.y-=car_speed*tan(angle)/wheelbase*dt
 	if not model.is_empty() or car==red or car==blue:
 		var lateral:=car_speed*car_speed*tan(angle)/wheelbase
-		var grip:float=9.8-climate.wetness*3.4-wear.w*0.045
+		var grip:float=9.8-climate.wetness*(2.2 if campaign.mode==3 and town.life.tyres and car==blue else 3.4)-wear.w*0.045
 		if Input.is_action_pressed("jump_brake"):grip*=0.58
 		var slip:=maxf(0,absf(lateral)-grip)
 		skid=(skid-car.basis.x*signf(lateral)*slip*dt).limit_length(6.0)
@@ -1055,7 +1066,9 @@ func interact()->bool:
 	elif campaign.mode==0 and stage==4:stage=5
 	return true
 func reset_position()->void:
-	town.cancel()
+	if town.job>=0:
+		town.cancel()
+		campaign.save()
 	feedback.reset()
 	campaign.cancel()
 	venues.leave()

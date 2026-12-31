@@ -64,6 +64,99 @@ func run()->void:
 		check(w.rail_time>0 and not g.character.visible,"in transit")
 		w.ride(6)
 		check(g.character.visible and g.character.position.distance_to(w.NORTH if k==0 else g.venues.SITES[0])<1,"train destination")
+	var l=w.life
+	w.load_job([1,4,50])
+	check(w.job==-1,"reject invalid job stage")
+	w.start(1)
+	g.driving=true
+	g.car.position=g.venues.SITES[11]
+	w.tick(2.1)
+	g.menu.pinned=28
+	w.tick(50)
+	check(w.job==1 and w.leg==1 and w.timeout>297,"detour pauses work")
+	c.serial=0
+	c.restore()
+	check(w.job==1 and w.leg==1 and w.vehicle==null and w.tracking(),"durable shift checkpoint")
+	w.abandon()
+	g.driving=false
+	c.serial=0
+	c.restore()
+	check(w.job<0,"cancel persists")
+	g.menu.open("living")
+	for id in ["neighbour","garage40","walk40","sell_shop","sell_flat","estate","transit","town","living"]:
+		g.menu.open(id)
+		check(g.menu.row<=8 and g.menu.first!=null,id+" buttons fit")
+	g.menu.close()
+	var funds:int=c.cash
+	l.guide()
+	for i in l.STOPS.size():
+		var p:Vector3=g.target_position()
+		var net:AStar3D=g.patrol.foot
+		check(net.get_closest_point(p)>=0 and l.stamps==i and g.menu.pinned==100,"heritage stop "+str(i))
+		g.character.position=p
+		l.tick(0.1)
+	l.tick(1)
+	check(l.stamps==13 and c.cash==funds+720 and g.menu.pinned<0,"passport paid once")
+	g.driving=true
+	g.scenery.red=true
+	g.car.position=g.scenery.CROSSINGS[0]
+	g.car_speed=10
+	l.tick(1)
+	l.tick(11)
+	check(l.fines==60,"single ticket at crossing")
+	l.action("pay")
+	check(l.fines==0 and c.cash==funds+660,"ticket paid")
+	g.driving=false
+	g.car_speed=0
+	g.climate.hour=11
+	g.character.position=g.venues.SITES[37]
+	g.venues.visit()
+	l.action("tyres")
+	check(l.tyres and c.cash==funds+210,"wet tyres at workshop")
+	g.venues.leave()
+	g.character.position=g.venues.SITES[0]
+	g.venues.visit()
+	l.play()
+	for n in range(3,10):
+		l.begin_input()
+		for key in l.sequence.duplicate():l.press(key)
+	check(l.phase=="win" and l.best==9,"memory game victory")
+	l.play()
+	l.begin_input()
+	l.press((l.sequence[0]+1)%4)
+	check(l.phase=="lost" and l.best==9,"record survives mistake")
+	g.venues.leave()
+	l.express=false
+	var routes:=0
+	for a in w.STOPS:
+		for b in w.STOPS:
+			if a!=b and l.road_route(a,b).size()>1:routes+=1
+	check(routes==30,"panoramic connections "+str(routes))
+	funds=c.cash
+	w.travel(3)
+	check(l.bus!=null and not g.character.visible,"panoramic board")
+	if l.bus!=null:
+		l.advance_bus(1)
+		l.advance_bus(25)
+	check(l.bus==null and g.character.visible and c.cash==funds-12,"panoramic arrival charged once")
+	var old:Array=l.snapshot()
+	l.restore([0,0,0,0,1])
+	c.serial=0
+	c.restore()
+	check(l.snapshot()==old,"restore city progress")
+	funds=c.cash
+	l.action("sell_shop")
+	l.action("sell_shop")
+	l.action("sell_flat")
+	check(not w.home and not w.garage and c.cash==funds+3150,"sale cannot repeat")
+	check(g.city.hands.size()==8,"clock hands")
+	for k in 3:
+		for attempt in 20:
+			g.scenery.dispatch(g)
+			if g.scenery.incident.visible:break
+		check(g.scenery.dispatch_kind==k and g.scenery.responder.visible,"response "+str(k))
+		g.scenery.urban_tick(g,33)
+		check(not g.scenery.responder.visible,"incident cleared")
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

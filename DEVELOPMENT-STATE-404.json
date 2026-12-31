@@ -1,10 +1,10 @@
 {
-  "version": "0.30.0",
+  "version": "0.40.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "e24e1fe8753b3b560cc4d868953ba6e71a8c69e3",
-  "branch": "feature/alpha-030-overdrive",
-  "gate": "Alpha 0.30 Open World Overdrive en revisión. Pendientes capturas, rendimiento gráfico y aceptación.",
+  "baseline": "f373697110ddf8787c1b2132d9c6770b5ee4a24e",
+  "branch": "feature/alpha-040-living-city",
+  "gate": "Alpha 0.40 Living City. Rendimiento en dispositivos físicos pendiente.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Métricas heredadas salvo las comprobaciones especificadas en candidate_030.",
+    "note": "Métricas históricas salvo las verificadas en candidate_040.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -37,6 +37,17 @@
         "WebGL",
         "GPU",
         "dispositivos físicos"
+      ]
+    },
+    "candidate_040": {
+      "headless": 520,
+      "town_scripted": 66,
+      "bus_paths": 30,
+      "passport": 13,
+      "migration": "0.30 → 0.40, perfil temporal",
+      "pending": [
+        "GPU física",
+        "móvil físico"
       ]
     }
   },

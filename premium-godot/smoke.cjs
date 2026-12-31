@@ -2,6 +2,15 @@ const { chromium } = require('playwright-core')
 ;(async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chrome'}),headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
  try {
+  // Fresh origin context: click immediately while the atomic cache is being prepared.
+  const coldPage=await browser.newPage({hasTouch:true,viewport:{width:1280,height:720}})
+  await coldPage.goto('http://127.0.0.1:8774/',{waitUntil:'domcontentloaded'})
+  const coldStarted=Date.now()
+  await Promise.all([coldPage.waitForEvent('console',{predicate:m=>m.text().includes('LG404_READY'),timeout:120000}),coldPage.locator('a[href="premium/"]').click()])
+  const directFirstClickMs=Date.now()-coldStarted
+  const firstClickControlled=await coldPage.evaluate(()=>!!navigator.serviceWorker.controller)
+  if(!firstClickControlled)throw Error('First launch not controlled after precache')
+  await coldPage.close()
   const page=await browser.newPage({hasTouch:true,viewport:{width:1280,height:720}})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
@@ -47,7 +56,7 @@ const { chromium } = require('playwright-core')
   await page.reload({waitUntil:'domcontentloaded'})
   await offlineBoot
   console.log('LG404_PWA_OFFLINE')
-  require('node:fs').writeFileSync('pwa-performance.json',JSON.stringify({portalCacheMs,bootMs,offlineBootMs:Date.now()-offlineStarted,resources},null,2))
+  require('node:fs').writeFileSync('pwa-performance.json',JSON.stringify({directFirstClickMs,firstClickControlled,portalCacheMs,bootMs,offlineBootMs:Date.now()-offlineStarted,resources},null,2))
   if(errors.length)throw Error(errors.join('\n'))
   console.log('LG404_WEB_READY')
  } finally {await browser.close()}

@@ -62,6 +62,33 @@ func advance_detail(budget:=1)->void:
 		add_child(mi)
 		cell.node=mi
 
+# Runtime transitions use the original synchronous path. Progressive entry
+# remains available for startup and explicit quality changes.
+func refresh_movement(pos:Vector3,quality:int)->void:
+	if not pending_detail.is_empty():
+		refresh_detail(pos,quality,0)
+		return
+	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:return
+	last_detail=pos
+	last_quality=quality
+	var lite:=quality==0
+	var radius:float=[110,166,330,450][quality]
+	for cell in chunks:
+		var distance:=pos.distance_to(cell.centre)
+		if cell.node!=null and cell.lite!=lite:detach_detail(cell)
+		if distance<radius and cell.node==null:
+			var mi:=MeshInstance3D.new()
+			mi.mesh=facade(cell,lite)
+			cell.lite=lite
+			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.material_override=surfaces
+			mi.visibility_range_end=radius+40
+			add_child(mi)
+			cell.node=mi
+		elif cell.node!=null and distance<=radius+40:
+			cell.node.visibility_range_end=radius+40
+		elif distance>radius+40 and cell.node!=null:detach_detail(cell)
+
 func refresh_detail(pos:Vector3,quality:int,budget:=-1)->void:
 	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:
 		advance_detail(pending_detail.size() if budget<0 else budget)
@@ -174,10 +201,12 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	for site in data.places:
 		var label:=Label3D.new()
 		label.text=site.name
-		label.position=point(site.p,14)
+		label.position=point(site.p,5.5)
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		label.visibility_range_end=125
-		label.pixel_size=0.032
+		label.visibility_range_end=100
+		label.pixel_size=0.026
+		label.outline_size=8
+		label.outline_modulate=Color("142026")
 		add_child(label)
 	for z in range(-175,-105,10):
 		var x:=73.0+(z+141)*0.058

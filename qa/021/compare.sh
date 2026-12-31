@@ -22,7 +22,7 @@ sed -i '\|script defer src="../pwa/install.js"|d' "$workspace/site/021/index.htm
 for version in 014 020 021; do
   wc -c "$workspace/site/$version"/index.* > "$output/$version-sizes.txt"
 done
-python3 -m http.server 8775 --bind 127.0.0.1 --directory "$workspace/site" >"$workspace/server.log" 2>&1 &
+python3 "$root/qa/021/cache_server.py" "$workspace/site" >"$workspace/server.log" 2>&1 &
 server=$!
 trap 'kill "$server" 2>/dev/null || true; rm -rf "$workspace"' EXIT
 # Node module resolution uses the temp directory where export.sh installed Playwright.

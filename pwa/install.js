@@ -12,12 +12,41 @@
         if (release.build !== document.querySelector('meta[name="lg404-build"]')?.content) location.reload();
       } catch { /* Offline: keep the current portal. */ }
     });
-    navigator.serviceWorker.register(new URL("sw.js", appRoot), {scope: appRoot.href, updateViaCache: "none"})
+    // On a first launch, reuse the in-flight atomic precache instead of
+    // racing a second WASM/PCK download. Never block an existing session.
+    let registrationFailed = false;
+    const play = document.querySelector('a[href="premium/"]');
+    if (play && status) {
+      let opening = false;
+      play.addEventListener("click", async event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey ||
+            event.altKey || registrationFailed || navigator.serviceWorker.controller || !navigator.onLine) return;
+        event.preventDefault();
+        if (opening) return;
+        opening = true;
+        status.hidden = false;
+        status.textContent = "Preparando el juego (unos 53 MB la primera vez). Después podrás jugar desde la caché.";
+        const destination = play.href;
+        let timer;
+        try {
+          await Promise.race([
+            registrationAttempt.then(registration => registration ? navigator.serviceWorker.ready : undefined),
+            new Promise(resolve => { timer = setTimeout(resolve, 35000); })
+          ]);
+        } finally {
+          clearTimeout(timer);
+          location.assign(destination);
+        }
+      });
+    }
+    const registrationAttempt = navigator.serviceWorker.register(new URL("sw.js", appRoot), {scope: appRoot.href, updateViaCache: "none"})
       .then(registration => {
         if (registration.active) registration.update().catch(() => {});
         window.addEventListener("online", () => registration.update().catch(() => {}));
+        return registration;
       })
       .catch(() => {
+        registrationFailed = true;
         if (status) {
           status.hidden = false;
           status.textContent = "La instalación sigue disponible; la caché sin conexión no pudo activarse.";

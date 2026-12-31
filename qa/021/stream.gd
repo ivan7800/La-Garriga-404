@@ -11,19 +11,25 @@ func run():
 	if progressive:city.build(0,true)
 	else:city.build(0)
 	var boot:=Time.get_ticks_usec()-start
+	var settle_start:=Time.get_ticks_usec()
+	if progressive:
+		while not city.pending_detail.is_empty():
+			city.advance_detail()
+			await process_frame
+	var settle:=Time.get_ticks_usec()-settle_start
 	var samples:=PackedInt64Array()
 	for i in 150:
 		var z:=float(240-4*absi(i-75))
 		var pos:=Vector3(z*0.058,0,z)
 		start=Time.get_ticks_usec()
 		if progressive:
-			city.refresh_detail(pos,0,0)
+			city.refresh_movement(pos,0)
 			city.advance_detail()
 		else:city.refresh_detail(pos,0)
 		samples.append(Time.get_ticks_usec()-start)
 		await process_frame
 	samples.sort()
-	print("LG404_STREAM boot_us=%d p95_us=%d worst_us=%d cached=%s cells=%d"%[boot,samples[142],samples[-1],city.cached,city.chunks.size()])
+	print("LG404_STREAM boot_us=%d p95_us=%d worst_us=%d cached=%s cells=%d settle_us=%d"%[boot,samples[142],samples[-1],city.cached,city.chunks.size(),settle])
 	if progressive:
 		var pos:=Vector3(0,0,0)
 		city.refresh_detail(pos,1,1)

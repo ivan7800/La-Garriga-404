@@ -53,8 +53,8 @@ func refresh_pad()->void:
 	var nearby:int=g.venues.nearby()
 	var special:bool=g.scenery.incident_help_available(g) or c.ready_at_site()
 	var words:Dictionary={
-		"forward":"GAS" if g.driving else "↑","back":t("ATRÁS","ENRERE") if g.driving else "↓",
-		"left":"←","right":"→","interact":t("SALIR","SORTIR") if g.driving else t("ACCIÓN","ACCIÓ"),
+		"forward":"GAS" if g.driving else "^","back":t("ATRÁS","ENRERE") if g.driving else "v",
+		"left":"<","right":">","interact":t("SALIR","SORTIR") if g.driving else t("ACCIÓN","ACCIÓ"),
 		"jump_brake":t("FRENO","FRE") if g.driving else t("SALTAR","SALT"),
 		"run":t("CORRER","CÓRRER"),"strike":t("GOLPE","COP"),"fire":t("DISPARO","TRET"),
 		"cover":t("CUBRIR","COBRIR"),"visit":"LOCAL" if g.venues.inside<0 else t("SALIR","SORTIR"),

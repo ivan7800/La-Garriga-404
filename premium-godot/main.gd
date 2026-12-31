@@ -88,6 +88,7 @@ func apply_quality()->void:
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
 	var preset:=render_profile()
+	city.surfaces.set_shader_parameter("lite_detail",preset==8)
 	cam.far=scaling.FAR[7] if preset==8 and prefs.adaptive else scaling.FAR[preset]
 	scale_ceiling=scaling.SCALE[preset]
 	get_viewport().scaling_3d_scale=0.6 if preset==8 and prefs.adaptive else scale_ceiling
@@ -814,7 +815,9 @@ func _physics_process(dt:float)->void:
 		var next:=scaling.sample(dt,Engine.get_frames_per_second(),current,scale_ceiling)
 		if not is_equal_approx(next,current):
 			viewport.scaling_3d_scale=next
-			if render_profile()==8:cam.far=lerpf(scaling.FAR[7],scaling.FAR[8],clampf((next-0.6)/0.25,0,1))
+			if render_profile()==8:
+				cam.far=lerpf(scaling.FAR[7],scaling.FAR[8],clampf((next-0.6)/0.25,0,1))
+				city.surfaces.set_shader_parameter("lite_detail",next>=0.6)
 	climate.reduce_flash=prefs.calm
 	climate.advance(dt)
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
@@ -865,7 +868,7 @@ func _physics_process(dt:float)->void:
 	if vehicle_kind in [6,7]:car.get_node("Rider").visible=driving
 	update_marker();update_camera(dt)
 	clock+=dt
-	if clock>0.4:clock=0;update_street();route();city.refresh_detail(active_position(),quality,0)
+	if clock>0.4:clock=0;update_street();route();city.refresh_movement(active_position(),quality)
 	city.advance_detail()
 func walk(dt:float)->void:
 	var pads:=Input.get_connected_joypads()

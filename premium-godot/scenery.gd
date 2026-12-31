@@ -185,7 +185,7 @@ func urban_tick(game:Node3D,dt:float)->void:
 	next_event-=dt
 	if next_event<0 and event_time<=0:
 		next_event=rng_events.randf_range(70,135)
-		if not game.patrol.level:dispatch(game)
+		if not game.patrol.level and not game.sim.active(3):dispatch(game)
 	if event_time>0:
 		event_time-=dt
 		beacon.visible=fmod(event_time,0.44)<0.22

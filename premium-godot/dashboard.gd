@@ -278,7 +278,7 @@ func open(id:String)->void:
 	if page=="passeig" and id!="passeig":g.tour.finish(g)
 	if layer:layer.queue_free()
 	page=id
-	if id=="phone" and OS.has_feature("web"):print("LG404_PHONE")
+	if id in ["phone","modes","daily","jobs50"] and OS.has_feature("web"):print("LG404_"+id.to_upper())
 	g.paused=true
 	g.hud.hide()
 	pad.hide()
@@ -327,7 +327,7 @@ func open(id:String)->void:
 			text_at(t("Cambiar de modo reinicia la misión en curso.","Canviar de mode reinicia la missió en curs."),490,185,660,120,23)
 		"home","pause":
 			btn(t("Continuar","Continua") if id=="pause" or g.stage>0 or c.started else t("Jugar","Juga"),close)
-			btn(t("Historia y teléfono","Història i telèfon"),open.bind("phone"))
+			btn(t("Modos de juego","Modes de joc"),open.bind("modes"))
 			btn(t("Nueva partida / Cargar","Partida nova / Carrega"),open.bind("slots"))
 			btn(t("El Passeig · 5 ambientes","El Passeig · 5 ambients"),open_tour)
 			btn(t("Opciones","Opcions"),open.bind("settings"))
@@ -420,6 +420,10 @@ func open(id:String)->void:
 			btn(t("Salir","Surt"),close)
 		"pont":
 			pont_page()
+		"weekend","darts","film50":
+			g.sim.leisure(id)
+		"modes","mode_check","daily","bag50","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
+			g.sim.page(id)
 		"living","neighbour","sell_flat","sell_shop","arcade40","garage40","walk40":
 			g.town.life.page(id)
 		"town","estate","transit":
@@ -433,7 +437,7 @@ func open(id:String)->void:
 				btn(t("Reto","Repte")+"   /   "+game_name,start_activity)
 			btn(t("Historia","Història")+"  ·  %d / 45"%c.chapter,choose_mode.bind(1))
 			btn(t("Encargos","Encàrrecs")+"  ·  %d / 80"%c.errands,choose_mode.bind(2))
-			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
+			btn(t("Modos de juego","Modes de joc"),open.bind("modes"))
 			btn(t("Mercado, banco y radio","Mercat, banc i ràdio"),open.bind("services"))
 			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
 			btn(t("Barrio · Trabajo y transporte","Barri · Feina i transport"),open.bind("town"))
@@ -797,7 +801,8 @@ func flat_service(rest:bool)->void:
 	if rest:
 		c.health=100
 		c.energy=100
-		g.climate.hour=fposmod(g.climate.hour+6,24)
+		g.sim.pass_time(6)
+		g.sim.recover(14)
 	else:
 		g.venues.coat=(g.venues.coat+1)%3
 	if not c.save():

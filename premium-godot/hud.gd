@@ -240,6 +240,11 @@ func _draw()->void:
 		draw_rect(Rect2(43,245,478,6),Color("425260"))
 		draw_rect(Rect2(43,245,478*(police.close_time/1.8 if police.close_time>0 else police.clear_time/(1.5+0.36*(police.level-1))),6),alert if police.close_time>0 else Color("69ffce"))
 
+	if game.campaign.mode==3 and game.sim.d.kind:
+		if game.sim.active(2):game.sim.road.reflect(self)
+		if not game.patrol.level:
+			draw_rect(Rect2(24,212,502,38),dark)
+			fit(Vector2(43,237),game.sim.status(),464,17,Color("80e1cc"))
 	var cpn=game.campaign
 	draw_rect(Rect2(24,277,242,56),dark)
 	line_text(Vector2(36,298),"HP %d  ·  Kit %d  ·  Mun. %d"%[cpn.health,cpn.kits,cpn.ammo],15)

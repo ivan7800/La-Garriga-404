@@ -1,0 +1,184 @@
+extends SceneTree
+var failed:=false
+func check(ok:bool,what:String)->void:
+	print("PASS: " if ok else "FAIL: ",what)
+	if not ok:failed=true
+func _initialize()->void:
+	if not OS.get_environment("XDG_DATA_HOME").is_absolute_path() or not DirAccess.get_files_at("user://").is_empty():
+		quit(2)
+		return
+	call_deferred("run")
+func run()->void:
+	Engine.set_meta("lg_profile",-OS.get_process_id())
+	var g=preload("res://main.tscn").instantiate()
+	root.add_child(g)
+	await process_frame
+	g.set_physics_process(false)
+	var s=g.sim
+	var c=g.campaign
+	var m=g.menu
+	var v=g.venues
+	var r=s.road
+	var z=s.mystery
+	c.cash=5000
+	c.chapter=12
+	c.mode=1
+	c.phase=1
+	s.choose(1)
+	check(m.page=="mode_check" and c.mode==1 and c.phase==1,"confirmation protects active mission")
+	s.choose(1,true)
+	check(s.active(1) and m.page=="daily" and c.chapter==12,"life from story")
+	var origin:Dictionary=s.d.duplicate(true)
+	var bad:Dictionary=origin.duplicate(true)
+	bad.bond=[0]
+	s.restore(bad)
+	check(s.d.kind==0 and s.d.bond.size()==46,"malformed social state rejected")
+	s.restore(origin)
+	for ca in [false,true]:
+		c.ca=ca
+		for id in ["modes","daily","friends","jobs50","offer50","bag50","bills","driving","beyond"]:
+			m.open(id)
+			check(m.row>0 and m.row<=8 and m.first!=null,id+" buttons "+str(ca))
+	c.ca=false
+	g.climate.hour=23
+	s.finance("rent")
+	s.finance("desk")
+	s.finance("loan")
+	s.pass_time(2)
+	check(s.d.day==2 and s.d.debt==225 and s.d.loan==900 and c.cash==5690,"midnight rent and loan")
+	s.finance("pay")
+	check(s.d.debt==0 and c.cash==5465,"pay bill")
+	g.character.position=v.SITES[11]
+	v.visit()
+	v.service(11)
+	check(v.inside==11 and g.climate.hour==7 and s.d.vitals[2]==100,"sleep at rented studio")
+	v.leave()
+	s.finance("rent")
+	s.d.day=6
+	s.environment()
+	check(s.street_market.visible and s.price(1)==4,"Saturday market")
+	g.character.position=v.SITES[35]
+	v.visit()
+	var funds:int=c.cash
+	s.buy(1)
+	s.consume(1)
+	check(s.d.stock[1]==1 and c.cash==funds-4 and s.d.vitals[1]==100,"groceries")
+	v.leave()
+	g.climate.hour=13
+	g.character.position=v.SITES[3]
+	v.visit()
+	s.refresh_room()
+	var person:int=s.present()
+	check(person>=0 and is_instance_valid(s.resident),"resident present in venue")
+	s.social(person,1)
+	s.social(person,1)
+	check(s.d.bond[person]==2 and c.cash==funds-24,"one meeting per day")
+	v.leave()
+	g.character.position=v.SITES[36]
+	v.visit()
+	m.open("weekend")
+	m.open("darts")
+	var screen=m.layer.get_child(-1)
+	for child in m.layer.get_children():
+		if child.has_method("aim"):screen=child
+	screen.cursor=Vector2.ZERO
+	screen.aim()
+	screen.aim()
+	check(screen.score==50 and screen.shots.size()==1,"darts bullseye")
+	await process_frame
+	s.d.vitals[0]=10.0
+	s.eat(0)
+	check(s.d.vitals[0]==40,"restaurant")
+	v.leave()
+	g.climate.hour=18
+	g.character.position=v.SITES[17]
+	v.visit()
+	m.open("weekend")
+	m.open("film50")
+	for child in m.layer.get_children():
+		if child.has_method("aim"):screen=child
+	check(m.row==1 and screen.movie,"cinema")
+	await process_frame
+	v.leave()
+	s.d.day=7
+	s.environment()
+	check(not s.street_market.visible,"market closes")
+	for i in 20:
+		c.ca=i%2==1
+		s.d.day+=1
+		s.d.debt=0
+		s.hiring(i)
+		g.climate.hour=s.Work.ROLES[i][4]
+		var start:int=s.office()
+		g.character.position=v.SITES[start]
+		m.pinned=20+start
+		var prompted:bool=s.work_action() and m.page=="shift50"
+		s.punch()
+		var end:int=s.office()
+		m.pinned=20+end
+		g.character.position=v.SITES[end]
+		var delivery:bool=s.work_action() and m.page=="task50"
+		funds=c.cash
+		s.answer(true)
+		s.answer(true)
+		check(prompted and delivery and start!=end and s.d.xp[i]==1 and c.cash==funds+s.Work.ROLES[i][5],"career "+str(i))
+	for k in 2:
+		s.d.day+=1
+		g.climate.hour=14
+		g.character.position=v.SITES[s.office()]
+		s.punch()
+		g.character.position=v.SITES[s.office()]
+		s.answer(false)
+	check(not s.d.career,"two mistakes end contract")
+	s.d.needs=0
+	var old:Array=s.d.vitals.duplicate()
+	s.age(1,false)
+	check(old==s.d.vitals,"needs optional")
+	c.save()
+	var snap:Dictionary=s.d.duplicate(true)
+	s.reset()
+	c.serial=0
+	c.restore()
+	check(snap==s.d and c.chapter==12,"simulation save reload")
+	s.choose(2)
+	g.driving=true
+	g.touch=false
+	r.option("manual")
+	r.tick(0.1)
+	r.select_gear(3,false)
+	check(r.gear==1,"clutch guard")
+	r.select_gear(3,true)
+	check(r.adjust(10,0,false)==0 and r.stalled,"stall")
+	r.reset()
+	check(is_equal_approx(r.adjust(20,0,false),5.4),"gear ceiling")
+	r.blink(1)
+	r.option("mirror")
+	r.tick(0.1)
+	check(r.indicators.visible and r.signals[0].visible and r.mirror!=null,"turn signal and mirror")
+	g.venues.fuel=0
+	g.sim.d.mud=50
+	v.service(2)
+	check(g.venues.fuel==100 and not g.sim.d.mud,"fuel and wash")
+	g.venues.fuel=0
+	r.tow()
+	check(g.venues.fuel>=15 and not g.driving,"recovery")
+	g.driving=false
+	r.tick(0.1)
+	for end in [1,2]:
+		s.choose(3)
+		z.tick(0.1)
+		check(s.active(3) and not g.population.visible and m.pinned==101,"case start")
+		for i in 6:
+			g.character.position=z.target()
+			check(g.interact() and m.page=="beyond" and s.d["case"]==i+1,"clue "+str(i))
+			m.close()
+			z.tick(0.1)
+		z.decide(end)
+		check(s.d.ending==end and g.population.visible and not s.active(3) and m.pinned<0,"case ending "+str(end))
+	c.switch(1)
+	check(c.mode==1 and c.chapter==12 and not s.d.kind,"campaign retained")
+	await g.drain_audio()
+	g.queue_free()
+	await process_frame
+	print("LG404_DAILY ",not failed)
+	quit(1 if failed else 0)

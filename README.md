@@ -1,6 +1,19 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.40 · Living City**
+**El precio del silencio · Godot 4.8 · Alpha 0.50 · Life Simulator**
+
+## Alpha 0.50 · Modos de juego
+
+Desde el inicio o la pausa entra en **Modos de juego**. La partida anterior conserva su modalidad. Las nuevas opciones son voluntarias y comparten el saldo, los vehículos y las propiedades del perfil. Cambiar de modalidad durante una misión requiere confirmación. Puedes elegir otro perfil para jugar de forma independiente.
+
+- **Historia** conserva la campaña de 45 capítulos. También puedes volver al prólogo y a la exploración clásica.
+- **Vida libre** abre la agenda con J. En Profesiones elige una de las veinte ofertas. Marca el GPS, acércate a pie al exterior y pulsa E para fichar dentro del horario. Marca el segundo punto y decide la entrega. Cada profesión usa este formato con un supuesto propio. Hay una nómina por día, ascensos por cada tres aciertos hasta el nivel cinco y despido por dos fallos consecutivos.
+- **Casa y recibos** permite alquilar en el Hostal dels Pins, instalar un escritorio y solicitar un préstamo. El calendario avanza en Vida libre. Cada semana representa una estación. Puedes desactivar las necesidades o aumentar el ritmo. Entra con H para comprar provisiones, conversar desde Vecindario o jugar. Hay 46 fichas de vecinos con destinos por horario y memoria individual. El encuentro se representa dentro del local, sin simular cada desplazamiento puerta a puerta.
+- **Ocio y horarios** ofrece dardos en el Bar del Silenci, comida, un corto mudo original en el Ateneu de 17 a 23 h y un mercado de sábado. Para acceder a la actividad, entra a pie y vuelve a abrir esta sección.
+- **Conducción** incluye cambio automático o manual con teclado. Mantén 0 y pulsa 1–5 para cambiar, 6 para arrancar tras calar, 7–9 para señalizar, menos para largas y C para cambiar de vista. J → Modos de juego → Conducción permite cambiar opciones o pedir asistencia en parado. La estación del polígono reposta, lava y repara. El retrovisor añade una segunda cámara opcional. Para volante se requiere que el sistema lo presente como mando con dirección X y pedales en los gatillos. Sin certificación de hardware.
+- **El otro lado** es una investigación ficticia opcional de seis pistas con dos desenlaces. Sigue el GPS, acércate a pie e investiga con E. Abre J para consultar la pista o regresar. Las 03:04 pertenecen a la investigación. No se pierde la hora cotidiana.
+
+La geometría urbana sigue basándose en el distrito de la 0.40. El terreno de circulación permanece plano. No hay expansión regional ni medición certificada de GPU física. La versión web se valida con Chromium en CI. Las pruebas de profesiones y pistas simulan posiciones.
 
 **Alpha 0.40 · Living City** · Abre J → Barrio → Exploración libre. Vuelve a Barrio y abre Ciudad viva → Pasaporte del Vallès. Acércate a pie al marcador de cada una de las 13 paradas, desde la estación hasta la zona industrial. Cada sello se guarda. Puedes desplazarte en coche entre visitas. La ruta sigue puntos próximos a las referencias de la cartografía local. Las fachadas son interpretaciones artísticas.
 

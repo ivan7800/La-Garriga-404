@@ -253,6 +253,7 @@ func route()->void:
 		if car.position.distance_to(guide[i])>3:
 			arrow.look_at(guide[i+1]+Vector3.UP*0.12)
 			arrow.show()
+var sim=preload("res://daily.gd").new()
 var town=preload("res://town.gd").new()
 var venues=preload("res://venues.gd").new()
 var jacket:MeshInstance3D
@@ -261,7 +262,7 @@ var borrowed:Dictionary={}
 var temporary:CharacterBody3D
 
 func nearby_motor()->Dictionary:
-	if driving or stolen or cargo:return {}
+	if sim.active(3) or driving or stolen or cargo:return {}
 	var result:Dictionary={}
 	var distance:=3.6
 	for actor in population.actors:
@@ -314,6 +315,7 @@ func note(message:String)->void:
 
 func repaint()->void:
 	var paint:=Color(campaign.PAINTS[campaign.paint])
+	if sim.active(2):paint=paint.lerp(Color("715643"),0.005*sim.d.mud)
 	var panel:=blue.get_node("Coachwork") as MeshInstance3D
 	panel.get_surface_override_material(panel.get_meta("finish")).albedo_color=paint
 	blue.get_node("Bonnet").material_override.albedo_color=paint.lightened(0.1)
@@ -496,6 +498,7 @@ func _ready()->void:
 	scenery.setup(city)
 	setup_light();create_character();build_fleet();create_marker()
 	add_child(venues)
+	sim.setup(self)
 	town.g=self
 	town.life.g=self
 	venues.setup(self)
@@ -768,6 +771,7 @@ func target_position()->Vector3:
 	if signal_route():return city.avenue.post(campaign.signal_step)
 	if campaign.active():return campaign.location()
 	if (campaign.mode!=0 or stage>=11) and menu.pinned>=0:
+		if menu.pinned==101:return sim.mystery.target()
 		if menu.pinned==100:return town.life.walk_point()
 		if menu.pinned>=20:return venues.SITES[menu.pinned-20]
 		return campaign.Story.point(menu.pinned)
@@ -781,6 +785,8 @@ func target_position()->Vector3:
 	if stage==4:return car.position
 	return CASELLES
 func objective()->String:
+	if sim.active(3):return sim.mystery.goal()
+	if sim.active(1) and sim.d.career and menu.pinned==20+sim.office():return sim.Work.title(sim.d.career-1,campaign.ca)+" · "+venues.NAMES[sim.office()]
 	if town.tracking():return town.goal()
 	if town.job>=0 and campaign.mode==3 and menu.pinned<0 and not patrol.level:return campaign.tr2("Turno en pausa · J / Barrio","Torn en pausa · J / Barri")
 	if menu.pinned==100 and campaign.mode==3:return town.life.walk_goal()
@@ -802,7 +808,9 @@ func objective()->String:
 	return ["01 · Acércate al deportivo", "02 · Conduce a Plaça del Silenci", "03 · Entrega a pie en el punto marcado", "Recoge el sobre a pie · El Passeig", "Mensajería · Vuelve al coche", "Aparca en Carrer de Caselles", "Ruta terminada · Exploración libre"][stage]
 func prompt()->String:
 	var k:String=prefs.letters
-	if scenery.incident_help_available(self):return k[4]+" / Y   ·   "+campaign.tr2("Ayudar a emergencias","Ajudar emergències")
+	if sim.active(3) and sim.mystery.near():return k[4]+" · "+campaign.tr2("Investigar","Investiga")
+	if sim.at_office() and menu.pinned==20+sim.office():return k[4]+" · "+campaign.tr2("Trabajo","Feina")
+	if not sim.active(3) and scenery.incident_help_available(self):return k[4]+" / Y   ·   "+campaign.tr2("Ayudar a emergencias","Ajudar emergències")
 	if near_signal():
 		var action:=campaign.tr2("Cortar cable","Tallar cable") if campaign.signal_step==2 else campaign.tr2("Escuchar Radio 404","Escoltar Ràdio 404")
 		return k[4]+" / Y   ·   "+action
@@ -813,7 +821,7 @@ func prompt()->String:
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
 		if venues.inside in range(15,27) or venues.inside in range(31,35):return action+campaign.tr2("     J   Reto","     J   Repte")
 		return action
-	if venues.nearby()>=0 and not patrol.level:
+	if venues.nearby()>=0 and not patrol.level and not sim.active(3):
 		if driving and venues.nearby()==2:return k[5]+" / Arriba mando  ·  Repostar parado     "+k[4]+" / Y  ·  Salir"
 		if not driving:return k[5]+" / Arriba mando  ·  Entrar en "+venues.NAMES[venues.nearby()]
 	if not nearby_motor().is_empty() and character.position.distance_to(car.position)>3.7 and not can_steal():return k[4]+" / Y  ·  Tomar coche del tráfico"
@@ -831,6 +839,7 @@ func _unhandled_input(event:InputEvent)->void:
 		if event is InputEventScreenTouch and event.pressed:film.skip=true
 		return
 	if paused or touch:return
+	if sim.active(2):sim.road.input(event)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if Input.mouse_mode==Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseButton and event.pressed and not test_mode:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
@@ -860,7 +869,9 @@ func _physics_process(dt:float)->void:
 		if menu.page!="choice":menu.open("choice")
 	elif Input.is_action_just_pressed("pause_game") or (Input.is_action_just_pressed("phone") and (not paused or Input.is_physical_key_pressed(KEY_J))):
 		if paused:menu.close()
-		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
+		elif Input.is_action_just_pressed("phone"):
+			menu.open("daily" if sim.active(1) else ("beyond" if sim.active(3) else "phone"))
+		else:menu.open("pause")
 	if paused:
 		city.advance_detail()
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music,ambience.cups]:sound.volume_db=-80
@@ -875,14 +886,20 @@ func _physics_process(dt:float)->void:
 				cam.far=lerpf(scaling.FAR[7],scaling.FAR[8],clampf((next-0.6)/0.25,0,1))
 				city.surfaces.set_shader_parameter("lite_detail",next>=0.6)
 	climate.reduce_flash=prefs.calm
+	var old_hour:float=climate.hour
+	climate.other_side=sim.active(3)
 	climate.advance(dt)
+	sim.tick(dt,old_hour)
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
 	scenery.park.leaf_mat.set_shader_parameter("wind",0.48+climate.wetness*1.7)
 	scenery.advance(dt)
 	city.avenue.trading(climate.hour,campaign.ca)
 	scenery.urban_tick(self,dt)
 	ambience.mix(self,dt)
-	beam.visible=driving and (climate.intensity<0.7 or climate.weather in [1,2])
+	var high:bool=sim.active(2) and sim.road.beams
+	beam.spot_range=49 if high else 26
+	beam.light_energy=5 if high else 3
+	beam.visible=driving and (high or climate.intensity<0.7 or climate.weather in [1,2])
 	if beam.visible:
 		beam.transform=car.transform
 		beam.position+=-car.basis.z*2.35+Vector3.UP*0.86
@@ -890,7 +907,7 @@ func _physics_process(dt:float)->void:
 	venues.tick(dt)
 	town.tick(dt)
 	town.life.tick(dt)
-	if Input.is_action_just_pressed("visit"):venues.visit()
+	if Input.is_action_just_pressed("visit") and not sim.active(3):venues.visit()
 	notice_seconds=maxf(0,notice_seconds-dt)
 	arcade_notice_time=maxf(0.0,arcade_notice_time-dt)
 	var old_credits:=credits
@@ -901,7 +918,7 @@ func _physics_process(dt:float)->void:
 	if Input.is_action_just_pressed("reset"):reset_position()
 	if Input.is_action_just_pressed("repair"):repair()
 	if Input.is_action_just_pressed("swap"):swap()
-	population.advance(dt)
+	if not sim.active(3):population.advance(dt)
 	if driving:drive(dt)
 	else:
 		if feedback.active:feedback.release_car()
@@ -938,6 +955,7 @@ func walk(dt:float)->void:
 	var movement:=Input.get_vector("left","right","forward","back")
 	var direction:=Vector3(movement.x,0,movement.y).rotated(Vector3.UP,yaw)
 	var speed:=(8.0 if venues.boost>0 else 6.0) if (prefs.auto_run or Input.is_action_pressed("run")) and campaign.energy>2 else 3.4
+	speed*=sim.pace()
 	if campaign.cover:speed=1.6
 	character.velocity.x=direction.x*speed;character.velocity.z=direction.z*speed
 	if not character.is_on_floor():character.velocity.y-=17*dt
@@ -949,6 +967,10 @@ func walk(dt:float)->void:
 	rig.animate(dt,minf(1,Vector2(actual.x,actual.z).length()/speed),speed)
 func drive(dt:float)->void:
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
+	if sim.active(2) and sim.road.wheel:
+		var axes:Vector2=sim.road.wheel_input()
+		if absf(axes.x)>absf(steer):steer=axes.x
+		if absf(axes.y)>absf(throttle):throttle=axes.y
 	var limit:=24.0 if car==red else (21.0 if car==blue else 19.0)
 	var model:Array=Fleet.MODELS[vehicle_kind-8] if vehicle_kind>=8 else []
 	if not model.is_empty():limit=model[8]
@@ -957,6 +979,9 @@ func drive(dt:float)->void:
 	if venues.fuel<=0 and vehicle_kind!=6:limit=7
 	var wear:Vector4i=condition.parts(car)
 	var target:=throttle*(limit if throttle>=0 else 6.0)*(1.0-float(car.get_meta("damage"))*0.004-0.002*wear.x)
+	if sim.active(2):
+		target=sim.road.adjust(target,absf(car_speed),Input.is_physical_key_pressed(KEY_0))
+		if vehicle_kind!=6 and (venues.fuel<=0 or wear.x>=100):target=0
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if not model.is_empty() and absf(target)>absf(car_speed):rate=Fleet.acceleration(model,car_speed,climate.wetness)
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
@@ -1036,7 +1061,9 @@ func drive(dt:float)->void:
 	yaw=car.rotation.y
 func interact()->bool:
 	if film.remaining>0:return false
-	if scenery.resolve_incident(self):return true
+	if sim.active(3) and sim.mystery.inspect():return true
+	if sim.work_action():return true
+	if not sim.active(3) and scenery.resolve_incident(self):return true
 	if near_signal():return inspect_signal()
 	if campaign.interact():return true
 	if campaign.active() and campaign.phase==1 and campaign.task()[3]=="foot" and not driving and character.position.distance_to(car.position)<3.7:

@@ -1,10 +1,10 @@
 {
-  "version": "0.40.0",
+  "version": "0.50.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "f373697110ddf8787c1b2132d9c6770b5ee4a24e",
-  "branch": "feature/alpha-040-living-city",
-  "gate": "Alpha 0.40 Living City. Rendimiento en dispositivos físicos pendiente.",
+  "baseline": "0555e6ff551099872107509c66ee5b317cc3a101",
+  "branch": "feature/alpha-050-life",
+  "gate": "Alpha 0.50 Life Simulator. Verificación en GPU, volante y móvil físicos pendiente.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Métricas históricas salvo las verificadas en candidate_040.",
+    "note": "Métricas históricas salvo las verificadas en candidate_050.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -48,6 +48,15 @@
       "pending": [
         "GPU física",
         "móvil físico"
+      ]
+    },
+    "candidate_050": {
+      "simulation_scripted": 78,
+      "migration": "0.40 → 0.50, perfil temporal",
+      "pending": [
+        "GPU física",
+        "móvil físico",
+        "volante físico"
       ]
     }
   },

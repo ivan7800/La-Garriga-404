@@ -219,7 +219,9 @@ func sync()->void:
 
 func switch(value:int)->void:
 	if game.patrol.level>0 or game.stolen or game.cargo or choice:return
-	if value!=3:game.town.cancel()
+	if value!=3:
+		game.town.cancel()
+		game.sim.leave()
 	mode=value
 	started=true
 	cancel()
@@ -464,6 +466,7 @@ func save()->bool:
 	values["town"]=game.town.snapshot()
 	values["shift"]=game.town.progress()
 	values["living"]=game.town.life.snapshot()
+	values["simulation"]=game.sim.d
 	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
@@ -495,6 +498,7 @@ func restore()->void:
 	game.town.restore(best.get_value("life","town",[]))
 	game.town.load_job(best.get_value("life","shift",[]))
 	game.town.life.restore(best.get_value("life","living",[]))
+	game.sim.restore(best.get_value("life","simulation",{}))
 	echoes.restore(read_int(best,"known",31),read_int(best,"printed",31),read_int(best,"resolved",31))
 	signal_step=read_int(best,"signal_step",3)
 	pont_step=read_int(best,"pont_step",4)

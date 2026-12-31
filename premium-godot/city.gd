@@ -130,7 +130,17 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color("a5a18a"),Vector3.UP)
 	for a in data.areas:
 		polygon(geo,a.p,0.008,Color("718466") if a.kind in ["park","grass","garden"] else Color("bcb09a"))
-	for patch in data.water:polygon(geo,patch,0.013,Color("378798"))
+	for patch in data.water:
+		# The generated Congost strips follow the existing OSM centreline.
+		# Their two longitudinal edges receive a narrow mineral/reed bank;
+		# keep the original water and physical layout untouched.
+		if patch.size()==4:
+			for i in [0,2]:
+				var a:=point(patch[i],0.011)
+				var b:=point(patch[i+1],0.011)
+				var across:=(a-point(patch[(i+3)%4],0.011)).normalized()
+				quad(geo,a,b,b+across*1.65,a+across*1.65,Color("a7a48a"),Vector3.UP)
+		polygon(geo,patch,0.013,Color("477e7c"))
 	for rail in data.rails:
 		var a:=point(rail[0])
 		var b:=point(rail[1])
@@ -212,11 +222,55 @@ func build(initial_quality:=1, progressive:=false) -> void:
 		label.outline_size=8
 		label.outline_modulate=Color("142026")
 		add_child(label)
+	station_platform()
+	silenci_furniture()
+
+func station_platform()->void:
+	var platform:=Node3D.new()
+	platform.name="heritage_station"
+	add_child(platform)
+	platform.position=Vector3(79,0,-141)
 	for z in range(-175,-105,10):
-		var x:=73.0+(z+141)*0.058
-		box(self,Vector3(4,0.2,10),Vector3(x+6,0.1,z),Color("cab998"))
-		box(self,Vector3(4.4,0.24,10),Vector3(x+6,3.8,z),Color("34746e"))
-		cylinder(self,0.09,0.12,3.8,Vector3(x+6,1.9,z),Color("304249"))
+		var x:=(z+141)*0.058
+		var local_z:=float(z+141)
+		box(platform,Vector3(4,0.2,10),Vector3(x,0.1,local_z),Color("cab998"))
+		box(platform,Vector3(4.4,0.24,10),Vector3(x,3.8,local_z),Color("34746e"))
+		cylinder(platform,0.09,0.12,3.8,Vector3(x,1.9,local_z),Color("304249"))
+		box(platform,Vector3(0.13,0.025,10),Vector3(x-1.72,0.21,local_z),Color("d8c575"))
+		if z in [-165,-135,-115]:
+			street_bench(platform,Vector3(x+1.05,0.2,local_z))
+	bake_parts(platform,200)
+	var sign_panel:=Label3D.new()
+	sign_panel.text="LA GARRIGA"
+	sign_panel.pixel_size=0.012
+	sign_panel.font_size=64
+	sign_panel.outline_size=8
+	sign_panel.outline_modulate=Color("213a39")
+	sign_panel.modulate=Color("fff0d7")
+	sign_panel.billboard=BaseMaterial3D.BILLBOARD_FIXED_Y
+	sign_panel.visibility_range_end=65
+	sign_panel.position=Vector3(0,3.1,-1)
+	platform.add_child(sign_panel)
+
+func street_bench(parent:Node3D,p:Vector3)->void:
+	for i in 4:
+		box(parent,Vector3(1.7,0.07,0.10),p+Vector3(0,0.46,i*0.12-0.18),Color("986747"))
+	for i in 3:
+		box(parent,Vector3(1.7,0.11,0.065),p+Vector3(0,0.61+i*0.13,0.26),Color("a37451"))
+	for side in [-1,1]:
+		box(parent,Vector3(0.08,0.46,0.34),p+Vector3(side*0.65,0.22,0),Color("33413e"))
+		box(parent,Vector3(0.08,0.55,0.07),p+Vector3(side*0.65,0.65,0.26),Color("33413e"))
+
+func silenci_furniture()->void:
+	# Two original benches inside the existing OSM park polygon, clear
+	# of the mission marker and surrounding streets. Cosmetic only.
+	var furniture:=Node3D.new()
+	furniture.name="heritage_silenci"
+	add_child(furniture)
+	furniture.position=Vector3(-24,0,-72)
+	for offset in [-9,9]:
+		street_bench(furniture,Vector3(offset,0.018,0))
+	bake_parts(furniture,95)
 
 func point(p: Array,y:float=0.0) -> Vector3:
 	return Vector3(p[0],y,p[1])

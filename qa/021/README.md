@@ -45,3 +45,11 @@ La [ejecución #86](https://github.com/ivan7800/La-Garriga-404/actions/runs/5292
 - Una malla agrupada por cubierta y una por portalada; colores en superficies existentes; pruebas verifican centros, existencia de 4 modelos, plaza y ausencia de nueva colisión en esas cubiertas. Capturas CI adicionales de cada casa y plaza. No publicar hasta revisión visual, rendimiento físico y autorización.
 
 QA local de candidata 3: 48/48 Node, 501/501 Godot, OMEGA completo (25/25 guardados, 42/42 conducción, tráfico 10/10, seis vueltas piloto, móvil y modos); Casa del Pont superada. El script `heritage_map.py` verifica los 32 vértices proyectados contra el snapshot OSM y las cuatro huellas existentes. PCK Web local 20.994.064 bytes, +9.056 bytes respecto al export de navegador de candidata 2 (20.985.008); la diferencia es de 0,043%. No se ha medido el nuevo WASM ni validado aún el render de candidata 3 en navegador. Los tiempos de streaming locales variaron (p95 1,04–1,21 ms; peor 6,68–10,66 ms), por lo que no se declara eliminada la regresión de latencia.
+
+## Candidata 4: estación, Congost y Silenci
+
+- Andén sobre la ubicación existente: borde de seguridad, bancos y nombre de estación; los componentes se agrupan en una malla y un rótulo, frente a las 21 mallas anteriores. Diseño original aproximado, no una réplica fotogramétrica.
+- Congost: conserva el curso del mapa, añade franjas minerales de 1,65 m en sus bordes longitudinales dentro de la malla de terreno existente, y matiz verde azulado. No altera la navegación ni la colisión del suelo.
+- Vegetación: contraste y siluetas de pinos y copas más diferenciadas con las mismas instancias, sin ampliar su distancia de renderizado.
+- Plaça del Silenci: dos bancos agrupados en una malla dentro del polígono del parque. Verificación geométrica y de número de nodos en el test de streaming. Capturas adicionales de estación, Congost y Silenci exigidas en CI.
+- Autorización explícita de publicación recibida; mantener el gate de QA y revisión visual. No confundir la autorización con resultados técnicos: GPU física y fidelidad visual humana siguen pendientes.

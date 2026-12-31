@@ -590,6 +590,18 @@ func capture_qa()->void:
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	if get_viewport().get_texture().get_image().save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-placa.png"))!=OK:result=FAILED
+	for shot in [
+		["station",Vector3(79,0,-141),Vector3(15,7,18)],
+		["congost",Vector3(-444,0,-162),Vector3(25,11,22)],
+		["silenci",Vector3(-24,0,-72),Vector3(4,6,14)]
+	]:
+		var centre:Vector3=shot[1]
+		city.refresh_detail(centre,quality)
+		cam.position=centre+shot[2]
+		cam.look_at(centre+Vector3.UP*1.2)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		if get_viewport().get_texture().get_image().save_png(OS.get_environment("LG_CAPTURE").get_base_dir().path_join("heritage-"+shot[0]+".png"))!=OK:result=FAILED
 	cam.fov=75
 	city.refresh_detail(active_position(),quality)
 	tour.begin(self,"home")

@@ -48,6 +48,19 @@ func run():
 		var plaza:=PackedVector2Array()
 		for q in city.CHURCH_PLAZA:plaza.append(Vector2(q[0],q[1]))
 		assert(not Geometry2D.triangulate_polygon(plaza).is_empty())
+		var platform:=city.get_node("heritage_station") as Node3D
+		assert(platform.get_child_count()==2 and platform.get_child(0) is MeshInstance3D and platform.get_child(1) is Label3D)
+		var furniture:=city.get_node("heritage_silenci") as Node3D
+		assert(furniture.get_child_count()==1 and furniture.get_child(0) is MeshInstance3D)
+		var park_polygon:=PackedVector2Array()
+		for area in city.data.areas:
+			if area.kind!="park":continue
+			var outline:=PackedVector2Array()
+			for coord in area.p:outline.append(Vector2(coord[0],coord[1]))
+			if Geometry2D.is_point_in_polygon(Vector2(-24,-72),outline):park_polygon=outline
+		assert(Geometry2D.is_point_in_polygon(Vector2(-33,-72),park_polygon))
+		assert(Geometry2D.is_point_in_polygon(Vector2(-15,-72),park_polygon))
+		print("LG404_021_STATION_PARK_OK")
 		print("LG404_HERITAGE_4_OK")
 		var pos:=Vector3(0,0,0)
 		city.refresh_detail(pos,1,1)

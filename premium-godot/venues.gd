@@ -145,6 +145,7 @@ func visit()->void:
 	game.character.velocity=Vector3.ZERO
 	game.yaw=0
 	title.text=NAMES[i]+"\n"+description(i)
+	if i in [0,36]:title.text+=game.campaign.tr2("  ·  J Recreativa","  ·  J Recreativa")
 	if game.campaign.echoes.at(i)>=0:title.text+="  ·  J Ecos"
 	if i in range(15,27) or i in range(31,35):title.text+=game.campaign.tr2("  ·  J Reto","  ·  J Repte")
 	game.update_camera(1)
@@ -227,7 +228,9 @@ func use_extra(i:int)->void:
 		return
 	c.cash-=price
 	match kind:
-		0:boost=175
+		0:
+			boost=175
+			c.energy=100
 		1:c.health=100
 		2:
 			game.climate.hour=fposmod(game.climate.hour+6,24)

@@ -62,32 +62,9 @@ func advance_detail(budget:=1)->void:
 		add_child(mi)
 		cell.node=mi
 
-# Runtime transitions use the original synchronous path. Progressive entry
-# remains available for startup and explicit quality changes.
+# Share the nearest-first queue with startup. Collision shells stay resident.
 func refresh_movement(pos:Vector3,quality:int)->void:
-	if not pending_detail.is_empty():
-		refresh_detail(pos,quality,0)
-		return
-	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:return
-	last_detail=pos
-	last_quality=quality
-	var lite:=quality==0
-	var radius:float=[110,166,330,450][quality]
-	for cell in chunks:
-		var distance:=pos.distance_to(cell.centre)
-		if cell.node!=null and cell.lite!=lite:detach_detail(cell)
-		if distance<radius and cell.node==null:
-			var mi:=MeshInstance3D.new()
-			mi.mesh=facade(cell,lite)
-			cell.lite=lite
-			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			mi.material_override=surfaces
-			mi.visibility_range_end=radius+40
-			add_child(mi)
-			cell.node=mi
-		elif cell.node!=null and distance<=radius+40:
-			cell.node.visibility_range_end=radius+40
-		elif distance>radius+40 and cell.node!=null:detach_detail(cell)
+	refresh_detail(pos,quality,0)
 
 func refresh_detail(pos:Vector3,quality:int,budget:=-1)->void:
 	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:
@@ -328,6 +305,7 @@ func building(b:Dictionary) -> void:
 	landmark(b)
 	polygon(solid,p,h,Color("97735e") if b.roof else Color("a39b8d"))
 	var cw:=Geometry2D.is_polygon_clockwise(poly)
+	if CIVIC.has(str(b.id)) and not baking:civic_front(b,cw)
 	for i in range(p.size()):
 		var a:=point(p[i]);var end:=point(p[(i+1)%p.size()]);var d:=end-a
 		if d.length()<0.10:continue
@@ -580,8 +558,13 @@ func landmark(b:Dictionary)->void:
 					var a:=TAU*j/12
 					box(face,Vector3(0.066,0.16,0.04),Vector3(-sin(a)*0.85,h-6+cos(a)*0.85,2.32),dark).rotation.z=a
 				cylinder(face,1,1,0.1,Vector3(0,h-6,2.23),trim,24).rotation.x=PI/2
-				box(face,Vector3(0.09,0.77,0.08),Vector3(0,h-5.62,2.32),dark)
-				box(face,Vector3(0.61,0.1,0.08),Vector3(0.3,h-6,2.32),dark)
+				for k in 2:
+					var pivot:=Node3D.new()
+					face.add_child(pivot)
+					pivot.position=Vector3(0,h-6,2.35+k*0.04)
+					var length:=0.72 if k==0 else 0.51
+					box(pivot,Vector3(0.068+k*0.025,length,0.03),Vector3.UP*length/2,dark).visibility_range_end=120
+					hands.append(pivot)
 		cylinder(roof,0.14,3.55,3.6,Vector3.UP*(h+1.94),Color("51665c") if h>10 else Color("b45734"),8 if h>10 else 4)
 		box(roof,Vector3(0.12,1.6,0.12),Vector3.UP*(h+4),dark)
 		box(roof,Vector3(0.9,0.12,0.12),Vector3.UP*(h+4.25),dark)
@@ -924,3 +907,50 @@ func courtyard(p:Array)->void:
 	for i in 6:
 		cylinder(pool,0.32,0.56,0.94,Vector3((i-2.5)*width*0.13,0.47,-depth*0.36),Color("436544"),6)
 	bake_parts(pool,128)
+
+# Original street-front interpretations near the POIs of the local map.
+const CIVIC:={"966287500":["ALHAMBRA","8a3340"],"1134078953":["CAN RASPALL","25665c"],"1134103719":["BANYS","36617c"],"87706018":["AJUNTAMENT","714837"]}
+var hands:Array[Node3D]=[]
+var minute:=-1
+func clock_faces(hour:float)->void:
+	var stamp:=int(hour*60)
+	if stamp==minute:return
+	minute=stamp
+	for i in hands.size():hands[i].rotation.z=-TAU*minute/(60.0 if i%2==0 else 720.0)
+
+func civic_front(b:Dictionary,cw:bool)->void:
+	var spec:Array=CIVIC[str(b.id)]
+	var a:=point(b.p[0])
+	var edge:=point(b.p[1])-a
+	var width:=minf(8.6,edge.length()*0.9)
+	var normal:=exterior(edge.normalized(),cw)
+	var front:=Node3D.new()
+	add_child(front)
+	front.position=a+edge*0.5+normal*0.24
+	front.rotation.y=atan2(normal.x,normal.z)
+	var trim:=Color(spec[1])
+	var cream:=Color("ffe2aa")
+	var brass:=Color("c29154")
+	box(front,Vector3(width,0.78,0.26),Vector3(0,3.55,0.09),trim)
+	for sign_side in [-1,1]:
+		box(front,Vector3(width,0.075,0.34),Vector3(0,3.55+sign_side*0.37,0.13),brass)
+		for j in 3:
+			box(front,Vector3(0.14,0.14,0.07),Vector3(sign_side*(width*0.48-j*0.23),3.55,0.26),cream).rotation.z=PI/4
+		box(front,Vector3(0.12,2.9,0.27),Vector3(sign_side*1.26,1.48,0.09),trim)
+		box(front,Vector3(1.17,2.68,0.12),Vector3(sign_side*0.62,1.4,0.07),Color("223d45"))
+		box(front,Vector3(0.055,0.63,0.1),Vector3(sign_side*0.15,1.22,0.17),brass)
+	if spec[0]=="ALHAMBRA":
+		box(front,Vector3(width,0.18,1.44),Vector3(0,3.04,0.63),trim)
+		for i in 19:box(front,Vector3(0.11,0.11,0.11),Vector3(width*(i/19.0-0.47),3.04,1.37),cream)
+	else:
+		for i in 15:
+			box(front,Vector3(width/15,0.06,0.8),Vector3(width*(i-7)/15,3.01,0.43),cream if i%2 else trim).rotation.x=0.29
+	bake_parts(front,112)
+	var badge:=Label3D.new()
+	front.add_child(badge)
+	badge.text=spec[0]
+	badge.position=Vector3(0,3.55,0.27)
+	badge.font_size=44
+	badge.pixel_size=0.012
+	badge.modulate=cream
+	badge.visibility_range_end=80

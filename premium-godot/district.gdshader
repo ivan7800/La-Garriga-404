@@ -44,6 +44,7 @@ void fragment(){
 	float matte=0.84;
 	float dist_fade=1.0-smoothstep(25.0,100.0,length(VERTEX));
 	float light=0.0;
+	vec3 glow=vec3(1.0,0.55,0.19);
 	float closeup=1.0-smoothstep(12.0,45.0,length(VERTEX));
 	float grit=0.0;
 	if (facing.y>0.8 && pos.y<0.08){
@@ -61,6 +62,13 @@ void fragment(){
 				float n=texture(aggregate,pos.xz*0.77).r;
 				if (abs(pos.y-0.008)<0.0007 && c.g>c.r){
 					c*=mix(1.0,0.51+texture(lawn,pos.xz*0.248).r,dist_fade);
+				}
+				if(abs(pos.y-0.019)<0.0007){
+					vec2 stone=fract(vec2(pos.x+pos.z*0.066,pos.z-pos.x*0.066)*1.6);
+					vec2 joint=min(stone,1.0-stone);
+					c*=1.0-0.26*(1.0-smoothstep(0.0,0.035,min(joint.x,joint.y)))*closeup;
+					float ring=length(pos.xz-vec2(-165.0,-218.0));
+					c=mix(c,vec3(0.42,0.27,0.19),dist_fade*(1.0-smoothstep(0.08,0.14,abs(ring-6.2))));
 				}
 				float patchy=grain(floor(pos.xz*3.0));
 				c*=1.0+((n-0.5)*0.26+(patchy-0.5)*0.042)*dist_fade;
@@ -131,7 +139,13 @@ void fragment(){
 		}
 		if(COLOR.b>COLOR.r && COLOR.r<0.26){
 			matte=0.19;
-			light=dusk*step(0.48,grain(floor(uv/vec2(3.0,2.9))));
+			float room=grain(floor(uv/vec2(3.0,2.9))+floor(pos.xz*0.08));
+			light=smoothstep(0.1,0.95,dusk)*step(0.42,room);
+			glow=mix(vec3(1.0,0.5,0.16),vec3(0.62,0.78,1.0),smoothstep(0.82,1.0,room));
+			if(detail && pos.y<3.6 && dist_fade>0.0){
+				float slat=smoothstep(0.05,0.16,fract(uv.x*1.35));
+				light*=mix(1.0,slat,dist_fade*0.75);
+			}
 		}
 	}
 	if(detail && facing.y>0.8 && pos.y<0.08 && closeup>0.0){
@@ -143,5 +157,5 @@ void fragment(){
 	}
 	ALBEDO=c*vec3(0.913,0.931,0.958);
 	ROUGHNESS=matte;
-	EMISSION=vec3(1.0,0.55,0.19)*light*1.03;
+	EMISSION=glow*light*1.03;
 }

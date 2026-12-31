@@ -244,8 +244,10 @@ func toggle(key:String)->void:
 		"quality":
 			g.prefs.render_profile=(g.render_profile()+1)%g.scaling.NAMES.size()
 			g.quality=g.scaling.TIER[g.prefs.render_profile]
+			if g.prefs.render_profile==8:g.prefs.adaptive=true
 			g.apply_quality()
 		"adaptive":
+			g.prefs.render_profile=g.render_profile()
 			g.prefs.adaptive=not g.prefs.adaptive
 			g.apply_quality()
 	c.save()

@@ -9,7 +9,7 @@ const files = [
 ];
 const integrity = {}; // injected during export
 const SHELL = files.map(file => new Request(new URL(file, root), {
-  cache: "reload", integrity: integrity[file] || ""
+  cache: integrity[file] ? "default" : "reload", integrity: integrity[file] || ""
 }));
 
 self.addEventListener("install", event => {
@@ -17,7 +17,12 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     // Keep the previous worker active if the deployment is incomplete.
     try {
-      await cache.addAll(SHELL);
+      try {
+        await cache.addAll(SHELL);
+      } catch {
+        // A stale HTTP cache is safe to reject: retry once against the network.
+        await cache.addAll(SHELL.map(request => new Request(request, {cache: "reload"})));
+      }
       for (const path of ["./", "./premium/"]) {
         const html = await (await cache.match(new URL(path, root))).text();
         if (!html.includes('name="lg404-build" content="' + BUILD + '"')) {

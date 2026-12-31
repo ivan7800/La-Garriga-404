@@ -1,0 +1,47 @@
+extends SceneTree
+# Same source benchmark works against 0.14, 0.20 and 0.21.
+func _initialize():
+	call_deferred("run")
+
+func run():
+	var city=load("res://city.gd").new()
+	root.add_child(city)
+	var progressive:bool=city.has_method("advance_detail")
+	var start:=Time.get_ticks_usec()
+	if progressive:city.build(0,true)
+	else:city.build(0)
+	var boot:=Time.get_ticks_usec()-start
+	var samples:=PackedInt64Array()
+	for i in 150:
+		var z:=float(240-4*absi(i-75))
+		var pos:=Vector3(z*0.058,0,z)
+		start=Time.get_ticks_usec()
+		if progressive:
+			city.refresh_detail(pos,0,0)
+			city.advance_detail()
+		else:city.refresh_detail(pos,0)
+		samples.append(Time.get_ticks_usec()-start)
+		await process_frame
+	samples.sort()
+	print("LG404_STREAM boot_us=%d p95_us=%d worst_us=%d cached=%s cells=%d"%[boot,samples[142],samples[-1],city.cached,city.chunks.size()])
+	if progressive:
+		var pos:=Vector3(0,0,0)
+		city.refresh_detail(pos,1,1)
+		while not city.pending_detail.is_empty():
+			var before:int=city.pending_detail.size()
+			city.advance_detail()
+			assert(city.pending_detail.size()==before-1)
+		for cell in city.chunks:
+			if pos.distance_to(cell.centre)<166:
+				assert(cell.node!=null and not cell.lite and cell.node.mesh.get_surface_count()>0)
+		var prefs=load("res://preferences.gd").new()
+		for action in prefs.ACTIONS:
+			if not InputMap.has_action(action):InputMap.add_action(action)
+		prefs.restore({"render_profile":7})
+		assert(prefs.render_profile==7)
+		prefs.restore({"render_profile":8})
+		assert(prefs.render_profile==8)
+		prefs.restore({"render_profile":99})
+		assert(prefs.render_profile==-1)
+		print("LG404_021 STREAM_AND_PROFILES OK")
+	quit()

@@ -44,31 +44,47 @@ func facade(cell:Dictionary,lite:bool)->ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,file.get_var())
 	return mesh
 
-func refresh_detail(pos:Vector3,quality:int)->void:
-	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:return
+var pending_detail:Array[Dictionary]=[]
+var pending_lite:=false
+var pending_radius:=0.0
+
+func advance_detail(budget:=1)->void:
+	# A bounded number of decompressions per frame; nearest cells first.
+	for i in mini(budget,pending_detail.size()):
+		var cell:Dictionary=pending_detail.pop_front()
+		if cell.node!=null:continue
+		var mi:=MeshInstance3D.new()
+		mi.mesh=facade(cell,pending_lite)
+		cell.lite=pending_lite
+		mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.material_override=surfaces
+		mi.visibility_range_end=pending_radius+40
+		add_child(mi)
+		cell.node=mi
+
+func refresh_detail(pos:Vector3,quality:int,budget:=-1)->void:
+	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:
+		advance_detail(pending_detail.size() if budget<0 else budget)
+		return
 	last_detail=pos
 	last_quality=quality
-	var lite:=quality==0
-	var radius:float=[110,166,330,450][quality]
+	pending_lite=quality==0
+	pending_radius=[110,166,330,450][quality]
+	pending_detail.clear()
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
-		if cell.node!=null and cell.lite!=lite:
+		if cell.node!=null and cell.lite!=pending_lite:
 			detach_detail(cell)
-		if distance<radius and cell.node==null:
-			var mi:=MeshInstance3D.new()
-			mi.mesh=facade(cell,lite)
-			cell.lite=lite
-			mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			mi.material_override=surfaces
-			mi.visibility_range_end=radius+40
-			add_child(mi)
-			cell.node=mi
-		elif cell.node!=null and distance<=radius+40:
-			cell.node.visibility_range_end=radius+40
-		elif distance>radius+40 and cell.node!=null:
+		if distance<pending_radius and cell.node==null:
+			pending_detail.append(cell)
+		elif cell.node!=null and distance<=pending_radius+40:
+			cell.node.visibility_range_end=pending_radius+40
+		elif distance>pending_radius+40 and cell.node!=null:
 			detach_detail(cell)
+	pending_detail.sort_custom(func(a,b):return pos.distance_squared_to(a.centre)<pos.distance_squared_to(b.centre))
+	advance_detail(pending_detail.size() if budget<0 else budget)
 
-func build(initial_quality:=1) -> void:
+func build(initial_quality:=1, progressive:=false) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	clear_lanes()
@@ -139,7 +155,7 @@ func build(initial_quality:=1) -> void:
 		windows=SurfaceTool.new()
 		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for frame in index.shops:storefront(frame[0],frame[1],frame[2])
-	if not baking:refresh_detail(Vector3.ZERO,initial_quality)
+	if not baking:refresh_detail(Vector3.ZERO,initial_quality,2 if progressive else -1)
 	var floor_body := StaticBody3D.new()
 	var floor_shape := BoxShape3D.new()
 	floor_shape.size = Vector3(1320,1,1590)
@@ -314,9 +330,39 @@ func box(parent:Node3D,size:Vector3,pos:Vector3,col:Color)->MeshInstance3D:
 func cylinder(parent:Node3D,top:float,bottom:float,height:float,pos:Vector3,col:Color,segments:int=12)->MeshInstance3D:
 	var node:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=top;mesh.bottom_radius=bottom;mesh.height=height;mesh.radial_segments=segments;node.mesh=mesh;node.material_override=material(col);parent.add_child(node);node.position=pos;return node
 
+# Original simplified roof silhouettes, located by the existing OSM footprint IDs.
+# The additions are non-colliding and do not alter any mission or street geometry.
+func modernist_roof(b:Dictionary)->void:
+	var centre:=Vector3.ZERO
+	for v in b.p:centre+=point(v)
+	centre/=float(b.p.size())
+	var roof:=Node3D.new()
+	add_child(roof)
+	roof.position=centre+Vector3.UP*maxf(3,b.h)
+	var barbey:=str(b.id)=="920965566"
+	roof.rotation.y=0.07 if barbey else -0.43
+	var colour:=Color("9b5140") if barbey else Color("a97d43")
+	var stone:=Color("dbc7a1") if barbey else Color("f5e5bb")
+	var trim:=Color("e4c078") if barbey else Color("e5bd45")
+	var length:=10.0 if barbey else 7.0
+	for side in [-1,1]:
+		var slope:=box(roof,Vector3(length,0.16,4.0),Vector3(0,1.05,side*1.65),colour)
+		slope.rotation.x=side*0.49
+	var tower:=Vector3(-3.0,0,-2.5) if barbey else Vector3(2.0,0,-1.8)
+	var height:=4.3 if barbey else 2.5
+	box(roof,Vector3(2.5,height,2.5),tower+Vector3.UP*height/2,stone)
+	box(roof,Vector3(2.8,0.22,2.8),tower+Vector3.UP*height,trim)
+	cylinder(roof,0.06,2.05,2.65 if barbey else 1.65,tower+Vector3.UP*(height+(1.325 if barbey else 0.825)),colour,4).rotation.y=PI/4
+	for side in [-1,1]:
+		box(roof,Vector3(0.55,1.15,0.08),tower+Vector3(0,height-0.8,side*1.26),Color("354d49"))
+	bake_parts(roof,180)
+
 var landmarks:=0
 func landmark(b:Dictionary)->void:
 	var name_tag:=str(b.name)
+	if str(b.id) in ["920965566","920965567"]:
+		modernist_roof(b)
+		return
 	if name_tag not in ["Església de Sant Esteve","Església de la Doma","Ajuntament de la Garriga","la Garriga","Biblioteca Núria Albó"]:return
 	var centre:=Vector3.ZERO
 	for v in b.p:centre+=point(v)

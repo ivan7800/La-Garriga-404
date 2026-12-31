@@ -57,14 +57,14 @@ var scale_ceiling:=1.0
 
 func render_profile()->int:
 	var index:int=prefs.render_profile
-	if index>=0 and scaling.TIER[index]==quality:return index
-	if OS.has_feature("web") and quality==0:return 7
+	if index>=0 and index<scaling.TIER.size() and scaling.TIER[index]==quality:return index
+	if OS.has_feature("web") and quality==0:return 8
 	return scaling.LEGACY[quality]
 
 func apply_quality()->void:
 	quality=clampi(quality,0,3)
 	city.avenue.level=quality
-	city.refresh_detail(cam.position,quality)
+	city.refresh_detail(active_position(),quality,2)
 	for lamp in city.lamps:
 		lamp.distance_fade_begin=14 if quality==0 else 34
 		lamp.distance_fade_length=8 if quality==0 else 16
@@ -88,9 +88,9 @@ func apply_quality()->void:
 	city.surfaces.set_shader_parameter("detail",quality>0)
 	get_viewport().msaa_3d=[Viewport.MSAA_DISABLED,Viewport.MSAA_DISABLED,Viewport.MSAA_2X,Viewport.MSAA_4X][quality]
 	var preset:=render_profile()
-	cam.far=scaling.FAR[preset]
+	cam.far=scaling.FAR[7] if preset==8 and prefs.adaptive else scaling.FAR[preset]
 	scale_ceiling=scaling.SCALE[preset]
-	get_viewport().scaling_3d_scale=scale_ceiling
+	get_viewport().scaling_3d_scale=0.6 if preset==8 and prefs.adaptive else scale_ceiling
 	scaling.reset()
 	climate.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	climate.sun.directional_shadow_max_distance=[38,58,95,142][quality]
@@ -481,9 +481,10 @@ func _ready()->void:
 	touch=DisplayServer.is_touchscreen_available()
 	progress=Progress.new("user://qa-"+str(OS.get_process_id())+"-") if test_mode else Progress.new(profile_path(profile))
 	if not test_mode:load_progress()
+	if OS.has_feature("web") and prefs.render_profile<0: prefs.adaptive=true
 	setup_input()
 	prefs.apply()
-	city=City.new();add_child(city);city.build(quality)
+	city=City.new();add_child(city);city.build(quality, loader!=null)
 	if loader:await loader.stage(1,"Montando las calles")
 	index_streets()
 	add_child(scenery)
@@ -804,13 +805,16 @@ func _physics_process(dt:float)->void:
 		if paused:menu.close()
 		else:menu.open("phone" if Input.is_action_just_pressed("phone") else "pause")
 	if paused:
+		city.advance_detail()
 		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music,ambience.cups]:sound.volume_db=-80
 		return
 	if prefs.adaptive and not test_mode:
 		var viewport:=get_viewport()
 		var current:=viewport.scaling_3d_scale
 		var next:=scaling.sample(dt,Engine.get_frames_per_second(),current,scale_ceiling)
-		if not is_equal_approx(next,current):viewport.scaling_3d_scale=next
+		if not is_equal_approx(next,current):
+			viewport.scaling_3d_scale=next
+			if render_profile()==8:cam.far=lerpf(scaling.FAR[7],scaling.FAR[8],clampf((next-0.6)/0.25,0,1))
 	climate.reduce_flash=prefs.calm
 	climate.advance(dt)
 	city.avenue.view(cam,climate.wetness,venues.inside>=0 or (driving and camera_mode==2))
@@ -861,7 +865,8 @@ func _physics_process(dt:float)->void:
 	if vehicle_kind in [6,7]:car.get_node("Rider").visible=driving
 	update_marker();update_camera(dt)
 	clock+=dt
-	if clock>0.4:clock=0;update_street();route();city.refresh_detail(active_position(),quality)
+	if clock>0.4:clock=0;update_street();route();city.refresh_detail(active_position(),quality,0)
+	city.advance_detail()
 func walk(dt:float)->void:
 	var pads:=Input.get_connected_joypads()
 	if not pads.is_empty():

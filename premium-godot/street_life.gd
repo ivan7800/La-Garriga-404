@@ -147,6 +147,14 @@ func advance(dt:float) -> void:
 	traffic_positions.clear()
 	for car in motors:
 		if car.visible:traffic_positions.append(car.position)
+	var crossing_peds:=PackedVector3Array()
+	if game.campaign.mode==3:
+		for walker in actors:
+			if walker.motor or not walker.body.visible:continue
+			for zone in game.scenery.CROSSINGS:
+				if walker.body.position.distance_squared_to(zone)<42:
+					crossing_peds.append(walker.body.position)
+					break
 	obstacles.clear()
 	if game.car.visible:obstacles.append(game.car.position)
 	if game.red!=game.car and game.red.visible:obstacles.append(game.red.position)
@@ -195,6 +203,10 @@ func advance(dt:float) -> void:
 				blocked = true
 				break
 		if actor.motor:
+			for pedestrian in crossing_peds:
+				if obstacle_ahead(body.position,heading,pedestrian,true):
+					blocked=true
+					break
 			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed*(1.0-0.16*game.climate.wetness),game.climate.wetness)
 			actor.pace=move_toward(actor.pace,target,dt*(12 if target<actor.pace else 3))
 			var amount:float=actor.pace*dt

@@ -6,8 +6,10 @@ const MINT:=Color("80e1cc")
 const FIRST:=["Laia","Oriol","Clàudia","Roc","Aina","Eloi","Mar","Joel","Núria","Pol","Júlia","Nil"]
 const LAST:=["Puig","Soler","Serra","Vidal"]
 const N:=46
-const LIMITS:={"kind":3,"mud":100,"day":999999,"needs":2,"debt":99999,"loan":1050,"rent":1,"furniture":1,"career":20,"step":1,"mistakes":2,"last":999999,"case":6,"ending":2,"manual":1,"mirror":1,"distance":99999999,"skill":20,"training":999999}
+const LIMITS:={"kind":3,"mud":100,"day":999999,"needs":2,"debt":99999,"loan":1050,"rent":1,"furniture":1,"career":20,"step":1,"mistakes":2,"last":999999,"case":6,"ending":3,"manual":1,"mirror":1,"distance":99999999,"skill":20,"training":999999}
 var g:Node3D
+var practice=preload("res://practice.gd").new()
+var valley=preload("res://valles.gd").new()
 var d:Dictionary
 var road=preload("res://road_sim.gd").new()
 var mystery=preload("res://other.gd").new()
@@ -33,6 +35,8 @@ func reset()->void:
 func setup(game:Node3D)->void:
 	g=game
 	road.g=game
+	practice.g=game
+	valley.g=game
 	mystery.g=game
 func restore(raw:Variant)->void:
 	reset()
@@ -113,6 +117,7 @@ func tick(dt:float,old_hour:float)->void:
 			g.campaign.save()
 	elif active(3):mystery.tick(dt)
 	road.tick(dt)
+	valley.tick(dt)
 func pace()->float:
 	if not active(1):return 1
 	return (0.78 if d.needs and d.vitals.min()<15 else 1.0)+d.skill*0.006
@@ -246,7 +251,7 @@ func punch()->void:
 	var old:=before()
 	d.step=1
 	finish(old,0,"shift50")
-func answer(correct:bool)->void:
+func answer(correct:bool,bonus:=0)->void:
 	if not at_office() or not d.step:return
 	var old:=before()
 	var i:int=d.career-1
@@ -256,7 +261,7 @@ func answer(correct:bool)->void:
 	pass_time(2)
 	d.last=d.day
 	if correct:
-		reward=Work.salary(i,d.xp[i])
+		reward=Work.salary(i,d.xp[i])+bonus
 		d.xp[i]=mini(999,d.xp[i]+1)
 		d.mistakes=0
 		note=t("Ascenso","Ascens") if d.xp[i] in [3,6,9,12] else t("Nómina","Nòmina")
@@ -331,6 +336,7 @@ func page(id:String)->void:
 			m.btn(t("Propiedades","Propietats"),m.open.bind("estate"))
 			panel(t("Cuenta personal","Compte personal"),t("Pendiente de pago","Pendent de pagament")+"    %d CR\n"%d.debt+t("Préstamo pendiente","Préstec pendent")+"    %d CR\n\n"%d.loan+t("El préstamo cuesta 7 cuotas de 150 CR. El alquiler se paga al entrar y cada medianoche. En propiedad, los gastos son 22 CR al día.","El préstec costa 7 quotes de 150 CR. El lloguer es paga en entrar i cada mitjanit. En propietat, les despeses són 22 CR al dia."),t("Tu habitación está en el Hostal dels Pins. H para entrar y E para descansar.","La teva habitació és a l’Hostal dels Pins. H per entrar i E per descansar."))
 		"friends":
+			m.btn(t("Invitación del día","Invitació del dia"),m.open.bind("neighbours60"))
 			var here:=present()
 			if here>=0:
 				person=here
@@ -375,6 +381,7 @@ func page(id:String)->void:
 			back="shift50"
 			if d.career and at_office() and d.step:
 				var brief:=Work.brief(d.career-1,c.ca)
+				m.btn(t("Práctica · Hasta +90 CR","Pràctica · Fins a +90 CR"),practice.start)
 				var first:int=(d.day+d.career)%2
 				for i in 2:
 					var pick:int=(i+first)%2

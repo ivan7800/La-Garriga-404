@@ -149,7 +149,7 @@ func page()->void:
 	m.btn(t("Volante","Volant")+" · "+("X / LT / RT" if wheel else "OFF"),option.bind("wheel"))
 	m.btn("30 km/h · "+("ON" if limiter else "OFF"),option.bind("limit"))
 	m.btn(t("Largas","Llargues")+" · "+("ON" if beams else "OFF"),option.bind("beams"))
-	m.btn("GPS · Servei del Polígon",g.sim.gps.bind(2))
+	m.btn(t("Escuela y asistencias","Escola i assistències"),m.open.bind("course60"))
 	if g.town.job<0 and not g.patrol.level and not g.stolen and not g.cargo and g.venues.inside<0:m.btn(t("Grúa · Recuperar coche","Grua · Recupera cotxe"),tow)
 	m.btn(t("Conducir","Condueix"),m.close)
 	g.sim.panel(t("Conducción","Conducció"),t("0 + 1–5   Embrague y marcha. Arranca en primera.\n6   Reiniciar tras calado. S   Marcha atrás.\n7 / 8 / 9   Izquierda, derecha y emergencia.\n−   Luces largas. C   Cambiar cámara.\nVolante compatible con eje X y pedales LT / RT. La pantalla táctil usa cambio automático.","0 + 1–5   Embragatge i marxa. Arrenca en primera.\n6   Torna a arrencar. S   Marxa enrere.\n7 / 8 / 9   Esquerra, dreta i emergència.\n−   Llums llargs. C   Canvia la càmera.\nVolant compatible amb eix X i pedals LT / RT. La pantalla tàctil usa canvi automàtic."),status())

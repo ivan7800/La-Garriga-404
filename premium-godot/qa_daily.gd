@@ -119,9 +119,31 @@ func run()->void:
 		g.character.position=v.SITES[end]
 		var delivery:bool=s.work_action() and m.page=="task50"
 		funds=c.cash
-		s.answer(true)
-		s.answer(true)
-		check(prompted and delivery and start!=end and s.d.xp[i]==1 and c.cash==funds+s.Work.ROLES[i][5],"career "+str(i))
+		var test=s.practice
+		test.start()
+		match test.KIND[i]:
+			0:
+				for n in 4:
+					if test.options[n]!=test.target[n]:test.action(n)
+			1:
+				for n in 3:
+					if test.value&(1<<n):test.action(n)
+			2:
+				for n in test.target:test.action(n)
+			3:
+				for n in test.target:
+					test.start_ms=Time.get_ticks_msec()-roundi(n/0.072)
+					test.action(0)
+			4:
+				var count:int=test.target[0]
+				while count%3:
+					test.action(1)
+					count-=5
+				for n in count/3:test.action(0)
+		check(test.solved,"practical "+str(i))
+		test.collect()
+		test.collect()
+		check(prompted and delivery and start!=end and s.d.xp[i]==1 and c.cash==funds+s.Work.ROLES[i][5]+90,"career "+str(i))
 	for k in 2:
 		s.d.day+=1
 		g.climate.hour=14
@@ -140,8 +162,34 @@ func run()->void:
 	c.serial=0
 	c.restore()
 	check(snap==s.d and c.chapter==12,"simulation save reload")
+	var valley=s.valley
+	valley.simulate()
+	var economy:Array=valley.snapshot().duplicate(true)
+	valley.simulate()
+	check(economy==valley.snapshot(),"single economy tick")
+	var visitor:int=valley.invitation()
+	g.character.position=v.SITES[s.destination(visitor)]
+	v.visit()
+	m.open("neighbours60")
+	valley.meet()
+	check(valley.accepted==s.d.day,"meeting recorded")
+	v.leave()
 	s.choose(2)
 	g.driving=true
+	m.open("course60")
+	valley.start()
+	g.car_speed=12
+	valley.tick(2)
+	g.car_speed=0
+	for point in valley.TOUR:
+		g.car.position=v.SITES[point]
+		valley.tick(2.1)
+	check(valley.checkpoint<0 and valley.record==97,"seven stops and speed penalty")
+	valley.record=0
+	c.serial=0
+	c.restore()
+	check(valley.record==97 and valley.accepted==s.d.day,"persistent record and meeting")
+	g.car.position=g.CAR_START
 	g.touch=false
 	r.option("manual")
 	r.tick(0.1)
@@ -164,7 +212,7 @@ func run()->void:
 	check(g.venues.fuel>=15 and not g.driving,"recovery")
 	g.driving=false
 	r.tick(0.1)
-	for end in [1,2]:
+	for end in [1,2,3]:
 		s.choose(3)
 		z.tick(0.1)
 		check(s.active(3) and not g.population.visible and m.pinned==101,"case start")
@@ -173,6 +221,12 @@ func run()->void:
 			check(g.interact() and m.page=="beyond" and s.d["case"]==i+1,"clue "+str(i))
 			m.close()
 			z.tick(0.1)
+		if end==3:
+			m.open("diary60")
+			z.decide(3)
+			check(s.active(3),"locked frequency")
+			for k in [4,3,2,1,0]:z.dial(k)
+			check(z.tune=="29417","reverse signal")
 		z.decide(end)
 		check(s.d.ending==end and g.population.visible and not s.active(3) and m.pinned<0,"case ending "+str(end))
 	c.switch(1)

@@ -1,6 +1,14 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.50 · Life Simulator**
+**El precio del silencio · Godot 4.8 · Alpha 0.60 · Vallès**
+
+## Alpha 0.60 · Vallès
+
+- **Vida libre → J → Profesiones.** En el segundo destino pulsa E a pie. Elige la entrega habitual o la práctica para ganar hasta 90 CR adicionales. Las veinte ofertas se reparten entre cinco ejercicios de comparación, interruptores, secuencias, frenada y carga. Cada error resta 15 CR al plus hasta un mínimo de 20.
+- **Vida libre → J → Vecindario → Invitación del día.** Consulta el ánimo, el ahorro y el destino del vecino. Marca el GPS, entra con H y vuelve a la invitación para quedar. El cálculo diario utiliza el calendario del juego y las relaciones guardadas.
+- **Conducción → Escuela y asistencias.** Una vez dentro del coche, vuelve por J → Modos de juego → Conducción. Activa la prueba y detente dos segundos en cada uno de los siete destinos. El récord se guarda. El ABS y el control de tracción son ayudas simplificadas. La velocidad, las multas y los daños restan puntos.
+- **El otro lado → J → Cuaderno de frecuencias.** Investiga la señal para descubrir un tercer desenlace opcional.
+- La plaza y el andén incorporan detalles artísticos sobre el callejero anterior. El terreno sigue plano. El reloj emite una campanada entre las 8 y las 21 h si estás cerca de la iglesia.
 
 ## Alpha 0.50 · Modos de juego
 
@@ -11,7 +19,7 @@ Desde el inicio o la pausa entra en **Modos de juego**. La partida anterior cons
 - **Casa y recibos** permite alquilar en el Hostal dels Pins, instalar un escritorio y solicitar un préstamo. El calendario avanza en Vida libre. Cada semana representa una estación. Puedes desactivar las necesidades o aumentar el ritmo. Entra con H para comprar provisiones, conversar desde Vecindario o jugar. Hay 46 fichas de vecinos con destinos por horario y memoria individual. El encuentro se representa dentro del local, sin simular cada desplazamiento puerta a puerta.
 - **Ocio y horarios** ofrece dardos en el Bar del Silenci, comida, un corto mudo original en el Ateneu de 17 a 23 h y un mercado de sábado. Para acceder a la actividad, entra a pie y vuelve a abrir esta sección.
 - **Conducción** incluye cambio automático o manual con teclado. Mantén 0 y pulsa 1–5 para cambiar, 6 para arrancar tras calar, 7–9 para señalizar, menos para largas y C para cambiar de vista. J → Modos de juego → Conducción permite cambiar opciones o pedir asistencia en parado. La estación del polígono reposta, lava y repara. El retrovisor añade una segunda cámara opcional. Para volante se requiere que el sistema lo presente como mando con dirección X y pedales en los gatillos. Sin certificación de hardware.
-- **El otro lado** es una investigación ficticia opcional de seis pistas con dos desenlaces. Sigue el GPS, acércate a pie e investiga con E. Abre J para consultar la pista o regresar. Las 03:04 pertenecen a la investigación. No se pierde la hora cotidiana.
+- **El otro lado** es una investigación ficticia opcional de seis pistas con tres desenlaces. Sigue el GPS, acércate a pie e investiga con E. Abre J para consultar la pista o regresar. Las 03:04 pertenecen a la investigación. No se pierde la hora cotidiana.
 
 La geometría urbana sigue basándose en el distrito de la 0.40. El terreno de circulación permanece plano. No hay expansión regional ni medición certificada de GPU física. La versión web se valida con Chromium en CI. Las pruebas de profesiones y pistas simulan posiciones.
 

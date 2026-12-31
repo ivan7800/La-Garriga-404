@@ -119,7 +119,9 @@ func manage(i:int)->void:
 	var prior:=snapshot()
 	var funds:int=c.cash
 	var cost:int=[1800 if not home else 60,2400 if not garage else 0,0][i]
-	if c.money()<cost:
+	if i==0 and not home and g.sim.d.rent:
+		g.menu.message=t("Deja el alquiler antes de comprar.","Deixa el lloguer abans de comprar.")
+	elif c.money()<cost:
 		g.menu.message=t("Saldo insuficiente","Saldo insuficient")
 	elif i==2 and garage:
 		c.cash+=till
@@ -149,7 +151,7 @@ func travel(i:int)->void:
 	arrive(i)
 func arrive(i:int)->void:
 	g.campaign.cash-=12
-	g.climate.hour=fposmod(g.climate.hour+0.25,24)
+	g.sim.pass_time(0.25)
 	g.character.position=g.venues.SITES[i]+Vector3.UP*0.15
 	g.character.velocity=Vector3.ZERO
 	g.menu.pinned=-1

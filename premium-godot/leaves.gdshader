@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled;
+uniform float season = -1.0;
 uniform float wind = 0.6;
 void vertex(){
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
@@ -9,6 +10,9 @@ void vertex(){
 }
 void fragment(){
 	ALBEDO=COLOR.rgb*vec3(0.8,0.88,0.86);
+	if(season==0.0) ALBEDO*=vec3(1.08,1.16,0.91);
+	if(season==2.0) ALBEDO=mix(ALBEDO,vec3(1.4,0.55,0.15)*COLOR.g,0.8);
+	if(season==3.0) ALBEDO=mix(ALBEDO,vec3(0.65,0.75,0.81)*COLOR.g,0.68);
 	ROUGHNESS=0.89;
 	BACKLIGHT=COLOR.rgb*0.18;
 }

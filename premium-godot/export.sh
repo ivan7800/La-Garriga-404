@@ -27,6 +27,9 @@ timeout 150 "$editor" --headless --fixed-fps 60 -- --self-test 2>&1 | tee "$temp
 grep -q 'LG404_QA' "$temp/qa"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/qa" || exit 1
 GODOT="$editor" bash ../qa/omega.sh
+XDG_DATA_HOME="$temp/daily-profile" timeout 90 "$editor" --headless -s res://qa_daily.gd 2>&1 | tee "$temp/daily"
+grep -q "LG404_DAILY true" "$temp/daily"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/daily" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"

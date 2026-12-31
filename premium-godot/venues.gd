@@ -33,6 +33,7 @@ func trade(i:int)->void:
 				game.note(c.tr2("Saldo insuficiente","Saldo insuficient"))
 				return
 			c.cash-=20
+			game.sim.recover(36)
 			c.energy=100
 			boost=180
 			c.save()
@@ -117,10 +118,11 @@ func visit()->void:
 	var room:=Atelier.new()
 	room.position=address(i)
 	add_child(room)
-	if i==11 and game.town.home:
+	if i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)):
 		room.trim=Color(["77462f","284957","364d38"][game.town.decor])
 		room.linen=Color(["f2ddad","b9dbe1","dae4ad"][game.town.decor])
-	room.install(game.city,i,i==11 and game.town.home)
+	room.install(game.city,i,i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)))
+	if i==11 and (game.town.home or game.sim.d.rent):game.sim.furnish(room)
 	sets[i]=room
 	if i>=35:
 		stamp(i)
@@ -170,8 +172,9 @@ func service(i:int)->void:
 	if at_home:
 		game.menu.open("pont")
 		return
-	if i==11 and game.town.home:
-		game.climate.hour=fposmod(game.climate.hour+6,24)
+	if i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)):
+		game.sim.pass_time(6)
+		game.sim.recover(i)
 		game.campaign.energy=100
 		game.campaign.health=100
 		game.campaign.save()
@@ -183,13 +186,18 @@ func service(i:int)->void:
 	if i>=3:
 		use_extra(i)
 		return
-	if i==0:boost=120
+	if i==0:
+		boost=120
+		game.sim.recover(0)
 	elif i==1:
 		coat=(coat+1)%3
 		game.jacket.material_override.albedo_color=Color(["384f54","b73c2a","264177"][coat])
 	else:
 		fuel=100
 		game.condition.repair(game.car)
+		if game.sim.active(2):
+			game.sim.road.wash()
+			game.campaign.save()
 	game.note(SERVICES[i]+" · Gratis")
 
 func tick(dt:float)->void:
@@ -199,14 +207,14 @@ func tick(dt:float)->void:
 			panels[i].text=NAMES[i]+hours_text(i)
 			panels[i].modulate=Color("82ebc3") if is_open(i) else Color("e49d84")
 	boost=maxf(0,boost-dt)
-	if game.driving and game.vehicle_kind!=6:fuel=maxf(0,fuel-absf(game.car_speed)*dt/80)
+	if game.driving and game.vehicle_kind!=6:fuel=maxf(0,fuel-(game.sim.road.fuel_cost(dt) if game.sim.active(2) else absf(game.car_speed)*dt/80))
 
 const EXTRA:=["Merienda · 15 CR","Curas · 45 CR","Dormir 6 horas · 65 CR","Leer el archivo","Entrenar · 25 CR","Escuchar emisora","Cuenta bancaria","Buscar negativo"]
 const EXTRA_CA:=["Berenar · 15 CR","Cures · 45 CR","Dormir 6 hores · 65 CR","Llegir l’arxiu","Entrenar · 25 CR","Escoltar emissora","Compte bancari","Buscar negatiu"]
 const FILES:=["Las campanas sonaron bajo el agua. La foto está en Banys.","El reflejo carece de torre. Mira el cristal de Calàbria.","En la orilla faltan cuatro sombras. Busca en el obrador.","La última copia se revela a oscuras. Ve a Sala Fosca."]
 const FILES_CA:=["Les campanes van sonar sota l’aigua. La foto és a Banys.","Al reflex hi falta la torre. Mira el vidre de Calàbria.","A la riba falten quatre ombres. Busca a l’obrador.","La darrera còpia es revela a les fosques. Ves a Sala Fosca."]
 func description(i:int)->String:
-	if i==11 and game.town.home:return game.campaign.tr2("Mi estudio · Dormir gratis","El meu estudi · Dormir gratis")
+	if i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)):return game.campaign.tr2("Mi estudio · Dormir gratis","El meu estudi · Dormir gratis")
 	if i>=35:
 		return game.campaign.tr2(["Botiquín · 90 CR","Energía y esprint · 20 CR","Mejoras del vehículo","Catálogo · 25 vehículos"][i-35],["Farmaciola · 90 CR","Energia i esprint · 20 CR","Millores del vehicle","Catàleg · 25 vehicles"][i-35])
 	if i<3:return SERVICES[i]
@@ -233,7 +241,7 @@ func use_extra(i:int)->void:
 			c.energy=100
 		1:c.health=100
 		2:
-			game.climate.hour=fposmod(game.climate.hour+6,24)
+			game.sim.pass_time(6)
 			c.health=100
 			c.energy=100
 		3:
@@ -257,5 +265,6 @@ func use_extra(i:int)->void:
 			c.negatives|=bit
 			c.cash+=800 if c.negatives==15 else 80
 			c.tell(c.tr2("El quinto reflejo era el tuyo. +800 CR","El cinquè reflex era el teu. +800 CR") if c.negatives==15 else c.tr2("Negativo recuperado · +80 CR","Negatiu recuperat · +80 CR"))
+	game.sim.recover(i)
 	c.save()
 	game.note(description(i))

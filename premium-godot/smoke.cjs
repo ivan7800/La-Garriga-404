@@ -23,7 +23,7 @@ const { chromium } = require('playwright-core')
    const manifest=await (await fetch(link.href)).json()
    const registration=await navigator.serviceWorker.ready
    const info=await (await fetch("./version.json",{cache:"no-store"})).json()
-   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.40.0")throw Error("Release mismatch")
+   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.50.0")throw Error("Release mismatch")
    return {name:manifest.short_name,start:manifest.start_url,scope:registration.scope,active:!!registration.active,button:!!document.querySelector('#install-app')}
   })
   if(pwa.name!=='La Garriga 404'||pwa.start!=='./premium/'||!pwa.active||!pwa.button||!pwa.scope.endsWith('/'))throw Error('PWA install setup failed: '+JSON.stringify(pwa))
@@ -45,6 +45,11 @@ const { chromium } = require('playwright-core')
   console.log("LG404_MENU_PLAY")
   await Promise.all([signal('LG404_PHONE'),page.touchscreen.tap(1220,394)])
   console.log("LG404_TOUCH_PHONE")
+  for(const [name,y] of [['MODES',262],['DAILY',255],['JOBS50',198]]){
+   await page.waitForTimeout(650)
+   await Promise.all([signal('LG404_'+name),page.touchscreen.tap(180,y)])
+  }
+  console.log("LG404_TOUCH_LIFE")
   await page.waitForFunction(async()=>{
    const build=document.querySelector('meta[name="lg404-build"]').content
    const name='la-garriga-404-pwa-'+build
@@ -58,6 +63,7 @@ const { chromium } = require('playwright-core')
   await page.reload({waitUntil:'domcontentloaded'})
   await offlineBoot
   console.log('LG404_PWA_OFFLINE')
+  console.log('LG404_LOAD_TIMES '+JSON.stringify({directFirstClickMs,portalCacheMs,bootMs,offlineBootMs:Date.now()-offlineStarted,heavy}))
   require('node:fs').writeFileSync('pwa-performance.json',JSON.stringify({directFirstClickMs,firstClickControlled,portalCacheMs,bootMs,offlineBootMs:Date.now()-offlineStarted,resources},null,2))
   if(errors.length)throw Error(errors.join('\n'))
   console.log('LG404_WEB_READY')

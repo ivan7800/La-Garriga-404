@@ -1,4 +1,5 @@
 extends Node
+var other_side:=false
 var hour:=16.0
 var weather:=0
 var elapsed:=0.0
@@ -18,7 +19,8 @@ func setup(district:Node3D,world:Environment,light:DirectionalLight3D)->void:
 	sky=world.sky.sky_material
 	advance(0)
 func advance(dt:float)->void:
-	hour=fposmod(hour+dt/30,24)
+	var world_hour:=hour
+	hour=3.0+4.0/60 if other_side else fposmod(hour+dt/30,24)
 	elapsed+=dt
 	if elapsed>=90:
 		weather=(weather+int(elapsed/90))%4
@@ -58,5 +60,7 @@ func advance(dt:float)->void:
 		lamp.light_color=Color("ffb564")
 		lamp.omni_range=9.4
 		lamp.light_energy=maxf(1-intensity,0.56*twilight)*(6.6+wetness)
+	if other_side:hour=world_hour
 func status()->String:
+	if other_side:return "03:04   ·   404"
 	return "%02d:%02d   ·   %s"%[int(hour),int(hour*60)%60,NAMES[weather]]

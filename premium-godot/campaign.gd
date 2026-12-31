@@ -460,6 +460,7 @@ func save()->bool:
 		cfg.set_value("route","alert",game.patrol.level)
 	values["signal_step"]=signal_step
 	values["pont_step"]=pont_step
+	values["town"]=game.town.snapshot()
 	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
 	var slot:=0 if last_slot==1 else 1
@@ -488,6 +489,7 @@ func restore()->void:
 	if not best:return
 	for key in ["chapter","errands","truth","mode","cash","health","ammo","kits","bag","ca","radio","secrets","kills","started"]:
 		set(key,best.get_value("life",key,get(key)))
+	game.town.restore(best.get_value("life","town",[]))
 	echoes.restore(read_int(best,"known",31),read_int(best,"printed",31),read_int(best,"resolved",31))
 	signal_step=read_int(best,"signal_step",3)
 	pont_step=read_int(best,"pont_step",4)

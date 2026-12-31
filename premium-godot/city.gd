@@ -129,6 +129,7 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	# Flat terrain is deliberate in this first playable district.
 	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color("a5a18a"),Vector3.UP)
 	for a in data.areas:
+		if a.kind=="garden":courtyard(a.p)
 		polygon(geo,a.p,0.008,Color("718466") if a.kind in ["park","grass","garden"] else Color("bcb09a"))
 	for patch in data.water:
 		# The generated Congost strips follow the existing OSM centreline.
@@ -222,6 +223,8 @@ func build(initial_quality:=1, progressive:=false) -> void:
 		label.outline_size=8
 		label.outline_modulate=Color("142026")
 		add_child(label)
+	bridge_edges()
+	river_gardens()
 	station_platform()
 	silenci_furniture()
 
@@ -314,6 +317,9 @@ func building(b:Dictionary) -> void:
 	var p: Array=b.p; var h:=clampf(float(b.h),3.0,28.0); var col:=Color(str(b.c))
 	var designated:Dictionary=HERITAGE.get(str(b.id),{})
 	if not designated.is_empty():col=Color(designated.wall)
+	elif str(b.name)=="":
+		var lime:=Color(["ba8667","d6b879","a1b7a5","cda9a0","d9d2bc"][absi(int(b.id))%5])
+		col=col.lerp(lime,0.27)
 	var poly := PackedVector2Array()
 	for q in p:poly.append(Vector2(q[0],q[1]))
 	var ids:=Geometry2D.triangulate_polygon(poly)
@@ -861,3 +867,60 @@ func storefront(p:Vector3,x:Vector3,n:Vector3)->void:
 				var base:=shelf+x*(k-1.5)*0.125
 				ledge(base+y*0.145,x,n,0.049,0.031,0.192+0.07*sin(k*7+j),Color(["ce8051","ab4a32","47877b","e7c370"][(j+k)%4]))
 	shops+=1
+
+func river_gardens()->void:
+	# Two banks per map strip. Keep the existing road crossings clear.
+	for strip in data.water:
+		if strip.size()!=4:continue
+		for i in [0,2]:
+			var a:=point(strip[i])
+			var b:=point(strip[i+1])
+			var out:=(a-point(strip[(i+3)%4])).normalized()
+			if a.distance_to(b)<24:continue
+			var patch:=Node3D.new()
+			add_child(patch)
+			patch.position=a.lerp(b,0.5)
+			for k in range(6,int(a.distance_to(b)),11):
+				var pos:=a+a.direction_to(b)*k+out*1.1
+				if absf(pos.z+183)<12 or absf(pos.z-647)<12:continue
+				var local:=pos-patch.position
+				for j in 3:
+					var height:=0.6+0.38*sin(k+j)
+					cylinder(patch,0.12,0.63,height,local+Vector3(j*0.25,height/2,j*0.45),Color(["526e49","829054","678166"][j]),5)
+			bake_parts(patch,165)
+
+func bridge_edges()->void:
+	for r in data.roads:
+		if r[0] not in [[-248.27,-580.24],[-442.3,-90.01],[-433.7,-129.2],[-764.33,650.6]]:continue
+		var a:=point(r[0])
+		var b:=point(r[1])
+		if absf(a.x-b.x)<12:continue
+		var deck:=Node3D.new()
+		add_child(deck)
+		deck.position=a.lerp(b,0.5)
+		deck.rotation.y=-atan2(b.z-a.z,b.x-a.x)
+		var length:=a.distance_to(b)
+		for side in [-1,1]:
+			var z:float=side*(r[2]*0.5+0.93)
+			for y in [0.18,0.94]:
+				box(deck,Vector3(length,0.14,0.16),Vector3(0,y,z),Color("675d50"))
+			for k in range(0,int(length),2):
+				box(deck,Vector3(0.13,0.87,0.13),Vector3(k-length*0.5,0.49,z),Color("455c55"))
+		bake_parts(deck,195)
+
+func courtyard(p:Array)->void:
+	if p.size()!=4:return
+	var centre:=(point(p[0])+point(p[1])+point(p[2])+point(p[3]))*0.25
+	var width:=point(p[0]).distance_to(point(p[1]))
+	var depth:=point(p[0]).distance_to(point(p[3]))
+	if minf(width,depth)<6:return
+	var pool:=Node3D.new()
+	add_child(pool)
+	pool.position=centre
+	var edge:=point(p[1])-point(p[0])
+	pool.rotation.y=-atan2(edge.z,edge.x)
+	box(pool,Vector3(width*0.62,0.07,depth*0.43),Vector3.UP*0.05,Color("e8dac0"))
+	box(pool,Vector3(width*0.62-0.42,0.02,depth*0.43-0.42),Vector3.UP*0.10,Color("479d9f"))
+	for i in 6:
+		cylinder(pool,0.32,0.56,0.94,Vector3((i-2.5)*width*0.13,0.47,-depth*0.36),Color("436544"),6)
+	bake_parts(pool,128)

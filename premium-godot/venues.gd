@@ -74,9 +74,10 @@ func label(where:Vector3,message:String)->Label3D:
 
 func setup(owner_game:Node3D)->void:
 	game=owner_game
+	label(game.town.NORTH+Vector3.UP*2.7,"Tren · Nord / J")
 	sets.resize(SITES.size())
 	for i in SITES.size():
-		panels.append(label(SITES[i]+Vector3.UP*2.7,NAMES[i]+"  /  H"))
+		panels.append(label(SITES[i]+Vector3.UP*2.7,NAMES[i]+(" · Bus" if i in game.town.STOPS else "")+(" · Tren" if i==0 else "")+"  /  H"))
 		game.city.cylinder(self,0.65,0.65,0.04,SITES[i]+Vector3.UP*0.09,Color("53dfcb"))
 	var pump:Vector3=SITES[2]+Vector3.RIGHT*2
 	game.city.box(self,Vector3(0.9,1.9,0.75),pump+Vector3.UP,Color("ca4c35"))
@@ -116,7 +117,10 @@ func visit()->void:
 	var room:=Atelier.new()
 	room.position=address(i)
 	add_child(room)
-	room.install(game.city,i)
+	if i==11 and game.town.home:
+		room.trim=Color(["77462f","284957","364d38"][game.town.decor])
+		room.linen=Color(["f2ddad","b9dbe1","dae4ad"][game.town.decor])
+	room.install(game.city,i,i==11 and game.town.home)
 	sets[i]=room
 	if i>=35:
 		stamp(i)
@@ -125,6 +129,15 @@ func visit()->void:
 		clerk.position=Vector3(0,0,-room.depth+1.6)
 		clerk.rotation.y=PI
 		clerk.show()
+		if game.climate.hour>=10 and game.climate.hour<20:
+			var guest:Node3D=game.campaign.actor(Color("795345"))
+			guest.reparent(room,false)
+			guest.position=Vector3(-1.35,0,-1.7)
+			guest.rotation.y=0.36
+			guest.show()
+			var idle:=guest.create_tween().set_loops()
+			idle.tween_property(guest,"rotation:y",-0.5,2.4)
+			idle.tween_property(guest,"rotation:y",0.36,3.2)
 	title=room.signboard
 	last=game.character.position
 	heading=game.yaw
@@ -156,6 +169,13 @@ func service(i:int)->void:
 	if at_home:
 		game.menu.open("pont")
 		return
+	if i==11 and game.town.home:
+		game.climate.hour=fposmod(game.climate.hour+6,24)
+		game.campaign.energy=100
+		game.campaign.health=100
+		game.campaign.save()
+		game.note(description(i))
+		return
 	if i>=35:
 		trade(i)
 		return
@@ -185,6 +205,7 @@ const EXTRA_CA:=["Berenar · 15 CR","Cures · 45 CR","Dormir 6 hores · 65 CR","
 const FILES:=["Las campanas sonaron bajo el agua. La foto está en Banys.","El reflejo carece de torre. Mira el cristal de Calàbria.","En la orilla faltan cuatro sombras. Busca en el obrador.","La última copia se revela a oscuras. Ve a Sala Fosca."]
 const FILES_CA:=["Les campanes van sonar sota l’aigua. La foto és a Banys.","Al reflex hi falta la torre. Mira el vidre de Calàbria.","A la riba falten quatre ombres. Busca a l’obrador.","La darrera còpia es revela a les fosques. Ves a Sala Fosca."]
 func description(i:int)->String:
+	if i==11 and game.town.home:return game.campaign.tr2("Mi estudio · Dormir gratis","El meu estudi · Dormir gratis")
 	if i>=35:
 		return game.campaign.tr2(["Botiquín · 90 CR","Energía y esprint · 20 CR","Mejoras del vehículo","Catálogo · 25 vehículos"][i-35],["Farmaciola · 90 CR","Energia i esprint · 20 CR","Millores del vehicle","Catàleg · 25 vehicles"][i-35])
 	if i<3:return SERVICES[i]

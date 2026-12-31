@@ -1,8 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.22 · Living Town (candidata) · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.30 · Open World Overdrive (candidata) · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
 
-**Alpha 0.22 (candidata)** · Teléfono → Mapa y GPS → Ruta comercial. Recorre Mercat de Caselles, Bar del Silenci, Taller del Vallès y Motors del Passeig en orden durante el horario común de 9 a 21 h. Entra y sal a pie con H, usa E para el servicio. El recorrido de exploración es opcional, paga 180 CR y se reinicia al cerrar el juego. Aparca el Turó GT a menos de 12 m del taller. Los vehículos comprados se recogen en G. Los cuatro establecimientos son ficticios y las entradas son puntos del callejero, con interiores independientes cargados bajo demanda.
+**Alpha 0.30 (candidata)** · Pulsa J → Barrio · Trabajo y transporte. Selecciona Exploración libre y vuelve a abrir Barrio. Elige un turno, conduce el mismo coche a los tres destinos y detente dos segundos en cada uno antes de que pasen cinco minutos. También puedes comprar un piso, gestionar un taller o acercarte a pie a una parada para viajar. El autobús deja el coche en origen. El tren ofrece un trayecto cinematográfico hasta una parada ficticia. El progreso del barrio se guarda, los turnos en curso se reinician al cerrar.
+
+**Alpha 0.22** · Teléfono → Mapa y GPS → Ruta comercial. Recorre Mercat de Caselles, Bar del Silenci, Taller del Vallès y Motors del Passeig en orden durante el horario común de 9 a 21 h. Entra y sal a pie con H, usa E para el servicio. El recorrido de exploración es opcional, paga 180 CR y se reinicia al cerrar el juego. Aparca el Turó GT a menos de 12 m del taller. Los vehículos comprados se recogen en G. Los cuatro establecimientos son ficticios y las entradas son puntos del callejero, con interiores independientes cargados bajo demanda.
 
 **Alpha 0.21** · Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
 
@@ -43,7 +45,7 @@ En coche, pulsa C dos veces desde la cámara de seguimiento para ver el volante 
 
 Amb cotxe, prem C dues vegades des de la vista de seguiment. Quan plou funciona el netejaparabrises. Al taller, prem F per reparar la carrosseria.
 
-Texturas CC0 incluidas en art. Ladrillo Bricks25 y áridos Gravel04 de CC0Textures y hierba de linolafett, en las versiones en gris de [scikit-image 0.22.0](https://github.com/scikit-image/scikit-image/blob/v0.22.0/skimage/data/_fetchers.py). Se combinan con los tonos de los edificios, el pavimento y los parques.
+Texturas CC0 incluidas en art. Ladrillo Bricks25 y áridos Gravel04 de CC0Textures y hierba de linolafett, en las versiones en gris de [scikit-image 0.30.0](https://github.com/scikit-image/scikit-image/blob/v0.30.0/skimage/data/_fetchers.py). Se combinan con los tonos de los edificios, el pavimento y los parques.
 
 ## Mediterrani
 

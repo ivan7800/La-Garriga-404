@@ -183,7 +183,13 @@ func advance(target:Vector3,dt:float)->String:
 			intercept=forecast(target,speed)
 			if roadblock.visible:closure=junction(target,speed)
 			last_seen=target
-		plan(self,last_seen,trail)
+		var sweep:=last_seen
+		if level>=3 and not sight and lost>2.5 and position.distance_to(last_seen)<14:
+			# Check side streets around the last sighting, without tracking the hidden player.
+			var angle:=floorf(lost/3.0)*2.39996
+			var street:=network.get_closest_point(last_seen+Vector3(cos(angle),0,sin(angle))*14)
+			if street>=0:sweep=network.get_point_position(street)
+		plan(self,sweep,trail)
 		# On losing sight, cover the predicted exit instead of stacking all units.
 		if roadblock.visible:plan(roadblock,closure if sight or (lost<2.0 and closure!=Vector3.ZERO) else last_seen,blocking_path)
 		if backup.visible:plan(backup,intercept if sight or (lost<1.2 and intercept!=Vector3.ZERO) else last_seen,support_path)

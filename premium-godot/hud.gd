@@ -166,6 +166,9 @@ func _draw()->void:
 			continue
 		draw_circle(at,3.8,Color("63ebc6"))
 		line_text(at+Vector2(7,5),["R3","Riu","Gas"][i],13)
+	for lot in game.scenery.LOTS:
+		var parking:=map_point(Vector2(lot.x,lot.z))
+		if c.grow(-10).has_point(parking):line_text(parking,"P",14,Color("9dd5ff"))
 	if game.has_target():
 		var target:Vector3=game.target_position();draw_circle(map_edge(map_point(Vector2(target.x,target.z)),p),5.2,accent)
 	draw_circle(p,8.0,Color("082c37"))

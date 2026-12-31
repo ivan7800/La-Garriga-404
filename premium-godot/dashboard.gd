@@ -131,7 +131,7 @@ func btn(s:String,fn:Callable)->void:
 	b.position=Vector2(70+((row/8)*365),174+(row%8)*57)
 	b.size=Vector2(350,48)
 	if page in ["phone","settings","access"]:
-		b.position=Vector2(70,150+row*49)
+		b.position=Vector2(70,150+row*(45 if page=="phone" else 49))
 		b.size=Vector2(365,45)
 	if page=="home" and row==8:
 		b.position=Vector2(522,522)
@@ -420,6 +420,8 @@ func open(id:String)->void:
 			btn(t("Salir","Surt"),close)
 		"pont":
 			pont_page()
+		"town","estate","transit":
+			g.town.page(self,id)
 		"phone":
 			if g.venues.inside in [14,16,32]:
 				btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
@@ -431,6 +433,7 @@ func open(id:String)->void:
 			btn(t("Prólogo y exploración","Pròleg i exploració"),choose_mode.bind(0))
 			btn(t("Mercado, banco y radio","Mercat, banc i ràdio"),open.bind("services"))
 			btn(t("Mapa y GPS","Mapa i GPS"),open.bind("map"))
+			btn(t("Barrio · Trabajo y transporte","Barri · Feina i transport"),open.bind("town"))
 			if g.venues.inside<0:btn(t("Pedir coche al contacto","Demana cotxe al contacte"),func():
 				close()
 				if not g.dispatch():g.note(t("Ve a pie al contacto de conducción y deja libre la calzada.","Ves a peu al contacte de conducció i deixa lliure el carrer.")))

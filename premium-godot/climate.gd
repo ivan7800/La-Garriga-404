@@ -38,8 +38,8 @@ func advance(dt:float)->void:
 	sky.sun_curve=0.09
 	env.fog_light_color=sky.sky_horizon_color
 	env.fog_density=move_toward(env.fog_density,[0.0015,0.008,0.025,0.004][weather],dt*0.004)
-	env.ambient_light_energy=lerpf(0.32,0.55,intensity)+0.07*sunset
-	env.ambient_light_color=Color("819bcb").lerp(Color("dce8f8"),intensity)
+	env.ambient_light_energy=lerpf(0.30,0.51,intensity)+0.07*sunset
+	env.ambient_light_color=Color("738bb6").lerp(Color("dce8f8"),intensity)
 	sun.rotation_degrees=Vector3(-maxf(5,68*sin((hour-6)*PI/12)),(hour-12)*14+24,0)
 	flash=0.0
 	if weather==1 and wetness>0.8:

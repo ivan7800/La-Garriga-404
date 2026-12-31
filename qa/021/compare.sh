@@ -17,7 +17,7 @@ for item in 014:8e7d1d4f83d62775d393cb1321349ea93a4cb697 020:1bfa70821e869bad067
   "$editor" --headless --export-release Web "$workspace/site/$version/index.html"
 done
 cp "$root/dist/premium"/index.* "$workspace/site/021/"
-sed -i '/script defer src="../pwa/install.js"/d' "$workspace/site/021/index.html"
+sed -i '\|script defer src="../pwa/install.js"|d' "$workspace/site/021/index.html"
 # Use unchanged engine export for candidate; PWA script is tested separately by smoke.
 for version in 014 020 021; do
   wc -c "$workspace/site/$version"/index.* > "$output/$version-sizes.txt"
@@ -28,4 +28,9 @@ trap 'kill "$server" 2>/dev/null || true; rm -rf "$workspace"' EXIT
 # Node module resolution uses the temp directory where export.sh installed Playwright.
 cp "$root/qa/021/browser.cjs" "$workspace/compare-browser.cjs"
 # compare.sh is invoked from npm directory; use its module path via NODE_PATH from caller.
+for attempt in {1..30}; do
+  if curl --fail --silent --output /dev/null http://127.0.0.1:8775/021/index.html; then break; fi
+  sleep 1
+done
+curl --fail --silent --output /dev/null http://127.0.0.1:8775/021/index.html
 NODE_PATH="$LG_PLAYWRIGHT_MODULES" timeout 900 node "$workspace/compare-browser.cjs" "$output"

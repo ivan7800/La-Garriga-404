@@ -1,0 +1,54 @@
+LG404_SAVE_QA 25/25
+LG404_DRIVE 42/42 passed
+LG404_MODES true
+LG404_FEEDBACK true
+FOLLOWING 10/10
+LG404_CONTACTS true
+LG404_MOBILE true
+LG404_PILOT ok=true laps=6 simulated_s=116.033333333333 wall_tick_us p50=1247 p95=4529 p99=9428
+LG404_BOOT ms=2062 preset=1 cached=true
+LG404_QA 501/501 passed
+✔ all six 3D cockpit meshes are finite and sufficiently detailed (86.922557ms)
+✔ real map divided into cullable chunks and ground geometry finite (3357.509344ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5869.390795
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LG404_BOOT ms=1321 preset=1 cached=true
+PASS: legacy default
+PASS: journal
+PASS: GPS
+PASS: venue
+PASS: step
+PASS: restored
+PASS: journal
+PASS: GPS
+PASS: venue
+PASS: step
+PASS: restored
+PASS: journal
+PASS: GPS
+PASS: venue
+PASS: step
+PASS: restored
+PASS: journal
+PASS: GPS
+PASS: venue
+PASS: wrong answer
+PASS: failed save rolls back reward
+PASS: step
+PASS: restored
+PASS: payout
+PASS: no second payout
+PASS: private room
+PASS: apartment floor
+PASS: free sleep
+PASS: wardrobe
+PASS: home progress survives reload
+PASS: street return

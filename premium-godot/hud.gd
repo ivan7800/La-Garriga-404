@@ -171,6 +171,20 @@ func _draw()->void:
 	var direction:=Vector2(-sin(heading),-cos(heading))
 	draw_colored_polygon(PackedVector2Array([p+direction*15,p+direction*5+direction.orthogonal()*5,p+direction*5-direction.orthogonal()*5]),Color("70e3c3"))
 	line_text(map_origin+Vector2(2,252),"N   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	# Real OSM points of interest: one nearby landmark, no map clutter.
+	if not game.driving and game.venues.inside<0:
+		var nearest:Dictionary={}
+		var distance:=75.0
+		for site in game.city.data.places:
+			var d:=pos.distance_to(game.city.point(site.p))
+			if d<distance:
+				distance=d
+				nearest=site
+		if not nearest.is_empty():
+			var name:=str(nearest.name)
+			if name in ["Torre Iris","Casa Barbey","La Bombonera","Casa Barraquer"]:name="Illa Raspall · "+name
+			draw_rect(Rect2(24,138,502,26),dark)
+			fit(Vector2(43,157),name+"  ·  %d m"%roundi(distance),465,15,accent)
 	if game.notice_seconds>0:
 		draw_rect(Rect2(24,166,520,34),dark)
 		fit(Vector2(43,190),game.save_notice,486,17,accent)

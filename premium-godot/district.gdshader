@@ -13,6 +13,7 @@ uniform sampler2D bricks : filter_linear_mipmap,repeat_enable;
 uniform sampler2D aggregate : filter_linear_mipmap,repeat_enable;
 uniform sampler2D lawn : filter_linear_mipmap,repeat_enable;
 uniform bool detail = true;
+uniform bool lite_detail = false;
 float grain(vec2 p){
 	vec3 q = fract(vec3(p.xyx)*0.1031);
 	q+=dot(q,q.yzx+33.33);
@@ -51,6 +52,11 @@ void fragment(){
 			c=mix(vec3(0.08,0.31,0.34),vec3(0.39,0.68,0.73),0.4+wave*0.32);
 			matte=0.15;
 		}else{
+			if (!detail && lite_detail && dist_fade>0.0 && (abs(pos.y-0.045)<0.0008 || abs(pos.y-0.025)<0.0009 || abs(pos.y-0.019)<0.0007)){
+				vec2 cell=abs(pos.y-0.045)<0.0008?vec2(0.0):vec2(1.0,0.0);
+				vec3 tile=material_tile(pos.xz/1.6,cell,length(VERTEX));
+				c*=mix(vec3(1.0),clamp(tile*1.9,vec3(0.55),vec3(1.45)),dist_fade*0.52);
+			}
 			if (detail && dist_fade>0.0){
 				float n=texture(aggregate,pos.xz*0.77).r;
 				if (abs(pos.y-0.008)<0.0007 && c.g>c.r){
@@ -87,7 +93,7 @@ void fragment(){
 						light=basin*dusk*0.54*lantern_glint(pos,CAMERA_POSITION_WORLD,(n-0.5)*1.3);
 					}
 				}
-				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009){
+				if(abs(pos.y-0.025)<0.0009 || abs(pos.y-0.015)<0.0009 || abs(pos.y-0.019)<0.0007){
 					vec3 panot=material_tile(pos.xz/1.2,vec2(1.0,0.0),length(VERTEX));
 					c*=mix(vec3(1.0),panot*1.72,dist_fade);
 					vec2 grid=pos.xz/0.30;
@@ -105,6 +111,10 @@ void fragment(){
 		if(detail)c*=1.0-dist_fade*(0.1+0.07*sin(pos.x*31.4)+0.1*step(0.9,fract(pos.z*3.0)));
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
+		if (!detail && lite_detail && dist_fade>0.0 && c.r>0.36 && c.g>0.27){
+			float plaster=material_tile(uv/2.7,vec2(0.0,1.0),length(VERTEX)).r;
+			c*=1.0+(plaster-0.57)*0.22*dist_fade;
+		}
 		if (detail && dist_fade>0.0){
 			float stucco=material_tile(uv/2.7,vec2(0.0,1.0),length(VERTEX)).r;
 			c*=1.0+(stucco-0.57)*0.22*dist_fade;

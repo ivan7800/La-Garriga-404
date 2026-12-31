@@ -44,7 +44,30 @@ func facade(cell:Dictionary,lite:bool)->ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,file.get_var())
 	return mesh
 
-func refresh_detail(pos:Vector3,quality:int)->void:
+var pending_detail:Array[Dictionary]=[]
+var pending_lite:=false
+var pending_radius:=0.0
+
+func advance_detail(budget:=1)->void:
+	# A bounded number of decompressions per frame; nearest cells first.
+	for i in mini(budget,pending_detail.size()):
+		var cell:Dictionary=pending_detail.pop_front()
+		if cell.node!=null:continue
+		var mi:=MeshInstance3D.new()
+		mi.mesh=facade(cell,pending_lite)
+		cell.lite=pending_lite
+		mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.material_override=surfaces
+		mi.visibility_range_end=pending_radius+40
+		add_child(mi)
+		cell.node=mi
+
+# Runtime transitions use the original synchronous path. Progressive entry
+# remains available for startup and explicit quality changes.
+func refresh_movement(pos:Vector3,quality:int)->void:
+	if not pending_detail.is_empty():
+		refresh_detail(pos,quality,0)
+		return
 	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:return
 	last_detail=pos
 	last_quality=quality
@@ -52,8 +75,7 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 	var radius:float=[110,166,330,450][quality]
 	for cell in chunks:
 		var distance:=pos.distance_to(cell.centre)
-		if cell.node!=null and cell.lite!=lite:
-			detach_detail(cell)
+		if cell.node!=null and cell.lite!=lite:detach_detail(cell)
 		if distance<radius and cell.node==null:
 			var mi:=MeshInstance3D.new()
 			mi.mesh=facade(cell,lite)
@@ -65,10 +87,31 @@ func refresh_detail(pos:Vector3,quality:int)->void:
 			cell.node=mi
 		elif cell.node!=null and distance<=radius+40:
 			cell.node.visibility_range_end=radius+40
-		elif distance>radius+40 and cell.node!=null:
-			detach_detail(cell)
+		elif distance>radius+40 and cell.node!=null:detach_detail(cell)
 
-func build(initial_quality:=1) -> void:
+func refresh_detail(pos:Vector3,quality:int,budget:=-1)->void:
+	if quality==last_quality and pos.distance_squared_to(last_detail)<9.0:
+		advance_detail(pending_detail.size() if budget<0 else budget)
+		return
+	last_detail=pos
+	last_quality=quality
+	pending_lite=quality==0
+	pending_radius=[110,166,330,450][quality]
+	pending_detail.clear()
+	for cell in chunks:
+		var distance:=pos.distance_to(cell.centre)
+		if cell.node!=null and cell.lite!=pending_lite:
+			detach_detail(cell)
+		if distance<pending_radius and cell.node==null:
+			pending_detail.append(cell)
+		elif cell.node!=null and distance<=pending_radius+40:
+			cell.node.visibility_range_end=pending_radius+40
+		elif distance>pending_radius+40 and cell.node!=null:
+			detach_detail(cell)
+	pending_detail.sort_custom(func(a,b):return pos.distance_squared_to(a.centre)<pos.distance_squared_to(b.centre))
+	advance_detail(pending_detail.size() if budget<0 else budget)
+
+func build(initial_quality:=1, progressive:=false) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
 	bounds = data.bounds
 	clear_lanes()
@@ -87,7 +130,17 @@ func build(initial_quality:=1) -> void:
 	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color("a5a18a"),Vector3.UP)
 	for a in data.areas:
 		polygon(geo,a.p,0.008,Color("718466") if a.kind in ["park","grass","garden"] else Color("bcb09a"))
-	for patch in data.water:polygon(geo,patch,0.013,Color("378798"))
+	for patch in data.water:
+		# The generated Congost strips follow the existing OSM centreline.
+		# Their two longitudinal edges receive a narrow mineral/reed bank;
+		# keep the original water and physical layout untouched.
+		if patch.size()==4:
+			for i in [0,2]:
+				var a:=point(patch[i],0.011)
+				var b:=point(patch[i+1],0.011)
+				var across:=(a-point(patch[(i+3)%4],0.011)).normalized()
+				quad(geo,a,b,b+across*1.65,a+across*1.65,Color("a7a48a"),Vector3.UP)
+		polygon(geo,patch,0.013,Color("477e7c"))
 	for rail in data.rails:
 		var a:=point(rail[0])
 		var b:=point(rail[1])
@@ -99,6 +152,10 @@ func build(initial_quality:=1) -> void:
 			quad(geo,a+q-w+lift,b+q-w+lift,b+q+w+lift,a+q+w+lift,Color("6d5951"),Vector3.UP)
 	for r in data.paths:
 		road(r,0.015,Color("b8aa96"),0.0)
+	# OSM way 794902638, existing map snapshot, pedestrian paving. This
+	# surface is cosmetic only and sits under the existing roadway.
+	polygon(geo,CHURCH_PLAZA,0.019,Color("b5ab94"))
+	data.places.append({"name":"Plaça de l'Església","p":[-165.0,-218.0]})
 	for r in data.roads:
 		road(r,0.025,Color("c7bca9"),2.0)
 	for r in data.roads:
@@ -139,7 +196,7 @@ func build(initial_quality:=1) -> void:
 		windows=SurfaceTool.new()
 		windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for frame in index.shops:storefront(frame[0],frame[1],frame[2])
-	if not baking:refresh_detail(Vector3.ZERO,initial_quality)
+	if not baking:refresh_detail(Vector3.ZERO,initial_quality,2 if progressive else -1)
 	var floor_body := StaticBody3D.new()
 	var floor_shape := BoxShape3D.new()
 	floor_shape.size = Vector3(1320,1,1590)
@@ -158,16 +215,62 @@ func build(initial_quality:=1) -> void:
 	for site in data.places:
 		var label:=Label3D.new()
 		label.text=site.name
-		label.position=point(site.p,14)
+		label.position=point(site.p,5.5)
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		label.visibility_range_end=125
-		label.pixel_size=0.032
+		label.visibility_range_end=100
+		label.pixel_size=0.026
+		label.outline_size=8
+		label.outline_modulate=Color("142026")
 		add_child(label)
+	station_platform()
+	silenci_furniture()
+
+func station_platform()->void:
+	var platform:=Node3D.new()
+	platform.name="heritage_station"
+	add_child(platform)
+	platform.position=Vector3(79,0,-141)
 	for z in range(-175,-105,10):
-		var x:=73.0+(z+141)*0.058
-		box(self,Vector3(4,0.2,10),Vector3(x+6,0.1,z),Color("cab998"))
-		box(self,Vector3(4.4,0.24,10),Vector3(x+6,3.8,z),Color("34746e"))
-		cylinder(self,0.09,0.12,3.8,Vector3(x+6,1.9,z),Color("304249"))
+		var x:=(z+141)*0.058
+		var local_z:=float(z+141)
+		box(platform,Vector3(4,0.2,10),Vector3(x,0.1,local_z),Color("cab998"))
+		box(platform,Vector3(4.4,0.24,10),Vector3(x,3.8,local_z),Color("34746e"))
+		cylinder(platform,0.09,0.12,3.8,Vector3(x,1.9,local_z),Color("304249"))
+		box(platform,Vector3(0.13,0.025,10),Vector3(x-1.72,0.21,local_z),Color("d8c575"))
+		if z in [-165,-135,-115]:
+			street_bench(platform,Vector3(x+1.05,0.2,local_z))
+	bake_parts(platform,200)
+	var sign_panel:=Label3D.new()
+	sign_panel.text="LA GARRIGA"
+	sign_panel.pixel_size=0.012
+	sign_panel.font_size=64
+	sign_panel.outline_size=8
+	sign_panel.outline_modulate=Color("213a39")
+	sign_panel.modulate=Color("fff0d7")
+	sign_panel.billboard=BaseMaterial3D.BILLBOARD_FIXED_Y
+	sign_panel.visibility_range_end=65
+	sign_panel.position=Vector3(0,3.1,-1)
+	platform.add_child(sign_panel)
+
+func street_bench(parent:Node3D,p:Vector3)->void:
+	for i in 4:
+		box(parent,Vector3(1.7,0.07,0.10),p+Vector3(0,0.46,i*0.12-0.18),Color("986747"))
+	for i in 3:
+		box(parent,Vector3(1.7,0.11,0.065),p+Vector3(0,0.61+i*0.13,0.26),Color("a37451"))
+	for side in [-1,1]:
+		box(parent,Vector3(0.08,0.46,0.34),p+Vector3(side*0.65,0.22,0),Color("33413e"))
+		box(parent,Vector3(0.08,0.55,0.07),p+Vector3(side*0.65,0.65,0.26),Color("33413e"))
+
+func silenci_furniture()->void:
+	# Two original benches inside the existing OSM park polygon, clear
+	# of the mission marker and surrounding streets. Cosmetic only.
+	var furniture:=Node3D.new()
+	furniture.name="heritage_silenci"
+	add_child(furniture)
+	furniture.position=Vector3(-24,0,-72)
+	for offset in [-9,9]:
+		street_bench(furniture,Vector3(offset,0.018,0))
+	bake_parts(furniture,95)
 
 func point(p: Array,y:float=0.0) -> Vector3:
 	return Vector3(p[0],y,p[1])
@@ -209,6 +312,8 @@ func exterior(axis:Vector3,cw:bool)->Vector3:
 
 func building(b:Dictionary) -> void:
 	var p: Array=b.p; var h:=clampf(float(b.h),3.0,28.0); var col:=Color(str(b.c))
+	var designated:Dictionary=HERITAGE.get(str(b.id),{})
+	if not designated.is_empty():col=Color(designated.wall)
 	var poly := PackedVector2Array()
 	for q in p:poly.append(Vector2(q[0],q[1]))
 	var ids:=Geometry2D.triangulate_polygon(poly)
@@ -226,6 +331,10 @@ func building(b:Dictionary) -> void:
 		if cached:continue
 		# Architectural cornice, stone plinth and shuttered windows on each usable facade.
 		var offset:=normal*0.025
+		if not designated.is_empty():
+			var lo:=Vector3.UP*0.48+normal*0.036
+			var hi:=Vector3.UP*0.67+normal*0.036
+			quad(windows,a+lo,end+lo,end+hi,a+hi,Color(designated.accent),normal)
 		quad(windows,a+offset,end+offset,end+offset+Vector3.UP*0.45,a+offset+Vector3.UP*0.45,shade.darkened(0.22),normal)
 		quad(windows,a+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*(h-0.25),end+offset+Vector3.UP*h,a+offset+Vector3.UP*h,shade.lightened(0.12),normal)
 		var close_view:bool=(absf(a.x)<52 and absf(a.z)<165) or avenue.inside(a)
@@ -314,9 +423,124 @@ func box(parent:Node3D,size:Vector3,pos:Vector3,col:Color)->MeshInstance3D:
 func cylinder(parent:Node3D,top:float,bottom:float,height:float,pos:Vector3,col:Color,segments:int=12)->MeshInstance3D:
 	var node:=MeshInstance3D.new();var mesh:=CylinderMesh.new();mesh.top_radius=top;mesh.bottom_radius=bottom;mesh.height=height;mesh.radial_segments=segments;node.mesh=mesh;node.material_override=material(col);parent.add_child(node);node.position=pos;return node
 
+# Illa Raspall: original stylised geometry. Existing OSM footprints are
+# unchanged; palette/roof details are derived from public heritage references.
+const HERITAGE:={
+	"920965566":{"name":"Casa Barbey","wall":"dfb8ad","accent":"b55f73","tile":"995344","tower":4.3,"roof":2.4},
+	"920965567":{"name":"Torre Iris","wall":"f4e3b2","accent":"d9a83b","tile":"b17a47","tower":2.8,"roof":1.8},
+	"920965563":{"name":"La Bombonera","wall":"dce4c5","accent":"4b946f","tile":"915945","tower":2.4,"roof":1.2},
+	"920965564":{"name":"Casa Barraquer","wall":"d3d9d7","accent":"477aa9","tile":"9e6748","tower":3.4,"roof":1.9}
+}
+var heritage_points:Dictionary={}
+func modernist_roof(b:Dictionary)->void:
+	var id:=str(b.id)
+	var spec:Dictionary=HERITAGE[id]
+	var centre:=Vector3.ZERO
+	var axis:=Vector3.RIGHT
+	var longest:=0.0
+	for i in b.p.size():
+		var a:=point(b.p[i])
+		centre+=a
+		var edge:=point(b.p[(i+1)%b.p.size()])-a
+		if edge.length_squared()>longest:
+			longest=edge.length_squared()
+			axis=edge.normalized()
+	centre/=float(b.p.size())
+	var lateral:=Vector3(-axis.z,0,axis.x)
+	var extent:=Vector2.ZERO
+	for v in b.p:
+		var q:=point(v)-centre
+		extent.x=maxf(extent.x,absf(q.dot(axis)))
+		extent.y=maxf(extent.y,absf(q.dot(lateral)))
+	var roof:=Node3D.new()
+	roof.name="heritage_"+id
+	add_child(roof)
+	roof.position=centre+Vector3.UP*maxf(3,b.h)
+	roof.rotation.y=atan2(-axis.z,axis.x)
+	heritage_points[id]=centre
+	# Add missing points of interest using centre of the known footprint.
+	if not data.places.any(func(site):return site.name==spec.name):
+		data.places.append({"name":spec.name,"p":[centre.x,centre.z]})
+	var colour:=Color(spec.tile)
+	var stone:=Color(spec.wall)
+	var trim:=Color(spec.accent)
+	var length:=clampf(extent.x*1.55,5.0,12.0)
+	var span:=clampf(extent.y*0.68,1.35,3.8)
+	var rise:=float(spec.roof)
+	var slope_angle:=atan2(rise,span)
+	var slope_width:=sqrt(span*span+rise*rise)
+	for side in [-1,1]:
+		var slope:=box(roof,Vector3(length,0.17,slope_width),Vector3(0,rise*0.5,side*span*0.5),colour)
+		slope.rotation.x=side*slope_angle
+		box(roof,Vector3(length,0.18,0.24),Vector3(0,0.05,side*span),trim)
+	var tower:=Vector3(-length*0.28,0,0.0) if id!="920965563" else Vector3(length*0.26,0,0)
+	var height:=float(spec.tower)
+	var width:=minf(span*0.95,2.4)
+	box(roof,Vector3(width,height,width),tower+Vector3.UP*height/2,stone)
+	box(roof,Vector3(width+0.3,0.22,width+0.3),tower+Vector3.UP*height,trim)
+	# Barraquer and Iris: compact four-sided tower; Barbey taller; Bombonera lower.
+	var crown:=1.3 if id=="920965563" else 2.0
+	cylinder(roof,0.05,width*0.80,crown,tower+Vector3.UP*(height+crown*0.5),colour,4).rotation.y=PI/4
+	for side in [-1,1]:
+		box(roof,Vector3(width*0.27,0.85,0.08),tower+Vector3(0,height-0.65,side*(width*0.5+0.02)),Color("334f52"))
+		box(roof,Vector3(width*0.32,0.11,0.12),tower+Vector3(0,height-1.11,side*(width*0.5+0.03)),trim)
+	# The coloured course represents glazed ceramic rather than photographic detail.
+	for side in [-1,1]:
+		for i in range(-3,4):
+			box(roof,Vector3(length/8.0,0.1,0.035),Vector3(i*length/8.0,0.22,side*span),trim if i%2 else stone)
+	bake_parts(roof,180)
+
+# Polygon from data/OSM-LaGarriga-2026-12-18.zip, way 794902638,
+# projected with the same origin as prepare_map.py (ODbL).
+const CHURCH_PLAZA:=[[-191.41,-233.32],[-191.0,-227.13],[-189.02,-197.22],[-188.83,-194.27],[-184.74,-194.26],[-151.64,-196.25],[-136.68,-196.85],[-134.98,-196.94],[-133.59,-196.97],[-132.18,-199.0],[-136.56,-201.38],[-136.94,-202.54],[-137.08,-204.07],[-137.16,-204.99],[-137.14,-205.91],[-137.04,-208.98],[-143.03,-209.83],[-141.5,-230.6],[-137.02,-233.76],[-136.12,-236.31],[-135.84,-237.11],[-140.02,-237.39],[-140.36,-239.68],[-140.97,-243.76],[-146.33,-243.61],[-152.65,-242.41],[-159.71,-234.78],[-165.66,-234.63],[-172.71,-234.46],[-179.44,-234.25],[-184.8,-234.18],[-187.9,-234.07]]
+
+# Original approximation to the church's documented Baroque west portal.
+# No collision changes; facade is batched, with shallow decorative depth.
+func church_portal(b:Dictionary)->void:
+	var west:=Vector3.ZERO
+	var edge_axis:=Vector3.FORWARD
+	var score:=INF
+	for i in b.p.size():
+		var a:=point(b.p[i])
+		var end:=point(b.p[(i+1)%b.p.size()])
+		var edge:=end-a
+		if edge.length()<8 or absf(edge.z)<absf(edge.x):continue
+		var mid:Vector3=(a+end)*0.5
+		if mid.x<score:
+			score=mid.x
+			west=mid
+			edge_axis=edge.normalized()
+	if score==INF:return
+	var normal:=Vector3(-absf(edge_axis.z),0,edge_axis.x*signf(edge_axis.z))
+	var front:=Node3D.new()
+	front.name="heritage_sant_esteve"
+	add_child(front)
+	front.position=west+normal*0.08
+	front.rotation.y=atan2(normal.x,normal.z)
+	var stone:=Color("c9c4b8")
+	var mould:=Color("e2d9c8")
+	var timber:=Color("4b3b34")
+	box(front,Vector3(2.6,3.8,0.07),Vector3(0,1.9,0.06),timber)
+	for side in [-1,1]:
+		box(front,Vector3(0.52,4.35,0.24),Vector3(side*1.65,2.18,0.12),stone)
+		box(front,Vector3(0.78,0.22,0.34),Vector3(side*1.65,4.35,0.15),mould)
+		box(front,Vector3(0.7,0.2,0.35),Vector3(side*1.65,0.18,0.15),mould)
+		box(front,Vector3(0.46,0.85,0.17),Vector3(side*0.68,5.02,0.12),stone)
+	box(front,Vector3(4.2,0.28,0.3),Vector3(0,4.55,0.12),mould)
+	box(front,Vector3(1.0,1.0,0.09),Vector3(0,5.12,0.06),Color("766f61"))
+	for i in range(-4,5):
+		var angle:=float(i)*PI/9.0
+		box(front,Vector3(0.33,0.22,0.16),Vector3(sin(angle)*1.48,3.38+cos(angle)*0.7,0.12),mould).rotation.z=-angle
+	for side in [-1,1]:
+		box(front,Vector3(2.6,0.19,0.20),Vector3(side*1.12,5.76,0.12),mould).rotation.z=-side*0.26
+	bake_parts(front,175)
+
 var landmarks:=0
 func landmark(b:Dictionary)->void:
 	var name_tag:=str(b.name)
+	if HERITAGE.has(str(b.id)):
+		modernist_roof(b)
+		return
 	if name_tag not in ["Església de Sant Esteve","Església de la Doma","Ajuntament de la Garriga","la Garriga","Biblioteca Núria Albó"]:return
 	var centre:=Vector3.ZERO
 	for v in b.p:centre+=point(v)
@@ -329,6 +553,7 @@ func landmark(b:Dictionary)->void:
 	var trim:=Color("fae3b2")
 	var dark:=Color("343639")
 	if name_tag.begins_with("Església"):
+		if name_tag=="Església de Sant Esteve":church_portal(b)
 		var h:=12.5 if name_tag.ends_with("Esteve") else 6.5
 		box(roof,Vector3(4.4,h,4.4),Vector3.UP*h/2,stone)
 		for y in [0.2,h-4,h]:box(roof,Vector3(4.9,0.28,4.9),Vector3.UP*y,trim)

@@ -46,7 +46,7 @@ func restore(data:Variant)->void:
 			seen+=ch
 		if valid:letters=raw
 	var preset=values.get("render_profile",-1)
-	render_profile=preset if preset is int and preset>=0 and preset<8 else -1
+	render_profile=preset if preset is int and preset>=0 and preset<preload("res://scaling.gd").NAMES.size() else -1
 	for key in ["adaptive","contrast","calm","auto_run","invert"]:
 		set(key,values.get(key) is bool and values[key])
 	var volumes:Variant=values.get("levels")

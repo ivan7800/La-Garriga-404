@@ -16,7 +16,7 @@ func foliage()->Mesh:
 		var p:=n*rng.randf_range(0.52,1.0)
 		var x:=Vector3(-sin(az),0,cos(az))*rng.randf_range(0.094,0.201)
 		var z:=x.cross(n)*rng.randf_range(0.98,1.83)
-		var col:=Color("2e4a32").lerp(Color("acc35c"),clampf(0.33+0.38*y+rng.randf_range(-0.2,0.26),0,1))
+		var col:=Color("304a37").lerp(Color("a2b66a"),clampf(0.33+0.38*y+rng.randf_range(-0.2,0.26),0,1))
 		city.quad(st,p-x,p+z,p+x,p-z,col,n)
 		if i%3==0:city.triangle(st,p-x*0.43,p+x*0.43,p+z*0.67+0.14*n,col.lightened(0.064),n)
 	st.index()
@@ -44,7 +44,7 @@ func build(c:Node3D)->void:
 	model[Mesh.ARRAY_VERTEX]=vertices
 	var canopy:=ArrayMesh.new()
 	canopy.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,model)
-	canopy.surface_set_material(0,c.material(Color("435f38")))
+	canopy.surface_set_material(0,c.material(Color("49643e")))
 	meshes=[bark,canopy,leaf]
 	var sections:={}
 	var sites:Array=c.data.trees.duplicate()
@@ -67,7 +67,7 @@ func build(c:Node3D)->void:
 			var rot:=Basis(Quaternion(Vector3.UP,bottom.direction_to(tip)))
 			list[0].append(Transform3D(rot*Basis.IDENTITY.scaled(Vector3(0.106,bottom.distance_to(tip),0.106)),bottom.lerp(tip,0.5)))
 			var r:=h*rng.randf_range(0.17,0.24)
-			var stretch:=Vector3(r,r*0.79,r)
+			var stretch:=Vector3(r*0.90,r*1.07,r*0.90) if is_pine else Vector3(r*1.10,r*0.72,r)
 			list[1].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch*Vector3(1.51,0.77,1.51)),tip))
 			list[2].append(Transform3D(Basis(Vector3.UP,a).scaled(stretch),tip))
 			crowns+=1

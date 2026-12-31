@@ -1,8 +1,8 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.20 · Casa del Pont**
+**El precio del silencio · Godot 4.8 · Alpha 0.21 · Authenticity & Performance**
 
-**Alpha 0.20** · Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
+**Alpha 0.21 (candidata)** · perfiles web y fachadas progresivas. Conserva Radio 404, cinco ambientes, terrazas, conducción revisada, GPS y La llave del puente. Abre Teléfono → Mapa y GPS para comenzar la investigación. Cada exportación web identifica su contenido en `version.json`. La actualización conserva los perfiles y se aplica al volver a abrir el juego.
 
 **Historial · Alpha 0.14** · En OVERDRIVE, los daños y la transferencia de peso influyen en la frenada y el agarre. En la campaña, el tráfico frena progresivamente y el indicador del rival avisa antes del ataque. Consulta [las pruebas de esta edición](qa/014/README.md).
 

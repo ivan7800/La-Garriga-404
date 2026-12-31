@@ -52,6 +52,13 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nsis librsvg2-bin
       - name: Validate and export Godot
         run: bash premium-godot/export.sh
+      - name: Save Alpha 0.21 browser comparison
+        if: always() && github.head_ref == 'feature/alpha-021-authenticity'
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpha-021-browser-comparison
+          path: qa/021/browser-evidence/
+          retention-days: 14
       - name: Save Linux build for benchmark
         if: steps.scope.outputs.benchmark == 'true'
         uses: actions/upload-artifact@v4
@@ -60,12 +67,13 @@ jobs:
           path: dist/downloads/Linux.zip
           retention-days: 2
       - name: Save render for visual review
-        if: github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: godot-preview
           path: |
             dist/passeig.png
+            dist/heritage-*.png
             dist/pilot-*.png
             dist/scene.png
             dist/fleet.png
@@ -74,6 +82,7 @@ jobs:
             dist/room*.png
             menu.png
             play.png
+            pwa-performance.json
           retention-days: 3
       - uses: actions/upload-artifact@v4
         with:

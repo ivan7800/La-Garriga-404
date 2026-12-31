@@ -1,0 +1,362 @@
+{
+  "run_id": 52923869283,
+  "tested_commit": "32511601c6468e3aeb3a990b50d3cd36ed7ed7b0",
+  "browser_comparison": [
+    {
+      "version": "014",
+      "run": "cold",
+      "readyMs": 26097,
+      "resources": [
+        {
+          "name": "/014/index.png",
+          "transferBytes": 21743,
+          "encodedBytes": 21443,
+          "decodedBytes": 21443,
+          "durationMs": 59.20000000001164
+        },
+        {
+          "name": "/014/index.js",
+          "transferBytes": 283107,
+          "encodedBytes": 282807,
+          "decodedBytes": 282807,
+          "durationMs": 168.5
+        },
+        {
+          "name": "/014/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21407.29999999999
+        },
+        {
+          "name": "/014/index.pck",
+          "transferBytes": 20759056,
+          "encodedBytes": 20758756,
+          "decodedBytes": 20758756,
+          "durationMs": 16780.29999999999
+        },
+        {
+          "name": "/014/index.icon.png",
+          "transferBytes": 5987,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 48.79999999998836
+        }
+      ],
+      "rafP95Ms": 433.29999999999563,
+      "rafFps": 2.8494538546778534
+    },
+    {
+      "version": "014",
+      "run": "warm",
+      "readyMs": 26628,
+      "resources": [
+        {
+          "name": "/014/index.png",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44.5
+        },
+        {
+          "name": "/014/index.js",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44.70000000001164
+        },
+        {
+          "name": "/014/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21408.800000000047
+        },
+        {
+          "name": "/014/index.pck",
+          "transferBytes": 20759056,
+          "encodedBytes": 20758756,
+          "decodedBytes": 20758756,
+          "durationMs": 16756.100000000035
+        },
+        {
+          "name": "/014/index.icon.png",
+          "transferBytes": 300,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 42.399999999965075
+        }
+      ],
+      "rafP95Ms": 433.29999999999563,
+      "rafFps": 2.8261893546867447
+    },
+    {
+      "version": "020",
+      "run": "cold",
+      "readyMs": 26125,
+      "resources": [
+        {
+          "name": "/020/index.png",
+          "transferBytes": 21743,
+          "encodedBytes": 21443,
+          "decodedBytes": 21443,
+          "durationMs": 55.40000000002328
+        },
+        {
+          "name": "/020/index.js",
+          "transferBytes": 283107,
+          "encodedBytes": 282807,
+          "decodedBytes": 282807,
+          "durationMs": 168.60000000003492
+        },
+        {
+          "name": "/020/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21484.29999999999
+        },
+        {
+          "name": "/020/index.pck",
+          "transferBytes": 20981532,
+          "encodedBytes": 20981232,
+          "decodedBytes": 20981232,
+          "durationMs": 16922.20000000001
+        },
+        {
+          "name": "/020/index.icon.png",
+          "transferBytes": 5987,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 48.79999999998836
+        }
+      ],
+      "rafP95Ms": 466.6999999999971,
+      "rafFps": 2.7748658814824125
+    },
+    {
+      "version": "020",
+      "run": "warm",
+      "readyMs": 26868,
+      "resources": [
+        {
+          "name": "/020/index.png",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44.29999999998836
+        },
+        {
+          "name": "/020/index.js",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44
+        },
+        {
+          "name": "/020/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21499.70000000001
+        },
+        {
+          "name": "/020/index.pck",
+          "transferBytes": 20981532,
+          "encodedBytes": 20981232,
+          "decodedBytes": 20981232,
+          "durationMs": 16915.20000000001
+        },
+        {
+          "name": "/020/index.icon.png",
+          "transferBytes": 300,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 43.600000000034925
+        }
+      ],
+      "rafP95Ms": 450.09999999999854,
+      "rafFps": 2.741311565288905
+    },
+    {
+      "version": "021",
+      "run": "cold",
+      "readyMs": 26282,
+      "resources": [
+        {
+          "name": "/021/index.png",
+          "transferBytes": 21743,
+          "encodedBytes": 21443,
+          "decodedBytes": 21443,
+          "durationMs": 66.89999999996508
+        },
+        {
+          "name": "/021/index.js",
+          "transferBytes": 283107,
+          "encodedBytes": 282807,
+          "decodedBytes": 282807,
+          "durationMs": 173.5
+        },
+        {
+          "name": "/021/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21520.5
+        },
+        {
+          "name": "/021/index.pck",
+          "transferBytes": 20983596,
+          "encodedBytes": 20983296,
+          "decodedBytes": 20983296,
+          "durationMs": 16928.100000000035
+        },
+        {
+          "name": "/021/index.icon.png",
+          "transferBytes": 5987,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 47.90000000002328
+        }
+      ],
+      "rafP95Ms": 450.09999999999854,
+      "rafFps": 2.783533850864433
+    },
+    {
+      "version": "021",
+      "run": "warm",
+      "readyMs": 26955,
+      "resources": [
+        {
+          "name": "/021/index.png",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44.20000000001164
+        },
+        {
+          "name": "/021/index.js",
+          "transferBytes": 300,
+          "encodedBytes": 0,
+          "decodedBytes": 0,
+          "durationMs": 44.5
+        },
+        {
+          "name": "/021/index.wasm",
+          "transferBytes": 32012715,
+          "encodedBytes": 32012415,
+          "decodedBytes": 32012415,
+          "durationMs": 21512.099999999977
+        },
+        {
+          "name": "/021/index.pck",
+          "transferBytes": 20983596,
+          "encodedBytes": 20983296,
+          "decodedBytes": 20983296,
+          "durationMs": 16958.099999999977
+        },
+        {
+          "name": "/021/index.icon.png",
+          "transferBytes": 300,
+          "encodedBytes": 5687,
+          "decodedBytes": 5687,
+          "durationMs": 42.40000000002328
+        }
+      ],
+      "rafP95Ms": 450,
+      "rafFps": 2.733319160567336
+    }
+  ],
+  "pwa": {
+    "portalCacheMs": 776,
+    "bootMs": 4945,
+    "offlineBootMs": 4972,
+    "resources": [
+      {
+        "path": "/pwa/install.js",
+        "transferBytes": 0,
+        "encodedBytes": 2656,
+        "durationMs": 5.800000000017462
+      },
+      {
+        "path": "/premium/index.png",
+        "transferBytes": 0,
+        "encodedBytes": 21443,
+        "durationMs": 8.299999999988358
+      },
+      {
+        "path": "/premium/index.js",
+        "transferBytes": 0,
+        "encodedBytes": 282807,
+        "durationMs": 7.2000000000116415
+      },
+      {
+        "path": "/premium/index.wasm",
+        "transferBytes": 0,
+        "encodedBytes": 32012415,
+        "durationMs": 75.40000000002328
+      },
+      {
+        "path": "/premium/index.pck",
+        "transferBytes": 0,
+        "encodedBytes": 20983296,
+        "durationMs": 320.6000000000058
+      },
+      {
+        "path": "/premium/index.icon.png",
+        "transferBytes": 0,
+        "encodedBytes": 5687,
+        "durationMs": 11.400000000023283
+      }
+    ]
+  },
+  "streaming_revision_local": {
+    "020": [
+      {
+        "boot_us": 897933,
+        "p95_us": 1236,
+        "worst_us": 8270,
+        "settle_us": 0
+      },
+      {
+        "boot_us": 895137,
+        "p95_us": 1577,
+        "worst_us": 8103,
+        "settle_us": 0
+      },
+      {
+        "boot_us": 615575,
+        "p95_us": 2370,
+        "worst_us": 19475,
+        "settle_us": 1
+      }
+    ],
+    "021_candidate2": [
+      {
+        "boot_us": 743507,
+        "p95_us": 1398,
+        "worst_us": 9948,
+        "settle_us": 49562
+      },
+      {
+        "boot_us": 656727,
+        "p95_us": 1356,
+        "worst_us": 10520,
+        "settle_us": 40610
+      },
+      {
+        "boot_us": 596618,
+        "p95_us": 466,
+        "worst_us": 17192,
+        "settle_us": 45456
+      }
+    ]
+  },
+  "limitations": [
+    "SwiftShader CPU rendering, not physical GPU",
+    "20 Mbit/s simulated and 40ms latency in browser comparator",
+    "HTTP Python server has no freshness policy; warm transfers reran",
+    "PWA smoke is local network without throttling",
+    "revision measurements exclude initial progressive queue drain, separately recorded"
+  ]
+}

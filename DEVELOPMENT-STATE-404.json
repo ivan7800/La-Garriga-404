@@ -1,10 +1,10 @@
 {
-  "version": "0.60.0",
+  "version": "0.70.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "67824a6135a65b1b76927f86ed431c3e6e6e721b",
-  "branch": "feature/alpha-060-valles",
-  "gate": "Alpha 0.60 Vallès. Pendientes equipos físicos, pruebas prolongadas y aceptación.",
+  "baseline": "d0156aa06be11b21a91aa0a39edf9ac7fbf9709e",
+  "branch": "feature/alpha-070-relief",
+  "gate": "Alpha 0.70. Terreno principal plano. Pruebas físicas pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,

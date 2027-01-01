@@ -231,6 +231,19 @@ func run()->void:
 		check(s.d.ending==end and g.population.visible and not s.active(3) and m.pinned<0,"case ending "+str(end))
 	c.switch(1)
 	check(c.mode==1 and c.chapter==12 and not s.d.kind,"campaign retained")
+	m.open("relief")
+	var survey=m.layer.get_child(0)
+	check(survey.track.point_count>500 and survey.stops.size()==7,"terrain route")
+	var low:=INF
+	var high:=-INF
+	for i in survey.track.point_count:
+		var y:float=survey.track.get_point_position(i).y
+		low=minf(low,y)
+		high=maxf(high,y)
+	print("LG404_PROFILE ",low," ",high)
+	check(high-low>5 and high<700 and low>50,"nonflat local profile")
+	await process_frame
+	m.open("map")
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

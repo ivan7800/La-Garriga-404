@@ -20,6 +20,11 @@ mkdir -p "$XDG_DATA_HOME/godot/export_templates"
 mv templates "$XDG_DATA_HOME/godot/export_templates/4.8.stable"
 mkdir -p "$root/dist/premium" "$root/dist/downloads" "$temp/win" "$temp/linux"
 cd "$root/premium-godot"
+for tile in 2073 2074; do
+  curl -fsSL --max-time 40 --retry 2 "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/$tile/1525.png" -o "$temp/$tile.png"
+done
+LG_TILES="$temp" "$editor" --headless -s res://elevation.gd
+test -s data/terrain.json
 "$editor" --headless --editor --import --quit
 timeout 90 "$editor" --headless --script res://bake_sectors.gd | tee "$temp/bake"
 grep -q LG404_BAKED "$temp/bake"

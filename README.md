@@ -1,6 +1,12 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.60 · Vallès**
+**El precio del silencio · Godot 4.8 · Alpha 0.70 · Vallès 3D**
+
+## Alpha 0.70 · Vallès 3D
+
+Teléfono → Mapa y GPS → Relieve 3D. Vista independiente de la red de calles con un recorrido de siete tramos, altura estimada y pendiente. W y S aceleran y frenan sobre una ruta guiada. Usa 360° para observar el entorno. La vista se crea bajo demanda y se libera al salir. El terreno de la campaña sigue siendo plano.
+
+El script de exportación prepara data/terrain.json con dos teselas Terrarium de Mapzen en AWS Open Data, nivel 12, 2073–2074 / 1525. Para desarrollo local, descarga las imágenes como 2073.png y 2074.png y ejecuta LG_TILES=/ruta/a/teselas godot --headless -s res://elevation.gd en premium-godot. Alturas interpoladas a partir de una malla de unos 29 m, aproximadas a escala de barrio. Huellas y calles © OpenStreetMap contributors (ODbL). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. [Mapzen / Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · [Attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 ## Alpha 0.60 · Vallès
 

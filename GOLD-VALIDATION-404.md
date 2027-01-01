@@ -1,6 +1,6 @@
 # LIVING WORLD GOLD EDITION · Validación de entrega
 
-**Estado: Alpha.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
+**Estado: candidata técnica 0.99.0; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
 Esta matriz conserva las exigencias de `ACCEPTANCE_GATES.md`. Se debe repetir sobre
 el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sintéticos.
 
@@ -14,10 +14,11 @@ el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sinté
 | 0.93.0 | #38 | CI verde, capturas diurna, lluvia y noche por software |
 | 0.94.0 | #39 | CI verde, transmisión y pose visual de cuatro puntos |
 | 0.95.0 | #40 | CI verde, 46/46 rutas de vecinos en el escenario de referencia |
-| 0.96.0 | #41 | CI verde, transacciones y fallo de escritura reproducido |
+| 0.96.0 | #41 | CI verde y Pages confirmado, transacciones y fallo de escritura reproducido |
 | 0.97.0 | #42 | Candidato, eventos y agenda; CI por confirmar |
 | 0.97.1 | #43 | Candidato, catálogo radio ampliado; CI por confirmar |
-| 0.98.0 | pendiente | Candidato, archivo de desenlaces; CI por confirmar |
+| 0.98.0 | #44 | Candidato, archivo de desenlaces; CI por confirmar |
+| 0.99.0 | pendiente | Candidato de consolidación, 33 comprobaciones locales de guardado y UI; CI por confirmar |
 
 Los benchmarks usan un renderizador de software y **no** acreditan FPS en GPU real.
 Los recorridos y las interacciones programadas no acreditan calidad de experiencia,

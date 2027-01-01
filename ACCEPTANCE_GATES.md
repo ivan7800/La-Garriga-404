@@ -82,3 +82,8 @@ Catálogo de 22 composiciones originales y dos locuciones bilingües; 31 min 6 s
 ## Mystery Archive · 0.98.0
 
 Dieciocho comprobaciones de pistas, límites, desenlaces bloqueados, guardado fallido, persistencia al reiniciar, migración y ambos idiomas. Consultar [matriz física de GOLD](GOLD-VALIDATION-404.md). Sin certificación de campaña larga.
+
+
+## Release safety · 0.99.0 RC
+
+33 comprobaciones locales: bloqueo de cambio de perfil tras guardado fallido, pausa conservada, recuperación de opciones y radio, reintento correcto y límites de botones de once pantallas en español y catalán. La candidata técnica no equivale a GOLD; la matriz de hardware y aceptación humana continúa abierta.

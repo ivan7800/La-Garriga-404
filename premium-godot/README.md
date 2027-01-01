@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.98.0 · Mystery Archive · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.0 RC · Living World · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.0 RC · Living World
+
+Candidata de consolidación técnica. El guardado explícito mantiene la pausa si falla, y no permite cambiar de perfil ni cerrar el juego hasta guardar correctamente. Las modificaciones de idioma, gráficos, accesibilidad y radio se revierten cuando no pueden escribirse. Controles de límites de botones en once pantallas y ambos idiomas. Se preserva el formato de los perfiles.
+
+**No certificada GOLD.** Consulta la [matriz de aceptación](../GOLD-VALIDATION-404.md) para los requisitos físicos y humanos pendientes, así como las limitaciones funcionales.
 
 ## Alpha 0.98.0 · Mystery Archive
 

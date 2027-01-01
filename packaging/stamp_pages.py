@@ -8,8 +8,14 @@ import sys
 
 root = Path(__file__).resolve().parents[1]
 dist = Path(sys.argv[1])
-version = json.loads((root / "DEVELOPMENT-STATE-404.json").read_text())["version"]
-release = "Alpha " + version.rsplit(".", 1)[0]
+state = json.loads((root / "DEVELOPMENT-STATE-404.json").read_text())
+version = state["version"]
+stage = state["stage"]
+gold = state["gold"]
+labels = {"alpha": "Alpha", "release-candidate": "RC", "gold": "GOLD"}
+if stage not in labels or type(gold) is not bool or gold != (stage == "gold"):
+    raise SystemExit("Inconsistent release stage and GOLD flag")
+release = labels[stage] + " " + version.rsplit(".", 1)[0]
 for path in [dist / "index.html", root / "premium-godot/project.godot", root / "packaging/windows.nsi"]:
     if release.lower() not in path.read_text().lower():
         raise SystemExit(f"{path}: expected {release}")
@@ -45,6 +51,6 @@ for page in [dist / "index.html", dist / "premium/index.html"]:
     if build not in html:
         raise SystemExit(f"Cannot stamp {page}")
     page.write_text(html)
-info = {"version": version, "build": build, "commit": os.getenv("GITHUB_SHA", "local")}
+info = {"version": version, "stage": stage, "gold": gold, "build": build, "commit": os.getenv("GITHUB_SHA", "local")}
 (dist / "version.json").write_text(json.dumps(info)+"\n")
 print("LG404_RELEASE", info)

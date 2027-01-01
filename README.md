@@ -1,6 +1,12 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.93.0 · Mediterranean Visuals**
+**El precio del silencio · Godot 4.8 · Alpha 0.94.0 · Driving Dynamics**
+
+## Alpha 0.94.0 · Driving Dynamics
+
+Cambio automático de cinco marchas con histéresis y cuentarrevoluciones. En el modo Conducción añade una breve interrupción de par durante el cambio; las misiones mantienen su aceleración arcade original. El cambio manual, embrague, calado, limitador, ABS y tracción previos se mantienen. El sonido del motor sigue las RPM y la bicicleta no reproduce el motor. El cuadro muestra la marcha, RPM y emisora. En el relieve se calcula la inclinación con cuatro muestras bajo la huella de las ruedas.
+
+`qa_drivetrain.gd` verifica las cinco marchas, reversa, embrague, calado, RPM, bicicleta, cambio de vehículo y la orientación sobre una pendiente. Los contactos físicos del coche siguen usando el soporte de la 0.92.0; la suspensión de cuatro ruedas todavía es visual. Falta prueba de sensaciones con mando/volante.
 
 ## Alpha 0.93.0 · Mediterranean Visuals
 

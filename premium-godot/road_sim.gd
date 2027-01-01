@@ -41,7 +41,7 @@ func reset()->void:
 	if mirror:mirror.render_target_update_mode=SubViewport.UPDATE_DISABLED
 func manual()->bool:return g.sim.d.manual==1 and not g.touch and g.vehicle_kind not in [6,7]
 func status()->String:
-	var drivetrain:="AUTO"
+	var drivetrain:String=g.transmission.label+" · "+str(roundi(g.transmission.rpm))+" RPM"
 	if manual():drivetrain=t("CALADO · 6","ATURAT · 6") if stalled else ("N" if Input.is_physical_key_pressed(KEY_0) else "M%d"%gear)
 	return "%s   %s   %s   %s   %.1f km"%[drivetrain,["","◀","▶","◀ ▶"][turn],"HIGH" if beams else "", "30" if limiter else "",g.sim.d.distance/1000.0]
 func select_gear(i:int,clutch:bool)->void:

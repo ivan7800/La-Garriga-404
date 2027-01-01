@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.96.0 · Neighbourhood Economy**
+**El precio del silencio · Godot 4.8 · Alpha 0.97.0 · Living Calendar**
+
+## Alpha 0.97.0 · Living Calendar
+
+Agenda de cuatro eventos ficticios recurrentes (mercado, lecturas, gastronomía y cineclub), con horarios, destino GPS, presencia de una parte de los vecinos según empleo, necesidades y presupuesto, y asistencia guardada una vez al día. La radio local muestra el evento del día en su pantalla. Las actividades reutilizan los espacios existentes; no son eventos de La Garriga real. Las partidas antiguas migran sin perder datos.
 
 ## Alpha 0.96.0 · Neighbourhood Economy
 

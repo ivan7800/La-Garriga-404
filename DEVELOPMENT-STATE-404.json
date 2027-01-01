@@ -1,10 +1,10 @@
 {
-  "version": "0.96.0",
+  "version": "0.97.0",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/neighbourhood-economy-096",
-  "gate": "Partial bills and amortization, budget forecast, synchronized midnight economy, rollback and old save format; full CI, hardware and human acceptance pending.",
+  "branch": "feature/living-calendar-097",
+  "gate": "Recurring fictional calendar, resident schedules, GPS, saved event attendance, local radio text; full CI, hardware and human acceptance pending.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -124,6 +124,12 @@
       "checks": 12,
       "failure_injection": "directory obstructs next save temp path",
       "limits": "not full commercial simulation; physical and human acceptance pending"
+    },
+    "living_calendar": {
+      "test": "qa_events.gd",
+      "checks": 13,
+      "event_types": 4,
+      "limits": "uses existing venues and deterministic schedule; no dynamic spoken news, human playtest pending"
     }
   },
   "previous": {

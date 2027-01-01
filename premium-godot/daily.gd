@@ -1,6 +1,7 @@
 extends RefCounted
 # Modes are overlays on free roam. The classic prologue and story retain their own rules.
 const Work=preload("res://careers.gd")
+const Events=preload("res://world_events.gd")
 const GOLD:=Color("ffc26d")
 const MINT:=Color("80e1cc")
 const FIRST:=["Laia","Oriol","Clàudia","Roc","Aina","Eloi","Mar","Joel","Núria","Pol","Júlia","Nil"]
@@ -241,6 +242,9 @@ func destination(i:int)->int:
 	# Free time decisions stay stable throughout the visit and across saves.
 	if valley.savings[i]<65:return 15+i%3
 	if valley.mood[i]<35:return 19+i%4
+	var event:=Events.plan(d.day)
+	if Events.active(d.day,g.climate.hour) and (i+d.day)%5==0 and valley.savings[i]>=event[5]+65 and g.venues.is_open(event[2]):
+		return event[2]
 	if d.bond[i]>=4 and h>=17:return 3+(d.day+i/12)%4
 	if valley.mood[i]>75 and valley.savings[i]>=300:return 31+(i+d.day)%4
 	return 15+(i+d.day)%12
@@ -527,6 +531,15 @@ func environment()->void:
 		g.city.bake_parts(street_market,115)
 	if street_market:street_market.visible=open
 
+func attend_event()->void:
+	if not active(1) or d.event_day==d.day or not Events.active(d.day,g.climate.hour):return
+	var event:=Events.plan(d.day)
+	if g.venues.inside!=event[2] or not g.venues.is_open(event[2]):return
+	var old:=before()
+	d.event_day=d.day
+	d.event_count=mini(999999,d.event_count+1)
+	d.vitals[4]=minf(100,d.vitals[4]+18)
+	finish(old,-event[5],"weekend",Events.name_for(d.day,g.campaign.ca))
 func leisure(id:String)->void:
 	var m=g.menu
 	var site:int=g.venues.inside
@@ -542,9 +555,15 @@ func leisure(id:String)->void:
 			for i in 3:
 				m.btn(["Pa amb tomàquet · 9 CR","Escalivada · 15 CR","Menú del dia · 24 CR"][i],eat.bind(i))
 		if site==17 and g.climate.hour>=17 and g.climate.hour<23:m.btn(t("Cineclub · Entrar","Cineclub · Entra"),m.open.bind("film50"))
+		var event:=Events.plan(d.day)
+		if site<0:m.btn("GPS · "+Events.name_for(d.day,g.campaign.ca),gps.bind(event[2]))
+		elif site==event[2] and d.event_day!=d.day and Events.active(d.day,g.climate.hour):
+			m.btn(t("Participar","Participa")+(" · %d CR"%event[5] if event[5] else ""),attend_event)
 		m.btn(t("Esperar 2 h","Espera 2 h"),advance_wait.bind(2,"weekend"))
 		m.btn(t("Volver","Torna"),m.open.bind("daily"))
-		panel(t("Agenda semanal","Agenda setmanal"),t("Entra a pie con H y vuelve aquí.\n\nBar del Silenci · Dardos y recreativa.\nLa Figuera · Tres platos y bebidas.\nAteneu · Cine mudo de 17 a 23 h.\nSábado · Mercado de 7 a 15 h.","Entra a peu amb H i torna aquí.\n\nBar del Silenci · Dards i recreativa.\nLa Figuera · Tres plats i begudes.\nAteneu · Cinema mut de 17 a 23 h.\nDissabte · Mercat de 7 a 15 h."),calendar()+"    "+g.climate.status())
+		var event_line:String=Events.status(d.day,g.climate.hour,g.campaign.ca)+"\n"+g.venues.NAMES[event[2]]
+		if d.event_day==d.day:event_line+=" · "+t("Participación registrada","Participació registrada")
+		panel(t("Agenda semanal","Agenda setmanal"),event_line+"\n\n"+t("Bar del Silenci · Dardos y recreativa.\nLa Figuera · Comida. Ateneu · Cine.\nVisita el lugar del evento en su horario.","Bar del Silenci · Dards i recreativa.\nLa Figuera · Menjar. Ateneu · Cinema.\nVisita el lloc de l'esdeveniment dins l'horari."),calendar()+"    "+g.climate.status()+" · "+t("Asistencias","Assistències")+" %d"%d.event_count)
 		return
 	var screen=preload("res://leisure.gd").new()
 	screen.movie=id=="film50"
@@ -565,7 +584,7 @@ func eat(i:int)->void:
 
 # A stall trades once per calendar day. All financial state lives in the
 # existing simulation save. Customers buy from their own household budget.
-const STALL_LIMITS:={"permit":1,"crates":36,"sold_day":999999,"sold":36,"revenue":720,"customers":46}
+const STALL_LIMITS:={"permit":1,"crates":36,"sold_day":999999,"sold":36,"revenue":720,"customers":46,"event_day":999999,"event_count":999999}
 func market_event()->int:
 	if d.day%7==6:return 1
 	if g.climate.wetness>0.45:return 2

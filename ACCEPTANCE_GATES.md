@@ -67,3 +67,8 @@ Identidad estable para los 46 vecinos, 46/46 rutas en el escenario determinista,
 ## Neighbourhood Economy · 0.96.0
 
 Doce comprobaciones de liquidación diaria, saldo/recibos/préstamo, abonos parciales, amortización, interfaz bilingüe, fallo de escritura en descanso y amortización, reintento y restauración en formato de perfil existente. Sigue pendiente el equilibrio económico durante sesiones humanas completas.
+
+
+## Living Calendar · 0.97.0
+
+Cuatro eventos ficticios recurrentes, trece comprobaciones de horario, rutas de vecinos, asistencia única, costes, migración, guardado, menú bilingüe y texto de radio local. Siguen pendientes variedad de acontecimientos, participación física humana y locución dinámica.

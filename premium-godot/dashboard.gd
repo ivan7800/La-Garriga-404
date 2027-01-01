@@ -466,6 +466,8 @@ func open(id:String)->void:
 		"pont":
 			pont_page()
 		"diary60":g.sim.mystery.diary()
+		"case_archive":g.sim.mystery.archive_page()
+		"case_result":g.sim.mystery.result_page()
 		"practice":g.sim.practice.page()
 		"course60":g.sim.valley.page()
 		"neighbours60":g.sim.valley.society()
@@ -563,6 +565,7 @@ func open(id:String)->void:
 				var entry:Array=c.echoes.route(i)
 				if entry.is_empty():continue
 				btn(("✓  " if c.echoes.resolved & (1<<i) else "")+entry[2 if c.ca else 1],read_letter.bind(i))
+			btn(t("Expediente 03:04","Expedient 03:04"),open.bind("case_archive"))
 			btn(t("Volver","Torna"),open.bind("phone"))
 			text_at(t("Después de cada decisión, alguien te escribe. Sigue su pista y entra en el local con H. Abre Ecos allí para recoger el sobre.","Després de cada decisió, algú t’escriu. Segueix la pista i entra al local amb H. Obre Ecos allà per recollir el sobre."),490,194,648,200,23)
 			text_at(t("Los perfiles anteriores conservan el desenlace. Solo se muestran decisiones registradas desde esta versión.","Els perfils anteriors conserven el desenllaç. Només es mostren decisions registrades des d’aquesta versió."),490,435,640,154,19,TEAL)

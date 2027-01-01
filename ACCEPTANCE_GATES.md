@@ -77,3 +77,8 @@ Cuatro eventos ficticios recurrentes, trece comprobaciones de horario, rutas de 
 ## Radio Expansion · 0.97.1
 
 Catálogo de 22 composiciones originales y dos locuciones bilingües; 31 min 6 s de contenido único. Se comprueba cada tema, el ciclo completo sin repetición, reescaneo, fundido, volumen y biblioteca personal. Escucha humana, catálogo completo de 220 composiciones y programación hablada dinámica siguen pendientes.
+
+
+## Mystery Archive · 0.98.0
+
+Dieciocho comprobaciones de pistas, límites, desenlaces bloqueados, guardado fallido, persistencia al reiniciar, migración y ambos idiomas. Consultar [matriz física de GOLD](GOLD-VALIDATION-404.md). Sin certificación de campaña larga.

@@ -45,3 +45,7 @@ La rama conserva la campaña y sus modos anteriores. La física arcade, la compe
 ## Radio Foundation · 0.91.1
 
 Candidato anticipado a la fase RADIO-ENGINE-404. Aceptación técnica: 12 emisoras, dos locuciones, recuperación de estación/volumen de un perfil, biblioteca OGG local, silencio/fundido, audio contextual y UI táctil web en la regresión. Las metas de catálogo completo y escucha humana permanecen abiertas. No es GOLD.
+
+## Physical Terrain · 0.92.0
+
+Primera entrega de soporte DEM físico para el personaje y vehículo activo en la vista de relieve. Se conservan las 50.931 caras de colisión de suelo y edificios; las cuatro muestras de rayos en CI local usaron entre 800 y 10.880 caras activas por posición. La prueba en una calle inclinada recorrió 15,76 m a pie (+1,66 m) y 9,22 m en vehículo (+0,92 m), verificó salto, aterrizaje y bloqueo por pared. Falta sustituir el resto de la simulación plana (tráfico, interiores y actores), suspensión completa, evaluación humana y GPU física. No se declara GOLD.

@@ -959,6 +959,7 @@ func _physics_process(dt:float)->void:
 		if not landscape or not landscape.visible:city.refresh_movement(active_position(),quality)
 	if not landscape or not landscape.visible:city.advance_detail()
 func walk(dt:float)->void:
+	var terrain_origin:=character.position
 	var pads:=Input.get_connected_joypads()
 	if not pads.is_empty():
 		var horizontal:=Input.get_joy_axis(pads[0],JOY_AXIS_RIGHT_X)
@@ -976,9 +977,11 @@ func walk(dt:float)->void:
 	else:character.velocity.y=0.0
 	if direction.length()>0.05:character.rotation.y=lerp_angle(character.rotation.y,atan2(-direction.x,-direction.z),minf(dt*12,1))
 	character.move_and_slide()
+	if terrain_active():landscape.step_support(character,terrain_origin,dt)
 	var actual:=character.get_real_velocity()
 	rig.animate(dt,minf(1,Vector2(actual.x,actual.z).length()/speed),speed)
 func drive(dt:float)->void:
+	var terrain_origin:=car.position
 	var steer:=Input.get_axis("left","right");var throttle:=Input.get_axis("back","forward")
 	if sim.active(2) and sim.road.wheel:
 		var axes:Vector2=sim.road.wheel_input()
@@ -1082,6 +1085,7 @@ func drive(dt:float)->void:
 		car.get_node("Smoke").position.y=1.44+0.12*sin(climate.elapsed*6)
 	var braking:=Input.is_action_pressed("jump_brake") or throttle*car_speed<0
 	feedback.update_car(car,dt,car_speed,braking,skid.length_squared()>2.25 or (braking and absf(car_speed)>12),wear.z*0.01)
+	if terrain_active():landscape.step_support(car,terrain_origin,dt)
 	yaw=car.rotation.y
 func interact()->bool:
 	if film.remaining>0:return false
@@ -1476,6 +1480,8 @@ func toggle_landscape()->void:
 	menu.close()
 	update_landscape()
 
+func terrain_active()->bool:
+	return use_landscape and is_instance_valid(landscape) and landscape.visible and not paused and venues.inside<0 and not patrol.level and film.remaining<=0 and town.life.bus==null and town.rail_time<=0 and not sim.active(3) and camera_mode!=2
 func update_landscape()->void:
 	var outside:bool=use_landscape and not paused and venues.inside<0 and not patrol.level and film.remaining<=0 and town.life.bus==null and town.rail_time<=0 and not sim.active(3) and camera_mode!=2
 	if not outside:

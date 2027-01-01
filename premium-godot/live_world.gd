@@ -14,6 +14,78 @@ var sync_count:=0
 var projection_updates:=0
 var unbatched:bool="--benchmark-unbatched" in OS.get_cmdline_user_args()
 
+# Active avatar support is an actual CharacterBody3D in the DEM physics world.
+# Campaign and traffic keep canonical x/z coordinates; the physical proxy
+# reconciles each local displacement, so save files never embed DEM altitudes.
+var support:CharacterBody3D
+var support_shape:CollisionShape3D
+var support_source:CharacterBody3D
+var support_anchor:=Vector3.INF
+var support_steps:=0
+var support_wall_hits:=0
+func prepare_support()->void:
+	physical_sectors.parent=vp
+	if not physical_sectors.build(faces):
+		push_error("DEM collision partition failed")
+		return
+	faces.clear()
+	support=CharacterBody3D.new()
+	support.name="TerrainSupport"
+	support.floor_snap_length=0.8
+	support.floor_max_angle=deg_to_rad(48)
+	support.floor_stop_on_slope=true
+	support.floor_constant_speed=true
+	support_shape=CollisionShape3D.new()
+	support.add_child(support_shape)
+	vp.add_child(support)
+	anchor_support(g.car if g.driving else g.character,g.active_position())
+func anchor_support(body:CharacterBody3D,p:Vector3)->void:
+	var collider:=CapsuleShape3D.new()
+	collider.radius=0.65 if g.driving else 0.32
+	collider.height=1.5 if g.driving else 1.78
+	support_shape.shape=collider
+	support_shape.position.y=collider.height*0.5
+	support.position=point(p.x,p.z,maxf(0,p.y)+0.4)
+	support.velocity=Vector3.ZERO
+	support_source=body
+	support_anchor=Vector3(p.x,0,p.z)
+	physical_sectors.update(support.position,true)
+func support_matches(body:Node3D)->bool:
+	return is_instance_valid(support) and body==support_source and Vector2(body.global_position.x-support.position.x,body.global_position.z-support.position.z).length()<0.5
+func step_support(body:CharacterBody3D,before:Vector3,dt:float)->void:
+	if not is_instance_valid(support) or dt<=0 or not visible:return
+	var previous:=Vector3(before.x,0,before.z)
+	var desired:=Vector3(body.position.x,0,body.position.z)
+	var delta:=desired-previous
+	if support_source!=body or support_anchor.distance_squared_to(previous)>2.25 or delta.length()>3.5:
+		anchor_support(body,body.position)
+		return
+	physical_sectors.update(support.position)
+	support.rotation.y=body.rotation.y
+	var vertical:=maxf(-30,support.velocity.y-17.0*dt)
+	if support.is_on_floor():
+		vertical=-1.2
+		if not g.driving and before.y<0.08 and body.position.y>before.y and body.velocity.y>1.0:vertical=body.velocity.y
+	support.velocity=delta/dt+Vector3.UP*vertical
+	support.move_and_slide()
+	support_steps+=1
+	var expected:=point(support.position.x,support.position.z).y
+	# Recover only on invalid or missed-floor states. Never create a fast
+	# movement or change mission progress when a DEM tile is missing.
+	if not support.position.is_finite() or support.position.y<expected-4:
+		body.position.x=before.x
+		body.position.z=before.z
+		anchor_support(body,before)
+		return
+	body.position.x=support.position.x
+	body.position.z=support.position.z
+	support_anchor=Vector3(body.position.x,0,body.position.z)
+	if support.is_on_wall() and delta.length()>0.05 and support_anchor.distance_to(previous)<delta.length()*0.3:
+		support_wall_hits+=1
+		if g.driving:g.car_speed*=0.5
+func active_elevation(body:Node3D)->float:
+	return support.position.y if support_matches(body) else point(body.global_position.x,body.global_position.z,body.global_position.y).y
+
 func sync_resolution()->void:
 	if unbatched:return
 	# Match the main render profile including adaptive scaling. HUD stays 720p.
@@ -29,6 +101,7 @@ func start(game:Node3D)->void:
 		if child is Control and child is not TextureRect:child.hide()
 	set_process(false)
 	set_physics_process(false)
+	prepare_support()
 	cam.near=0.09
 	cam.far=1100
 	sun_live=vp.get_child(1)
@@ -87,6 +160,7 @@ func project(body:Node3D,eye:Vector3)->void:
 	var base:=body.global_transform
 	var raised:=base
 	raised.origin=point(p.x,p.z,p.y+0.12)
+	if support_matches(body):raised.origin.y=support.position.y+0.12
 	if body==g.car or (body is AnimatableBody3D and body in g.population.motors):
 		raised.basis=base.basis*Basis(Vector3.RIGHT,atan(grade(p,-base.basis.z)))
 	var offset:=raised*base.affine_inverse()
@@ -130,13 +204,15 @@ func sync_view()->void:
 	ground.material_override.roughness=0.93-0.42*g.climate.wetness
 	cam.transform=g.cam.global_transform
 	cam.fov=g.cam.fov
-	cam.position.y+=point(p.x,p.z).y+0.12
+	var active_body:Node3D=g.car if g.driving else g.character
+	var altitude_offset:=active_elevation(active_body)-p.y
+	cam.position.y+=altitude_offset+0.12
 	cam.position.y=maxf(cam.position.y,point(cam.position.x,cam.position.z).y+0.45)
 	cam.rotation.x+=atan(grade(p,-cam.basis.z))
 	headlamp.visible=g.beam.visible
 	if headlamp.visible:
 		headlamp.transform=g.beam.global_transform
-		headlamp.position.y+=point(p.x,p.z).y
+		headlamp.position.y+=altitude_offset
 		headlamp.spot_range=g.beam.spot_range
 	for body in copies.keys():
 		var expired:bool=not is_instance_valid(body) or body.global_position.distance_squared_to(p)>22500

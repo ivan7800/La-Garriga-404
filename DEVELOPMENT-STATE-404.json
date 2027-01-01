@@ -1,10 +1,10 @@
 {
-  "version": "0.91.1",
+  "version": "0.92.0",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/radio-0911",
-  "gate": "Radio foundation: 12 emisoras, exportaciones, navegación táctil, ahorro y regresión; pendiente escucha humana y catálogo completo.",
+  "branch": "feature/physical-terrain-092",
+  "gate": "DEM physical terrain support in active live mode, collision streaming, x/z compatibility, tests and export. Physical GPU/human acceptance pending.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -85,6 +85,18 @@
       "game_integration_tests": "qa_radio_game.gd",
       "status": "candidate",
       "human_listening": "pending"
+    },
+    "terrain_foundation": {
+      "collision_source_triangles": 50931,
+      "walk_m": 15.75768,
+      "walk_rise_m": 1.66083,
+      "drive_m": 9.22436,
+      "drive_rise_m": 0.92093,
+      "scripted_tests": [
+        "qa_terrain_sectors.gd",
+        "qa_terrain_live.gd"
+      ],
+      "limits": "active avatar support only; traffic and other systems canonical flat; approximate DEM, no physical vehicle suspension; pending GPU and human testing"
     }
   },
   "previous": {

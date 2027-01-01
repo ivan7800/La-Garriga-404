@@ -582,7 +582,7 @@ func open(id:String)->void:
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
 			btn(t("Relieve 3D · Vallès","Relleu 3D · Vallès"),open.bind("relief"))
-			btn(t("Relieve en partida","Relleu en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
+			btn(t("Relieve físico en partida","Relleu físic en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
 			btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
 			btn(t("Ruta comercial · 180 CR","Ruta comercial · 180 CR"),open.bind("trade_route"))

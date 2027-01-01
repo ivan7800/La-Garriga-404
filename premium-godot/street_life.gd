@@ -150,6 +150,10 @@ func advance(dt:float) -> void:
 			if actor.has("journey"):
 				actor.erase("journey")
 				actor.tag.hide()
+				if actor.has("arrived_stamp"):
+					actor.erase("arrived_stamp")
+					actor.body.show()
+					actor.body.collision_layer=2
 				if actor.has("previous"):
 					actor.a=actor.body.position
 					actor.b=actor.previous
@@ -174,6 +178,9 @@ func advance(dt:float) -> void:
 	if game.car.visible:obstacles.append(game.car.position)
 	if game.red!=game.car and game.red.visible:obstacles.append(game.red.position)
 	if not game.driving and game.character.visible:obstacles.append(game.character.position)
+	if local_life and game.patrol.level:
+		for unit in [game.patrol,game.patrol.backup,game.patrol.roadblock]:
+			if is_instance_valid(unit) and unit.visible:obstacles.append(unit.position)
 	for actor in actors:
 		var body: AnimatableBody3D = actor.body
 		if not actor.motor:
@@ -182,6 +189,18 @@ func advance(dt:float) -> void:
 				actor.indoors=maxf(0,actor.indoors-dt)
 				if actor.indoors>0:continue
 				body.position=actor.doorstep
+			if local_life and actor.has("arrived_stamp"):
+				if actor.arrived_stamp==hour_stamp:continue
+				var next_place:int=game.sim.destination(actor.resident_id)
+				if next_place==actor.resident_place and (next_place in [12,13,14] or game.venues.is_open(next_place)):
+					actor.arrived_stamp=hour_stamp
+					actor.stamp=hour_stamp
+					continue
+				# Wait indoors until the bounded path planner can service departure.
+				if not route_budget:continue
+				actor.erase("arrived_stamp")
+				body.show()
+				body.collision_layer=2
 			if actor.stun>0.0:
 				actor.stun=maxf(0.0,actor.stun-dt)
 				var progress:float=1.0-float(actor.stun)/float(actor.stun_total)
@@ -198,10 +217,10 @@ func advance(dt:float) -> void:
 					body.collision_layer=2
 				continue
 		if not body.visible:
-			if actor.motor or (hour<6 and actor.routine!=2):continue
+			if actor.motor or (not local_life and hour<6 and actor.routine!=2):continue
 			body.show()
 			body.collision_layer=2
-		if not actor.motor and hour<6 and actor.routine!=2:
+		if not local_life and not actor.motor and hour<6 and actor.routine!=2:
 			body.visible=false
 			body.collision_layer=0
 			continue
@@ -212,9 +231,10 @@ func advance(dt:float) -> void:
 			actor.a=goal
 			goal=actor.b
 		var scheduled:=false
-		if local_life and not actor.motor and not panic and actor.slot%4==0:
+		if local_life and not actor.motor and not panic:
 			goal=resident_goal(actor)
 			scheduled=actor.has("journey") and not actor.journey.is_empty()
+			if actor.has("arrived_stamp"):continue
 		var heading := -body.basis.z if actor.motor else body.position.direction_to(goal)
 		var blocked:bool=actor.motor and game.scenery.must_stop(body.position,heading)
 		for obstacle in obstacles:
@@ -226,7 +246,8 @@ func advance(dt:float) -> void:
 				if obstacle_ahead(body.position,heading,pedestrian,true):
 					blocked=true
 					break
-			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed*(1.0-0.16*game.climate.wetness),game.climate.wetness)
+			var rush_factor:=0.86 if local_life and shift else 1.0
+			var target := 0.0 if blocked else following_speed(body.position,heading,actor.speed*rush_factor*(1.0-0.16*game.climate.wetness),game.climate.wetness)
 			actor.pace=move_toward(actor.pace,target,dt*(12 if target<actor.pace else 3))
 			var amount:float=actor.pace*dt
 			actor.travelled+=amount
@@ -340,8 +361,8 @@ func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:
 	part.mesh.radial_segments=8
 	part.mesh.rings=3
 
-# One path request per frame. A quarter of the pedestrian pool represents
-# named residents in free life, rotating through the roster each day.
+# One A* request per update. All 46 pedestrians keep the same resident
+# identity across in-game days; the daily schedule determines their destination.
 var was_local:=false
 var hour_stamp:=0
 var route_budget:=1
@@ -354,11 +375,12 @@ func resident_goal(actor:Dictionary)->Vector3:
 			return actor.b
 		route_budget-=1
 		var sim=game.sim
-		var id:int=posmod(actor.slot+sim.d.day-1,sim.N)
+		var id:int=posmod(actor.slot,sim.N)
 		var place:int=sim.destination(id)
 		var walk:AStar3D=game.patrol.foot
 		var route:=walk.get_point_path(walk.get_closest_point(body.position),walk.get_closest_point(game.venues.SITES[place]))
 		actor.resident_id=id
+		actor.resident_place=place
 		actor.stamp=hour_stamp
 		actor.journey=route
 		actor.cursor=0
@@ -378,7 +400,16 @@ func resident_goal(actor:Dictionary)->Vector3:
 	while actor.cursor<path.size() and body.position.distance_squared_to(path[actor.cursor])<0.08:
 		actor.cursor+=1
 	if actor.cursor==path.size():
-		if actor.tag.visible:actor.tag.hide()
+		# A disconnected route, or a distant street anchor, is not arrival.
+		# Keep the resident on the street rather than disappearing in mid-block.
+		var place:int=actor.resident_place
+		var door:Vector3=game.venues.SITES[place]
+		var home:bool=place>=12 and place<=14
+		if body.position.distance_squared_to(door)<=100 and (home or game.venues.is_open(place)):
+			actor.arrived_stamp=hour_stamp
+			actor.tag.hide()
+			body.hide()
+			body.collision_layer=0
 		actor.wait=1.0
 		return body.position
 	if actor.cursor>0 and actor.b!=path[actor.cursor]:

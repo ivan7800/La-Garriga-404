@@ -57,3 +57,8 @@ La primera revisión visual del relieve incorpora siete categorías de material,
 ## Driving Dynamics · 0.94.0
 
 Pruebas deterministas de marchas 1–5, cambio descendente, reversa, embrague, calado, bicicleta, RPM y orientación del coche sobre la malla DEM. Se mantiene la aceleración arcade de las misiones; la interrupción de par es exclusiva del modo Conducción. No se proclama suspensión física completa ni aceptación del volante/mando real.
+
+
+## Living Streets · 0.95.0
+
+Identidad estable para los 46 vecinos, 46/46 rutas en el escenario determinista, máximo una solicitud A* por actualización, estancia interior sin colisión en calle, salida al cambiar el destino y vuelta a la circulación clásica al cambiar de modo. La aceptación del comportamiento en jornadas completas y el rendimiento en hardware físico sigue abierta.

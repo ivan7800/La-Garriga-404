@@ -230,6 +230,12 @@ func destination(i:int)->int:
 func present()->int:
 	if g.venues.inside<0:return street_person()
 	if g.venues.inside==11 or g.venues.at_home:return -1
+	for actor in g.population.actors:
+		if actor.motor or not actor.has("arrived_stamp"):continue
+		var i:int=actor.get("resident_id",-1)
+		if i>=0 and actor.arrived_stamp==d.day*24+int(g.climate.hour) and actor.resident_place==g.venues.inside and d.met[i]!=d.day:return i
+	# On direct GPS/time jumps the street simulation may not have caught up.
+	# Keep the original abstract schedule for indoor interactions.
 	for i in N:
 		if destination(i)==g.venues.inside and d.met[i]!=d.day:return i
 	return -1
@@ -663,7 +669,7 @@ func street_person()->int:
 	var best:=2.5*2.5
 	var found:=-1
 	for actor in g.population.actors:
-		if actor.motor or not actor.has("tag") or not actor.tag.visible or actor.stun>0:continue
+		if actor.motor or not actor.body.visible or not actor.has("tag") or not actor.tag.visible or actor.stun>0:continue
 		var i:int=actor.get("resident_id",-1)
 		if i<0 or d.met[i]==d.day:continue
 		var delta:Vector3=actor.body.position-g.character.position

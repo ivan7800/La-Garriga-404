@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.94.0 · Driving Dynamics · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.95.0 · Living Streets · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.95.0 · Living Streets
+
+En Vida libre, los 46 peatones representan vecinos con identidad estable, también al cambiar de día. Sus rutinas consultan horarios, empleo, ocio y descanso. Se calcula como máximo una ruta A* por actualización; al llegar a un destino abierto próximo, el vecino entra y deja de colisionar en la calle. Sale cuando cambia su destino. Los turnos punta ralentizan el tráfico y los servicios de emergencia son obstáculos para los coches. Se conserva la interacción interior abstracta para saltos de hora o GPS y la circulación original en campaña. No se simulan domicilios individuales ni se guardan las ubicaciones instantáneas de cada peatón.
 
 ## Alpha 0.94.0 · Driving Dynamics
 
@@ -60,7 +64,7 @@ El relieve proyecta el juego sobre altitudes aproximadas y la pendiente afecta a
 
 **Vecindario.** Fuera de la jornada y de las comidas, el ahorro, el ánimo y la amistad influyen en las visitas. Un vecino puede preferir la biblioteca, una instalación deportiva o un taller. Se evita citarte en un negocio cerrado. Los desplazamientos entre locales siguen siendo simulados por horario.
 
-**Conducción.** El cuadro muestra cota aproximada y pendiente en el sentido del vehículo. La inclinación del terreno afecta a la aceleración y a la frenada, también en marcha atrás. Se estima sobre 30 metros, con un límite del 18 % para la simulación. El suelo y las colisiones mantienen la geometría plana original.
+**Conducción.** El cuadro muestra cota aproximada y pendiente en el sentido del vehículo. La inclinación del terreno afecta a la aceleración y a la frenada, también en marcha atrás. Se estima sobre 30 metros, con un límite del 18 % para la simulación. En el modo clásico, el suelo y las colisiones mantienen la geometría plana original; la vista de relieve activa el soporte DEM del personaje y vehículo activo.
 
 Teléfono → Mapa y GPS → Relieve 3D. Vista independiente de la red de calles con un recorrido de siete tramos, altura estimada y pendiente. W y S aceleran y frenan sobre una ruta guiada. Usa 360° para observar el entorno. La vista se crea bajo demanda y se libera al salir. El terreno de la campaña sigue siendo plano.
 

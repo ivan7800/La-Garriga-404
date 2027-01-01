@@ -1,4 +1,5 @@
 const { chromium } = require('playwright-core')
+const {version,stage,gold} = require('./DEVELOPMENT-STATE-404.json')
 ;(async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chrome'}),headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
  try {
@@ -18,14 +19,14 @@ const { chromium } = require('playwright-core')
   const signal=(name)=>page.waitForEvent('console',{predicate:m=>m.text().includes(name),timeout:120000})
   const portalStarted=Date.now()
   await page.goto('http://127.0.0.1:8774/')
-  const pwa=await page.evaluate(async()=>{
+  const pwa=await page.evaluate(async expected=>{
    const link=document.querySelector('link[rel="manifest"]')
    const manifest=await (await fetch(link.href)).json()
    const registration=await navigator.serviceWorker.ready
    const info=await (await fetch("./version.json",{cache:"no-store"})).json()
-   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!=="0.99.0")throw Error("Release mismatch")
+   if(info.build!==document.querySelector('meta[name="lg404-build"]').content || info.version!==expected.version || info.stage!==expected.stage || info.gold!==expected.gold)throw Error("Release mismatch")
    return {name:manifest.short_name,start:manifest.start_url,scope:registration.scope,active:!!registration.active,button:!!document.querySelector('#install-app')}
-  })
+  },{version,stage,gold})
   if(pwa.name!=='La Garriga 404'||pwa.start!=='./premium/'||!pwa.active||!pwa.button||!pwa.scope.endsWith('/'))throw Error('PWA install setup failed: '+JSON.stringify(pwa))
   console.log('LG404_PWA_READY')
   const portalCacheMs=Date.now()-portalStarted

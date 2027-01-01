@@ -92,6 +92,69 @@ func run()->void:
 	# through the same reconciliation method. No flat-world collision assist.
 	g.driving=false
 	g.character.show()
+	# Verify actor collision projections in the same physics world without
+	# affecting authoritative traffic state or canonical save positions.
+	var actor:AnimatableBody3D=g.population.actors[0].body
+	var original:=actor.transform
+	var original_layer:=actor.collision_layer
+	var original_visible:=actor.visible
+	actor.position=p+direction*3.0
+	actor.look_at(actor.position+direction)
+	actor.collision_layer=2
+	actor.show()
+	g.character.position=p
+	live.anchor_support(g.character,p)
+	live.sync_actor_collisions(g.character,p)
+	check(live.actor_colliders.has(actor),"nearby traffic has a DEM collision projection")
+	var proxy:StaticBody3D=live.actor_colliders[actor][0]
+	check(proxy.get_child(0).shape==live.actor_colliders[actor][1][0][0].shape and absf(proxy.position.y-live.point(actor.position.x,actor.position.z).y)<0.001,"actor shape reused at DEM elevation")
+	await physics_frame
+	var actor_mid:=proxy.position+Vector3.UP*0.8
+	var query:=PhysicsRayQueryParameters3D.create(actor_mid-direction*5.0,actor_mid+direction*5.0,live.ACTOR_LAYER)
+	var hit:Dictionary=live.support.get_world_3d().direct_space_state.intersect_ray(query)
+	check(hit.get("collider")==proxy,"DEM physics ray contacts traffic collider")
+	# Reconcile deliberate forward motion against a traffic collider, with
+	# no flat-world contact or traffic mutation in this test.
+	for k in 45:
+		await physics_frame
+		live.step_support(g.character,g.character.position,1.0/60)
+	var before_actor:=Vector3(g.character.position)
+	var actor_hits:int=live.support_wall_hits
+	for k in 45:
+		await physics_frame
+		var old:=Vector3(g.character.position)
+		g.character.position+=direction*0.08
+		live.step_support(g.character,old,1.0/60)
+	check(live.support_wall_hits>actor_hits and g.character.position.distance_to(before_actor)<2.0,"active DEM capsule stops at traffic")
+	actor.hide()
+	live.sync_actor_collisions(g.character,p)
+	check(not live.actor_colliders.has(actor) and proxy.collision_layer==0,"hidden actor collision disabled immediately")
+	actor.show()
+	actor.position=p+Vector3(100,0,100)
+	live.sync_actor_collisions(g.character,p)
+	check(not live.actor_colliders.has(actor),"far actor consumes no active collision body")
+	actor.transform=original
+	actor.collision_layer=original_layer
+	actor.visible=original_visible
+	var pedestrian:AnimatableBody3D=g.population.actors[24].body
+	var pedestrian_start:=pedestrian.transform
+	var pedestrian_layer:=pedestrian.collision_layer
+	var pedestrian_visible:=pedestrian.visible
+	pedestrian.position=p+direction*2.0
+	pedestrian.collision_layer=2
+	pedestrian.show()
+	live.sync_actor_collisions(g.character,p)
+	check(live.actor_colliders.has(pedestrian),"nearby pedestrian has a DEM collision projection")
+	var ped_proxy:StaticBody3D=live.actor_colliders[pedestrian][0]
+	check(ped_proxy.get_child(0).shape is CapsuleShape3D,"pedestrian preserves original capsule")
+	pedestrian.collision_layer=0
+	live.sync_actor_collisions(g.character,p)
+	check(not live.actor_colliders.has(pedestrian),"collision-disabled pedestrian is not projected")
+	pedestrian.transform=pedestrian_start
+	pedestrian.collision_layer=pedestrian_layer
+	pedestrian.visible=pedestrian_visible
+	live.sync_actor_collisions(g.car,g.car.position)
+	check(not live.actor_colliders.has(g.car),"active vehicle never collides with its own projection")
 	var wall_found:=false
 	for building in g.city.data.buildings:
 		if wall_found:break

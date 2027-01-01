@@ -87,3 +87,7 @@ Dieciocho comprobaciones de pistas, límites, desenlaces bloqueados, guardado fa
 ## Release safety · 0.99.0 RC
 
 33 comprobaciones locales: bloqueo de cambio de perfil tras guardado fallido, pausa conservada, recuperación de opciones y radio, reintento correcto y límites de botones de once pantallas en español y catalán. La candidata técnica no equivale a GOLD; la matriz de hardware y aceptación humana continúa abierta.
+
+## Urban terrain collision · 0.99.1 RC
+
+Diez comprobaciones nuevas: formas originales de tráfico y peatones en el DEM, prueba de rayo, bloqueo del personaje, retirada de cuerpos ocultos y lejanos, desactivación de máscaras y exclusión del vehículo activo. Se mantienen los recorridos DEM de la RC previa y el formato de guardado. Falta evidencia física y humana; no se declara GOLD.

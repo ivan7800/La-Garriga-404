@@ -26,6 +26,56 @@ var support_source:CharacterBody3D
 var support_anchor:=Vector3.INF
 var support_steps:=0
 var support_wall_hits:=0
+# Collision projections share the original Shape3D resources and keep no game state.
+# Only nearby, visible, collision-enabled actors are represented in the DEM world.
+const ACTOR_LAYER:=4
+const ACTOR_RADIUS_SQ:=1600.0
+var actor_colliders:Dictionary={}
+func sync_actor_collisions(active:Node3D,eye:Vector3)->void:
+	var wanted:Dictionary={}
+	var candidates:=sources.duplicate()
+	if not candidates.has(g.car):candidates.append(g.car)
+	for source in candidates:
+		if not is_instance_valid(source) or source==active or source is not PhysicsBody3D:continue
+		if not source.is_visible_in_tree() or source.collision_layer==0:continue
+		var p:Vector3=source.global_position
+		if Vector2(p.x-eye.x,p.z-eye.z).length_squared()>ACTOR_RADIUS_SQ:continue
+		if not actor_colliders.has(source):
+			var proxy:=StaticBody3D.new()
+			proxy.collision_layer=ACTOR_LAYER
+			proxy.collision_mask=0
+			var shapes:Array=[]
+			for child in source.get_children():
+				if child is not CollisionShape3D or child.shape==null:continue
+				var shape:=CollisionShape3D.new()
+				shape.shape=child.shape
+				shape.transform=child.transform
+				shape.disabled=child.disabled
+				proxy.add_child(shape)
+				shapes.append([child,shape])
+			if shapes.is_empty():
+				proxy.free()
+				continue
+			vp.add_child(proxy)
+			actor_colliders[source]=[proxy,shapes]
+		var record:Array=actor_colliders[source]
+		var proxy:StaticBody3D=record[0]
+		var pose:=Transform3D(source.global_basis,point(p.x,p.z,p.y))
+		if proxy.transform!=pose:proxy.transform=pose
+		for pair in record[1]:
+			if not is_instance_valid(pair[0]):
+				pair[1].disabled=true
+				continue
+			if pair[1].disabled!=pair[0].disabled:pair[1].disabled=pair[0].disabled
+			if pair[1].transform!=pair[0].transform:pair[1].transform=pair[0].transform
+		wanted[source]=true
+	for source in actor_colliders.keys():
+		if wanted.has(source):continue
+		var proxy:StaticBody3D=actor_colliders[source][0]
+		proxy.collision_layer=0
+		proxy.queue_free()
+		actor_colliders.erase(source)
+
 func prepare_support()->void:
 	physical_sectors.parent=vp
 	if not physical_sectors.build(faces):
@@ -34,6 +84,7 @@ func prepare_support()->void:
 	faces.clear()
 	support=CharacterBody3D.new()
 	support.name="TerrainSupport"
+	support.collision_mask=1|ACTOR_LAYER
 	support.floor_snap_length=0.8
 	support.floor_max_angle=deg_to_rad(48)
 	support.floor_stop_on_slope=true
@@ -57,6 +108,7 @@ func support_matches(body:Node3D)->bool:
 	return is_instance_valid(support) and body==support_source and Vector2(body.global_position.x-support.position.x,body.global_position.z-support.position.z).length()<0.5
 func step_support(body:CharacterBody3D,before:Vector3,dt:float)->void:
 	if not is_instance_valid(support) or dt<=0 or not visible:return
+	sync_actor_collisions(body,before)
 	var previous:=Vector3(before.x,0,before.z)
 	var desired:=Vector3(body.position.x,0,body.position.z)
 	var delta:=desired-previous

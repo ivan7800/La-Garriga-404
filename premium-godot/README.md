@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.0 RC · Living World · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.1 RC · Living World · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.1 RC · Colisiones urbanas sobre el relieve
+
+Los vehículos y peatones cercanos con colisión activa reutilizan sus formas físicas en el DEM. El personaje activo no colisiona consigo mismo; actores ocultos, desactivados o lejanos no mantienen cuerpos físicos. Se conserva la simulación autoritativa en coordenadas canónicas y no cambia el guardado. No es una simulación dinámica completa de suspensión ni certificación GOLD.
 
 ## 0.99.0 RC · Living World
 

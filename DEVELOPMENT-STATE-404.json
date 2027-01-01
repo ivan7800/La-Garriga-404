@@ -1,10 +1,10 @@
 {
-  "version": "0.99.0",
+  "version": "0.99.1",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/living-world-rc-099",
-  "gate": "Release safety and regression candidate, pending CI, hardware, human acceptance and remaining commercial scope.",
+  "baseline": "3b1093e3faa4169df24b173e6ad37c1a629dea41",
+  "branch": "feature/gold-urban-collision-0991",
+  "gate": "Physical actor projections in DEM, pending CI and final commercial acceptance.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -150,6 +150,24 @@
       "checks": 33,
       "physical_devices": [],
       "limits": "automated UI bounds, not human or physical certification"
+    },
+    "urban_terrain_collisions": {
+      "test": "qa_terrain_live.gd",
+      "local": "PASS",
+      "new_checks": 10,
+      "physical_devices": [],
+      "scope": "Actor proxy contacts, collision masks, visibility, culling, self exclusion; original canonical simulation retained."
+    },
+    "release_099_published": {
+      "sha": "3b1093e3faa4169df24b173e6ad37c1a629dea41",
+      "pages_run": 53188555149,
+      "pr_run": 53186208386,
+      "campaign_runs": 6,
+      "campaign_distinct_endings": 5,
+      "contracts_completed": 80,
+      "contracts_seconds": 21315.1,
+      "obstacle_warnings": 163,
+      "physical_devices": []
     }
   },
   "previous": {
@@ -302,7 +320,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Relieve en partida, compras en el mercado y encuentros en la calle.",
+  "current_scope": "Colisiones físicas de proximidad para actores en el DEM, sin cambiar perfiles.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

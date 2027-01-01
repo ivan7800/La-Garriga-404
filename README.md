@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.0 RC · Living World**
+**El precio del silencio · Godot 4.8 · 0.99.1 RC · Living World**
+
+## 0.99.1 RC · Colisiones urbanas sobre el relieve
+
+Los vehículos y peatones cercanos con colisión activa reutilizan sus formas físicas en el DEM. El personaje activo no colisiona consigo mismo; actores ocultos, desactivados o lejanos no mantienen cuerpos físicos. Se conserva la simulación autoritativa en coordenadas canónicas y no cambia el guardado. No es una simulación dinámica completa de suspensión ni certificación GOLD.
 
 ## 0.99.0 RC · Living World
 

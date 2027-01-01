@@ -1,6 +1,6 @@
 # LIVING WORLD GOLD EDITION · Validación de entrega
 
-**Estado: candidata técnica 0.99.0; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
+**Estado: candidata técnica 0.99.1; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
 Esta matriz conserva las exigencias de `ACCEPTANCE_GATES.md`. Se debe repetir sobre
 el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sintéticos.
 
@@ -15,10 +15,11 @@ el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sinté
 | 0.94.0 | #39 | CI verde, transmisión y pose visual de cuatro puntos |
 | 0.95.0 | #40 | CI verde, 46/46 rutas de vecinos en el escenario de referencia |
 | 0.96.0 | #41 | CI verde y Pages confirmado, transacciones y fallo de escritura reproducido |
-| 0.97.0 | #42 | Candidato, eventos y agenda; CI por confirmar |
-| 0.97.1 | #43 | Candidato, catálogo radio ampliado; CI por confirmar |
-| 0.98.0 | #44 | Candidato, archivo de desenlaces; CI por confirmar |
-| 0.99.0 | pendiente | Candidato de consolidación, 33 comprobaciones locales de guardado y UI; CI por confirmar |
+| 0.97.0 | #42 | CI verde, eventos y agenda |
+| 0.97.1 | #43 | CI verde, catálogo radio ampliado |
+| 0.98.0 | #44 | CI verde y Pages confirmado, archivo de desenlaces |
+| 0.99.0 | #45 | CI verde, Pages confirmado, 6 recorridos completos de 45 capítulos y cinco desenlaces, 80/80 encargos, 43.200 pasos de resistencia acelerada |
+| 0.99.1 | candidato | 10 nuevas comprobaciones de colisiones urbanas sobre DEM, CI pendiente |
 
 Los benchmarks usan un renderizador de software y **no** acreditan FPS en GPU real.
 Los recorridos y las interacciones programadas no acreditan calidad de experiencia,
@@ -67,5 +68,5 @@ fecha, pasos, resultado esperado/obtenido, capturas o registro, FPS cuando proce
 incidencias y severidad. No marcar aceptación sin los datos. Mantener P0/P1 abiertos
 hasta reproducir y corregir, repetir regresión sobre el mismo SHA y obtener aceptación
 humana final. La radio GOLD requiere ampliar el objetivo de catálogo y programación;
-la suspensión completa, actores sobre terreno físico, fidelidad urbana y profundización
+la suspensión completa, movimiento dinámico de actores sobre terreno físico (ya se proyectan colisiones de proximidad), fidelidad urbana y profundización
 de contenidos todavía son objetivos abiertos, no funcionalidades certificadas.

@@ -18,6 +18,7 @@ var skid:=Vector3.ZERO
 var body_roll:=0.0
 var condition=preload("res://condition.gd").new()
 var car_speed:=0.0
+var transmission=preload("res://drivetrain.gd").new()
 var yaw:=0.06
 var pitch:=0.24
 var show_fps:=false
@@ -346,6 +347,7 @@ func build_fleet()->void:
 	reset_fleet()
 
 func select_vehicle(next:CharacterBody3D)->void:
+	transmission.reset()
 	skid=Vector3.ZERO
 	last_speed=0
 	heave=0
@@ -998,6 +1000,9 @@ func drive(dt:float)->void:
 	if sim.active(2):
 		target=sim.road.adjust(target,absf(car_speed),Input.is_physical_key_pressed(KEY_0))
 		if vehicle_kind!=6 and (venues.fuel<=0 or wear.x>=100):target=0
+	var manual_gear:int=sim.road.gear if sim.active(2) and sim.road.manual() else 0
+	var clutch:=manual_gear>0 and Input.is_physical_key_pressed(KEY_0)
+	transmission.update(dt,car_speed,throttle,limit,manual_gear,clutch,manual_gear>0 and sim.road.stalled,vehicle_kind,car.get_instance_id())
 	var rate:=7.5 if absf(throttle)>0.05 else 4.2
 	if not model.is_empty() and absf(target)>absf(car_speed):rate=Fleet.acceleration(model,car_speed,climate.wetness)
 	if signf(throttle)!=signf(car_speed) and absf(throttle)>0.01:rate=13.0
@@ -1015,6 +1020,7 @@ func drive(dt:float)->void:
 			steer*=0.32
 		elif absf(target)>absf(car_speed) and sim.valley.traction:
 			rate*=1.0-minf(0.65,puddle*0.48+skid.length()*0.12)
+	if sim.active(2) and manual_gear==0 and absf(target)>absf(car_speed) and throttle*car_speed>=0:rate*=transmission.drive_factor()
 	if sim.active(2) or use_landscape or sim.active(1):
 		var grade:float=sim.road.Terrain.grade(car.position,-car.basis.z)
 		rate=sim.road.slope_rate(rate,grade,target-car_speed)

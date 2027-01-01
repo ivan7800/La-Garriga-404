@@ -1,10 +1,10 @@
 {
-  "version": "0.93.0",
+  "version": "0.94.0",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/mediterranean-visual-093",
-  "gate": "Visual foundation: tagged shader surfaces, original material atlas, instanced green areas, day/rain/night render acceptance, no collision changes; human visual QA pending.",
+  "branch": "feature/driving-dynamics-094",
+  "gate": "Automatic gearbox, tachometer, motor sound and four-point relived vehicle orientation with previous arcade/manual behavior retained; tests, export, hardware and human feedback pending.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -105,6 +105,12 @@
       "material_test": "qa_visual_material.gd",
       "render_test": "qa_visual_render.gd",
       "human_art_review": "pending"
+    },
+    "driving_foundation": {
+      "forward_gears": 5,
+      "test": "qa_drivetrain.gd",
+      "manual_regression": "qa_daily.gd",
+      "limits": "arcade physics; active DEM capsule and four-point visual pose, not rigid-body wheel suspension; physical controller and acoustic tests pending"
     }
   },
   "previous": {

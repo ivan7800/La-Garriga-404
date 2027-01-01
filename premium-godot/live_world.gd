@@ -1,6 +1,8 @@
 extends "res://relief.gd"
 # Project the running simulation onto the DEM. Only visuals cross worlds.
 # Never duplicate game scripts, collision bodies, clocks or save state.
+const Axles=preload("res://terrain_axles.gd")
+var axle_pose:=Vector2.ZERO
 var copies:Dictionary={}
 var sun_live:DirectionalLight3D
 var lights:Array[Label3D]=[]
@@ -162,7 +164,20 @@ func project(body:Node3D,eye:Vector3)->void:
 	var raised:=base
 	raised.origin=point(p.x,p.z,p.y+0.12)
 	if support_matches(body):raised.origin.y=support.position.y+0.12
-	if body==g.car or (body is AnimatableBody3D and body in g.population.motors):
+	if body==g.car:
+		var wheelbase:=2.77
+		var track:=1.52
+		if g.vehicle_kind>=8:
+			var model:Array=g.Fleet.MODELS[g.vehicle_kind-8]
+			wheelbase=model[5]
+			track=model[3]*0.83
+		elif g.vehicle_kind in [6,7]:
+			wheelbase=1.25
+			track=0.7
+		var pose:=Axles.sample(self,base,wheelbase,track)
+		axle_pose=axle_pose.lerp(pose,0.22)
+		raised.basis=base.basis*Basis(Vector3.RIGHT,axle_pose.x)*Basis(Vector3.BACK,axle_pose.y)
+	elif body is AnimatableBody3D and body in g.population.motors:
 		raised.basis=base.basis*Basis(Vector3.RIGHT,atan(grade(p,-base.basis.z)))
 	var offset:=raised*base.affine_inverse()
 	for pair in copies[body]:

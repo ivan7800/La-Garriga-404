@@ -53,3 +53,7 @@ Primera entrega de soporte DEM físico para el personaje y vehículo activo en l
 ## Mediterranean Visuals · 0.93.0
 
 La primera revisión visual del relieve incorpora siete categorías de material, atlas original y vegetación instanciada sobre zonas verdes OSM. El QA local verificó 95 plantas en 40 lotes, sin invadir edificios o carreteras; se conserva el presupuesto y paridad geométrica. CI captura tres ambientes con renderizador de software, además de la comparación de rendimiento. La evaluación humana de estética, legibilidad y hardware físico sigue abierta.
+
+## Driving Dynamics · 0.94.0
+
+Pruebas deterministas de marchas 1–5, cambio descendente, reversa, embrague, calado, bicicleta, RPM y orientación del coche sobre la malla DEM. Se mantiene la aceleración arcade de las misiones; la interrupción de par es exclusiva del modo Conducción. No se proclama suspensión física completa ni aceptación del volante/mando real.

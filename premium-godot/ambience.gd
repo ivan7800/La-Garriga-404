@@ -96,8 +96,8 @@ func mix(game:Node3D,dt:=0.0)->void:
 	cafe_sound(game,dt)
 	chime(game)
 	radio_mix(game,dt)
-	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
-	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted else -80
+	engine.pitch_scale=game.transmission.sound_pitch()
+	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted and game.vehicle_kind!=6 and game.transmission.powered else -80
 	var siren_level:float=-80.0
 	if game.patrol.level:siren_level=-11+game.prefs.gain(1)-minf(game.patrol.gap,50)*0.42
 	if game.scenery.responder.visible:

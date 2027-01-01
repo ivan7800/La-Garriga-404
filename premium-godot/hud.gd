@@ -97,6 +97,9 @@ func navigation(path:PackedVector3Array,pos:Vector3,target:Vector3)->String:
 func instruments(dark:Color,accent:Color)->void:
 	var x:=size.x*0.5-178 if game.touch else size.x-382
 	var y:=size.y-100
+	if game.campaign.radio and not game.ambience.muted:
+		draw_rect(Rect2(x,y-26,176,26),dark)
+		fit(Vector2(x+8,y-7),"FM "+game.ambience.fm.name_for(game.campaign.station),160,15,accent)
 	if game.sim.active(2):
 		var elevation:String=game.sim.road.elevation_text()
 		if not elevation.is_empty():
@@ -106,14 +109,16 @@ func instruments(dark:Color,accent:Color)->void:
 	var speed:float=game.car_speed
 	var damage:int=game.car.get_meta("damage")
 	var fuel:float=clampf(game.venues.fuel,0,100)
-	var gear:="R" if speed< -0.15 else ("D" if speed>0.15 else "N")
+	var gear:String=game.transmission.label
 	line_text(Vector2(x+16,y+45),"%03d"%roundi(absf(speed)*3.6),37)
 	line_text(Vector2(x+107,y+30),"km/h",15,accent)
-	line_text(Vector2(x+111,y+54),gear,19)
+	fit(Vector2(x+111,y+54),gear,54,19)
 	line_text(Vector2(x+170,y+27),("Benzina" if game.campaign.ca else "Gasolina")+"   %d%%"%fuel,16,Color("ff856b") if fuel<15 else Color.WHITE)
 	line_text(Vector2(x+170,y+52),("Danys" if game.campaign.ca else "Daños")+"   %d%%"%damage,16,Color("ff856b") if damage>55 else accent)
-	for i in 24:
-		draw_rect(Rect2(x+16+i*13.5,y+66,11,5),Color("68e0bb") if i<absf(speed)*0.72 else Color("374751"))
+	for i in 20:
+		var tint:=Color("ff856b") if i>=17 else Color("68e0bb")
+		draw_rect(Rect2(x+16+i*11.7,y+66,9,5),tint if i<game.transmission.normalized_rpm()*20 else Color("374751"))
+	fit(Vector2(x+260,y+73),"%d RPM"%roundi(game.transmission.rpm),88,14,accent)
 
 func _draw()->void:
 	if not is_instance_valid(game) or not is_instance_valid(game.car):return

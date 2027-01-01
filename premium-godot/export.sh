@@ -56,6 +56,9 @@ grep -q "LG404_TERRAIN_LIVE true" "$temp/terrain-live"
 XDG_DATA_HOME="$temp/visual-material-profile" timeout 90 "$editor" --headless -s res://qa_visual_material.gd 2>&1 | tee "$temp/visual-material"
 grep -q "LG404_VISUAL_MATERIAL true" "$temp/visual-material"
 ! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/visual-material" || exit 1
+XDG_DATA_HOME="$temp/drivetrain-profile" timeout 90 "$editor" --headless -s res://qa_drivetrain.gd 2>&1 | tee "$temp/drivetrain"
+grep -q "LG404_DRIVETRAIN true" "$temp/drivetrain"
+! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/drivetrain" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"

@@ -266,6 +266,12 @@ func steer(time:float):
 				contact=contact_body.get_class()
 		if not g.driving and attempts>=2 and contact=="AnimatableBody3D" and g.population.motors.has(contact_body):
 			if around_traffic(p,dest):return
+		# A damaged car may keep hitting the corner of the same building.
+		# Back clear before turning onto an alternative street.
+		if g.driving and c.phase==1 and attempts>=4 and attempts%4==0 and contact=="StaticBody3D":
+			bypass(p,target)
+			straight_reverse=2.8
+			avoidance=0.0
 		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
 			var behind:bool=contact_body is AnimatableBody3D and g.population.motors.has(contact_body) and (contact_body.global_position-p).dot(-g.car.basis.z)<-1.0
 			if behind:

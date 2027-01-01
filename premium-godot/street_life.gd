@@ -358,6 +358,7 @@ func resident_goal(actor:Dictionary)->Vector3:
 		var place:int=sim.destination(id)
 		var walk:AStar3D=game.patrol.foot
 		var route:=walk.get_point_path(walk.get_closest_point(body.position),walk.get_closest_point(game.venues.SITES[place]))
+		actor.resident_id=id
 		actor.stamp=hour_stamp
 		actor.journey=route
 		actor.cursor=0

@@ -431,7 +431,7 @@ func open(id:String)->void:
 		"neighbours60":g.sim.valley.society()
 		"weekend","darts","film50":
 			g.sim.leisure(id)
-		"modes","mode_check","daily","bag50","stall80","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
+		"modes","mode_check","district90","daily","bag50","stall80","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
 			g.sim.page(id)
 		"living","neighbour","sell_flat","sell_shop","arcade40","garage40","walk40":
 			g.town.life.page(id)
@@ -522,12 +522,13 @@ func open(id:String)->void:
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
 			btn(t("Relieve 3D · Vallès","Relleu 3D · Vallès"),open.bind("relief"))
+			btn(t("Relieve en partida","Relleu en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
 			btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
 			btn(t("Ruta comercial · 180 CR","Ruta comercial · 180 CR"),open.bind("trade_route"))
 			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;g.venues.circuit=-1;close())
 			btn(t("Volver","Torna"),open.bind("phone"))
-			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,522,350,115,18)
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,574,350,100,17)
 			var map:=Control.new()
 			layer.add_child(map)
 			map.position=Vector2(482,145)

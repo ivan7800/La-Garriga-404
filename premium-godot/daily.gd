@@ -144,14 +144,16 @@ func finish(old:Array,delta:int,id:String,msg:String="")->bool:
 			refresh_room()
 			if id=="stall80" and g.venues.inside==35:display_stall(g.venues.sets[35])
 			g.menu.message=msg+("  %+d CR"%delta if delta else "")
-			g.menu.open(id)
+			if id=="":g.note(g.menu.message)
+			else:g.menu.open(id)
 			return true
 		msg=t("Error al guardar","Error en desar")
 	d=old[0]
 	c.cash=old[1]
 	g.climate.hour=old[2]
 	g.menu.message=msg
-	g.menu.open(id)
+	if id=="":g.note(msg)
+	else:g.menu.open(id)
 	return false
 func consume(i:int)->void:
 	if not active(1) or not d.stock[i]:return
@@ -226,12 +228,13 @@ func destination(i:int)->int:
 	if valley.mood[i]>75 and valley.savings[i]>=300:return 31+(i+d.day)%4
 	return 15+(i+d.day)%12
 func present()->int:
-	if g.venues.inside<0 or g.venues.inside==11 or g.venues.at_home:return -1
+	if g.venues.inside<0:return street_person()
+	if g.venues.inside==11 or g.venues.at_home:return -1
 	for i in N:
 		if destination(i)==g.venues.inside and d.met[i]!=d.day:return i
 	return -1
 func social(i:int,kind:int)->void:
-	if not active(1) or i<0 or i>=N or d.met[i]==d.day or destination(i)!=g.venues.inside:return
+	if not active(1) or i<0 or i>=N or d.met[i]==d.day or present()!=i:return
 	var old:=before()
 	d.met[i]=d.day
 	d.bond[i]=clampi(d.bond[i]+[1,2,-1][kind],0,10)
@@ -296,6 +299,17 @@ func page(id:String)->void:
 	var back:="daily"
 	var summary:=""
 	match id:
+		"district90":
+			m.btn(t("Relieve en partida","Relleu en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
+			if g.venues.inside<0:
+				m.btn("Hostal dels Pins · GPS",gps.bind(11))
+				m.btn("Mercat de Caselles · GPS",gps.bind(35))
+				m.btn("Cafè de l’Estació · GPS",gps.bind(0))
+			m.btn(t("Casa y recibos","Casa i rebuts"),m.open.bind("bills"))
+			m.btn(t("Volver","Torna"),m.open.bind("daily"))
+			m.btn(t("Continuar","Continua"),m.close)
+			panel(t("Una mañana en el barrio","Un matí al barri"),t("Alquila una habitación en Casa y recibos. Descansa en el Hostal y ve al Mercat de 7 a 22 h. Acércate a la estantería izquierda y pulsa la acción de servicio para comprar. Saluda a un vecino por la calle y consulta qué necesita.","Lloga una habitació a Casa i rebuts. Descansa a l’Hostal i ves al Mercat de 7 a 22 h. Acosta’t al prestatge esquerre i prem l’acció de servei per comprar. Saluda un veí al carrer i consulta què necessita."),t("La vista de relieve sigue tu partida. En interiores y en primera persona se usa la cámara habitual.","La vista de relleu segueix la partida. En interiors i en primera persona es fa servir la càmera habitual."))
+			return
 		"modes":
 			m.btn(t("Historia","Història")+" · %d / 45"%c.chapter,m.choose_mode.bind(1))
 			m.btn(t("Vida libre","Vida lliure"),choose.bind(1))
@@ -313,6 +327,7 @@ func page(id:String)->void:
 			panel(t("Cambiar modalidad","Canvia la modalitat"),t("Se reiniciará la misión o el turno actual.","Es reiniciarà la missió o el torn actual."))
 			return
 		"daily":
+			m.btn(t("Mi barrio · Relieve","El meu barri · Relleu"),m.open.bind("district90"))
 			m.btn(t("Profesiones","Professions"),m.open.bind("shift50" if d.career else "jobs50"))
 			m.btn(t("Mochila y mercado","Motxilla i mercat"),m.open.bind("bag50"))
 			m.btn(t("Casa y recibos","Casa i rebuts"),m.open.bind("bills"))
@@ -323,7 +338,6 @@ func page(id:String)->void:
 				finish(old,0,"daily"))
 			m.btn(t("Ocio y horarios","Oci i horaris"),m.open.bind("weekend"))
 			m.btn(t("Teléfono y mapa","Telèfon i mapa"),m.open.bind("phone"))
-			m.btn(t("Continuar","Continua"),m.close)
 			for i in 5:summary+=need_names()[i]+"    %d%%\n"%roundi(d.vitals[i])
 			summary+=t("Forma física","Forma física")+"    %d/20"%d.skill
 			panel(calendar()+"  ·  "+g.climate.status(),summary,t("Recibos","Rebuts")+"  %d CR    /    "%d.debt+t("Entrena en el gimnasio. Duerme en el hostal. Con menos de 15 % caminarás más despacio.","Entrena al gimnàs. Dorm a l’hostal. Amb menys del 15 % caminaràs més lent."))
@@ -350,6 +364,7 @@ func page(id:String)->void:
 			if (d.rent or not g.town.home) and g.venues.inside!=11:m.btn(t("Dejar alquiler","Deixa lloguer") if d.rent else t("Alquilar · 75 CR","Lloga · 75 CR"),finance.bind("rent"))
 			if not d.furniture and (g.town.home or d.rent):m.btn(t("Escritorio · 135 CR","Escriptori · 135 CR"),finance.bind("desk"))
 			m.btn("Hostal dels Pins · GPS",gps.bind(11))
+			if g.venues.inside==11:m.btn("Mercat · GPS",depart.bind(35))
 			m.btn(t("Propiedades","Propietats"),m.open.bind("estate"))
 			panel(t("Cuenta personal","Compte personal"),t("Pendiente de pago","Pendent de pagament")+"    %d CR\n"%d.debt+t("Préstamo pendiente","Préstec pendent")+"    %d CR\n\n"%d.loan+t("El préstamo cuesta 7 cuotas de 150 CR. El alquiler se paga al entrar y cada medianoche. En propiedad, los gastos son 22 CR al día.","El préstec costa 7 quotes de 150 CR. El lloguer es paga en entrar i cada mitjanit. En propietat, les despeses són 22 CR al dia."),t("Tu habitación está en el Hostal dels Pins. H para entrar y E para descansar.","La teva habitació és a l’Hostal dels Pins. H per entrar i E per descansar."))
 		"friends":
@@ -642,3 +657,105 @@ func help_resident(i:int,item:int,quoted:int)->void:
 	if not finish(old,quoted,"friends",name_of(i)+"  ·  "+product):
 		valley.savings[i]+=quoted
 		valley.mood[i]=previous_mood
+
+func street_person()->int:
+	if not active(1) or g.driving or g.venues.inside>=0 or g.patrol.level:return -1
+	var best:=2.5*2.5
+	var found:=-1
+	for actor in g.population.actors:
+		if actor.motor or not actor.has("tag") or not actor.tag.visible or actor.stun>0:continue
+		var i:int=actor.get("resident_id",-1)
+		if i<0 or d.met[i]==d.day:continue
+		var delta:Vector3=actor.body.position-g.character.position
+		if delta.length_squared()>=best:continue
+		var eye:Vector3=g.character.position+Vector3.UP*1.35
+		var ray:=PhysicsRayQueryParameters3D.create(eye,eye+delta,1,[g.character.get_rid()])
+		if not g.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():continue
+		best=delta.length_squared()
+		found=i
+	return found
+
+func product(i:int)->String:
+	return [t("Bocadillo","Entrepà"),t("Agua","Aigua"),t("Jabón","Sabó")][i]
+
+func shelf_pos(room:Node3D,i:int)->Vector3:
+	return Vector3(1.95-room.span,0,1.65*(1-i))
+
+func shelves(room:Node3D)->void:
+	for i in 3:
+		var tag:=Label3D.new()
+		room.add_child(tag)
+		tag.position=shelf_pos(room,i)+Vector3.UP*2.06
+		tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		tag.pixel_size=0.005
+		tag.font_size=32
+		tag.outline_size=8
+		tag.modulate=GOLD
+		tag.text=product(i)+" · %d CR"%price(i)
+		for j in 3:
+			var p:=shelf_pos(room,i)+Vector3(0,1.81,(j-1)*0.32)
+			if i==1:g.city.cylinder(room,0.055,0.085,0.31,p,Color("4793bc"))
+			else:g.city.box(room,Vector3(0.23,0.12,0.2),p,Color("edb269" if i==0 else "a4ebd0"))
+
+func shelf()->int:
+	if not active(1) or g.venues.inside!=35:return -1
+	var room:Node3D=g.venues.sets[35]
+	if not room:return -1
+	var p:Vector3=g.character.position-room.position
+	var i:=clampi(roundi(1-p.z/1.65),0,2)
+	return i if p.distance_to(shelf_pos(room,i))<1.38 else -1
+
+func counter(i:int)->void:
+	if shelf()!=i:return
+	if not g.venues.is_open(35):
+		g.note(t("Cerrado","Tancat"))
+		return
+	if d.stock[i]>=9:
+		g.note(t("Mochila llena","Motxilla plena"))
+		return
+	var old:=before()
+	d.stock[i]+=1
+	finish(old,-price(i),"",product(i)+" × %d"%d.stock[i])
+
+func depart(site:int)->void:
+	if not active(1) or g.venues.inside!=11:return
+	g.venues.leave()
+	gps(site)
+
+# Accept only safe free-life stops. Interior coordinates are never serialized.
+func stop_snapshot()->Dictionary:
+	if not active(1) or g.patrol.level or g.cargo or g.stolen or g.driving or g.town.job>=0 or g.town.life.bus!=null or g.town.rail_time>0:return {}
+	var site:int=g.venues.inside
+	var record:={"point":g.venues.last if site>=0 else g.character.position,"yaw":g.venues.heading if site>=0 else g.yaw,"room":site,"terrain":g.use_landscape}
+	if g.car==g.blue:
+		record.car=g.blue.position
+		record.angle=g.blue.rotation.y
+	return record
+
+func clear_pose(p:Variant,angle:Variant,body:CharacterBody3D)->bool:
+	if p is not Vector3 or not p.is_finite() or absf(p.y)>0.1:return false
+	if angle is not float or not is_finite(angle):return false
+	var b:Array=g.city.bounds
+	if p.x<b[0]+0.7 or p.x>b[1]-0.7 or p.z<b[2]+0.7 or p.z>b[3]-0.7:return false
+	var query:=PhysicsShapeQueryParameters3D.new()
+	var shape:CollisionShape3D=body.get_child(0)
+	query.shape=shape.shape
+	query.transform=Transform3D(Basis(Vector3.UP,angle),Vector3(p.x,0.025,p.z))*shape.transform
+	query.collision_mask=3
+	query.exclude=[body.get_rid()]
+	return g.get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
+
+func resume_stop(data:Variant)->void:
+	if data is not Dictionary or not active(1) or g.driving or g.venues.inside>=0 or g.town.job>=0:return
+	if not clear_pose(data.get("point"),data.get("yaw"),g.character):return
+	g.character.position=Vector3(data.point.x,0,data.point.z)
+	g.character.velocity=Vector3.ZERO
+	g.yaw=data.yaw
+	g.character.rotation.y=g.yaw
+	if g.car==g.blue and clear_pose(data.get("car"),data.get("angle"),g.blue):
+		g.blue.position=Vector3(data.car.x,0,data.car.z)
+		g.blue.rotation.y=data.angle
+	g.use_landscape=data.get("terrain",false)==true and road.Terrain.available()
+	var site:Variant=data.get("room")
+	if site is int and site>=0 and site==g.venues.nearby() and g.venues.is_open(site):g.venues.visit()
+	g.update_camera(1)

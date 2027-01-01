@@ -817,6 +817,8 @@ func prompt()->String:
 		return k[4]+" / Y   ·   "+action
 	if campaign.nearby_prompt()!="":return campaign.nearby_prompt()
 	if venues.inside>=0:
+		var item:int=sim.shelf()
+		if item>=0:return k[4]+" / Y  ·  "+sim.product(item)+"  −%d CR"%sim.price(item)
 		if venues.at_home:return k[4]+" / Y   ·   "+campaign.tr2("Casa y descanso","Casa i descans")+"    "+k[5]+"   ·   "+campaign.tr2("Salir","Sortir")
 		var action:=campaign.tr2(k[4]+" / Y   Servicio     "+k[5]+"   Salir",k[4]+" / Y   Servei     "+k[5]+"   Surt")
 		if campaign.echoes.at(venues.inside)>=0:return action+"     J   Ecos"
@@ -833,6 +835,8 @@ func prompt()->String:
 		if absf(car_speed)>1.3:return "Reduce la velocidad para salir"
 		return k[4]+" / Y  ·  Salir del vehículo"
 	if character.position.distance_to(car.position)<3.7:return k[4]+" / Y  ·  Entrar al vehículo"
+	var neighbor:int=sim.street_person()
+	if neighbor>=0:return k[4]+" / Y  ·  "+sim.name_of(neighbor)
 	return ""
 func _unhandled_input(event:InputEvent)->void:
 	if loading:return
@@ -847,6 +851,7 @@ func _unhandled_input(event:InputEvent)->void:
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not driving and not paused:
 		yaw-=event.relative.x*0.003;pitch=clampf(pitch+prefs.vertical()*event.relative.y*0.002,0.10,0.75)
 func _physics_process(dt:float)->void:
+	if landscape and (paused or film.remaining>0 or town.life.bus!=null or town.rail_time>0):update_landscape()
 	if loading or not is_instance_valid(car):return
 	if town.life.bus!=null:
 		town.life.advance_bus(dt)
@@ -943,6 +948,7 @@ func _physics_process(dt:float)->void:
 	campaign.tick(dt)
 	if vehicle_kind in [6,7]:car.get_node("Rider").visible=driving
 	update_marker();update_camera(dt)
+	if use_landscape or landscape:update_landscape()
 	clock+=dt
 	if clock>0.4:clock=0;update_street();route();city.refresh_movement(active_position(),quality)
 	city.advance_detail()
@@ -1000,7 +1006,7 @@ func drive(dt:float)->void:
 			steer*=0.32
 		elif absf(target)>absf(car_speed) and sim.valley.traction:
 			rate*=1.0-minf(0.65,puddle*0.48+skid.length()*0.12)
-	if sim.active(2):
+	if sim.active(2) or use_landscape or sim.active(1):
 		var grade:float=sim.road.Terrain.grade(car.position,-car.basis.z)
 		rate=sim.road.slope_rate(rate,grade,target-car_speed)
 	car_speed=move_toward(car_speed,target,rate*dt)
@@ -1082,7 +1088,10 @@ func interact()->bool:
 		campaign.tell(campaign.tr2("Vas a pie. Cambia de modo con J para cancelar.","Vas a peu. Canvia de mode amb J per cancel·lar."))
 		return false
 	if venues.inside>=0:
-		venues.service(venues.inside)
+		var item:int=sim.shelf()
+		if item>=0:sim.counter(item)
+		elif sim.active(1) and sim.present()>=0 and character.position.distance_to(venues.address(venues.inside)+Vector3(1.7,0,-0.6))<1.45:menu.open("friends")
+		else:venues.service(venues.inside)
 		return true
 	if driving:
 		if absf(car_speed)>1.3:return false
@@ -1098,7 +1107,10 @@ func interact()->bool:
 		patrol.start(red.position,1)
 	if character.position.distance_to(car.position)>3.7:
 		var candidate:=nearby_motor()
-		if candidate.is_empty():return false
+		if candidate.is_empty():
+			if sim.street_person()<0:return false
+			menu.open("friends")
+			return true
 		take_motor(candidate)
 	driving=true;character.hide();character.collision_layer=0;character.collision_mask=0;character.velocity=Vector3.ZERO;yaw=car.rotation.y
 	if campaign.mode==0 and stage==0:stage=1
@@ -1445,3 +1457,38 @@ func self_test()->void:
 	for i in 2:DirAccess.remove_absolute(ProjectSettings.globalize_path(disk.slot(i)))
 	await drain_audio()
 	print("LG404_QA %d/%d passed"%[checks-failures,checks]);get_tree().quit(0 if failures==0 else 1)
+
+var landscape:Control
+var use_landscape:=false
+var original_mask:=0
+func toggle_landscape()->void:
+	if not sim.road.Terrain.available():
+		menu.message=campaign.tr2("Faltan datos de altura","Falten dades d’altitud")
+		menu.open("map")
+		return
+	use_landscape=not use_landscape
+	menu.close()
+	update_landscape()
+
+func update_landscape()->void:
+	var outside:bool=use_landscape and not paused and venues.inside<0 and not patrol.level and film.remaining<=0 and town.life.bus==null and town.rail_time<=0 and not sim.active(3) and camera_mode!=2
+	if not outside:
+		if landscape:
+			cam.cull_mask=original_mask
+			landscape.hide()
+			landscape.vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
+			if not use_landscape:
+				landscape.queue_free()
+				landscape=null
+		return
+	if not landscape:
+		original_mask=cam.cull_mask
+		landscape=preload("res://live_world.gd").new()
+		hud.get_parent().add_child(landscape)
+		hud.get_parent().move_child(landscape,0)
+		landscape.start(self)
+	else:
+		landscape.show()
+		landscape.vp.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+		landscape.sync_view()
+	cam.cull_mask=0

@@ -467,6 +467,7 @@ func save()->bool:
 	values["shift"]=game.town.progress()
 	values["living"]=game.town.life.snapshot()
 	values["simulation"]=game.sim.d
+	values["stop90"]=game.sim.stop_snapshot()
 	values["valley"]=game.sim.valley.snapshot()
 	values["prefs"]=game.prefs.snapshot()
 	for key in values:cfg.set_value("life",key,values[key])
@@ -533,6 +534,7 @@ func restore()->void:
 	game.prefs.restore(best.get_value("life","prefs",{}))
 	game.touch=best.get_value("life","touch",game.touch)
 	restore_route(best)
+	game.sim.resume_stop(best.get_value("life","stop90",{}))
 
 # Save a known stop, never a raw player transform or an interior coordinate.
 func restore_route(cfg:ConfigFile)->void:

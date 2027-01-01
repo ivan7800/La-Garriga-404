@@ -1,6 +1,16 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.80.1 · Living World & Realism**
+**El precio del silencio · Godot 4.8 · Alpha 0.90.0 · Unified Living World**
+
+## Alpha 0.90.0 · Unified Living World
+
+**Vida libre → J → Mi barrio · Relieve → Relieve en partida** activa la vista opcional. También está en Mapa y GPS. Camina o conduce con los controles habituales. El reloj, el tráfico, los destinos, el combustible y las compras siguen en la partida. Los puntos dorados siguen el GPS. En interiores, alertas, escenas, transporte público y cámara 2 vuelve la vista habitual. El recorrido panorámico anterior sigue en Relieve 3D · Vallès.
+
+Alquila una habitación en Casa y recibos, marca el Hostal dels Pins y entra con H. E descansa seis horas. Desde la habitación, Casa y recibos → Mercat · GPS permite salir con la ruta marcada. En el Mercat de Caselles (7–22 h) acércate a la estantería izquierda y usa E o Y para comprar el producto indicado. En la calle, cuando aparezca el nombre de un vecino junto al botón de acción, pulsa E o Y para conversar o atender su petición. El encuentro cuenta también para el límite diario del local.
+
+Vida libre recuerda paradas seguras a pie y el aparcamiento del coche azul activo. Si el local está cerrado al cargar, se intenta recuperar la entrada. Se descartan ubicaciones ocupadas o fuera del distrito. Las partidas anteriores siguen siendo válidas.
+
+El relieve proyecta el juego sobre altitudes aproximadas y la pendiente afecta a la aceleración. Las colisiones de la partida mantienen la base plana. La vista simplifica mobiliario y personajes. La prueba qa_world.gd usa posiciones preparadas para los locales, conducción con acelerador y recarga de escena. Falta medir la fluidez en equipos físicos.
 
 ## Alpha 0.80.1 · Living World & Realism
 

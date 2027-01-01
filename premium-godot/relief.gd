@@ -3,6 +3,7 @@ extends Control
 const CELLS:=28.54
 const SCALE:=1.0
 var faces:=PackedVector3Array()
+var live:=false
 var collidable:=true
 const ROUTE:=[0,3,15,1,2,27,11,0]
 static var dem:Array
@@ -57,7 +58,7 @@ func pair(a:Array,add:=0.0)->Vector3:return point(a[0],a[1],add)
 func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 	var n:=(c-a).cross(b-a).normalized()
 	if n.y<0:n=-n
-	if collidable:
+	if collidable and not live:
 		faces.append(a)
 		faces.append(b)
 		faces.append(c)
@@ -123,7 +124,7 @@ func geometry(data:Dictionary)->ArrayMesh:
 			if track.point_count>0:
 				var previous:=track.get_point_position(track.point_count-1)
 				if previous.distance_to(pos)<0.2:continue
-				strip(previous,pos,2.1,Color("ffd33f"),1.35)
+				if not live:strip(previous,pos,2.1,Color("ffd33f"),1.35)
 			track.add_point(pos)
 	surface.index()
 	return surface.commit()

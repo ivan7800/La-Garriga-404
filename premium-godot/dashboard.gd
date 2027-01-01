@@ -296,6 +296,7 @@ func radio_status()->String:
 	var now:String="FM "+str(fm.STATIONS[c.station][0])+" MHz\n"+fm.name_for(c.station)+"\n\n"+status+"\n"+fm.credit()
 	if c.station==11:
 		now+="\n\n%02d:%02d · "%[int(g.climate.hour),int(fmod(g.climate.hour,1.0)*60)]+g.climate.status()
+		if g.sim.active(1):now+="\n"+g.sim.Events.name_for(g.sim.d.day,c.ca)
 	return now
 func tune(i:int)->void:
 	message=c.upgrade(i)

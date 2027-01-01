@@ -23,6 +23,7 @@ func _init()->void:
 func reset()->void:
 	d={}
 	for key in LIMITS:d[key]=0
+	for key in STALL_LIMITS:d[key]=0
 	d.day=1
 	d.needs=1
 	d.vitals=[85.0,90.0,92.0,95.0,85.0]
@@ -52,7 +53,11 @@ func restore(raw:Variant)->void:
 		for v in list:
 			if v is not int and (key!="vitals" or v is not float):return
 			if not is_finite(v) or v<0 or v>spec[1]:return
-	for key in d:d[key]=raw[key]
+	for key in d:
+		if STALL_LIMITS.has(key):
+			var saved:Variant=raw.get(key,0)
+			if saved is int and saved>=0 and saved<=STALL_LIMITS[key]:d[key]=saved
+		else:d[key]=raw[key]
 	if g.campaign.mode!=3:d.kind=0
 	if d.kind==3:g.menu.pinned=101
 func active(kind:int)->bool:return g.campaign.mode==3 and d.kind==kind
@@ -130,22 +135,24 @@ func status()->String:
 func need_names()->Array:
 	return [t("Saciedad","Sacietat"),t("Hidratación","Hidratació"),t("Descanso","Descans"),t("Higiene","Higiene"),t("Calma","Calma")]
 func before()->Array:return [d.duplicate(true),g.campaign.cash,g.climate.hour]
-func finish(old:Array,delta:int,id:String,msg:String="")->void:
+func finish(old:Array,delta:int,id:String,msg:String="")->bool:
 	var c=g.campaign
 	if c.money()+delta<0:msg=t("Saldo insuficiente","Saldo insuficient")
 	else:
 		c.cash+=delta
 		if c.save():
 			refresh_room()
+			if id=="stall80" and g.venues.inside==35:display_stall(g.venues.sets[35])
 			g.menu.message=msg+("  %+d CR"%delta if delta else "")
 			g.menu.open(id)
-			return
+			return true
 		msg=t("Error al guardar","Error en desar")
 	d=old[0]
 	c.cash=old[1]
 	g.climate.hour=old[2]
 	g.menu.message=msg
 	g.menu.open(id)
+	return false
 func consume(i:int)->void:
 	if not active(1) or not d.stock[i]:return
 	var old:=before()
@@ -321,7 +328,11 @@ func page(id:String)->void:
 			summary+=t("Forma física","Forma física")+"    %d/20"%d.skill
 			panel(calendar()+"  ·  "+g.climate.status(),summary,t("Recibos","Rebuts")+"  %d CR    /    "%d.debt+t("Entrena en el gimnasio. Duerme en el hostal. Con menos de 15 % caminarás más despacio.","Entrena al gimnàs. Dorm a l’hostal. Amb menys del 15 % caminaràs més lent."))
 			return
+		"stall80":
+			stall_page()
+			return
 		"bag50":
+			m.btn(t("Mi puesto · Mercat","La meva parada · Mercat"),m.open.bind("stall80"))
 			var names:=[t("Bocadillo","Entrepà"),t("Agua","Aigua"),t("Jabón","Sabó")]
 			for i in 3:
 				if d.stock[i]>0:m.btn(t("Usar","Usa")+" · "+names[i]+" × %d"%d.stock[i],consume.bind(i))
@@ -331,7 +342,7 @@ func page(id:String)->void:
 			else:
 				m.btn("Mercat · GPS",gps.bind(35))
 				m.btn("Botiga · GPS",gps.bind(1))
-			m.btn("Gimnàs · GPS",gps.bind(19))
+			if g.venues.inside not in [1,35]:m.btn("Gimnàs · GPS",gps.bind(19))
 			panel(t("Provisiones","Provisions"),t("Compra dentro del mercado o la tienda. Los sábados cada artículo cuesta 2 CR menos. Puedes llevar nueve unidades de cada producto.","Compra dins del mercat o la botiga. Els dissabtes cada article costa 2 CR menys. Pots dur nou unitats de cada producte."),calendar())
 		"bills":
 			if d.debt:m.btn(t("Pagar recibos","Paga rebuts"),finance.bind("pay"))
@@ -498,3 +509,98 @@ func eat(i:int)->void:
 	d.vitals[1]=minf(100,d.vitals[1]+[0,25,60][i])
 	d.vitals[4]=minf(100,d.vitals[4]+10)
 	finish(old,-[9,15,24][i],"weekend")
+
+# A stall trades once per calendar day. All financial state lives in the
+# existing simulation save. Customers buy from their own household budget.
+const STALL_LIMITS:={"permit":1,"crates":36,"sold_day":999999,"sold":36,"revenue":720,"customers":46}
+func market_event()->int:
+	if d.day%7==6:return 1
+	if g.climate.wetness>0.45:return 2
+	return 3 if d.day%5==0 else 0
+func buyers(price_cr:int)->Array:
+	var ids:=[]
+	var event:=market_event()
+	for i in N:
+		var bid:int=7+(i*7+d.day*11)%8+int(d.bond[i]/3)+int(valley.mood[i]/40)
+		bid+=[0,2,-2,1][event]
+		if price_cr>bid or valley.savings[i]<price_cr:continue
+		if event!=1 and (d.day+i)%3!=0:continue
+		ids.append(i)
+	return ids
+func trade_stall(cost:int)->void:
+	if not active(1) or g.venues.inside!=35 or not g.venues.is_open(35):return
+	var old:=before()
+	match cost:
+		0:
+			if d.permit:return
+			d.permit=1
+			finish(old,-180,"stall80")
+		1:
+			if not d.permit or d.crates>24:return
+			d.crates+=12
+			finish(old,-72,"stall80")
+		9,12,15:
+			if not d.permit or d.sold_day==d.day or not d.crates:return
+			var people:=buyers(cost)
+			var count:=mini(d.crates,people.size())
+			if count==0:return
+			var previous:Array=valley.savings.duplicate()
+			for i in count:
+				var buyer:int=people[i]
+				valley.savings[buyer]-=cost
+			d.crates-=count
+			d.sold_day=d.day
+			d.sold=count
+			d.revenue=count*cost
+			d.customers=people.size()
+			if not finish(old,d.revenue,"stall80"):valley.savings=previous
+func stall_page()->void:
+	var m=g.menu
+	var event:String=[t("Día normal","Dia normal"),t("Mercado de sábado","Mercat de dissabte"),t("Lluvia · menos demanda","Pluja · menys demanda"),t("Jornada gastronómica","Jornada gastronòmica")][market_event()]
+	var line:=t("Fruta local · Coste 6 CR por caja","Fruita local · Cost 6 CR per caixa")+"\n"
+	line+=t("Cajas","Caixes")+"  %d/36     ·     %d CR\n"%[d.crates,g.campaign.money()]
+	if d.sold_day:
+		line+=t("Última venta","Última venda")+"  %d / %d    ·    %+d CR\n"%[d.sold,d.customers,d.revenue-6*d.sold]
+	if g.venues.inside!=35:
+		m.btn("Mercat · GPS",gps.bind(35))
+		line+=t("Entra con H en el Mercat de Caselles.","Entra amb H al Mercat de Caselles.")
+	elif not g.venues.is_open(35):
+		line+=t("Cerrado hasta las 7 h.","Tancat fins a les 7 h.")
+	elif not d.permit:
+		m.btn(t("Licencia · 180 CR","Llicència · 180 CR"),trade_stall.bind(0))
+		line+=t("La licencia es un pago único.","La llicència és un pagament únic.")
+	else:
+		if d.crates<=24:m.btn(t("Comprar 12 cajas · 72 CR","Compra 12 caixes · 72 CR"),trade_stall.bind(1))
+		if d.sold_day==d.day:
+			line+=t("Venta cerrada hasta mañana.","Venda tancada fins demà.")
+		elif d.crates:
+			for price_cr in [9,12,15]:
+				var n:=mini(d.crates,buyers(price_cr).size())
+				if n:m.btn(t("Vender","Ven")+" %d × %d CR   ·   +%d CR"%[n,price_cr,n*(price_cr-6)],trade_stall.bind(price_cr))
+			line+=t("Elige precio. Se muestra el margen sin licencia.","Tria preu. Es mostra el marge sense llicència.")
+	m.btn(t("Volver","Torna"),m.open.bind("bag50"))
+	panel("Mercat de Caselles   /   "+event,line,t("Una venta al día. El ahorro, la amistad y el ánimo de los vecinos influyen en las compras.","Una venda al dia. L’estalvi, l’amistat i l’ànim dels veïns influeixen en les compres."))
+
+func display_stall(room:Node3D)->void:
+	var old:=room.get_node_or_null("FruitStand")
+	if old:
+		room.remove_child(old)
+		old.queue_free()
+	if not d.permit or not active(1):return
+	var display:=Node3D.new()
+	display.name="FruitStand"
+	room.add_child(display)
+	display.position=Vector3(0,0,-room.depth+3.18)
+	for i in 3:
+		var x:float=(i-1)*1.44
+		g.city.box(display,Vector3(1.34,0.12,0.66),Vector3(x,1.24,0),Color("815039"))
+		for j in 12:
+			if i*12+j>=d.crates:break
+			var fruit:=Vector3(x-0.44+(j%4)*0.29,1.39,-0.23+(j/4)*0.21)
+			g.city.oval(display,fruit,Vector3(0.13,0.13,0.11),Color(["ce4332","e1a236","9db447"][i]))
+	g.city.bake_parts(display,60)
+	var sign:=Label3D.new()
+	display.add_child(sign)
+	sign.position=Vector3(0,2.4,0)
+	sign.pixel_size=0.006
+	sign.text="FRUITA DEL VALLÈS    /    %d    ·    J"%d.crates

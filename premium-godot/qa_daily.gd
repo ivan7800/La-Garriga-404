@@ -33,10 +33,14 @@ func run()->void:
 	bad.bond=[0]
 	s.restore(bad)
 	check(s.d.kind==0 and s.d.bond.size()==46,"malformed social state rejected")
+	var legacy:=origin.duplicate(true)
+	for key in s.STALL_LIMITS:legacy.erase(key)
+	s.restore(legacy)
+	check(s.d==origin,"migrate pre-stall saves")
 	s.restore(origin)
 	for ca in [false,true]:
 		c.ca=ca
-		for id in ["modes","daily","friends","jobs50","offer50","bag50","bills","driving","beyond"]:
+		for id in ["modes","daily","friends","jobs50","offer50","bag50","stall80","bills","driving","beyond"]:
 			m.open(id)
 			check(m.row>0 and m.row<=8 and m.first!=null,id+" buttons "+str(ca))
 	c.ca=false
@@ -63,7 +67,30 @@ func run()->void:
 	s.buy(1)
 	s.consume(1)
 	check(s.d.stock[1]==1 and c.cash==funds-4 and s.d.vitals[1]==100,"groceries")
+	var capital:int=c.cash
+	var wallet_start:int=c.cash
+	c.cash=-g.credits
+	s.trade_stall(0)
+	check(not s.d.permit and c.money()==0,"licence rollback on insufficient funds")
+	c.cash=wallet_start
+	s.trade_stall(0)
+	s.trade_stall(0)
+	check(s.d.permit==1 and c.cash==capital-180,"single market licence")
+	s.trade_stall(1)
+	check(v.sets[35].has_node("FruitStand"),"stall visible indoors")
+	var clients:Array=s.buyers(9)
+	var wallet:int=s.valley.savings[clients[0]]
+	s.trade_stall(9)
+	var receipts:int=c.cash
+	check(s.d.sold==12 and s.d.crates==0 and receipts==capital-180-72+108,"stall settlement")
+	check(s.valley.savings[clients[0]]==wallet-9,"buyers pay from savings")
+	s.trade_stall(1)
+	s.trade_stall(15)
+	check(c.cash==receipts-72 and s.d.crates==12,"no duplicate daily sales")
 	v.leave()
+	s.trade_stall(1)
+	check(s.d.crates==12,"remote purchase denied")
+	funds=c.cash
 	g.climate.hour=13
 	g.character.position=v.SITES[3]
 	v.visit()
@@ -72,7 +99,7 @@ func run()->void:
 	check(person>=0 and is_instance_valid(s.resident),"resident present in venue")
 	s.social(person,1)
 	s.social(person,1)
-	check(s.d.bond[person]==2 and c.cash==funds-24,"one meeting per day")
+	check(s.d.bond[person]==2 and c.cash==funds-20,"one meeting per day")
 	v.leave()
 	g.character.position=v.SITES[36]
 	v.visit()
@@ -178,6 +205,17 @@ func run()->void:
 	var economy:Array=valley.snapshot().duplicate(true)
 	valley.simulate()
 	check(economy==valley.snapshot(),"single economy tick")
+	var named:=0
+	var moving:=0
+	g.climate.hour=10
+	for step in 18:g.population.advance(0.05)
+	for actor in g.population.actors:
+		if actor.has("journey") and not actor.journey.is_empty():
+			named+=1
+			var before_pos:Vector3=actor.body.position
+			g.population.advance(0.05)
+			if before_pos.distance_to(actor.body.position)>0.01:moving+=1
+	check(named>0 and moving>0,"visible residents follow scheduled routes")
 	var saved_hour:float=g.climate.hour
 	var saved_day:int=s.d.day
 	s.d.day=6
@@ -208,6 +246,8 @@ func run()->void:
 	check(valley.accepted==s.d.day,"meeting recorded")
 	v.leave()
 	s.choose(2)
+	g.population.advance(0.05)
+	check(not g.population.actors.any(func(a):return a.has("journey") or (a.has("tag") and a.tag.visible)),"detach resident routes on mode change")
 	g.driving=true
 	var road=s.road
 	check(road.slope_rate(7.5,0.1,10)<7.5 and road.slope_rate(7.5,-0.1,10)>7.5,"slope acceleration")
@@ -282,6 +322,22 @@ func run()->void:
 		high=maxf(high,y)
 	print("LG404_PROFILE ",low," ",high)
 	check(high-low>5 and high<700 and low>50,"nonflat local profile")
+	survey.toggle_free()
+	for k in 50:await physics_frame
+	check(survey.frontage.mesh!=null,"nearby facades built")
+	check(survey.explorer.is_on_floor(),"terrain capsule grounded")
+	var foot_start:Vector3=survey.explorer.position
+	Input.action_press("forward")
+	for k in 35:await physics_frame
+	Input.action_release("forward")
+	check(survey.walker_distance>0.4 and survey.explorer.position.distance_to(foot_start)>0.4,"physical walk")
+	survey.switch_vehicle()
+	Input.action_press("forward")
+	for k in 42:await physics_frame
+	Input.action_release("forward")
+	check(survey.motor and survey.walker_distance>1.0 and survey.explorer.is_on_floor(),"drive on relief")
+	survey.toggle_free()
+	check(not survey.free_mode and survey.nav[0].visible,"return panorama")
 	await process_frame
 	m.open("map")
 	await g.drain_audio()

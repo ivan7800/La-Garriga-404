@@ -124,6 +124,7 @@ func visit()->void:
 	room.install(game.city,i,i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)))
 	if i==11 and (game.town.home or game.sim.d.rent):game.sim.furnish(room)
 	sets[i]=room
+	if i==35:game.sim.display_stall(room)
 	if i>=35:
 		stamp(i)
 		var clerk:Node3D=game.campaign.actor(room.accent)

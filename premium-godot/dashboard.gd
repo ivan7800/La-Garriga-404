@@ -431,7 +431,7 @@ func open(id:String)->void:
 		"neighbours60":g.sim.valley.society()
 		"weekend","darts","film50":
 			g.sim.leisure(id)
-		"modes","mode_check","daily","bag50","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
+		"modes","mode_check","daily","bag50","stall80","bills","friends","jobs50","offer50","shift50","task50","driving","beyond":
 			g.sim.page(id)
 		"living","neighbour","sell_flat","sell_shop","arcade40","garage40","walk40":
 			g.town.life.page(id)

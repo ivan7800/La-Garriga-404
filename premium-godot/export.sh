@@ -147,7 +147,7 @@ mkdir -p "$root/dist/pwa"
 cp -R "$root/pwa/." "$root/dist/pwa/"
 (cd "$root/dist/downloads" && sha256sum Windows.zip Linux.zip LaGarriga-Setup-x64.exe LaGarriga-x86_64.AppImage > SHA256.txt)
 python3 "$root/packaging/stamp_pages.py" "$root/dist"
-cp smoke.cjs "$temp/"
+cp smoke.cjs "$root/DEVELOPMENT-STATE-404.json" "$temp/"
 cd "$temp"
 npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
 python3 -m http.server 8774 --bind 127.0.0.1 --directory "$root/dist" >server.log 2>&1 &

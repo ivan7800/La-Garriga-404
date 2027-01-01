@@ -27,6 +27,7 @@ static func load_real()->bool:
 	if not FileAccess.file_exists(path):return false
 	var data=JSON.parse_string(FileAccess.get_file_as_string(path))
 	if data is not Dictionary or data.get("version")!=1 or not is_equal_approx(float(data.get("cell",0)),CELLS):return false
+	if data.get("canonical_offset")!=[95.23,189.0]:return false
 	if data.get("coarse_bounds")!=[-75.0,-47.0,55.0,60.0] or data.get("detail_bounds")!=[-31.0,-23.0,13.0,30.0]:return false
 	if not valid_grid(data.get("coarse"),131,108) or not valid_grid(data.get("detail"),89,107):return false
 	real_dem=data

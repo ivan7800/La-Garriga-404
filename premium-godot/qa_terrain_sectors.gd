@@ -13,7 +13,8 @@ func run()->void:
 	survey.g=g
 	check(survey.available(),"DEM available")
 	check(survey.uses_real_data(),"actual ICGC terrain selected, not legacy fallback")
-	check(absf(survey.height(0,0)-251.4)<0.06,"georeferenced origin matches source sample")
+	check(survey.real_dem.get("canonical_offset")==g.city.data.origin,"ICGC grid uses the same recentered OSM spawn")
+	check(absf(survey.height(0,0)-251.1)<0.06,"georeferenced origin matches source sample")
 	var seam_ok:=true
 	for ix in range(-31,14):
 		var x:float=(ix+0.5)*survey.CELLS

@@ -15,6 +15,8 @@ COARSE=(-75,-47,55,60)
 DETAIL=(-31,-23,13,30)
 ORIGIN=(2.2866,41.685)
 SCALE=(83100,111195)
+# prepare_map.py recentres all OSM geometry on the playable spawn.
+SPAWN_OFFSET=(95.23,189.0)
 
 def compile_grid(src):
     ds=gdal.Open(str(src))
@@ -31,7 +33,7 @@ def compile_grid(src):
     if inv is None or max(abs(gt[1]),abs(gt[5]))>5.01: raise ValueError('Source resolution must be 5 m or finer')
     pixels=ds.ReadAsArray();nodata=ds.GetRasterBand(1).GetNoDataValue()
     def sample(x,z):
-        east,north,_=trans.TransformPoint(ORIGIN[0]+x/SCALE[0],ORIGIN[1]-z/SCALE[1])
+        east,north,_=trans.TransformPoint(ORIGIN[0]+(x+SPAWN_OFFSET[0])/SCALE[0],ORIGIN[1]-(z+SPAWN_OFFSET[1])/SCALE[1])
         px,py=gdal.ApplyGeoTransform(inv,east,north);px-=0.5;py-=0.5
         i,j=math.floor(px),math.floor(py)
         if i<0 or j<0 or i+1>=ds.RasterXSize or j+1>=ds.RasterYSize: raise ValueError(f'Outside raster: {x},{z}')
@@ -54,7 +56,7 @@ def compile_grid(src):
                 k=b+z//2-z0; i=a+x//2-x0;row[x]=(coarse[k][i]+coarse[k][i+1])/2
             elif x in (0,len(row)-1):
                 k=b+z//2-z0;i=a+x//2-x0;row[x]=(coarse[k][i]+coarse[k+1][i])/2
-    return {'version':1,'source':'ICGC MDT LiDAR Catalunya 5 m 2021–2023','source_url':'https://datacloud.icgc.cat/datacloud/model-elevacions-terreny/tif_unzip/model-elevacions-terreny-lidar-catalunya-5m-2021-2023.tif','license':'CC BY 4.0','source_crop_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'source_resolution_m':abs(gt[1]),'cell':CELL,'coarse_bounds':list(COARSE),'detail_bounds':list(DETAIL),'coarse':coarse,'detail':fine}
+    return {'version':1,'source':'ICGC MDT LiDAR Catalunya 5 m 2021–2023','source_url':'https://datacloud.icgc.cat/datacloud/model-elevacions-terreny/tif_unzip/model-elevacions-terreny-lidar-catalunya-5m-2021-2023.tif','license':'CC BY 4.0','source_crop_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'canonical_offset':list(SPAWN_OFFSET),'source_resolution_m':abs(gt[1]),'cell':CELL,'coarse_bounds':list(COARSE),'detail_bounds':list(DETAIL),'coarse':coarse,'detail':fine}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('output',type=Path);a=p.parse_args()

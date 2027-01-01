@@ -5,8 +5,8 @@ varying vec3 facing;
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 // Origin and axis scaling match tools/compile-osm.py and ICGC WMS crop.
 uniform sampler2D orthophoto : source_color, filter_linear_mipmap,repeat_disable;
-const vec2 ORTHO_MIN = vec2(-2140.5,-1341.38);
-const vec2 ORTHO_MAX = vec2(1569.7,1712.4);
+const vec2 ORTHO_MIN = vec2(-2235.73,-1530.38);
+const vec2 ORTHO_MAX = vec2(1474.47,1523.4);
 vec3 material_tile(vec2 uv,vec2 cell,float distance_m){
 	vec2 t=0.5*cell+0.006+0.488*fract(uv);
 	return textureLod(atlas,t,clamp(log2(max(1.0,distance_m*0.18)),0.0,3.0)).rgb;

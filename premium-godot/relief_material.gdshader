@@ -8,8 +8,8 @@ uniform sampler2D nature_atlas : source_color, filter_linear_mipmap;
 // ICGC, 2025 orthophoto. The bounds use the exact game local projection.
 uniform sampler2D orthophoto : source_color, filter_linear_mipmap, repeat_disable;
 uniform bool real_terrain = false;
-const vec2 ORTHO_MIN = vec2(-2140.5,-1341.38);
-const vec2 ORTHO_MAX = vec2(1569.7,1712.4);
+const vec2 ORTHO_MIN = vec2(-2235.73,-1530.38);
+const vec2 ORTHO_MAX = vec2(1474.47,1523.4);
 uniform float wetness : hint_range(0.0,1.0)=0.0;
 uniform float dusk : hint_range(0.0,1.0)=0.0;
 uniform float detail_strength : hint_range(0.0,1.0)=0.7;

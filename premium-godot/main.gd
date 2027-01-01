@@ -556,7 +556,10 @@ func _notification(what:int)->void:
 		return
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and not OS.has_feature("web") and is_node_ready() and not closing:
 		tour.finish(self)
-		if not test_mode:campaign.save()
+		if not test_mode and not campaign.save():
+			menu.message=campaign.tr2("No se pudo guardar. El juego sigue abierto.","No s'ha pogut desar. El joc continua obert.")
+			menu.open("pause")
+			return
 		await drain_audio()
 		get_tree().quit()
 

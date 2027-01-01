@@ -71,6 +71,9 @@ grep -q "LG404_EVENTS true" "$temp/events"
 XDG_DATA_HOME="$temp/mystery-archive-profile" timeout 90 "$editor" --headless -s res://qa_mystery_archive.gd 2>&1 | tee "$temp/mystery-archive"
 grep -q "LG404_MYSTERY_ARCHIVE true" "$temp/mystery-archive"
 ! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/mystery-archive" || exit 1
+XDG_DATA_HOME="$temp/release-safety-profile" timeout 90 "$editor" --headless -s res://qa_release_safety.gd 2>&1 | tee "$temp/release-safety"
+grep -q "LG404_RELEASE_SAFETY true" "$temp/release-safety"
+! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/release-safety" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"

@@ -86,17 +86,21 @@ func capture(i:int)->void:
 	open("capture")
 
 func change_option(key:String)->void:
+	var previous:Dictionary=g.prefs.snapshot()
 	if key=="reset":
 		g.prefs.letters=g.prefs.DEFAULT
 		g.prefs.apply()
 	elif key.is_valid_int():
 		var idx:=int(key)
+		if idx<0 or idx>=g.prefs.levels.size():return
 		g.prefs.levels[idx]=(g.prefs.levels[idx]+1)%5
 	else:g.prefs.set(key,not g.prefs.get(key))
-	save_options("bindings" if key=="reset" else "access")
+	save_options("bindings" if key=="reset" else "access",previous)
 
-func save_options(target:String)->void:
-	if not c.save():message=t("Error al guardar","Error en desar")
+func save_options(target:String,previous:Dictionary)->void:
+	if not c.save():
+		g.prefs.restore(previous)
+		message=t("No se guardaron los cambios. Opciones restauradas.","No s'han desat els canvis. Opcions restaurades.")
 	open(target)
 
 func _input(event:InputEvent)->void:
@@ -104,7 +108,9 @@ func _input(event:InputEvent)->void:
 		get_viewport().set_input_as_handled()
 		g.input_guard=3
 		if event.keycode==KEY_ESCAPE:open("bindings")
-		elif g.prefs.bind_key(binding,event.physical_keycode):save_options("bindings")
+		else:
+			var previous:Dictionary=g.prefs.snapshot()
+			if g.prefs.bind_key(binding,event.physical_keycode):save_options("bindings",previous)
 		return
 	if page!="" or not g.touch:return
 	if event is InputEventScreenTouch:
@@ -220,11 +226,23 @@ func choose_mode(i:int)->void:
 		return
 	if i!=c.mode:c.switch(i)
 	close()
+func save_and_continue()->void:
+	if c.save():
+		close()
+		g.note(t("Partida guardada","Partida desada"))
+	else:
+		message=t("No se pudo guardar. Conserva la partida abierta.","No s'ha pogut desar. Conserva la partida oberta.")
+		open("pause" if page=="pause" else "home")
+
 func slot(i:int)->void:
+	if i<1 or i>3:return
 	if i==g.profile:
 		close()
 		return
-	c.save()
+	if not c.save():
+		message=t("No se pudo guardar. No se ha cambiado de perfil.","No s'ha pogut desar. No s'ha canviat de perfil.")
+		open("slots")
+		return
 	Engine.set_meta("lg_profile",i)
 	g.get_tree().call_deferred("reload_current_scene")
 func launch_pilot()->void:
@@ -236,6 +254,8 @@ func launch_pilot()->void:
 	get_tree().change_scene_to_file("res://overdrive/pilot.tscn")
 
 func toggle(key:String)->void:
+	var previous:Dictionary=g.prefs.snapshot()
+	var old:=[c.ca,g.show_fps,g.ambience.muted,g.touch,c.radio,g.quality]
 	match key:
 		"ca":c.ca=not c.ca
 		"fps":
@@ -253,7 +273,16 @@ func toggle(key:String)->void:
 			g.prefs.render_profile=g.render_profile()
 			g.prefs.adaptive=not g.prefs.adaptive
 			g.apply_quality()
-	c.save()
+	if not c.save():
+		g.prefs.restore(previous)
+		c.ca=old[0]
+		g.show_fps=old[1]
+		g.ambience.muted=old[2]
+		g.touch=old[3]
+		c.radio=old[4]
+		g.quality=old[5]
+		if key in ["quality","adaptive"]:g.apply_quality()
+		message=t("No se guardaron los cambios. Opciones restauradas.","No s'han desat els canvis. Opcions restaurades.")
 	open("settings")
 var radio_back:="services"
 var radio_info:Label
@@ -261,18 +290,28 @@ func open_radio(back:String)->void:
 	radio_back=back
 	open("radio")
 func radio_select(i:int)->void:
+	if i<0 or i>=g.ambience.fm.STATIONS.size():return
+	var old:=[c.station,c.radio]
 	c.station=i
 	c.radio=true
-	g.ambience.select_station(i)
-	c.save()
+	if c.save():g.ambience.select_station(i)
+	else:
+		c.station=old[0]
+		c.radio=old[1]
+		message=t("No se guardó la emisora.","No s'ha desat l'emissora.")
 	open("radio")
 func radio_toggle()->void:
 	c.radio=not c.radio
-	c.save()
+	if not c.save():
+		c.radio=not c.radio
+		message=t("No se guardó la opción de radio.","No s'ha desat l'opció de ràdio.")
 	open("radio")
 func radio_volume(delta:int)->void:
-	g.prefs.levels[0]=clampi(g.prefs.levels[0]+delta,0,4)
-	c.save()
+	var previous:int=g.prefs.levels[0]
+	g.prefs.levels[0]=clampi(previous+delta,0,4)
+	if not c.save():
+		g.prefs.levels[0]=previous
+		message=t("No se guardó el volumen.","No s'ha desat el volum.")
 	open("radio")
 func radio_skip()->void:
 	if c.radio and not g.ambience.muted:g.ambience.fm.next_track()
@@ -377,7 +416,7 @@ func open(id:String)->void:
 			btn(t("El Passeig · 5 ambientes","El Passeig · 5 ambients"),open_tour)
 			btn(t("Opciones","Opcions"),open.bind("settings"))
 			btn(t("Controles","Controls"),open.bind("help"))
-			btn(t("Guardar y continuar","Desa i continua"),func():c.save();close())
+			btn(t("Guardar y continuar","Desa i continua"),save_and_continue)
 			if not OS.has_feature("web"):btn(t("Salir","Surt"),func():g._notification(NOTIFICATION_WM_CLOSE_REQUEST))
 			if id=="home":
 				row=8

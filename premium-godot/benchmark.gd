@@ -23,6 +23,10 @@ func run(g:Node3D,short:bool)->void:
 	g.patrol.stop()
 	var track:Curve3D=g.population.actors[0].curve
 	var length:=track.get_baked_length()
+	var args:=OS.get_cmdline_user_args()
+	var live:bool="--benchmark-live" in args
+	var phases:=PHASES.duplicate()
+	if live:phases[3]="turns"
 	var results:=[]
 	var span:=6 if short else 60
 	g.campaign.mode=3
@@ -32,7 +36,28 @@ func run(g:Node3D,short:bool)->void:
 	label.add_theme_font_size_override("font_size",24)
 	label.add_theme_constant_override("outline_size",6)
 	await g.get_tree().process_frame
-	for i in PHASES.size():
+	if live:
+		g.use_landscape=true
+		g.update_landscape()
+		await g.get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var view:Image=g.landscape.vp.get_texture().get_image()
+		var screen:Image=g.get_viewport().get_texture().get_image()
+		var colours:Dictionary={}
+		for x in range(0,view.get_width(),maxi(1,view.get_width()/16)):
+			for y in range(0,view.get_height(),maxi(1,view.get_height()/10)):
+				colours[view.get_pixel(x,y).to_html(false)]=true
+		if colours.size()<6 or screen.is_empty():
+			push_error("Live viewport did not render world")
+			await g.drain_audio()
+			g.get_tree().quit(4)
+			return
+		var capture:=OS.get_environment("LG_BENCH_CAPTURE")
+		if capture!="":
+			screen.save_png(capture)
+			view.save_png(capture.get_basename()+"-viewport.png")
+		print("LG404_LIVE_FRAME ",view.get_size()," colors=",colours.size())
+	for i in phases.size():
 		var times:=PackedFloat64Array()
 		var start:=Time.get_ticks_usec()
 		var last:=start
@@ -57,8 +82,8 @@ func run(g:Node3D,short:bool)->void:
 				g.cam.position=Vector3(1.9*sin(clock*0.25),2.6,72-clock*2.35)
 				g.cam.look_at(g.cam.position+Vector3(-0.2,-1.15,-7))
 			else:g.update_camera(0.1)
-			if i==3 and not g.patrol.level:g.patrol.start(p,3)
-			label.text="404    /    %s    ·    %d s    ·    %d FPS"%[PHASES[i],ceili(span-clock),Engine.get_frames_per_second()]
+			if i==3 and not live and not g.patrol.level:g.patrol.start(p,3)
+			label.text="404    /    %s    ·    %d s    ·    %d FPS"%[phases[i],ceili(span-clock),Engine.get_frames_per_second()]
 			await g.get_tree().process_frame
 			var now:=Time.get_ticks_usec()
 			var ms:=maxf(0.001,(now-last)/1000.0)
@@ -70,19 +95,20 @@ func run(g:Node3D,short:bool)->void:
 			g.city.avenue.view(g.cam,g.climate.wetness,false)
 			g.city.surfaces.set_shader_parameter("wet",g.climate.wetness)
 			g.city.surfaces.set_shader_parameter("dusk",1-g.climate.intensity)
-			g.city.refresh_detail(g.cam.position,g.quality)
+			if not live or "--benchmark-unbatched" in args:g.city.refresh_detail(g.cam.position,g.quality)
 			g.scenery.advance(dt)
 			g.population.advance(dt)
-			if i==3:g.patrol.advance(p,dt)
+			if i==3 and not live:g.patrol.advance(p,dt)
+			if live:g.update_landscape()
 			draws=maxi(draws,int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 			primitives=maxi(primitives,int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
 			nodes=maxi(nodes,g.get_tree().get_node_count())
 			objects=maxi(objects,int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)))
 		var row:=summarize(times)
-		row.merge({"stage":PHASES[i],"seconds":clock,"peak_static_bytes":OS.get_static_memory_peak_usage(),"max_draws":draws,"max_objects":objects,"max_primitives":primitives,"max_nodes":nodes,"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)})
+		row.merge({"stage":phases[i],"seconds":clock,"peak_static_bytes":OS.get_static_memory_peak_usage(),"max_draws":draws,"max_objects":objects,"max_primitives":primitives,"max_nodes":nodes,"video_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)})
 		results.append(row)
 		print("LG404_BENCH ",JSON.stringify(row))
-	var report:={"cpu":OS.get_processor_name(),"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scale_3d":g.get_viewport().scaling_3d_scale,"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
+	var report:={"live":live,"unbatched":"--benchmark-unbatched" in args,"live_resolution":str(g.landscape.vp.size) if live else "","cpu":OS.get_processor_name(),"engine":Engine.get_version_info().string,"renderer":RenderingServer.get_current_rendering_method(),"scale_3d":g.get_viewport().scaling_3d_scale,"platform":OS.get_name(),"gpu":RenderingServer.get_video_adapter_name(),"resolution":str(g.get_viewport().size),"quality":g.quality,"short":short,"display":DisplayServer.get_name(),"stages":results}
 	var prefix:="user://benchmark-404-"+str(int(Time.get_unix_time_from_system()))
 	var file:=FileAccess.open(prefix+".json",FileAccess.WRITE)
 	var csv:=FileAccess.open(prefix+".csv",FileAccess.WRITE)

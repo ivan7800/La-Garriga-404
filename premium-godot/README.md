@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.90.0 · Unified Living World · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.91.0 · Performance Revolution · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.91.0 · Performance Revolution
+
+La geometría de calles y el relieve proyectado se dividen en sectores de 240 m para descartar mallas fuera de cámara; se conservan las superficies y las colisiones. La vista de relieve usa la escala del perfil gráfico, evita dibujar la escena principal oculta y mantiene las copias visibles en lugar de ocultarlas y volver a mostrarlas en cada paso. El modo panorámico y las partidas guardadas siguen siendo compatibles.
+
+Pruebas: `qa_sectors.gd` verifica la paridad de triángulos, la resolución, la visibilidad y las transiciones. El comparador de CI ejecuta la escena plana y el relieve con y sin los cambios. La medición por software no certifica el rendimiento de equipos físicos.
 
 ## Alpha 0.90.0 · Unified Living World
 

@@ -39,6 +39,9 @@ var stops:=[]
 var label:Label
 var status:Label
 var surface:=SurfaceTool.new()
+var sectors=preload("res://geometry_sectors.gd").new()
+var sector_mode:=false
+var ground_meshes:Array[MeshInstance3D]=[]
 static func height(x:float,z:float)->float:
 	var px:=clampf(87.043+x/CELLS,0,142.99)
 	var py:=clampf(54.98+z/CELLS,0,118.99)
@@ -62,6 +65,9 @@ func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 		faces.append(a)
 		faces.append(b)
 		faces.append(c)
+	if sector_mode:
+		sectors.triangle(a*SCALE,b*SCALE,c*SCALE,color,n)
+		return
 	surface.set_color(color)
 	surface.set_normal(n)
 	for p in [a,b,c]:surface.add_vertex(p*SCALE)
@@ -114,6 +120,10 @@ func geometry(data:Dictionary)->ArrayMesh:
 		for k in range(0,ids.size(),3):
 			tri(top[ids[k]],top[ids[k+1]],top[ids[k+2]],Color("ca7751") if house.roof else Color("cca789"))
 	collidable=false
+	if live:
+		if sector_mode:return null
+		surface.index()
+		return surface.commit()
 	var graph:AStar3D=g.patrol.network
 	for k in ROUTE.size()-1:
 		stops.append(track.get_baked_length())
@@ -162,13 +172,16 @@ func setup(game:Node3D)->void:
 	screen.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(screen)
 	ground=MeshInstance3D.new()
+	sector_mode=live and not "--benchmark-unbatched" in OS.get_cmdline_user_args()
 	ground.mesh=geometry(g.city.data)
+	sector_mode=false
 	var mat:=StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo=true
 	mat.vertex_color_is_srgb=true
 	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
 	ground.material_override=mat
 	vp.add_child(ground)
+	if live and ground.mesh==null:ground_meshes=sectors.attach(ground,mat)
 	var sun:=DirectionalLight3D.new()
 	night=g.climate.hour<6 or g.climate.hour>=21
 	sun.rotation_degrees=Vector3(-39,-38,0)
@@ -194,6 +207,9 @@ func setup(game:Node3D)->void:
 		cam.environment.ambient_light_color=Color("97b3cd")
 		cam.environment.fog_light_color=Color("273751")
 	vp.add_child(cam)
+	if live:
+		print("LG404_LIVE_GEOMETRY sectors=",ground_meshes.size()," triangles=",sectors.triangles)
+		return
 	label=caption(34,24,30)
 	status=caption(34,72,21)
 	caption(34,596,16).text="© OpenStreetMap contributors   ·   Mapzen / EU-DEM · Copernicus / European Union   ·   DEM ≈ 29 m"

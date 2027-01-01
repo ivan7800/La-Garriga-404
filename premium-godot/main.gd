@@ -950,8 +950,12 @@ func _physics_process(dt:float)->void:
 	update_marker();update_camera(dt)
 	if use_landscape or landscape:update_landscape()
 	clock+=dt
-	if clock>0.4:clock=0;update_street();route();city.refresh_movement(active_position(),quality)
-	city.advance_detail()
+	if clock>0.4:
+		clock=0
+		update_street()
+		route()
+		if not landscape or not landscape.visible:city.refresh_movement(active_position(),quality)
+	if not landscape or not landscape.visible:city.advance_detail()
 func walk(dt:float)->void:
 	var pads:=Input.get_connected_joypads()
 	if not pads.is_empty():
@@ -1474,6 +1478,9 @@ func update_landscape()->void:
 	var outside:bool=use_landscape and not paused and venues.inside<0 and not patrol.level and film.remaining<=0 and town.life.bus==null and town.rail_time<=0 and not sim.active(3) and camera_mode!=2
 	if not outside:
 		if landscape:
+			if landscape.visible:
+				get_viewport().disable_3d=false
+				city.refresh_detail(active_position(),quality,2)
 			cam.cull_mask=original_mask
 			landscape.hide()
 			landscape.vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
@@ -1492,3 +1499,5 @@ func update_landscape()->void:
 		landscape.vp.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
 		landscape.sync_view()
 	cam.cull_mask=0
+	# The live view owns its SubViewport. Skip drawing even the main world sky.
+	if not "--benchmark-unbatched" in OS.get_cmdline_user_args():get_viewport().disable_3d=true

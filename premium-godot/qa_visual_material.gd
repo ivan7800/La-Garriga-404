@@ -13,6 +13,29 @@ func run()->void:
 	g.menu.close()
 	g.toggle_landscape()
 	var live=g.landscape
+	var original:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
+	var baseline=preload("res://city.gd").new()
+	baseline.data=original
+	baseline.clear_lanes() # Existing road-clearance adjustment, unchanged by heights.
+	var measured:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://data/building-heights.json"))
+	check(g.city.measured_buildings==measured.count and measured.count==1117,"LiDAR height measurements applied to 1117 buildings")
+	var preserved:=true
+	var consistent:=true
+	var changed:=0
+	for i in original.buildings.size():
+		var a:Dictionary=original.buildings[i]
+		var b:Dictionary=g.city.data.buildings[i]
+		if a.p!=b.p or a.id!=b.id or a.name!=b.name:preserved=false
+		var expected=float(measured.heights.get(str(a.id),{}).get("height",a.h))
+		if not is_equal_approx(float(b.h),expected):consistent=false
+		if a.h!=b.h:changed+=1
+		if a.name!="" and a.h!=b.h:preserved=false
+	baseline.avenue.halos.free()
+	baseline.avenue.free()
+	baseline.free()
+	check(preserved,"all existing adjusted footprints, IDs and named buildings preserved")
+	check(consistent and changed>1000,"shared city geometry uses actual height estimates")
+	check(g.city.height_signature==FileAccess.get_sha256("res://data/building-heights.json"),"height dataset identifies facade cache")
 	var counts:={}
 	for instance in live.ground_meshes:
 		var mesh:Mesh=instance.mesh

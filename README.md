@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.2 RC · Real World GEO**
+**El precio del silencio · Godot 4.8 · 0.99.3 RC · Real World Urban**
+
+## 0.99.3 RC · Real World Urban
+
+1.117 de 1.376 edificios jugables reciben estimaciones de altura a partir de modelos LiDAR oficiales ICGC de 1 m. Se preservan las huellas, la identidad y los edificios singulares o con altura declarada. Las fachadas siguen siendo interpretaciones artísticas; los interiores y misiones no cambian.
 
 ## 0.99.2 RC · Real World GEO
 

@@ -29,10 +29,11 @@ func run():
 				DirAccess.remove_absolute(path)
 				index.cells[cell.id]=false
 		if not lite:
+			index.height_signature=city.height_signature
 			index.shops=city.shop_frames
 			index.ornaments=city.ornaments
 			index.bays=city.bays
-		elif index.cells.size()!=city.chunks.size() or index.shops!=city.shop_frames:
+		elif index.cells.size()!=city.chunks.size() or index.shops!=city.shop_frames or index.height_signature!=city.height_signature:
 			quit(1)
 			return
 		city.free()

@@ -92,8 +92,30 @@ func refresh_detail(pos:Vector3,quality:int,budget:=-1)->void:
 	pending_detail.sort_custom(func(a,b):return pos.distance_squared_to(a.centre)<pos.distance_squared_to(b.centre))
 	advance_detail(pending_detail.size() if budget<0 else budget)
 
+# Derived measurements only replace generic shells, never coordinates or IDs.
+var measured_buildings:=0
+var height_signature:=""
+func apply_measured_heights()->void:
+	var path:="res://data/building-heights.json"
+	if not FileAccess.file_exists(path):return
+	var survey=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if survey is not Dictionary or survey.get("version")!=1 or survey.get("canonical_offset")!=data.origin:return
+	if survey.get("source_hashes",{}).get("city")!=FileAccess.get_sha256("res://data/city.json"):return
+	var values=survey.get("heights")
+	if values is not Dictionary or values.size()!=survey.get("count") or survey.get("total_buildings")!=data.buildings.size():return
+	for b in data.buildings:
+		if b.name!="" or HERITAGE.has(str(b.id)) or CIVIC.has(str(b.id)) or b.h!=6.2 or b.style not in ["urban","industrial"]:continue
+		var m=values.get(str(b.id))
+		if m is not Dictionary:continue
+		var h=float(m.get("height",0))
+		if not is_finite(h) or h<3.0 or h>25.0 or m.get("samples",0)<6 or m.get("coverage",0)<0.6:continue
+		b.h=h
+		measured_buildings+=1
+	if measured_buildings>0:height_signature=FileAccess.get_sha256(path)
+
 func build(initial_quality:=1, progressive:=false) -> void:
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://data/city.json"))
+	apply_measured_heights()
 	bounds = data.bounds
 	clear_lanes()
 	avenue.begin(self)
@@ -158,8 +180,11 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	var index:={}
 	if cached:
 		index=FileAccess.open(meta,FileAccess.READ).get_var()
-		ornaments=index.ornaments
-		bays=index.bays
+		# Never mix cached old-height window meshes with new measured shells.
+		cached=index is Dictionary and index.get("height_signature","")==height_signature
+		if cached:
+			ornaments=index.ornaments
+			bays=index.bays
 	for key in cells:
 		var id:="%d_%d"%[key.x,key.y]
 		solid=SurfaceTool.new()

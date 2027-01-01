@@ -15,6 +15,7 @@ const STATIONS:Array[Array]=[
 	["106.2","Chill 404","chill","Llums de Pluja"],
 	["107.7","Ràdio La Garriga 404","local","Butlletí del Vallès"]
 ]
+const SECOND_TITLES:=["Kilòmetre Zero","Ombra del Congost","La carretera de les vinyes","Circular Nord","Entre blocs","Finestra al Vallès","Neó a la C-17","Diumenge a l'estació","Última taula","Bosc de llum","Sota els til·lers"]
 const FADE:=0.55
 const MAX_PERSONAL:=100
 var station:=0
@@ -23,6 +24,7 @@ var secondary:AudioStreamPlayer
 var rng:=RandomNumberGenerator.new()
 var playlist:Array[Dictionary]=[]
 var last_track:={}
+var remaining:Dictionary={}
 var active_track:={}
 var fade:=1.0
 var gain:=0.0
@@ -53,11 +55,17 @@ func tracks(id:int)->Array[Dictionary]:
 	var builtin:="res://radio/"+str(row[2])+".ogg"
 	if ResourceLoader.exists(builtin):
 		list.append({"path":builtin,"title":row[3],"credit":"404 Studio · locució fictícia bilingüe" if id==11 else "404 Studio · audio original generado para el juego","personal":false})
+	if id<11:
+		var second:="res://radio/"+str(row[2])+"-02.ogg"
+		if ResourceLoader.exists(second):
+			list.append({"path":second,"title":SECOND_TITLES[id],"credit":"404 Studio · audio original generado para el juego","personal":false})
 	if id==11:
 		if ResourceLoader.exists("res://radio/local-bulletin.ogg"):
 			list.append({"path":"res://radio/local-bulletin.ogg","title":"Butlletí: vida al Vallès","credit":"404 Studio · locució fictícia bilingüe","personal":false})
 		if ResourceLoader.exists("res://radio/med.ogg"):
 			list.append({"path":"res://radio/med.ogg","title":"Sol a la Doma · Ràdio local","credit":"404 Studio · música original","personal":false})
+		if ResourceLoader.exists("res://radio/med-02.ogg"):
+			list.append({"path":"res://radio/med-02.ogg","title":"Finestra al Vallès · Ràdio local","credit":"404 Studio · música original","personal":false})
 
 	if not OS.has_feature("web"):
 		var folder:=paths(id)
@@ -77,17 +85,32 @@ func audio_file(item:Dictionary)->AudioStream:
 	return ResourceLoader.load(item.path,"AudioStream",ResourceLoader.CACHE_MODE_IGNORE) as AudioStream
 func choose_item()->Dictionary:
 	var previous:String=str(last_track.get(station,""))
-	var options:=playlist.filter(func(row):return row.path!=previous)
-	if options.is_empty():options=playlist.duplicate()
-	while not options.is_empty():
-		var index:=rng.randi_range(0,options.size()-1)
-		var item:Dictionary=options[index]
-		options.remove_at(index)
-		var stream:=audio_file(item)
-		if stream==null:continue
-		item=item.duplicate()
-		item["stream"]=stream
-		return item
+	var pool:Array=remaining.get(station,[])
+	# One complete shuffled cycle before repeating. The first entry in a new
+	# cycle cannot equal the previous track when alternatives are available.
+	pool=pool.filter(func(path):return playlist.any(func(row):return row.path==path))
+	if pool.is_empty():
+		for row in playlist:pool.append(row.path)
+	remaining[station]=pool
+	var attempted:Dictionary={}
+	for cycle in 2:
+		while not pool.is_empty():
+			var options:=pool.filter(func(path):return path!=previous)
+			if options.is_empty():options=pool.duplicate()
+			var path:String=options[rng.randi_range(0,options.size()-1)]
+			pool.erase(path)
+			attempted[path]=true
+			var matches:=playlist.filter(func(row):return row.path==path)
+			if matches.is_empty():continue
+			var item:Dictionary=matches[0]
+			var stream:=audio_file(item)
+			if stream==null:continue
+			item=item.duplicate()
+			item["stream"]=stream
+			return item
+		# A broken personal file must not silence an otherwise playable station.
+		for row in playlist:
+			if not attempted.has(row.path):pool.append(row.path)
 	return {}
 func tune(id:int,play_now:=false)->void:
 	id=clampi(id,0,STATIONS.size()-1)
@@ -135,6 +158,9 @@ func tick(dt:float,audible:bool,target_db:float,interference:=false)->void:
 		if primary.stream!=null and not primary.playing:primary.play()
 		primary.stream_paused=false
 		if retiring:secondary.stream_paused=false
+		# Start the next piece before the previous ends for an actual song-to-song fade.
+		if not retiring and primary.playing and primary.stream!=null and playlist.size()>1 and primary.stream.get_length()>FADE*3 and primary.get_playback_position()>=primary.stream.get_length()-FADE:
+			next_track()
 	var target:=db_to_linear(target_db) if enabled else 0.0
 	gain=move_toward(gain,target,dt*maxf(0.2,target)/0.28)
 	signal_gain=move_toward(signal_gain,0.28 if interference else 1.0,dt*1.6)
@@ -152,6 +178,7 @@ func tick(dt:float,audible:bool,target_db:float,interference:=false)->void:
 		if retiring:secondary.stream_paused=secondary.playing
 func rescan()->void:
 	playlist=tracks(station)
+	remaining.erase(station)
 	no_tracks=false
 func stop_all()->void:
 	active_track={}

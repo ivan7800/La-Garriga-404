@@ -37,7 +37,7 @@ Section
   CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.97.lnk" "$INSTDIR\LaGarriga.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayName" "La Garriga Vice 404 - Alpha 0.97"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayVersion" "0.97.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayVersion" "0.97.1"
 SectionEnd
 Section "Uninstall"
   SetShellVarContext current

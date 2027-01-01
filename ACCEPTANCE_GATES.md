@@ -72,3 +72,8 @@ Doce comprobaciones de liquidación diaria, saldo/recibos/préstamo, abonos parc
 ## Living Calendar · 0.97.0
 
 Cuatro eventos ficticios recurrentes, trece comprobaciones de horario, rutas de vecinos, asistencia única, costes, migración, guardado, menú bilingüe y texto de radio local. Siguen pendientes variedad de acontecimientos, participación física humana y locución dinámica.
+
+
+## Radio Expansion · 0.97.1
+
+Catálogo de 22 composiciones originales y dos locuciones bilingües; 31 min 6 s de contenido único. Se comprueba cada tema, el ciclo completo sin repetición, reescaneo, fundido, volumen y biblioteca personal. Escucha humana, catálogo completo de 220 composiciones y programación hablada dinámica siguen pendientes.

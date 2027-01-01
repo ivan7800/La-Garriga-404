@@ -14,16 +14,29 @@ func run()->void:
 		radio.tick(0.7,true,-11)
 		var clip:AudioStream=radio.primary.stream
 		check(clip is AudioStreamOggVorbis and clip.get_length()>70.0,"station %d stream"%i)
-		check(radio.title()==radio.STATIONS[i][3],"title %d"%i)
+		check(radio.playlist.size()==2 and radio.title() in [radio.STATIONS[i][3],radio.SECOND_TITLES[i]],"two original pieces with valid title %d"%i)
+		var first:String=radio.title()
+		radio.next_track()
+		check(radio.title()!=first and radio.primary.stream.get_length()>70.0,"second distinct track %d"%i)
+		radio.tick(0.7,true,-11)
 	radio.tune(11,true)
 	radio.tick(0.7,true,-11)
-	check(radio.playlist.size()==3 and radio.primary.stream!=null,"local station has two bilingual bulletins and music")
+	check(radio.playlist.size()==4 and radio.primary.stream!=null,"local station has two bilingual bulletins and two music tracks")
+	var seen:Dictionary={radio.active_track.path:true}
+	for k in 3:
+		radio.next_track()
+		seen[radio.active_track.path]=true
+		radio.tick(0.7,true,-11)
+	check(seen.size()==4,"complete local station cycle without repeats")
+	var last:String=radio.active_track.path
+	radio.next_track()
+	check(radio.active_track.path!=last,"new cycle does not repeat last track")
 	var personal:=ProjectSettings.globalize_path(radio.paths(0))
 	check(radio.create_folders(),"personal directories")
 	check(DirAccess.copy_absolute(ProjectSettings.globalize_path("res://radio/retro.ogg"),personal.path_join("my-original-test.ogg"))==OK,"personal file")
 	radio.tune(0,true)
 	radio.rescan()
-	check(radio.playlist.size()==2,"built-in plus personal")
+	check(radio.playlist.size()==3,"two built-in plus personal")
 	var before:String=str(radio.active_track.path)
 	radio.next_track()
 	check(radio.active_track.path!=before,"avoid immediate repeat")

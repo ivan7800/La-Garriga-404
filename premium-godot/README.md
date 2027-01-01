@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.97.0 · Living Calendar · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.97.1 · Radio Expansion · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.97.1 · Radio Expansion
+
+11 composiciones adicionales originales de 90 segundos: 22 piezas instrumentales y dos boletines ficticios bilingües en las 12 emisoras offline (31 min 6 s de contenido único). La selección recorre cada catálogo antes de repetir, con fundido también entre piezas consecutivas. Se mantienen los índices FM y la biblioteca personal. Más detalles en [RADIO-ENGINE-404](../RADIO-ENGINE-404.md).
 
 ## Alpha 0.97.0 · Living Calendar
 

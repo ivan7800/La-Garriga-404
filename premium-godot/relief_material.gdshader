@@ -5,6 +5,11 @@ varying vec3 world_normal;
 varying vec4 surface_color;
 uniform sampler2D urban_atlas : source_color, filter_linear_mipmap;
 uniform sampler2D nature_atlas : source_color, filter_linear_mipmap;
+// ICGC, 2025 orthophoto. The bounds use the exact game local projection.
+uniform sampler2D orthophoto : source_color, filter_linear_mipmap, repeat_disable;
+uniform bool real_terrain = false;
+const vec2 ORTHO_MIN = vec2(-2140.5,-1341.38);
+const vec2 ORTHO_MAX = vec2(1569.7,1712.4);
 uniform float wetness : hint_range(0.0,1.0)=0.0;
 uniform float dusk : hint_range(0.0,1.0)=0.0;
 uniform float detail_strength : hint_range(0.0,1.0)=0.7;
@@ -30,6 +35,17 @@ void fragment(){
     float rough=0.88;
     float spec=0.25;
     if(kind==1){ // grass and earth
+        if(real_terrain){
+            vec2 uv=(world_pos.xz-ORTHO_MIN)/(ORTHO_MAX-ORTHO_MIN);
+            vec2 edged=min(uv,vec2(1.0)-uv);
+            float coverage=smoothstep(0.0,0.018,min(edged.x,edged.y));
+            if(coverage>0.0){
+                vec3 photo=texture(orthophoto,clamp(uv,vec2(0.0),vec2(1.0))).rgb;
+                // Blend out close-range pixelization; roads and roofs are separate meshes.
+                float aerial=mix(0.43,0.87,smoothstep(20.0,155.0,distance_m));
+                c=mix(c,photo*1.12,coverage*aerial);
+            }
+        }
         if(detail>0.001)c=micro(c,tile(nature_atlas,world_pos.xz/3.5,vec2(0.0,0.0),distance_m),vec3(0.42,0.43,0.28),detail*0.65);
         rough=0.94-wetness*0.13;
     }else if(kind==2){ // asphalt

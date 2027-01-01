@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.1 RC · Living World**
+**El precio del silencio · Godot 4.8 · 0.99.2 RC · Real World GEO**
+
+## 0.99.2 RC · Real World GEO
+
+Relieve oficial LiDAR ICGC 2021–2023 (origen de datos de 5 m, malla de 14,27 m en la zona jugable) y ortofoto ICGC 2025 georreferenciada. Colisión y renderizado comparten el relieve; se mantiene la geometría urbana y las partidas. Los edificios no son reconstrucciones fotogramétricas. [Datos, atribución y límites](REAL-WORLD-404.md).
 
 ## 0.99.1 RC · Colisiones urbanas sobre el relieve
 

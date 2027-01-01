@@ -12,6 +12,29 @@ func run()->void:
 	var survey=preload("res://relief.gd").new()
 	survey.g=g
 	check(survey.available(),"DEM available")
+	check(survey.uses_real_data(),"actual ICGC terrain selected, not legacy fallback")
+	check(absf(survey.height(0,0)-251.4)<0.06,"georeferenced origin matches source sample")
+	var seam_ok:=true
+	for ix in range(-31,14):
+		var x:float=(ix+0.5)*survey.CELLS
+		for iz in [-23,30]:
+			var z:float=iz*survey.CELLS
+			if absf(survey.height(x,z-0.001)-survey.height(x,z+0.001))>0.005:seam_ok=false
+	for iz in range(-23,31):
+		var z:float=(iz+0.5)*survey.CELLS
+		for ix in [-31,13]:
+			var x:float=ix*survey.CELLS
+			if absf(survey.height(x-0.001,z)-survey.height(x+0.001,z))>0.005:seam_ok=false
+	check(seam_ok,"stitched detail region has no elevation discontinuities")
+	var r:Dictionary=survey.real_dem
+	var max_delta:=0.0
+	for z in range(-22,30):
+		for x in range(-30,13):
+			var coarse:float=survey.sample_triangle(r.coarse,x+0.5+75,z+0.5+47)
+			var detailed:float=survey.height((x+0.5)*survey.CELLS,(z+0.5)*survey.CELLS)
+			max_delta=maxf(max_delta,absf(coarse-detailed))
+	check(max_delta>0.5,"fine samples add real elevation detail")
+	print("LG404_REAL_DEM detail delta ",max_delta," m")
 	var geom=survey.geometry(g.city.data)
 	check(geom!=null and survey.faces.size()>80000,"source DEM and building collision geometry")
 	var sectors=preload("res://terrain_collision_sectors.gd").new()

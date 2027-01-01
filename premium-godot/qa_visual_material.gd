@@ -26,6 +26,14 @@ func run()->void:
 	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
 	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")
 	check(atlas.get_width()>=1024 and atlas.get_height()>=1024,"nature atlas full resolution")
+	var ortho:Texture2D=mat.get_shader_parameter("orthophoto")
+	check(ortho!=null and ortho.get_width()==2048 and ortho.get_height()==1686 and mat.get_shader_parameter("real_terrain"),"ICGC orthophoto active in relief")
+	check(g.city.surfaces.get_shader_parameter("orthophoto")==ortho,"same orthophoto reused in flat renderer")
+	var ground_tag:=false
+	for instance in g.city.ground_meshes:
+		for color in instance.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]:
+			if color.a<0.2:ground_tag=true
+	check(ground_tag,"only designated flat ground receives aerial colour")
 	var green=live.green
 	check(green.plants.size()>25 and green.plants.size()<=green.LIMIT,"bounded green polygons vegetation")
 	var safe:=true

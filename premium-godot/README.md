@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.1 RC · Living World · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.2 RC · Real World GEO · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.2 RC · Real World GEO
+
+Relieve oficial LiDAR ICGC 2021–2023 (origen de datos de 5 m, malla de 14,27 m en la zona jugable) y ortofoto ICGC 2025 georreferenciada. Colisión y renderizado comparten el relieve; se mantiene la geometría urbana y las partidas. Los edificios no son reconstrucciones fotogramétricas. [Datos, atribución y límites](../REAL-WORLD-404.md).
 
 ## 0.99.1 RC · Colisiones urbanas sobre el relieve
 

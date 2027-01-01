@@ -26,3 +26,11 @@ Audio original generado para este proyecto mediante Sound: 22 instrumentales y 2
 ## Mediterranean Visuals · 0.93.0
 
 `premium-godot/art/nature_materials.jpg`: atlas de cuatro materiales originales generado para este proyecto mediante ImageGen (tierra/vegetación, teja, piedra y lecho fluvial), convertido a JPEG de alta calidad y con mipmaps en la importación. No es una fotografía ni reconstrucción exacta de propiedades o edificios reales.
+
+## Real World GEO · 0.99.2
+
+© Institut Cartogràfic i Geològic de Catalunya (ICGC), modelo de elevaciones LiDAR 2021–2023 (5 m) y ortofoto territorial 2025 (25 cm en origen). Datos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); recorte, remuestreo, cuantización y representación derivados para el juego. No implica aval del ICGC.
+
+- [Modelo de elevaciones original](https://datacloud.icgc.cat/datacloud/model-elevacions-terreny/tif_unzip/model-elevacions-terreny-lidar-catalunya-5m-2021-2023.tif).
+- [Servicio oficial de ortofoto](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms), capa ortofoto_25cm_color_2025.
+- [Procedencia, parámetros y límites](REAL-WORLD-404.md).

@@ -1,0 +1,20 @@
+# REAL WORLD 404 · fase GEO 0.99.2 RC
+
+## Datos verificados
+
+- © ICGC, CC BY 4.0: MDT LiDAR 2021–2023, 5 m de origen. Recorte ETRS89 / UTM 31N (EPSG:25831), límites 438300, 4613100, 442450, 4616650; 830 × 710 muestras, cobertura válida 100 %, cotas 209,663–671,151 m. Compilador reproducible: `tools/import-real-terrain.py`.
+- Malla en coordenadas canónicas existentes: 131 × 108 muestras generales (~28,54 m); zona detallada 89 × 107 (~14,27 m). Costuras interpoladas y triangulación compartida por física y render. Cota de referencia: 251,4 m. Datos derivados `premium-godot/data/terrain-real.json`, SHA256 62e396e14c0ca33e165970e736acced74c3db8b2ff65bd51c1d44dd343d316b1.
+- Ortofoto territorial color 2025, capa `ortofoto_25cm_color_2025`, WMS 1.1.1, EPSG:4326, bbox 2.2608418773,41.6696000270,2.3054892900,41.6970633122; JPEG 2048 × 1686 (~1,8 m/píxel en el juego, no 25 cm), SHA256 040128ff17cebaca6e951c7c53c81464c347ddfc5784176fbaf9fe1bf730dc93. Georreferenciación X/Z y textura de detalle, sólo sobre suelo. Fuentes: [ATTRIBUTION.md](ATTRIBUTION.md).
+
+## Evidencia local
+
+- Autopruebas generales: 520/520.
+- Recorrido físico en DEM: a pie y vehículo, diez comprobaciones de actores; QA sectorial, continuidad y paridad física.
+- Material y carga de ortofoto en ambos modos; regresión de transmisión y economía diaria.
+- 224 sectores, 77.287 triángulos activos de geometría del mundo en modo relieve; no es una medición de FPS.
+
+## Límites y siguientes fases
+
+Se preservan huellas OSM, calles, IDs, misiones, perfiles y formato de guardado; la vista plana sigue disponible. El relieve anterior queda como alternativa. La ortofoto es una vista cenital, no una textura de fachadas; en primer plano se mezcla con materiales existentes. No se han medido todavía alturas individuales de edificios ni reconstruido fachadas ni interiores reales.
+
+Siguientes prioridades: alturas de edificios a partir de MDTe y MDT LiDAR; patrimonio y siluetas; aceras, pasos y mobiliario; iluminación, vegetación y señalización; revisión visual de rutas representativas y rendimiento en hardware real. No se declara GOLD sin aceptación de la matriz física y humana.

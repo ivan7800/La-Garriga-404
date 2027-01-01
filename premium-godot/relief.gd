@@ -9,10 +9,35 @@ var collidable:=true
 var surface_kind:=0
 const ROUTE:=[0,3,15,1,2,27,11,0]
 static var dem:Array
+static var real_dem:Dictionary={}
+const COARSE_MIN:=Vector2i(-75,-47)
+const COARSE_MAX:=Vector2i(55,60)
+const DETAIL_MIN:=Vector2i(-31,-23)
+const DETAIL_MAX:=Vector2i(13,30)
 static var checked:=false
+static func valid_grid(rows:Variant,w:int,h:int)->bool:
+	if rows is not Array or rows.size()!=h:return false
+	for row in rows:
+		if row is not Array or row.size()!=w:return false
+		for sample in row:
+			if (sample is not float and sample is not int) or not is_finite(float(sample)) or sample<=0 or sample>18000:return false
+	return true
+static func load_real()->bool:
+	var path:="res://data/terrain-real.json"
+	if not FileAccess.file_exists(path):return false
+	var data=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if data is not Dictionary or data.get("version")!=1 or not is_equal_approx(float(data.get("cell",0)),CELLS):return false
+	if data.get("coarse_bounds")!=[-75.0,-47.0,55.0,60.0] or data.get("detail_bounds")!=[-31.0,-23.0,13.0,30.0]:return false
+	if not valid_grid(data.get("coarse"),131,108) or not valid_grid(data.get("detail"),89,107):return false
+	real_dem=data
+	return true
+static func detailed_cell(x:int,z:int)->bool:
+	return not real_dem.is_empty() and x>=DETAIL_MIN.x and x<DETAIL_MAX.x and z>=DETAIL_MIN.y and z<DETAIL_MAX.y
+static func uses_real_data()->bool:return not real_dem.is_empty()
 static func available()->bool:
 	if not checked:
 		checked=true
+		if load_real():return true
 		var file:="res://data/terrain.json"
 		if FileAccess.file_exists(file):
 			var grid=JSON.parse_string(FileAccess.get_file_as_string(file))
@@ -20,7 +45,7 @@ static func available()->bool:
 				for row in grid:
 					if row is not Array or row.size()!=144:return false
 				dem=grid
-	return not dem.is_empty()
+	return not real_dem.is_empty() or not dem.is_empty()
 
 static func grade(pos:Vector3,forward:Vector3)->float:
 	if not available():return 0.0
@@ -45,13 +70,33 @@ var sectors=preload("res://geometry_sectors.gd").new()
 var sector_mode:=false
 var ground_meshes:Array[MeshInstance3D]=[]
 var green=preload("res://relief_vegetation.gd").new()
+static func sample_triangle(grid:Array,px:float,pz:float)->float:
+	# Same a-b-c/a-c-d diagonal as quad(); clamp outer samples safely.
+	px=clampf(px,0.0,float(grid[0].size()-1))
+	pz=clampf(pz,0.0,float(grid.size()-1))
+	var i:=mini(floori(px),grid[0].size()-2)
+	var j:=mini(floori(pz),grid.size()-2)
+	var dx:=px-i
+	var dz:=pz-j
+	var a:float=grid[j][i]
+	var b:float=grid[j][i+1]
+	var c:float=grid[j+1][i+1]
+	var d:float=grid[j+1][i]
+	return (a*(1-maxf(dx,dz))+c*minf(dx,dz)+absf(dx-dz)*(b if dx>dz else d))*0.1
 static func height(x:float,z:float)->float:
+	if not real_dem.is_empty():
+		var gx:=x/CELLS
+		var gz:=z/CELLS
+		if detailed_cell(floori(gx),floori(gz)):
+			return sample_triangle(real_dem.detail,(gx-DETAIL_MIN.x)*2.0,(gz-DETAIL_MIN.y)*2.0)
+		return sample_triangle(real_dem.coarse,gx-COARSE_MIN.x,gz-COARSE_MIN.y)
 	var px:=clampf(87.043+x/CELLS,0,142.99)
 	var py:=clampf(54.98+z/CELLS,0,118.99)
 	var i:=int(px)
 	var j:=int(py)
 	return lerpf(lerpf(dem[j][i],dem[j][i+1],px-i),lerpf(dem[j+1][i],dem[j+1][i+1],px-i),py-j)*0.1
 func point(x:float,z:float,add:=0.0)->Vector3:
+	if uses_real_data():return Vector3(x,height(x,z)+add,z)
 	# Barycentric height on the same diagonal used by the collision mesh.
 	var u:=floorf(x/CELLS)*CELLS
 	var v:=floorf(z/CELLS)*CELLS
@@ -91,14 +136,18 @@ func geometry(data:Dictionary)->ArrayMesh:
 	surface_kind=1
 	for i in range(-75,55):
 		for j in range(-47,60):
-			var x:=i*CELLS
-			var z:=j*CELLS
-			var a:=Vector3(x,height(x,z),z)
-			var b:=point(x+CELLS,z)
-			var c:=point(x+CELLS,z+CELLS)
-			var d:=point(x,z+CELLS)
-			var green:=Color("8baf75").lerp(Color("38645d"),smoothstep(220,390,a.y))
-			quad(a,b,c,d,green)
+			var subdivisions:=2 if detailed_cell(i,j) else 1
+			var step_m:=CELLS/subdivisions
+			for u in subdivisions:
+				for v in subdivisions:
+					var x:=i*CELLS+u*step_m
+					var z:=j*CELLS+v*step_m
+					var a:=point(x,z)
+					var b:=point(x+step_m,z)
+					var c:=point(x+step_m,z+step_m)
+					var d:=point(x,z+step_m)
+					var green:=Color("8baf75").lerp(Color("38645d"),smoothstep(220,390,a.y))
+					quad(a,b,c,d,green)
 	collidable=false
 	surface_kind=3
 	for river in data.water:
@@ -190,6 +239,8 @@ func setup(game:Node3D)->void:
 	mat.shader=preload("res://relief_material.gdshader")
 	mat.set_shader_parameter("urban_atlas",preload("res://art/materials.png"))
 	mat.set_shader_parameter("nature_atlas",preload("res://art/nature_materials.jpg"))
+	mat.set_shader_parameter("orthophoto",preload("res://art/garriga-ortho-2025.jpg"))
+	mat.set_shader_parameter("real_terrain",uses_real_data())
 	mat.set_shader_parameter("detail_strength",0.9 if g.quality>=2 else 0.6)
 	mat.set_shader_parameter("texture_distance",120.0 if g.quality>=2 else 64.0)
 	mat.set_shader_parameter("wetness",g.climate.wetness)

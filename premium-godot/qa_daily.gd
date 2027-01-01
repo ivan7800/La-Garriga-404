@@ -246,6 +246,8 @@ func run()->void:
 	check(valley.accepted==s.d.day,"meeting recorded")
 	v.leave()
 	s.choose(2)
+	g.population.advance(0.05)
+	check(not g.population.actors.any(func(a):return a.has("journey") or (a.has("tag") and a.tag.visible)),"detach resident routes on mode change")
 	g.driving=true
 	var road=s.road
 	check(road.slope_rate(7.5,0.1,10)<7.5 and road.slope_rate(7.5,-0.1,10)>7.5,"slope acceleration")

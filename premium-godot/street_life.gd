@@ -144,17 +144,31 @@ func advance(dt:float) -> void:
 	var lunch:bool=hour>=13 and hour<15
 	var wet:bool=game.climate.wetness>0.5
 	var paces := Vector3(1.72 if shift else 1.12,1.52 if lunch else 1.26,1.66 if hour<10 else 1.38)
-	route_budget=1
+	var local_life:bool=game.campaign.mode==3 and game.sim.active(1)
+	if was_local and not local_life:
+		for actor in actors:
+			if actor.has("journey"):
+				actor.erase("journey")
+				actor.tag.hide()
+				if actor.has("previous"):
+					actor.a=actor.body.position
+					actor.b=actor.previous
+	was_local=local_life
+	if local_life:
+		route_budget=1
+		hour_stamp=game.sim.d.day*24+int(hour)
 	traffic_positions.clear()
 	for car in motors:
 		if car.visible:traffic_positions.append(car.position)
 	var crossing_peds:=PackedVector3Array()
 	if game.campaign.mode==3:
+		var zones:Array=game.scenery.CROSSINGS
 		for walker in actors:
 			if walker.motor or not walker.body.visible:continue
-			for zone in game.scenery.CROSSINGS:
-				if walker.body.position.distance_squared_to(zone)<42:
-					crossing_peds.append(walker.body.position)
+			var location:Vector3=walker.body.position
+			for zone in zones:
+				if location.distance_squared_to(zone)<42:
+					crossing_peds.append(location)
 					break
 	obstacles.clear()
 	if game.car.visible:obstacles.append(game.car.position)
@@ -198,7 +212,7 @@ func advance(dt:float) -> void:
 			actor.a=goal
 			goal=actor.b
 		var scheduled:=false
-		if not actor.motor and not panic:
+		if local_life and not actor.motor and not panic and actor.slot%4==0:
 			goal=resident_goal(actor)
 			scheduled=actor.has("journey") and not actor.journey.is_empty()
 		var heading := -body.basis.z if actor.motor else body.position.direction_to(goal)
@@ -328,30 +342,23 @@ func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:
 
 # One path request per frame. A quarter of the pedestrian pool represents
 # named residents in free life, rotating through the roster each day.
+var was_local:=false
+var hour_stamp:=0
 var route_budget:=1
 func resident_goal(actor:Dictionary)->Vector3:
 	var body:AnimatableBody3D=actor.body
-	var sim=game.sim
-	if not sim.active(1) or actor.slot%4!=0:
-		if actor.has("journey"):
-			actor.erase("journey")
-			actor.tag.hide()
-			if actor.has("previous"):
-				actor.a=body.position
-				actor.b=actor.previous
-		return actor.b
-	var id:int=posmod(actor.slot+sim.d.day-1,sim.N)
-	var stamp:int=sim.d.day*24+int(game.climate.hour)
-	if actor.get("stamp",-1)!=stamp or not actor.has("journey"):
+	if actor.get("stamp",-1)!=hour_stamp or not actor.has("journey"):
 		if not route_budget:
 			if actor.has("journey") and not actor.journey.is_empty():
 				return actor.journey[mini(actor.cursor,actor.journey.size()-1)]
 			return actor.b
 		route_budget-=1
+		var sim=game.sim
+		var id:int=posmod(actor.slot+sim.d.day-1,sim.N)
 		var place:int=sim.destination(id)
 		var walk:AStar3D=game.patrol.foot
 		var route:=walk.get_point_path(walk.get_closest_point(body.position),walk.get_closest_point(game.venues.SITES[place]))
-		actor.stamp=stamp
+		actor.stamp=hour_stamp
 		actor.journey=route
 		actor.cursor=0
 		if not actor.has("tag"):
@@ -370,10 +377,10 @@ func resident_goal(actor:Dictionary)->Vector3:
 	while actor.cursor<path.size() and body.position.distance_squared_to(path[actor.cursor])<0.08:
 		actor.cursor+=1
 	if actor.cursor==path.size():
+		if actor.tag.visible:actor.tag.hide()
 		actor.wait=1.0
-		actor.tag.hide()
 		return body.position
-	if actor.cursor>0:
+	if actor.cursor>0 and actor.b!=path[actor.cursor]:
 		actor.previous=path[actor.cursor-1]
 		actor.a=actor.previous
 		actor.b=path[actor.cursor]

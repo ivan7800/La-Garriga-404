@@ -1,5 +1,10 @@
 # Puertas de aceptación · Omega 404
 
+## Plan maestro aprobado · Alpha 0.91.0
+
+La 0.90.0 está publicada en `f8bfba5` y la ejecución [113](https://github.com/ivan7800/La-Garriga-404/actions/runs/53147144506) confirmó Pages. La optimización 0.91.0 añade paridad geométrica, comparación en renderizador de software y pruebas de transición del relieve. Conservamos objetivos físicos (720p, 30 FPS, 24 FPS en el 1 % bajo y p95 hasta 41,7 ms) y aceptación humana. Los resultados históricos inferiores se conservan como evidencia de su propia revisión.
+
+
 **Alpha 0.14 · Gameplay Revolution.** Base publicada `90f29ad`. Rama de desarrollo `alpha-014-gameplay`, código jugable `395306d`. Se ha autorizado publicar esta Alpha en main. La aprobación comercial sigue pendiente.
 
 | Puerta | Revisión 0.14 en Linux con Godot 4.8 |

@@ -1,10 +1,10 @@
 {
-  "version": "0.90.0",
+  "version": "0.91.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "38339a9aae2e42fc275c99e7c88dc29aee2a058e",
-  "branch": "feature/unified-world-090",
-  "gate": "Pruebas de barrio, cámara y restauración. Pendiente hardware.",
+  "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
+  "branch": "feature/performance-091",
+  "gate": "Paridad geométrica, comparación por software y regresión. Pendiente GPU física y prueba humana.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Resultados anteriores a 0.90.0. Consultar qa_world.gd en la ejecución de exportación.",
+    "note": "Historial de pruebas de versiones anteriores. Candidato 0.91.0: qa_sectors.gd y comparación plana/relieve en CI.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -239,5 +239,21 @@
     "git status -sb",
     "git ls-remote origin refs/heads/main",
     "python3 -B qa/014/audit.py"
-  ]
+  ],
+  "master_plan": {
+    "publication": "main tras pruebas de aceptación de cada fase, autorizado por I. Roig",
+    "radio": "12 emisoras, música original y archivos aportados por el usuario; carga bajo demanda; créditos y catálogo",
+    "remaining": [
+      "0.92.0 terreno físico",
+      "0.93.0 visual",
+      "0.94.0 conducción",
+      "0.95.0 ciudad",
+      "0.96.0 vida",
+      "0.97.0 historia y misterio",
+      "0.98.0 interfaz y sonido",
+      "0.98.5 radio",
+      "0.99.0 RC",
+      "1.0.0 GOLD (aceptación física y humana pendiente)"
+    ]
+  }
 }

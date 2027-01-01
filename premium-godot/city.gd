@@ -4,6 +4,10 @@ var data: Dictionary
 var lamps:Array[OmniLight3D]=[]
 var surfaces:=ShaderMaterial.new()
 var geo := SurfaceTool.new()
+var ground_sectors=preload("res://geometry_sectors.gd").new()
+var ground_meshes:Array[MeshInstance3D]=[]
+# The benchmark flag reproduces the previous monolithic ground surface.
+var partition_ground:=not "--benchmark-unbatched" in OS.get_cmdline_user_args()
 var solid := SurfaceTool.new()
 var windows := SurfaceTool.new()
 var bounds: Array
@@ -140,7 +144,8 @@ func build(initial_quality:=1, progressive:=false) -> void:
 		road(r,0.045,Color("4b5155"),0.0)
 		if float(r[2]) >= 6.0 and str(r[4]) not in ["service","track"]:
 			markings(r)
-	finish(geo,false)
+	if partition_ground:ground_meshes=ground_sectors.attach(self,surfaces)
+	else:finish(geo,false)
 	# Keep physical shells loaded. Attach detailed facades only in neighbouring cells.
 	var cells:={}
 	for b in data.buildings:
@@ -262,6 +267,9 @@ func point(p: Array,y:float=0.0) -> Vector3:
 func triangle(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,col:Color,n:Vector3) -> void:
 	# Godot takes clockwise triangles as front faces.
 	var flip:bool=(b-a).cross(c-a).dot(n)>0
+	if st==geo and partition_ground:
+		ground_sectors.triangle(a,c if flip else b,b if flip else c,col,n)
+		return
 	for v in ([a,c,b] if flip else [a,b,c]):
 		st.set_color(col); st.set_normal(n); st.add_vertex(v)
 func quad(st:SurfaceTool,a:Vector3,b:Vector3,c:Vector3,d:Vector3,col:Color,n:Vector3) -> void:

@@ -8,6 +8,18 @@ var last_hour:=-1
 var headlamp:SpotLight3D
 var sources:Array=[]
 var dots:Array[Node3D]=[]
+var projected:Dictionary={}
+var visible_copies:=0
+var sync_count:=0
+var projection_updates:=0
+var unbatched:bool="--benchmark-unbatched" in OS.get_cmdline_user_args()
+
+func sync_resolution()->void:
+	if unbatched:return
+	# Match the main render profile including adaptive scaling. HUD stays 720p.
+	var scale:float=g.get_viewport().scaling_3d_scale
+	var target:=Vector2i(roundi(1280*scale),roundi(720*scale))
+	if vp.size!=target:vp.size=target
 
 func start(game:Node3D)->void:
 	live=true
@@ -63,11 +75,15 @@ func collect(source:Node3D,list:Array)->void:
 		if child is Node3D:collect(child,list)
 
 func project(body:Node3D,eye:Vector3)->void:
+	if not is_instance_valid(body):return
 	var p:=body.global_position
-	if not body.is_visible_in_tree() or p.distance_squared_to(eye)>10000:return
+	if not body.is_visible_in_tree() or p.distance_squared_to(eye)>10000:
+		hide_copy(body)
+		return
 	if not copies.has(body):
 		copies[body]=[]
 		collect(body,copies[body])
+	projected[body]=true
 	var base:=body.global_transform
 	var raised:=base
 	raised.origin=point(p.x,p.z,p.y+0.12)
@@ -75,12 +91,23 @@ func project(body:Node3D,eye:Vector3)->void:
 		raised.basis=base.basis*Basis(Vector3.RIGHT,atan(grade(p,-base.basis.z)))
 	var offset:=raised*base.affine_inverse()
 	for pair in copies[body]:
-		if not is_instance_valid(pair[0]) or not pair[0].is_visible_in_tree():continue
+		if not is_instance_valid(pair[0]) or not pair[0].is_visible_in_tree():
+			if pair[1].visible:pair[1].hide()
+			continue
 		pair[1].transform=offset*pair[0].global_transform
-		if pair[0] is Label3D:pair[1].text=pair[0].text
-		pair[1].show()
+		projection_updates+=1
+		if pair[0] is Label3D and pair[1].text!=pair[0].text:pair[1].text=pair[0].text
+		if not pair[1].visible:pair[1].show()
+
+func hide_copy(body:Node3D)->void:
+	if not projected.has(body):return
+	projected.erase(body)
+	for pair in copies.get(body,[]):
+		if pair[1].visible:pair[1].hide()
 
 func sync_view()->void:
+	sync_count+=1
+	sync_resolution()
 	var p:Vector3=g.active_position()
 	var hour:int=int(g.climate.hour)
 	var dark:=hour<6 or hour>=21
@@ -113,12 +140,17 @@ func sync_view()->void:
 		headlamp.spot_range=g.beam.spot_range
 	for body in copies.keys():
 		var expired:bool=not is_instance_valid(body) or body.global_position.distance_squared_to(p)>22500
-		for pair in copies[body]:
-			if expired:pair[1].queue_free()
-			else:pair[1].hide()
-		if expired:copies.erase(body)
+		if expired:
+			for pair in copies[body]:pair[1].queue_free()
+			copies.erase(body)
+			projected.erase(body)
+		elif body.global_position.distance_squared_to(p)>10000 or (body!=g.car and not sources.has(body)):
+			hide_copy(body)
+		elif unbatched:
+			for pair in copies[body]:pair[1].hide()
 	for body in sources:project(body,p)
 	if not sources.has(g.car):project(g.car,p)
+	visible_copies=projected.size()
 	for i in dots.size():
 		dots[i].visible=i<g.guide.size() and g.has_target()
 		if dots[i].visible:

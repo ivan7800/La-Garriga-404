@@ -72,6 +72,8 @@ jobs:
         with:
           name: godot-preview
           path: |
+            dist/benchmark-*.json
+            dist/benchmark-*.png
             dist/passeig.png
             dist/heritage-*.png
             dist/pilot-*.png

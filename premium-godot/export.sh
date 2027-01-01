@@ -38,6 +38,9 @@ grep -q "LG404_DAILY true" "$temp/daily"
 XDG_DATA_HOME="$temp/world-profile" timeout 90 "$editor" --headless -s res://qa_world.gd 2>&1 | tee "$temp/world"
 grep -q "LG404_WORLD true" "$temp/world"
 ! grep -qE "SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked" "$temp/world" || exit 1
+XDG_DATA_HOME="$temp/sector-profile" timeout 90 "$editor" --headless -s res://qa_sectors.gd 2>&1 | tee "$temp/sectors"
+grep -q "LG404_SECTOR_QA true" "$temp/sectors"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/sectors" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"
@@ -80,7 +83,21 @@ if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
     LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short "--$quality" > "$temp/$quality.log" 2>&1 || { tail -40 "$temp/$quality.log"; exit 1; }
     echo "LG404_COMPARE $quality"
     grep LG404_BENCH "$temp/$quality.log"
+    if [[ "$quality" == lite ]]; then
+      cp "$(ls -t "$XDG_DATA_HOME"/LaGarrigaVice404-Premium/benchmark-404-*.json | head -1)" "$root/dist/benchmark-flat-candidate.json"
+    fi
   done
+  for variant in flat-control live-control live-candidate; do
+    args=()
+    [[ "$variant" == live-* ]] && args+=(--benchmark-live)
+    [[ "$variant" == *-control ]] && args+=(--benchmark-unbatched)
+    export LG_BENCH_CAPTURE="$root/dist/benchmark-$variant.png"
+    XDG_DATA_HOME="$temp/bench-$variant" LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short --lite "${args[@]}" > "$temp/$variant.log" 2>&1 || { cat "$temp/$variant.log"; exit 1; }
+    echo "LG404_COMPARE $variant"
+    cat "$temp/$variant.log"
+    cp "$temp/bench-$variant"/LaGarrigaVice404-Premium/benchmark-404-*.json "$root/dist/benchmark-$variant.json"
+  done
+  python3 "$root/qa/compare_091.py" "$root/dist"
 fi
 for shot in noon sunset rain night; do test -s "$root/dist/pilot-$shot.png"; done
 mkdir -p "$root/dist/classic"

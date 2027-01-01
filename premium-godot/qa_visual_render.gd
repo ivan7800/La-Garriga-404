@@ -18,17 +18,28 @@ func run()->void:
 		return
 	var g=preload("res://main.tscn").instantiate()
 	root.add_child(g)
-	await process_frame
+	var deadline:=Time.get_ticks_msec()+90000
+	while g.loading and Time.get_ticks_msec()<deadline:
+		await process_frame
+	if g.loading or not is_instance_valid(g.hud):
+		push_error("Game did not finish loading for visual QA")
+		quit(1)
+		return
 	g.set_physics_process(false)
 	g.sim.choose(1,true)
 	g.menu.close()
 	g.quality=2
 	g.hud.hide()
+	g.climate.other_side=false
 	g.character.position=Vector3(-100,0,-135)
 	g.cam.position=Vector3(-95,8,-112)
 	g.cam.look_at(Vector3(-118,0,-150))
 	g.toggle_landscape()
 	var live=g.landscape
+	if not is_instance_valid(live):
+		push_error("Live landscape did not initialize")
+		quit(1)
+		return
 	var stats:Array[Vector2]=[]
 	for i in 3:
 		g.climate.hour=[15.0,17.5,23.0][i]
@@ -36,6 +47,8 @@ func run()->void:
 		g.climate.wetness=[0.0,1.0,0.0][i]
 		g.climate.advance(0.25)
 		live.sync_view()
+		await process_frame
+		await RenderingServer.frame_post_draw
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var img:Image=live.vp.get_texture().get_image()

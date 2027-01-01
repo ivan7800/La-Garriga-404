@@ -15,6 +15,14 @@
 
 ## Límites y siguientes fases
 
-Se preservan huellas OSM, calles, IDs, misiones, perfiles y formato de guardado; la vista plana sigue disponible. El relieve anterior queda como alternativa. La ortofoto es una vista cenital, no una textura de fachadas; en primer plano se mezcla con materiales existentes. No se han medido todavía alturas individuales de edificios ni reconstruido fachadas ni interiores reales.
+Se preservan huellas OSM, calles, IDs, misiones, perfiles y formato de guardado; la vista plana sigue disponible. El relieve anterior queda como alternativa. La ortofoto es una vista cenital, no una textura de fachadas; en primer plano se mezcla con materiales existentes. Las fachadas e interiores reales no se han reconstruido. El ajuste de alturas se documenta más abajo.
 
-Siguientes prioridades: alturas de edificios a partir de MDTe y MDT LiDAR; patrimonio y siluetas; aceras, pasos y mobiliario; iluminación, vegetación y señalización; revisión visual de rutas representativas y rendimiento en hardware real. No se declara GOLD sin aceptación de la matriz física y humana.
+Siguientes prioridades: patrimonio y siluetas; aceras, pasos y mobiliario; iluminación, vegetación y señalización; revisión visual de rutas representativas y rendimiento en hardware real. No se declara GOLD sin aceptación de la matriz física y humana.
+
+
+## Real World Urban · 0.99.3 RC
+
+- MDT y MDTe ICGC, 1 m, LiDAR 2021–2023. Recorte ETRS89 / UTM 31N: 439650, 4613900, 441250, 4615880. Altura estimada mediante mediana de la diferencia MDTe−MDT dentro de la huella OSM: mínimo 6 muestras, 60 % de cobertura de píxeles positivos, rango intercuartílico ≤ 5 m. No equivale a levantamiento de fachadas o altura estructural exacta.
+- 1.117 mediciones aceptadas de 1.376 edificios (81,2 %), rango 3,0–21,7 m. Excluidos 128 de autoría/altura declarada, 33 de altura mixta, 72 de bajo soporte y 26 extremos. No se modifican las huellas ni los edificios nominados. La geometría conserva los ajustes de separación de vías existentes.
+- Datos derivados: `premium-godot/data/building-heights.json` SHA256 8263fb35add52911b57ae7aac07bd00813f217e0181ac95d28f388dc77125248. Compilador `tools/import-building-heights.py`; hashes de las fuentes y del mapa en el JSON.
+- Validación: 95 sectores de fachadas regenerados; firma de datos para impedir reutilizar caché de alturas anterior; QA de material, terreno, conducción, ciudad y guardado. CI y pruebas físicas pendientes.

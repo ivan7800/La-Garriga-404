@@ -95,3 +95,7 @@ Diez comprobaciones nuevas: formas originales de tráfico y peatones en el DEM, 
 ## Real World GEO · 0.99.2 RC
 
 Verificar fuente y cobertura, continuidad de la transición de malla, correspondencia entre triángulos físicos y visuales, recorrido a pie y en coche, material en modo plano y relieve, regresión del motor y almacenamiento. No se certifica fidelidad arquitectónica ni rendimiento físico. Documentación: [REAL-WORLD-404.md](REAL-WORLD-404.md).
+
+## Real World Urban · 0.99.3 RC
+
+Comprobar el número de alturas aceptadas, conservación de todas las huellas con el ajuste vial anterior, IDs, edificios nominados, coherencia de alturas entre modos, firma de caché, regeneración de los 95 sectores y regresión de movimiento y perfiles. No certifica fidelidad de fachadas ni rendimiento en hardware.

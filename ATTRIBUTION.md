@@ -34,3 +34,7 @@ Audio original generado para este proyecto mediante Sound: 22 instrumentales y 2
 - [Modelo de elevaciones original](https://datacloud.icgc.cat/datacloud/model-elevacions-terreny/tif_unzip/model-elevacions-terreny-lidar-catalunya-5m-2021-2023.tif).
 - [Servicio oficial de ortofoto](https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms), capa ortofoto_25cm_color_2025.
 - [Procedencia, parámetros y límites](REAL-WORLD-404.md).
+
+## Real World Urban · 0.99.3
+
+© ICGC, CC BY 4.0, [MDT LiDAR 1 m](https://datacloud.icgc.cat/datacloud/model-elevacions-terreny/tif_unzip/model-elevacions-terreny-lidar-catalunya-1m-2021-2023.tif) y [MDTe LiDAR 1 m](https://datacloud.icgc.cat/datacloud/model-elevacions-terreny-edificis/tif_unzip/model-elevacions-terreny-edificis-lidar-catalunya-1m-2021-2023.tif) 2021–2023. Alturas estimadas a partir de la diferencia de ambos modelos y huellas OSM (ODbL), sin datos de residentes. Metodología y limitaciones en REAL-WORLD-404.md.

@@ -2,8 +2,8 @@
 config_version=5
 [application]
 run/disable_stdout=false
-config/name="LA GARRIGA VICE — 404 | Premium RC 0.99.2 · Real World GEO"
-config/version="0.99.2"
+config/name="LA GARRIGA VICE — 404 | Premium RC 0.99.3 · Real World Urban"
+config/version="0.99.3"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="LaGarrigaVice404-Premium"
 run/main_scene="res://main.tscn"

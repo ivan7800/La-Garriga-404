@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.2 RC · Real World GEO · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.3 RC · Real World Urban · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.3 RC · Real World Urban
+
+1.117 de 1.376 edificios jugables reciben estimaciones de altura a partir de modelos LiDAR oficiales ICGC de 1 m. Se preservan las huellas, la identidad y los edificios singulares o con altura declarada. Las fachadas siguen siendo interpretaciones artísticas; los interiores y misiones no cambian.
 
 ## 0.99.2 RC · Real World GEO
 

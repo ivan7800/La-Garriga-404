@@ -1,6 +1,12 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.92.0 · Physical Terrain**
+**El precio del silencio · Godot 4.8 · Alpha 0.93.0 · Mediterranean Visuals**
+
+## Alpha 0.93.0 · Mediterranean Visuals
+
+El relieve usa materiales diferenciados y un atlas original de tierra mediterránea, teja, piedra y lecho fluvial, más los materiales urbanos ya integrados. Los perfiles gráficos controlan la distancia de detalle; la luz, la lluvia y el cielo de calidad alta siguen el reloj de la partida. Se incorporan árboles y arbustos decorativos deterministas en polígonos verdes, agrupados en MultiMesh y alejados de edificios y calzadas. Los elementos son una interpretación artística, no un inventario de árboles reales. No se alteran las colisiones.
+
+Las pruebas estructurales verifican siete tipos de superficies, atlas, vegetación, respuesta a clima y perfiles. Las pruebas gráficas de CI guardan vistas de día, lluvia y noche. La revisión estética por jugadores sigue abierta.
 
 ## Alpha 0.92.0 · Physical Terrain
 

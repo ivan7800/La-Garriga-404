@@ -337,7 +337,7 @@ func page(id:String)->void:
 				d.needs=(d.needs+1)%3
 				finish(old,0,"daily"))
 			m.btn(t("Ocio y horarios","Oci i horaris"),m.open.bind("weekend"))
-			m.btn(t("Teléfono y mapa","Telèfon i mapa"),m.open.bind("phone"))
+			m.btn(t("Teléfono, radio y mapa","Telèfon, ràdio i mapa"),m.open.bind("phone"))
 			for i in 5:summary+=need_names()[i]+"    %d%%\n"%roundi(d.vitals[i])
 			summary+=t("Forma física","Forma física")+"    %d/20"%d.skill
 			panel(calendar()+"  ·  "+g.climate.status(),summary,t("Recibos","Rebuts")+"  %d CR    /    "%d.debt+t("Entrena en el gimnasio. Duerme en el hostal. Con menos de 15 % caminarás más despacio.","Entrena al gimnàs. Dorm a l’hostal. Amb menys del 15 % caminaràs més lent."))

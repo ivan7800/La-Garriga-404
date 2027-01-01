@@ -1,10 +1,10 @@
 {
-  "version": "0.91.0",
+  "version": "0.91.1",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/performance-091",
-  "gate": "Paridad geométrica, comparación por software y regresión. Pendiente GPU física y prueba humana.",
+  "branch": "feature/radio-0911",
+  "gate": "Radio foundation: 12 emisoras, exportaciones, navegación táctil, ahorro y regresión; pendiente escucha humana y catálogo completo.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -76,6 +76,15 @@
       "local_daily": 150,
       "local_terrain": "synthetic",
       "physical_devices": []
+    },
+    "radio_foundation": {
+      "original_tracks": 11,
+      "bilingual_recordings": 2,
+      "stations": 12,
+      "radio_engine_tests": "qa_radio.gd",
+      "game_integration_tests": "qa_radio_game.gd",
+      "status": "candidate",
+      "human_listening": "pending"
     }
   },
   "previous": {

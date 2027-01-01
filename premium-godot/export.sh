@@ -41,6 +41,12 @@ grep -q "LG404_WORLD true" "$temp/world"
 XDG_DATA_HOME="$temp/sector-profile" timeout 90 "$editor" --headless -s res://qa_sectors.gd 2>&1 | tee "$temp/sectors"
 grep -q "LG404_SECTOR_QA true" "$temp/sectors"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/sectors" || exit 1
+XDG_DATA_HOME="$temp/radio-profile" timeout 80 "$editor" --headless -s res://qa_radio.gd 2>&1 | tee "$temp/radio"
+grep -q "LG404_RADIO_QA true" "$temp/radio"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/radio" || exit 1
+XDG_DATA_HOME="$temp/radio-game-profile" timeout 120 "$editor" --headless -s res://qa_radio_game.gd 2>&1 | tee "$temp/radio-game"
+grep -q "LG404_RADIO_GAME true" "$temp/radio-game"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/radio-game" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"
@@ -116,7 +122,7 @@ npm install --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
 python3 -m http.server 8774 --bind 127.0.0.1 --directory "$root/dist" >server.log 2>&1 &
 server=$!
 timeout 480 node smoke.cjs
-cp menu.png play.png pwa-performance.json "$root/"
+cp menu.png play.png radio.png pwa-performance.json "$root/"
 kill "$server"
 
 if [[ "${GITHUB_HEAD_REF:-}" == feature/alpha-021-authenticity ]]; then

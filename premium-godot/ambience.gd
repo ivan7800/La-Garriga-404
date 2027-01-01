@@ -4,19 +4,27 @@ var impact_player:AudioStreamPlayer
 var engine:AudioStreamPlayer
 var siren:AudioStreamPlayer
 var rain:AudioStreamPlayer
-var music:AudioStreamPlayer
+var fm:Node
+var music:AudioStreamPlayer:
+	get:return fm.primary
 var muted:=false
 var cups:AudioStreamPlayer
 var next_clink:=2.0
 var patio_rng:=RandomNumberGenerator.new()
 var station:=0
-const DIAL:=["Congost FM","Fosca","Carretera 17","Vapor","Batec","La Doma"]
+const Radio=preload("res://radio_engine.gd")
 func select_station(id:int)->void:
-	station=clampi(id,0,5)
-	music.stop()
-	music.stream=null
-	music.queue_free()
-	music=tune()
+	station=clampi(id,0,Radio.STATIONS.size()-1)
+	fm.tune(station)
+	
+func radio_mix(game:Node3D,dt:float,preview:=false)->void:
+	var db:float=-80.0
+	if not muted and game.campaign.radio and game.prefs.levels[0]>0:
+		if preview or game.driving or game.venues.inside in [0,11,12,13,23,24,25,26,35,36] or game.venues.at_home:db=-11+game.prefs.gain(0)
+		elif game.venues.inside<0 and is_instance_valid(game.car):
+			var distance:float=game.active_position().distance_to(game.car.position)
+			if distance<18:db=-24+game.prefs.gain(0)+linear_to_db(maxf(0.001,1.0-distance/18.0))
+	fm.tick(dt,db>-79,db,game.sim.active(3))
 
 func loop(kind:int)->AudioStreamPlayer:
 	var clip:=AudioStreamWAV.new()
@@ -65,7 +73,8 @@ func _ready()->void:
 	engine=loop(0)
 	siren=loop(1)
 	rain=loop(2)
-	music=tune()
+	fm=Radio.new()
+	add_child(fm)
 
 func cafe_sound(game:Node3D,dt:float)->void:
 	var street=game.city.avenue
@@ -86,7 +95,7 @@ func cafe_sound(game:Node3D,dt:float)->void:
 func mix(game:Node3D,dt:=0.0)->void:
 	cafe_sound(game,dt)
 	chime(game)
-	music.volume_db=-11+game.prefs.gain(0) if (game.driving or game.venues.inside in [23,24,25,26]) and game.campaign.radio and not muted else -80
+	radio_mix(game,dt)
 	engine.pitch_scale=0.82+absf(game.car_speed)*0.115
 	engine.volume_db=-15+game.prefs.gain(1) if game.driving and not muted else -80
 	var siren_level:float=-80.0
@@ -102,40 +111,10 @@ func silence()->void:
 	if impact_player:
 		impact_player.stop()
 		impact_player.stream=null
-	for player in [engine,siren,rain,music,cups]:
+	fm.stop_all()
+	for player in [engine,siren,rain,cups]:
 		player.stop()
 		player.stream=null
-func tune()->AudioStreamPlayer:
-	var clip:=AudioStreamWAV.new()
-	var rate:=16000
-	var pcm:=PackedByteArray()
-	var pattern:=[57,64,69,72,67,64,60,64,53,60,65,69,72,69,65,60,55,62,67,71,74,71,67,62,52,59,64,68,71,68,64,59]
-	if station>0:
-		var chord:Array=[[0,3,7,10,12,7,5,3],[0,7,12,14,9,7,4,0],[12,7,9,14,16,19,14,7],[0,0,7,0,12,10,7,5],[0,5,7,3,12,10,3,5]][station-1]
-		for k in pattern.size():pattern[k]=[49,52,48,45,50][station-1]+chord[k%8]+[0,-2,-5,2][k/8]
-	var beat:int=[4000,5200,3400,5800,3100,4700][station]
-	pcm.resize(beat*pattern.size()*2)
-	for step in pattern.size():
-		var hz:=440*pow(2,(pattern[step]-69)/12.0)
-		var bass:=110*pow(2,(pattern[step-step%8]-57)/12.0)
-		for j in beat:
-			var t:=float(j)/rate
-			var env:=minf(1,t*120)*exp(-14*t)*minf(1,(beat-j)/240.0)
-			var sample:=0.27*sin(TAU*hz*t)+0.11*sin(TAU*hz*(2+station%3)*t)
-			if step%2==0:sample+=0.32*sin(TAU*bass*t)+0.17*sin(TAU*75*t)
-			pcm.encode_s16((step*beat+j)*2,int(sample*env*32767))
-	clip.format=AudioStreamWAV.FORMAT_16_BITS
-	clip.mix_rate=rate
-	clip.loop_mode=AudioStreamWAV.LOOP_FORWARD
-	clip.loop_end=beat*pattern.size()
-	clip.data=pcm
-	var player:=AudioStreamPlayer.new()
-	player.stream=clip
-	player.volume_db=-80
-	add_child(player)
-	player.play()
-	return player
-
 # A short burst of filtered receiver noise. No external sound assets.
 func receiver(gain_db:float)->void:
 	if muted or gain_db<=-79:return

@@ -84,6 +84,7 @@ jobs:
             dist/room*.png
             menu.png
             play.png
+            radio.png
             pwa-performance.json
           retention-days: 3
       - uses: actions/upload-artifact@v4

@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.91.0 · Performance Revolution · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.91.1 · RADIO-ENGINE Foundation · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.91.1 · RADIO-ENGINE-404 Foundation
+
+12 emisoras offline sin DRM, once composiciones instrumentales originales (75 s cada una), dos locuciones ficticias bilingües (catalán/español) y el nuevo selector FM. Abre J → Mercado, banco y radio → Emisoras FM, o desde Opciones → Ràdio 404. La sintonía y el volumen se conservan en cada perfil. En escritorio puedes incorporar tus propios archivos OGG sin DRM a la carpeta personal sin subirlos ni compartirlos.
+
+Consulta [RADIO-ENGINE-404.md](../RADIO-ENGINE-404.md) para los créditos, emisoras y límites del primer catálogo. La fase musical completa y la aceptación acústica siguen pendientes.
 
 ## Alpha 0.91.0 · Performance Revolution
 

@@ -124,22 +124,33 @@ func run()->void:
 		match test.KIND[i]:
 			0:
 				for n in 4:
-					if test.options[n]!=test.target[n]:test.action(n)
+					if (n==test.answer_key if i!=0 else test.options[n]!=test.target[n]):test.action(n)
 			1:
-				for n in 3:
-					if test.value&(1<<n):test.action(n)
+				for mask in 8:
+					var result:int=test.value
+					for n in 3:
+						if mask&(1<<n):result=result^test.switches[n]
+					if result==test.target[0]:
+						for n in 3:
+							if mask&(1<<n):test.action(n)
+						break
 			2:
 				for n in test.target:test.action(n)
 			3:
 				for n in test.target:
-					test.start_ms=Time.get_ticks_msec()-roundi(n/0.072)
+					test.start_ms=Time.get_ticks_msec()-roundi((200-n if i==17 else n)/0.072)
 					test.action(0)
 			4:
-				var count:int=test.target[0]
-				while count%3:
-					test.action(1)
-					count-=5
-				for n in count/3:test.action(0)
+				var paths:={test.value:[]}
+				var todo:=[test.value]
+				while not todo.is_empty() and not paths.has(test.target[0]):
+					var pos:int=todo.pop_front()
+					for n in 3:
+						var next:int=pos+test.options[n]
+						if next<mini(test.value,test.target[0]) or next>maxi(test.value,test.target[0]) or paths.has(next):continue
+						paths[next]=paths[pos]+[n]
+						todo.append(next)
+				for n in paths.get(test.target[0],[]):test.action(n)
 		check(test.solved,"practical "+str(i))
 		test.collect()
 		test.collect()
@@ -167,6 +178,28 @@ func run()->void:
 	var economy:Array=valley.snapshot().duplicate(true)
 	valley.simulate()
 	check(economy==valley.snapshot(),"single economy tick")
+	var saved_hour:float=g.climate.hour
+	var saved_day:int=s.d.day
+	s.d.day=6
+	g.climate.hour=16
+	valley.savings[0]=10
+	check(s.destination(0)==15,"free activity")
+	valley.savings[0]=400
+	valley.mood[0]=5
+	check(s.destination(0)==19,"exercise")
+	valley.mood[0]=90
+	check(s.destination(0)==33,"creative activity")
+	var accessible:=true
+	for day in range(1,8):
+		s.d.day=day
+		for hour in 24:
+			g.climate.hour=hour
+			for i in 46:
+				if not v.is_open(s.destination(i)):accessible=false
+	check(accessible,"7728 open destinations")
+	s.d.day=saved_day
+	g.climate.hour=saved_hour
+	valley.restore(economy)
 	var visitor:int=valley.invitation()
 	g.character.position=v.SITES[s.destination(visitor)]
 	v.visit()
@@ -176,6 +209,13 @@ func run()->void:
 	v.leave()
 	s.choose(2)
 	g.driving=true
+	var road=s.road
+	check(road.slope_rate(7.5,0.1,10)<7.5 and road.slope_rate(7.5,-0.1,10)>7.5,"slope acceleration")
+	check(road.slope_rate(12.0,-0.1,-5)<12.0 and road.slope_rate(12.0,0.1,-5)>12.0,"grade braking and reverse")
+	check(road.slope_rate(4.2,0.0,8)==4.2 and road.slope_rate(4.2,0.12,0)==4.2,"level and stopped")
+	check(not road.elevation_text().is_empty(),"altimeter")
+	var slope:float=road.Terrain.grade(g.car.position,Vector3.FORWARD)
+	check(is_equal_approx(slope,-road.Terrain.grade(g.car.position,Vector3.BACK)),"reversed road grade")
 	m.open("course60")
 	valley.start()
 	g.car_speed=12
@@ -231,6 +271,19 @@ func run()->void:
 		check(s.d.ending==end and g.population.visible and not s.active(3) and m.pinned<0,"case ending "+str(end))
 	c.switch(1)
 	check(c.mode==1 and c.chapter==12 and not s.d.kind,"campaign retained")
+	m.open("relief")
+	var survey=m.layer.get_child(0)
+	check(survey.track.point_count>500 and survey.stops.size()==7,"terrain route")
+	var low:=INF
+	var high:=-INF
+	for i in survey.track.point_count:
+		var y:float=survey.track.get_point_position(i).y
+		low=minf(low,y)
+		high=maxf(high,y)
+	print("LG404_PROFILE ",low," ",high)
+	check(high-low>5 and high<700 and low>50,"nonflat local profile")
+	await process_frame
+	m.open("map")
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

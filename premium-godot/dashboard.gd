@@ -278,7 +278,7 @@ func open(id:String)->void:
 	if page=="passeig" and id!="passeig":g.tour.finish(g)
 	if layer:layer.queue_free()
 	page=id
-	if id in ["phone","modes","daily","jobs50"] and OS.has_feature("web"):print("LG404_"+id.to_upper())
+	if id in ["phone","modes","daily","jobs50","map"] and OS.has_feature("web"):print("LG404_"+id.to_upper())
 	g.paused=true
 	g.hud.hide()
 	pad.hide()
@@ -286,6 +286,11 @@ func open(id:String)->void:
 	layer=Control.new()
 	add_child(layer)
 	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if id=="relief":
+		var relief=preload("res://relief.gd").new()
+		layer.add_child(relief)
+		relief.setup(g)
+		return
 	if id=="passeig":
 		tour_controls()
 		return
@@ -516,12 +521,13 @@ func open(id:String)->void:
 			btn(t("Publicar la prueba","Publica la prova"),func():c.decide(true);close())
 			btn(t("Callar  ·  +500 CR","Calla  ·  +500 CR"),func():c.decide(false);close())
 		"map":
+			btn(t("Relieve 3D · Vallès","Relleu 3D · Vallès"),open.bind("relief"))
 			btn(t("La llave del puente","La clau del pont"),open.bind("pont"))
 			btn(t("Directorio de locales","Directori de locals"),browse.bind(0))
 			btn(t("Ruta comercial · 180 CR","Ruta comercial · 180 CR"),open.bind("trade_route"))
 			btn(t("Borrar marca","Esborra marca"),func():pinned=-1;g.venues.circuit=-1;close())
 			btn(t("Volver","Torna"),open.bind("phone"))
-			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,470,350,150,19)
+			text_at(t("Selecciona un punto para marcarlo. El GPS de misión tiene prioridad.","Selecciona un punt per marcar-lo. La missió té prioritat."),70,522,350,115,18)
 			var map:=Control.new()
 			layer.add_child(map)
 			map.position=Vector2(482,145)

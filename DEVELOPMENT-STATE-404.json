@@ -1,10 +1,10 @@
 {
-  "version": "0.60.0",
+  "version": "0.70.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "67824a6135a65b1b76927f86ed431c3e6e6e721b",
-  "branch": "feature/alpha-060-valles",
-  "gate": "Alpha 0.60 Vallès. Pendientes equipos físicos, pruebas prolongadas y aceptación.",
+  "baseline": "d0156aa06be11b21a91aa0a39edf9ac7fbf9709e",
+  "branch": "feature/alpha-070-relief",
+  "gate": "Alpha 0.70. Terreno principal plano. Pruebas físicas pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Métricas históricas salvo las verificadas en candidate_060.",
+    "note": "Pruebas locales de la candidata en candidate_070. Las demás cifras son históricas.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -64,6 +64,13 @@
       "exercises": 5,
       "careers": 20,
       "investigation_endings": 3
+    },
+    "candidate_070": {
+      "local_daily": 123,
+      "local_terrain": "synthetic",
+      "hours_checked": 7728,
+      "journey": 45,
+      "simulated_seconds": 3735.3
     }
   },
   "previous": {
@@ -216,16 +223,13 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "La recuperación del piloto frente a tráfico trasero está publicada en main. Código de juego d97e082 y piloto de QA 2fe1672; G1–G5 siguen sin aceptación completa.",
-  "phase": "Estabilización y aceptación del piloto aislado",
-  "game_code": "d97e08249f59b7df4ee6ecd1ecc5ee8801d5fddd",
+  "current_scope": "Relieve 3D y pendientes en conducción, variaciones de los veinte oficios y destinos vecinales.",
+  "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {
     "target": "main",
     "authorized": true,
-    "published_commit": "2fe1672fcd8b09fb6b4ba3963b9b53a93df2aab1",
-    "base_actions": 51940957684,
-    "verify": "https://github.com/ivan7800/La-Garriga-404/actions"
+    "pr": 31
   },
   "verify_before_resume": [
     "git status -sb",

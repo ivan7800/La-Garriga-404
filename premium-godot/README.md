@@ -1,6 +1,18 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.60 · Vallès · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.70 · Vallès 3D · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.70 · Vallès 3D
+
+**Vida libre → J → Profesiones.** Las veinte prácticas conservan cinco familias de controles. Ahora hay reglas por oficio. En inmobiliaria se compara el coste por m², en cocina se ordenan ingredientes por cantidad y en grúa se alinea el gancho durante el retorno. En almacén se descuentan existencias. Si sobrepasas el objetivo de carga o bajas de cero, se reinicia la cuenta y disminuye el plus.
+
+**Vecindario.** Fuera de la jornada y de las comidas, el ahorro, el ánimo y la amistad influyen en las visitas. Un vecino puede preferir la biblioteca, una instalación deportiva o un taller. Se evita citarte en un negocio cerrado. Los desplazamientos entre locales siguen siendo simulados por horario.
+
+**Conducción.** El cuadro muestra cota aproximada y pendiente en el sentido del vehículo. La inclinación del terreno afecta a la aceleración y a la frenada, también en marcha atrás. Se estima sobre 30 metros, con un límite del 18 % para la simulación. El suelo y las colisiones mantienen la geometría plana original.
+
+Teléfono → Mapa y GPS → Relieve 3D. Vista independiente de la red de calles con un recorrido de siete tramos, altura estimada y pendiente. W y S aceleran y frenan sobre una ruta guiada. Usa 360° para observar el entorno. La vista se crea bajo demanda y se libera al salir. El terreno de la campaña sigue siendo plano.
+
+El script de exportación prepara data/terrain.json con dos teselas Terrarium de Mapzen en AWS Open Data, nivel 12, 2073–2074 / 1525. Para desarrollo local, descarga las imágenes como 2073.png y 2074.png y ejecuta LG_TILES=/ruta/a/teselas godot --headless -s res://elevation.gd en premium-godot. Alturas interpoladas a partir de una malla de unos 29 m, aproximadas a escala de barrio. Huellas y calles © OpenStreetMap contributors (ODbL). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. [Mapzen / Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · [Attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 ## Alpha 0.60 · Vallès
 

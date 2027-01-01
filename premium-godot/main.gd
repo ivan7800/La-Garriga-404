@@ -1000,6 +1000,9 @@ func drive(dt:float)->void:
 			steer*=0.32
 		elif absf(target)>absf(car_speed) and sim.valley.traction:
 			rate*=1.0-minf(0.65,puddle*0.48+skid.length()*0.12)
+	if sim.active(2):
+		var grade:float=sim.road.Terrain.grade(car.position,-car.basis.z)
+		rate=sim.road.slope_rate(rate,grade,target-car_speed)
 	car_speed=move_toward(car_speed,target,rate*dt)
 	steering=move_toward(steering,steer,dt*(5.0 if steer==0 else lerpf(4.4,3.3,clampf(absf(car_speed)/21,0,1))))
 	var speed_ratio:=clampf(absf(car_speed)/21.0,0.0,1.0)

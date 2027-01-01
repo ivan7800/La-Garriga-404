@@ -23,6 +23,55 @@ func trail(p:Vector3,dest:Vector3)->PackedVector3Array:
 	var b:=Vector2i(roundi(dest.x),roundi(dest.z))
 	for v in walk.get_id_path(a,b,true):pts.append(Vector3(v.x,0,v.y))
 	return pts
+# Replan around nearby cars only after sustained contact. Keep the static grid intact.
+var traffic_until:=0.0
+func around_traffic(p:Vector3,dest:Vector3)->bool:
+	var start:=Vector2i(roundi(p.x),roundi(p.z))
+	var temporary:Array[Vector2i]=[]
+	for car in g.population.motors:
+		if not car.visible or not car.collision_layer or car.position.distance_squared_to(p)>225:continue
+		var centre:=Vector2i(roundi(car.position.x),roundi(car.position.z))
+		for x in range(-4,5):
+			for z in range(-4,5):
+				var cell:=centre+Vector2i(x,z)
+				if cell==start or not walk.is_in_boundsv(cell) or walk.is_point_solid(cell):continue
+				var local:Vector3=car.to_local(Vector3(cell.x,0,cell.y))
+				if absf(local.x)>1.65 or absf(local.z)>2.95:continue
+				temporary.append(cell)
+				walk.set_point_solid(cell)
+	var alt:=trail(p,dest)
+	# Grid rounding can enclose the start between adjacent vehicles. Connect
+	# the real capsule to a reachable free cell before following the grid.
+	if alt.size()<2 or alt[-1].distance_to(dest)>3.5:
+		var pose:Transform3D=g.character.global_transform
+		pose.origin+=Vector3.UP*0.06
+		var best:=INF
+		for x in range(-4,5):
+			for z in range(-4,5):
+				var cell:=start+Vector2i(x,z)
+				if not walk.is_in_boundsv(cell) or walk.is_point_solid(cell):continue
+				var entry:=Vector3(cell.x,0,cell.y)
+				var offset:=entry-p
+				offset.y=0
+				if offset.length()<1.25 or g.character.test_move(pose,offset):continue
+				var route:=trail(entry,dest)
+				if route.is_empty() or route[-1].distance_to(dest)>3.5:continue
+				var cost:=offset.length()+route.size()
+				if cost>=best:continue
+				best=cost
+				alt=route
+				alt.insert(0,p)
+	for cell in temporary:walk.set_point_solid(cell,false)
+	if alt.size()<2 or alt[-1].distance_to(dest)>3.5:return false
+	path=alt
+	path.append(dest)
+	idx=1
+	checkpoint=0
+	progress_time=elapsed
+	avoidance=0
+	traffic_until=elapsed+12.0
+	print("Foot replan ",done_count()+1," cells ",temporary.size())
+	return true
 var g
 var c
 var path:=PackedVector3Array()
@@ -68,7 +117,8 @@ var avoidance:=0.0
 var step:=0
 var retries:=0
 var step_chapter:=-1
-var keys:=["left","right","forward","back","jump_brake","run","interact","strike","heal"]
+var recoveries:=0
+var keys:=["reset","left","right","forward","back","jump_brake","run","interact","strike","heal"]
 func _initialize():
 	if not OS.get_environment("XDG_DATA_HOME").is_absolute_path() or DirAccess.get_files_at("user://").size()>0:
 		push_error("Use an empty, temporary XDG_DATA_HOME")
@@ -165,7 +215,7 @@ func steer(time:float):
 	if not g.driving and step%4==0:
 		var space=g.get_world_3d().direct_space_state
 		for i in range(mini(idx+18,path.size()-1),idx,-1):
-			var q:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,path[i]+Vector3.UP,1,[g.character.get_rid()])
+			var q:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,path[i]+Vector3.UP,3 if elapsed<traffic_until else 1,[g.character.get_rid()])
 			var side:=p.direction_to(path[i]).cross(Vector3.UP)*0.46
 			if not space.intersect_ray(q).is_empty():continue
 			q.from+=side
@@ -206,6 +256,14 @@ func steer(time:float):
 			incident=p
 			attempts=0
 		attempts+=1
+		# Use the same R action as a player. It cancels the current leg, so
+		# each recovery requires earning the contract again from its start.
+		if contracts and g.driving and attempts>=16 and recoveries<2:
+			recoveries+=1
+			print("RECOVER vehicle via R job ",done_count()+1," retry ",recoveries)
+			Input.action_press("reset")
+			attempts=0
+			return
 		avoidance=0.78+(attempts%4)*0.36
 		var body:CharacterBody3D=g.car if g.driving else g.character
 		var contact:="none"
@@ -215,6 +273,14 @@ func steer(time:float):
 			if absf(collision.get_normal().y)<0.75:
 				contact_body=collision.get_collider()
 				contact=contact_body.get_class()
+		if not g.driving and attempts>=2 and contact=="AnimatableBody3D" and g.population.motors.has(contact_body):
+			if around_traffic(p,dest):return
+		# A damaged car may keep hitting the corner of the same building.
+		# Back clear before turning onto an alternative street.
+		if g.driving and c.phase==1 and attempts>=4 and attempts%4==0 and contact=="StaticBody3D":
+			bypass(p,target)
+			straight_reverse=2.8
+			avoidance=0.0
 		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
 			var behind:bool=contact_body is AnimatableBody3D and g.population.motors.has(contact_body) and (contact_body.global_position-p).dot(-g.car.basis.z)<-1.0
 			if behind:
@@ -353,6 +419,7 @@ func run():
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
 		if done_count()>progress:
 			progress=done_count()
+			recoveries=0
 			print("COMPLETE ",progress," t ",snappedf(elapsed,0.1))
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
 	print("CONTRACTS " if contracts else "JOURNEY ",done_count(),"/",last," in ",snappedf(elapsed,0.1)," seconds ",c.ending() if not contracts else "")

@@ -208,9 +208,15 @@ func name_of(i:int)->String:return FIRST[i%12]+" "+LAST[i/12]
 func destination(i:int)->int:
 	var h:int=int(g.climate.hour)
 	var start:int=Work.ROLES[i%20][4]
-	if (d.day-1)%7<5 and h>=start and h<start+7:return Work.ROLES[i%20][2]
+	var job:int=Work.ROLES[i%20][2]
+	if (d.day-1)%7<5 and h>=start and h<start+7 and g.venues.is_open(job):return job
 	if h<7 or h>=22:return 12+i%3
 	if h in [13,14,20,21]:return 3+(i+d.day)%4
+	# Free time decisions stay stable throughout the visit and across saves.
+	if valley.savings[i]<65:return 15+i%3
+	if valley.mood[i]<35:return 19+i%4
+	if d.bond[i]>=4 and h>=17:return 3+(d.day+i/12)%4
+	if valley.mood[i]>75 and valley.savings[i]>=300:return 31+(i+d.day)%4
 	return 15+(i+d.day)%12
 func present()->int:
 	if g.venues.inside<0 or g.venues.inside==11 or g.venues.at_home:return -1

@@ -117,7 +117,8 @@ var avoidance:=0.0
 var step:=0
 var retries:=0
 var step_chapter:=-1
-var keys:=["left","right","forward","back","jump_brake","run","interact","strike","heal"]
+var recoveries:=0
+var keys:=["reset","left","right","forward","back","jump_brake","run","interact","strike","heal"]
 func _initialize():
 	if not OS.get_environment("XDG_DATA_HOME").is_absolute_path() or DirAccess.get_files_at("user://").size()>0:
 		push_error("Use an empty, temporary XDG_DATA_HOME")
@@ -255,6 +256,14 @@ func steer(time:float):
 			incident=p
 			attempts=0
 		attempts+=1
+		# Use the same R action as a player. It cancels the current leg, so
+		# each recovery requires earning the contract again from its start.
+		if contracts and g.driving and attempts>=16 and recoveries<2:
+			recoveries+=1
+			print("RECOVER vehicle via R job ",done_count()+1," retry ",recoveries)
+			Input.action_press("reset")
+			attempts=0
+			return
 		avoidance=0.78+(attempts%4)*0.36
 		var body:CharacterBody3D=g.car if g.driving else g.character
 		var contact:="none"
@@ -410,6 +419,7 @@ func run():
 		elif not g.paused:steer(1.0/Engine.physics_ticks_per_second)
 		if done_count()>progress:
 			progress=done_count()
+			recoveries=0
 			print("COMPLETE ",progress," t ",snappedf(elapsed,0.1))
 		if step%600==0:print("Location ",g.active_position()," idx ",idx," / ",path.size()," t ",elapsed," health ",c.health)
 	print("CONTRACTS " if contracts else "JOURNEY ",done_count(),"/",last," in ",snappedf(elapsed,0.1)," seconds ",c.ending() if not contracts else "")

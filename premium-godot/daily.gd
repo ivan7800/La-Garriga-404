@@ -300,7 +300,7 @@ func page(id:String)->void:
 	var summary:=""
 	match id:
 		"district90":
-			m.btn(t("Relieve en partida","Relleu en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
+			m.btn(t("Relieve físico en partida","Relleu físic en partida")+(" · ON" if g.use_landscape else " · OFF"),g.toggle_landscape)
 			if g.venues.inside<0:
 				m.btn("Hostal dels Pins · GPS",gps.bind(11))
 				m.btn("Mercat de Caselles · GPS",gps.bind(35))

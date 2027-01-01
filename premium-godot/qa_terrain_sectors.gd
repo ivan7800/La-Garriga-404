@@ -1,0 +1,43 @@
+extends SceneTree
+var fail:=false
+func check(ok:bool,label:String)->void:
+	print("PASS: " if ok else "FAIL: ",label)
+	fail=fail or not ok
+func _initialize()->void:call_deferred("run")
+func run()->void:
+	var g=preload("res://main.tscn").instantiate()
+	root.add_child(g)
+	await process_frame
+	g.set_physics_process(false)
+	var survey=preload("res://relief.gd").new()
+	survey.g=g
+	check(survey.available(),"DEM available")
+	var geom=survey.geometry(g.city.data)
+	check(geom!=null and survey.faces.size()>80000,"source DEM and building collision geometry")
+	var sectors=preload("res://terrain_collision_sectors.gd").new()
+	var node:=Node3D.new()
+	root.add_child(node)
+	# the game has a flat base at y=0, but elevated terrain is above it.
+	sectors.parent=node
+	check(sectors.build(survey.faces),"partition exact source triangles")
+	var original:int=survey.faces.size()/3
+	check(sectors.triangles==original,"triangle parity: no remesh or lost faces")
+	var coords:=[Vector2(70,-130),Vector2(-450,130),Vector2(920,-490),Vector2(-1200,810)]
+	for q in coords:
+		var p:Vector3=survey.point(q.x,q.y)
+		sectors.update(p,true)
+		await physics_frame
+		await physics_frame
+		var ray:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*2,p-Vector3.UP*2)
+		var hit:Dictionary=node.get_world_3d().direct_space_state.intersect_ray(ray)
+		check(not hit.is_empty() and absf(hit.position.y-p.y)<0.08,"physical ray matches DEM %s"%q)
+		check(sectors.active_faces()<original*0.45,"local collision budget %d/%d"%[sectors.active_faces(),original])
+		check(sectors.bodies.size()==sectors.shape_cache.size(),"bounded cache")
+	sectors.dispose()
+	node.queue_free()
+	survey.free()
+	await g.drain_audio()
+	g.queue_free()
+	await process_frame
+	print("LG404_TERRAIN_SECTORS ",not fail)
+	quit(1 if fail else 0)

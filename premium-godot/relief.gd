@@ -3,6 +3,7 @@ extends Control
 const CELLS:=28.54
 const SCALE:=1.0
 var faces:=PackedVector3Array()
+var physical_sectors=preload("res://terrain_collision_sectors.gd").new()
 var live:=false
 var collidable:=true
 const ROUTE:=[0,3,15,1,2,27,11,0]
@@ -61,7 +62,7 @@ func pair(a:Array,add:=0.0)->Vector3:return point(a[0],a[1],add)
 func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 	var n:=(c-a).cross(b-a).normalized()
 	if n.y<0:n=-n
-	if collidable and not live:
+	if collidable:
 		faces.append(a)
 		faces.append(b)
 		faces.append(c)
@@ -317,6 +318,7 @@ func respawn()->void:
 	speed=0
 	spawn_delay=2
 	last_safe=explorer.position
+	physical_sectors.update(explorer.position,true)
 
 func toggle_free()->void:
 	free_mode=not free_mode
@@ -344,15 +346,12 @@ func toggle_free()->void:
 		buttons[1].text="Gas / W"
 		return
 	if not explorer:
-		var solid:=StaticBody3D.new()
-		vp.add_child(solid)
-		var floor_shape:=CollisionShape3D.new()
-		var shell:=ConcavePolygonShape3D.new()
-		shell.set_faces(faces)
+		physical_sectors.parent=vp
+		if not physical_sectors.build(faces):
+			free_mode=false
+			push_error("Invalid DEM collision faces")
+			return
 		faces.clear()
-		shell.backface_collision=true
-		floor_shape.shape=shell
-		solid.add_child(floor_shape)
 		explorer=CharacterBody3D.new()
 		vp.add_child(explorer)
 		var capsule:=CollisionShape3D.new()
@@ -401,6 +400,7 @@ func _physics_process(dt:float)->void:
 	if arrival_pending:
 		finish_walk()
 		return
+	physical_sectors.update(explorer.position)
 	if spawn_delay>0:
 		spawn_delay-=1
 		return

@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.91.1 · RADIO-ENGINE Foundation · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.92.0 · Physical Terrain · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.92.0 · Physical Terrain
+
+Activa **Relieve físico en partida** desde el mapa o Vida libre. El personaje y el vehículo activo tienen soporte físico en la malla de elevación DEM (≈ 29 m): gravedad, contacto con la pendiente y barreras de edificios. Las colisiones se cargan por sectores, sin remallar los triángulos. La cámara utiliza la altura física. La simulación principal conserva x/z y el formato de los perfiles; el tráfico y los personajes no controlados siguen en la simulación previa. El coche usa una cápsula de apoyo al terreno además de su colisión arcade original, no una suspensión 3D de cuatro ruedas. El terreno físico aún no sustituye todos los sistemas del distrito.
+
+Pruebas: `qa_terrain_sectors.gd` comprueba la paridad y los contactos de rayos con el DEM; `qa_terrain_live.gd` comprueba ascenso, salto, aterrizaje, circulación y muro real. Pendientes: evaluación humana, vehículos y peatones totalmente integrados en altura y rendimiento físico.
 
 ## Alpha 0.91.1 · RADIO-ENGINE-404 Foundation
 

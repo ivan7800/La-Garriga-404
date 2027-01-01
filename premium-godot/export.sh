@@ -47,6 +47,12 @@ grep -q "LG404_RADIO_QA true" "$temp/radio"
 XDG_DATA_HOME="$temp/radio-game-profile" timeout 120 "$editor" --headless -s res://qa_radio_game.gd 2>&1 | tee "$temp/radio-game"
 grep -q "LG404_RADIO_GAME true" "$temp/radio-game"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/radio-game" || exit 1
+XDG_DATA_HOME="$temp/terrain-sector-profile" timeout 90 "$editor" --headless -s res://qa_terrain_sectors.gd 2>&1 | tee "$temp/terrain-sector"
+grep -q "LG404_TERRAIN_SECTORS true" "$temp/terrain-sector"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/terrain-sector" || exit 1
+XDG_DATA_HOME="$temp/terrain-live-profile" timeout 120 "$editor" --headless -s res://qa_terrain_live.gd 2>&1 | tee "$temp/terrain-live"
+grep -q "LG404_TERRAIN_LIVE true" "$temp/terrain-live"
+! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/terrain-live" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"

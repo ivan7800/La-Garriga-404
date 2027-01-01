@@ -254,9 +254,8 @@ func use_extra(i:int)->void:
 			c.energy=100
 			boost=250
 		5:
-			c.station=(c.station+1)%6
-			c.radio=true
-			game.ambience.select_station(c.station)
+			game.menu.open_radio("phone")
+			return
 		6:
 			game.menu.open("services")
 			return

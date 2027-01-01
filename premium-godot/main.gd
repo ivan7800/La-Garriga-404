@@ -880,7 +880,9 @@ func _physics_process(dt:float)->void:
 		else:menu.open("pause")
 	if paused:
 		city.advance_detail()
-		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.music,ambience.cups]:sound.volume_db=-80
+		if menu.page=="radio":ambience.radio_mix(self,dt,true)
+		else:ambience.fm.tick(dt,false,-80)
+		for sound in [ambience.engine,ambience.rain,ambience.siren,ambience.cups]:sound.volume_db=-80
 		return
 	if prefs.adaptive and not test_mode:
 		var viewport:=get_viewport()

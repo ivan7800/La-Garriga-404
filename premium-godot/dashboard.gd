@@ -133,6 +133,9 @@ func btn(s:String,fn:Callable)->void:
 	if page in ["phone","settings","access"]:
 		b.position=Vector2(70,150+row*(45 if page=="phone" else 49))
 		b.size=Vector2(365,45)
+	if page=="radio":
+		b.position=Vector2(70+(row/8)*365,174+(row%8)*57)
+		if row>=16:b.size=Vector2(350,48)
 	if page=="home" and row==8:
 		b.position=Vector2(522,522)
 		b.size=Vector2(400,55)
@@ -252,12 +255,48 @@ func toggle(key:String)->void:
 			g.apply_quality()
 	c.save()
 	open("settings")
-func dial()->void:
-	c.station=(c.station+1)%6
-	g.ambience.select_station(c.station)
+var radio_back:="services"
+var radio_info:Label
+func open_radio(back:String)->void:
+	radio_back=back
+	open("radio")
+func radio_select(i:int)->void:
+	c.station=i
 	c.radio=true
+	g.ambience.select_station(i)
 	c.save()
-	open("services")
+	open("radio")
+func radio_toggle()->void:
+	c.radio=not c.radio
+	c.save()
+	open("radio")
+func radio_volume(delta:int)->void:
+	g.prefs.levels[0]=clampi(g.prefs.levels[0]+delta,0,4)
+	c.save()
+	open("radio")
+func radio_skip()->void:
+	if c.radio and not g.ambience.muted:g.ambience.fm.next_track()
+func radio_library()->void:
+	var fm=g.ambience.fm
+	if fm.create_folders():
+		fm.rescan()
+		OS.shell_open(ProjectSettings.globalize_path("user://radio"))
+		message=t("Carpeta abierta · OGG propios por género","Carpeta oberta · OGG propis per gènere")
+	else:message=t("Biblioteca local no disponible","Biblioteca local no disponible")
+	open("radio")
+func radio_rescan()->void:
+	g.ambience.fm.rescan()
+	message=t("Biblioteca actualizada","Biblioteca actualitzada")
+	open("radio")
+func radio_status()->String:
+	var fm=g.ambience.fm
+	var status:String= t("Sin señal","Sense senyal") if fm.no_tracks else (fm.title() if not fm.title().is_empty() else t("Sintonizando…","Sintonitzant…"))
+	if not c.radio:status=t("Radio apagada","Ràdio apagada")
+	elif g.ambience.muted or g.prefs.levels[0]==0:status=t("Silencio","Silenci")
+	var now:String="FM "+str(fm.STATIONS[c.station][0])+" MHz\n"+fm.name_for(c.station)+"\n\n"+status+"\n"+fm.credit()
+	if c.station==11:
+		now+="\n\n%02d:%02d · "%[int(g.climate.hour),int(fmod(g.climate.hour,1.0)*60)]+g.climate.status()
+	return now
 func tune(i:int)->void:
 	message=c.upgrade(i)
 	open("services")
@@ -278,7 +317,7 @@ func open(id:String)->void:
 	if page=="passeig" and id!="passeig":g.tour.finish(g)
 	if layer:layer.queue_free()
 	page=id
-	if id in ["phone","modes","daily","jobs50","map"] and OS.has_feature("web"):print("LG404_"+id.to_upper())
+	if id in ["phone","modes","daily","jobs50","map","services","radio"] and OS.has_feature("web"):print("LG404_"+id.to_upper())
 	g.paused=true
 	g.hud.hide()
 	pad.hide()
@@ -320,7 +359,7 @@ func open(id:String)->void:
 		card.set_corner_radius_all(12)
 		panel.add_theme_stylebox_override("panel",card)
 		layer.add_child(panel)
-	var headings:={"pause":t("Pausa","Pausa"),"phone":t("Teléfono","Telèfon"),"settings":t("Opciones","Opcions"),"access":t("Accesibilidad y sonido","Accessibilitat i so")}
+	var headings:={"pause":t("Pausa","Pausa"),"phone":t("Teléfono","Telèfon"),"settings":t("Opciones","Opcions"),"access":t("Accesibilidad y sonido","Accessibilitat i so"),"radio":"RADIO-ENGINE-404"}
 	text_at("LA GARRIGA VICE    /    404      •      VALLÈS ORIENTAL",70,31,820,34,16,TEAL)
 	text_at(headings.get(id,t("EL PRECIO DEL SILENCIO","EL PREU DEL SILENCI")),68,63,910,78,43,GOLD)
 	text_at("%d CR   /   Perfil %d"%[c.money(),g.profile],965,39,300,32,18)
@@ -382,7 +421,7 @@ func open(id:String)->void:
 			btn(t("Gráficos","Gràfics")+"   ·   "+g.scaling.NAMES[g.render_profile()],toggle.bind("quality"))
 			btn(t("Resolución dinámica","Resolució dinàmica")+"   ·   "+("ON" if g.prefs.adaptive else "OFF"),toggle.bind("adaptive"))
 			btn("Audio   ·   "+("OFF" if g.ambience.muted else "ON"),toggle.bind("audio"))
-			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),toggle.bind("radio"))
+			btn("Ràdio 404   ·   "+("ON" if c.radio else "OFF"),open_radio.bind("settings"))
 			btn("FPS   ·   "+("ON" if g.show_fps else "OFF"),toggle.bind("fps"))
 			btn(t("Táctil","Tàctil")+"   ·   "+("ON" if g.touch else "OFF"),toggle.bind("touch"))
 			btn(t("Volver","Torna"),open.bind("pause"))
@@ -471,11 +510,32 @@ func open(id:String)->void:
 			btn(t("Motor","Motor")+"  %d/3    650 CR"%c.engine_level,tune.bind(0))
 			btn(t("Frenos","Frens")+"  %d/3    450 CR"%c.brake_level,tune.bind(1))
 			btn(t("Repintar","Repinta")+"    120 CR",tune.bind(2))
-			btn(t("Emisora","Emissora")+"   /   "+g.ambience.DIAL[c.station],dial)
+			btn(t("Emisoras FM","Emissores FM")+"   /   "+g.ambience.fm.name_for(c.station),open_radio.bind("services"))
 			btn(t("Volver","Torna"),open.bind("phone"))
 			text_at(t("Disponible   %d CR     Banco   %d CR","Disponible   %d CR     Banc   %d CR")%[c.money(),c.bank],486,201,708,75,24,GOLD)
 			text_at(t("Aparca el Turó GT junto al Taller del Vallès o en T para mejorarlo. Cambiar de emisora activa la radio del vehículo.","Aparca el Turó GT al costat del Taller del Vallès o a T per millorar-lo. Canviar d’emissora activa la ràdio del vehicle."),486,300,635,210,22,TEAL)
 			btn(t("Concesionario","Concessionari")+"  ·  25",garage_page.bind(0))
+		"radio":
+			var fm=g.ambience.fm
+			for i in 12:
+				row=i if i<6 else i+2
+				var entry:Array=fm.STATIONS[i]
+				btn(("● " if i==c.station else "")+entry[0]+"  "+entry[1],radio_select.bind(i))
+			row=6
+			btn(t("Radio ON · Apagar","Ràdio ON · Apaga") if c.radio else t("Radio OFF · Encender","Ràdio OFF · Encén"),radio_toggle)
+			btn(t("Volver","Torna"),open.bind(radio_back))
+			row=14
+			btn(t("Volumen −","Volum −")+"   %d%%"%(g.prefs.levels[0]*25),radio_volume.bind(-1))
+			btn(t("Volumen +","Volum +")+"   %d%%"%(g.prefs.levels[0]*25),radio_volume.bind(1))
+			radio_info=text_at(radio_status(),805,166,400,232,21,TEAL)
+			row=20
+			btn(t("Siguiente pista","Pista següent"),radio_skip)
+			if not OS.has_feature("web"):
+				btn(t("Abrir biblioteca OGG","Obre biblioteca OGG"),radio_library)
+				btn(t("Actualizar biblioteca","Actualitza biblioteca"),radio_rescan)
+			btn(t("Volver al juego","Torna al joc"),close)
+			text_at(t("Audio original offline · Sin DRM","Àudio original offline · Sense DRM"),805,635,420,65,17,GOLD)
+
 		"collection":
 			text_at(["Urbans","Berlina","GT","4×4","Pick-up"][collection]+"    /    %d · 5"%(collection+1),475,185,680,56,28,GOLD)
 			for k in 5:
@@ -567,7 +627,7 @@ func open(id:String)->void:
 			btn(t("Volver","Torna"),open.bind("pause"))
 			var k:String=g.prefs.letters
 			text_at(k.substr(0,4)+" / Stick L   ·   "+t("Mover","Mou")+"\n"+k[4]+" / Y   ·   "+t("Interactuar","Interactua")+"\nP / Start   ·   "+t("Pausa","Pausa")+"     J / Izq.   ·   "+t("Teléfono","Telèfon")+"\n"+k[10]+" / LT   ·   "+t("Golpe","Cop")+"     "+k[11]+" / RT   ·   "+t("Disparo","Tret")+"\n"+k[12]+"   ·   "+t("Cubrirse","Cobrir-se")+"     "+k[13]+"   ·   "+t("Botiquín","Farmaciola")+"\n"+k[5]+" / Arriba   ·   Local     "+k[6]+" / X   ·   "+t("Cámara","Càmera")+"\n"+k[8]+" / B   ·   "+t("Taller","Taller")+"     "+k[9]+" / RB   ·   "+t("Garaje","Garatge")+"\n"+k[7]+" / Back   ·   "+t("Recuperar","Recupera"),490,185,710,440,22)
-	text_at(message,70,646,1100,60,18,GOLD)
+	text_at(message,70,646,700 if page=="radio" else 1100,60,18,GOLD)
 	message=""
 	if first:first.call_deferred("grab_focus")
 func coords(p:Array)->Vector2:return Vector2((p[0]+850)/1180.0*660,(p[1]+620)/1445.0*485)
@@ -637,6 +697,7 @@ func _process(_dt:float)->void:
 		if pad_timer<=0.0:
 			refresh_pad()
 			pad_timer=0.08
+	if page=="radio" and is_instance_valid(radio_info):radio_info.text=radio_status()
 	if page=="practice":g.sim.practice.animate()
 	if page=="melody" and is_instance_valid(cue):advance_tune(Time.get_ticks_msec()-beat_start)
 	if page=="training" and is_instance_valid(meter):meter.position.x=492+550*beat_position()

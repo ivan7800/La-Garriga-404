@@ -18,3 +18,7 @@ El atlas de materiales de Carrers (premium-godot/art/materials.png) fue generado
 
 ## Alpha 0.13
 El atlas de escaparates art/aparadors.jpg es una creación con IA para esta edición. Las tiendas son ficticias. Los materiales, ornamentos, plantaciones y luces de El Passeig son interpretaciones artísticas sobre la cartografía indicada anteriormente. No se ha hecho fotogrametría.
+
+## RADIO-ENGINE-404
+
+Audio original generado para este proyecto mediante Sound: 11 instrumentales y 2 locuciones de una voz ficticia bilingüe autorizada para este proyecto. La relación de archivos y sus títulos se registra en [RADIO-ENGINE-404.md](RADIO-ENGINE-404.md). No incluye obras musicales ni grabaciones protegidas de terceros obtenidas de fuentes externas. Los archivos personales no forman parte del repositorio ni se redistribuyen.

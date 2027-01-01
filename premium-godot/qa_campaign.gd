@@ -277,7 +277,7 @@ static func run(g:Node3D)->void:
 	c.cash=incident_cash
 	c.mode=incident_mode
 	c.save()
-	g.require(g.ambience.music.stream.loop_end==128000,"original radio loop")
+	g.require(g.ambience.fm.tracks(0).size()>0,"original offline radio track")
 	g.require(g.profile_path(1)=="user://progress" and g.profile_path(2)!=g.profile_path(3),"three distinct profiles preserve original root")
 	g.require(g.menu.pad.get_child_count()>=16,"multi-touch actions")
 	c.mode=1
@@ -397,10 +397,11 @@ static func run(g:Node3D)->void:
 	g.require(c.money()==start_money+180 and g.menu.pinned==-1 and g.venues.circuit==-1,"commercial route pays once")
 	c.mode=previous_mode
 	var unique:={}
-	for j in 6:
+	for j in 12:
 		g.ambience.select_station(j)
-		unique[g.ambience.music.stream.loop_end]=true
-	g.require(unique.size()==6,"six distinct radio tempos")
+		var tracks:Array=g.ambience.fm.tracks(j)
+		if not tracks.is_empty():unique[tracks[0].path]=true
+	g.require(unique.size()==12,"twelve distinct offline radio stations")
 	c.exchange(500)
 	c.serial=0
 	c.bank=0
@@ -543,10 +544,10 @@ static func run(g:Node3D)->void:
 	g.driving=true
 	g.ambience.muted=false
 	c.radio=true
-	g.ambience.mix(g)
+	g.ambience.mix(g,1.0)
 	g.require(g.ambience.engine.volume_db<=-80 and absf(g.ambience.music.volume_db+17.02)<0.1,"independent engine and music gain")
 	g.ambience.muted=true
-	g.ambience.mix(g)
+	g.ambience.mix(g,1.0)
 	for channel in [g.ambience.engine,g.ambience.siren,g.ambience.rain,g.ambience.music]:
 		g.require(channel.volume_db<=-80,"mute continuous audio")
 	g.driving=false

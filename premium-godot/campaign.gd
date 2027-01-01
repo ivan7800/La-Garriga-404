@@ -511,7 +511,7 @@ func restore()->void:
 	engine_level=read_int(best,"motor",3)
 	brake_level=read_int(best,"brakes",3)
 	paint=read_int(best,"paint",PAINTS.size()-1)
-	station=read_int(best,"station",5)
+	station=read_int(best,"station",11)
 	game.repaint()
 	if game.ambience.station!=station:game.ambience.select_station(station)
 	var seconds=best.get_value("life","seconds",0.0)

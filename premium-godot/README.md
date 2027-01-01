@@ -1,6 +1,12 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**Alpha 0.97.1 · Radio Expansion · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**Alpha 0.98.0 · Mystery Archive · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## Alpha 0.98.0 · Mystery Archive
+
+El expediente 03:04 permite releer las seis pistas ganadas y los desenlaces desbloqueados. Se accede desde El otro lado o Ecos en el teléfono. Descubrir un final lo guarda en el perfil; repetir la investigación no borra el historial. No se muestran pistas ni desenlaces que el jugador no haya descubierto. Los perfiles anteriores con un final completado migran automáticamente.
+
+[Validación física pendiente y criterios GOLD](../GOLD-VALIDATION-404.md).
 
 ## Alpha 0.97.1 · Radio Expansion
 

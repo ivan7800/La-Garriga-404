@@ -15,6 +15,8 @@ const TEXT:=[
 ["La emisión lleva treinta años repitiendo el mismo minuto. En el andén esperan una respuesta.","L’emissió fa trenta anys que repeteix el mateix minut. A l’andana esperen una resposta."],
 ["El último tren llega sin vías. El revisor tiene la cara de tu padre. Te ofrece su asiento.","L’últim tren arriba sense vies. El revisor té la cara del teu pare. T’ofereix el seient."]]
 var tune:=""
+var archive_index:=0
+var archive_end:=0
 const DIGITS:="71492"
 const ENDS:=[
 
@@ -63,11 +65,14 @@ func decide(n:int)->void:
 	var d:Dictionary=g.sim.d
 	if d["case"]!=6 or not g.sim.active(3) or n not in [1,2,3]:return
 	if n==3 and tune!=DIGITS.reverse():return
+	var old_mask:int=d.mystery_endings
+	d.mystery_endings|=1<<(n-1)
 	d.ending=n
 	d.kind=0
 	if not g.campaign.save():
 		d.kind=3
 		d.ending=0
+		d.mystery_endings=old_mask
 		return
 	exit_case()
 	g.menu.close()
@@ -83,6 +88,7 @@ func page()->void:
 		m.btn(t("Subir al tren","Puja al tren"),decide.bind(2))
 	else:m.btn(t("Seguir la señal","Segueix el senyal"),m.close)
 	if step>0:m.btn(t("Cuaderno de frecuencias","Quadern de freqüències"),m.open.bind("diary60"))
+	m.btn(t("Expediente 03:04","Expedient 03:04"),m.open.bind("case_archive"))
 	m.btn(t("Salir y conservar pistas","Surt i conserva les pistes"),g.sim.choose.bind(0))
 func build()->void:
 	relic=Node3D.new()
@@ -128,7 +134,7 @@ func tick(dt:float)->void:
 	g.population.hide()
 
 func dial(k:int)->void:
-	if not g.sim.active(3) or g.sim.d["case"]!=6:return
+	if not g.sim.active(3) or g.sim.d["case"]!=6 or k<0 or k>=DIGITS.length() or tune.length()>=5:return
 	tune+=DIGITS[k]
 	if tune.length()==5 and tune!=DIGITS.reverse():
 		tune=""
@@ -147,3 +153,35 @@ func diary()->void:
 			m.btn(t("Borrar","Esborra"),func():tune="";m.open("diary60"))
 	m.btn(t("Volver","Torna"),m.open.bind("beyond"))
 	g.sim.panel("Ràdio Riu   ·   "+tune,body,t("En el cristal del último tren, el viaje empieza por el final.","Al vidre de l’últim tren, el viatge comença pel final."))
+
+func unlocked_clues()->int:
+	return TEXT.size() if g.sim.d.mystery_endings else clampi(g.sim.d["case"],0,TEXT.size())
+func ending_known(n:int)->bool:
+	return n>=1 and n<=ENDS.size() and (g.sim.d.mystery_endings & (1<<(n-1)))!=0
+func archive_move(delta:int)->void:
+	archive_index=clampi(archive_index+delta,0,maxi(0,unlocked_clues()-1))
+	g.menu.open("case_archive")
+func archive_result(n:int)->void:
+	if not ending_known(n):return
+	archive_end=n
+	g.menu.open("case_result")
+func archive_page()->void:
+	var m=g.menu
+	var count:=unlocked_clues()
+	archive_index=clampi(archive_index,0,maxi(0,count-1))
+	var details:=t("Todavía no has recogido ninguna pista.","Encara no has recollit cap pista.")
+	if count:
+		details="%02d / %02d   ·   "%[archive_index+1,count]+g.venues.NAMES[SITES[archive_index]]+"\n\n"+TEXT[archive_index][int(g.campaign.ca)]
+		if archive_index>0:m.btn(t("Pista anterior","Pista anterior"),archive_move.bind(-1))
+		if archive_index<count-1:m.btn(t("Siguiente pista","Pista següent"),archive_move.bind(1))
+	var total:=0
+	for n in range(1,4):
+		if ending_known(n):
+			total+=1
+			m.btn(t("Leer desenlace","Llegeix el desenllaç")+" %d"%n,archive_result.bind(n))
+	m.btn(t("Volver","Torna"),m.open.bind("beyond" if g.sim.active(3) else "echoes"))
+	g.sim.panel(t("Expediente 03:04","Expedient 03:04"),details,t("Pistas encontradas","Pistes trobades")+" %d/6 · "%count+t("Desenlaces descubiertos","Desenllaços descoberts")+" %d/3"%total)
+func result_page()->void:
+	var m=g.menu
+	m.btn(t("Volver al expediente","Torna a l'expedient"),m.open.bind("case_archive"))
+	g.sim.panel(t("Desenlace registrado","Desenllaç registrat"),ENDS[archive_end-1][int(g.campaign.ca)] if ending_known(archive_end) else t("Aún no descubierto.","Encara no descobert."),t("Los desenlaces persisten cuando repites el caso.","Els desenllaços es mantenen quan repeteixes el cas."))

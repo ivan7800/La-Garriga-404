@@ -59,6 +59,8 @@ func restore(raw:Variant)->void:
 			var saved:Variant=raw.get(key,0)
 			if saved is int and saved>=0 and saved<=STALL_LIMITS[key]:d[key]=saved
 		else:d[key]=raw[key]
+	# A legacy completed case already owns its corresponding ending.
+	if d.ending>0:d.mystery_endings|=1<<(d.ending-1)
 	if g.campaign.mode!=3:d.kind=0
 	if d.kind==3:g.menu.pinned=101
 func active(kind:int)->bool:return g.campaign.mode==3 and d.kind==kind
@@ -584,7 +586,7 @@ func eat(i:int)->void:
 
 # A stall trades once per calendar day. All financial state lives in the
 # existing simulation save. Customers buy from their own household budget.
-const STALL_LIMITS:={"permit":1,"crates":36,"sold_day":999999,"sold":36,"revenue":720,"customers":46,"event_day":999999,"event_count":999999}
+const STALL_LIMITS:={"permit":1,"crates":36,"sold_day":999999,"sold":36,"revenue":720,"customers":46,"event_day":999999,"event_count":999999,"mystery_endings":7}
 func market_event()->int:
 	if d.day%7==6:return 1
 	if g.climate.wetness>0.45:return 2

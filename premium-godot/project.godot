@@ -2,8 +2,8 @@
 config_version=5
 [application]
 run/disable_stdout=false
-config/name="LA GARRIGA VICE — 404 | Premium Alpha 0.97.1 · Radio Expansion"
-config/version="0.97.1"
+config/name="LA GARRIGA VICE — 404 | Premium Alpha 0.98.0 · Mystery Archive"
+config/version="0.98.0"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="LaGarrigaVice404-Premium"
 run/main_scene="res://main.tscn"

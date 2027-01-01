@@ -1,6 +1,6 @@
 Unicode True
 !include "MUI2.nsh"
-Name "La Garriga Vice 404 · Alpha 0.94"
+Name "La Garriga Vice 404 · Alpha 0.95"
 OutFile "LaGarriga-Setup-x64.exe"
 RequestExecutionLevel user
 InstallDir "$LOCALAPPDATA\Programs\LaGarrigaVice404\Alpha013"
@@ -34,14 +34,14 @@ Section
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.60.lnk"
   Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.70.lnk"
-  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.94.lnk" "$INSTDIR\LaGarriga.exe"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayName" "La Garriga Vice 404 - Alpha 0.94"
+  CreateShortcut "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.95.lnk" "$INSTDIR\LaGarriga.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayName" "La Garriga Vice 404 - Alpha 0.95"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayVersion" "0.94.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\LaGarrigaVice404Alpha013" "DisplayVersion" "0.95.0"
 SectionEnd
 Section "Uninstall"
   SetShellVarContext current
-  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.94.lnk"
+  Delete "$SMPROGRAMS\La Garriga Vice 404 - Alpha 0.95.lnk"
   Delete "$INSTDIR\LaGarriga.exe"
   Delete "$INSTDIR\LaGarriga.pck"
   Delete "$INSTDIR\JUGAR.cmd"

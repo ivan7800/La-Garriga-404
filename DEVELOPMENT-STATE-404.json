@@ -1,10 +1,10 @@
 {
-  "version": "0.94.0",
+  "version": "0.95.0",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/driving-dynamics-094",
-  "gate": "Automatic gearbox, tachometer, motor sound and four-point relived vehicle orientation with previous arcade/manual behavior retained; tests, export, hardware and human feedback pending.",
+  "branch": "feature/living-streets-095",
+  "gate": "46 named residents, bounded routes and arrival/departure; full CI, performance, hardware and human acceptance pending.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -111,6 +111,13 @@
       "test": "qa_drivetrain.gd",
       "manual_regression": "qa_daily.gd",
       "limits": "arcade physics; active DEM capsule and four-point visual pose, not rigid-body wheel suspension; physical controller and acoustic tests pending"
+    },
+    "city_schedule": {
+      "named_residents": 46,
+      "routes_in_test": 46,
+      "path_requests_per_update": 1,
+      "test": "qa_city_schedule.gd",
+      "limits": "indoor abstract fallback and no persistent exact actor positions; not full autonomous economy or physical-device acceptance"
     }
   },
   "previous": {

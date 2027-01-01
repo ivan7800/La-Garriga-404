@@ -21,7 +21,7 @@ El atlas de escaparates art/aparadors.jpg es una creación con IA para esta edic
 
 ## RADIO-ENGINE-404
 
-Audio original generado para este proyecto mediante Sound: 11 instrumentales y 2 locuciones de una voz ficticia bilingüe autorizada para este proyecto. La relación de archivos y sus títulos se registra en [RADIO-ENGINE-404.md](RADIO-ENGINE-404.md). No incluye obras musicales ni grabaciones protegidas de terceros obtenidas de fuentes externas. Los archivos personales no forman parte del repositorio ni se redistribuyen.
+Audio original generado para este proyecto mediante Sound: 22 instrumentales y 2 locuciones de una voz ficticia bilingüe autorizada para este proyecto. La relación de archivos y sus títulos se registra en [RADIO-ENGINE-404.md](RADIO-ENGINE-404.md). No incluye obras musicales ni grabaciones protegidas de terceros obtenidas de fuentes externas. Los archivos personales no forman parte del repositorio ni se redistribuyen.
 
 ## Mediterranean Visuals · 0.93.0
 

@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.97.0 · Living Calendar**
+**El precio del silencio · Godot 4.8 · Alpha 0.97.1 · Radio Expansion**
+
+## Alpha 0.97.1 · Radio Expansion
+
+11 composiciones adicionales originales de 90 segundos: 22 piezas instrumentales y dos boletines ficticios bilingües en las 12 emisoras offline (31 min 6 s de contenido único). La selección recorre cada catálogo antes de repetir, con fundido también entre piezas consecutivas. Se mantienen los índices FM y la biblioteca personal. Más detalles en [RADIO-ENGINE-404](RADIO-ENGINE-404.md).
 
 ## Alpha 0.97.0 · Living Calendar
 

@@ -62,3 +62,8 @@ Pruebas deterministas de marchas 1–5, cambio descendente, reversa, embrague, c
 ## Living Streets · 0.95.0
 
 Identidad estable para los 46 vecinos, 46/46 rutas en el escenario determinista, máximo una solicitud A* por actualización, estancia interior sin colisión en calle, salida al cambiar el destino y vuelta a la circulación clásica al cambiar de modo. La aceptación del comportamiento en jornadas completas y el rendimiento en hardware físico sigue abierta.
+
+
+## Neighbourhood Economy · 0.96.0
+
+Doce comprobaciones de liquidación diaria, saldo/recibos/préstamo, abonos parciales, amortización, interfaz bilingüe, fallo de escritura en descanso y amortización, reintento y restauración en formato de perfil existente. Sigue pendiente el equilibrio económico durante sesiones humanas completas.

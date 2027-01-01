@@ -176,12 +176,19 @@ func service(i:int)->void:
 		game.menu.open("pont")
 		return
 	if i==11 and (game.town.home or (game.sim.active(1) and game.sim.d.rent==1)):
+		var old:Array=game.sim.before()
+		var energy:float=game.campaign.energy
+		var health:int=game.campaign.health
 		game.sim.pass_time(6)
 		game.sim.recover(i)
 		game.campaign.energy=100
 		game.campaign.health=100
-		game.campaign.save()
-		game.note(description(i))
+		if game.campaign.save():game.note(description(i))
+		else:
+			game.sim.rollback(old)
+			game.campaign.energy=energy
+			game.campaign.health=health
+			game.note(game.campaign.tr2("No se pudo guardar el descanso.","No s’ha pogut desar el descans."))
 		return
 	if i>=35:
 		trade(i)
@@ -237,6 +244,11 @@ func use_extra(i:int)->void:
 	if c.money()<price:
 		game.note(c.tr2("Saldo insuficiente","Saldo insuficient"))
 		return
+	var previous:Array=game.sim.before()
+	var old_energy:float=c.energy
+	var old_health:int=c.health
+	var old_negatives:int=c.negatives
+	var old_boost:float=boost
 	c.cash-=price
 	match kind:
 		0:
@@ -268,5 +280,11 @@ func use_extra(i:int)->void:
 			c.cash+=800 if c.negatives==15 else 80
 			c.tell(c.tr2("El quinto reflejo era el tuyo. +800 CR","El cinquè reflex era el teu. +800 CR") if c.negatives==15 else c.tr2("Negativo recuperado · +80 CR","Negatiu recuperat · +80 CR"))
 	game.sim.recover(i)
-	c.save()
-	game.note(description(i))
+	if c.save():game.note(description(i))
+	else:
+		game.sim.rollback(previous)
+		c.energy=old_energy
+		c.health=old_health
+		c.negatives=old_negatives
+		boost=old_boost
+		game.note(c.tr2("No se pudo guardar el servicio.","No s’ha pogut desar el servei."))

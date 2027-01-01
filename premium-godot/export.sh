@@ -62,6 +62,9 @@ grep -q "LG404_DRIVETRAIN true" "$temp/drivetrain"
 XDG_DATA_HOME="$temp/city-schedule-profile" timeout 90 "$editor" --headless -s res://qa_city_schedule.gd 2>&1 | tee "$temp/city-schedule"
 grep -q "LG404_CITY_SCHEDULE true" "$temp/city-schedule"
 ! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/city-schedule" || exit 1
+XDG_DATA_HOME="$temp/economy-profile" timeout 90 "$editor" --headless -s res://qa_economy.gd 2>&1 | tee "$temp/economy"
+grep -q "LG404_ECONOMY true" "$temp/economy"
+! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/economy" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"

@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.95.0 · Living Streets**
+**El precio del silencio · Godot 4.8 · Alpha 0.96.0 · Neighbourhood Economy**
+
+## Alpha 0.96.0 · Neighbourhood Economy
+
+Cuenta personal en castellano y catalán con saldo, recibos pendientes, préstamo y previsión del próximo cobro. Se permiten abonos parciales y amortización de hasta 150 CR, sin crear saldo negativo. Al cambiar de día se liquida el presupuesto vecinal antes de guardar. Las transacciones de Vida libre, el descanso y los servicios incluyen recuperación conjunta del dinero, calendario, necesidades y presupuesto vecinal si la escritura falla. Sin cambiar el formato de la partida. Se conservan el mercado, carreras y alquiler anteriores.
 
 ## Alpha 0.95.0 · Living Streets
 

@@ -40,6 +40,27 @@ func around_traffic(p:Vector3,dest:Vector3)->bool:
 				temporary.append(cell)
 				walk.set_point_solid(cell)
 	var alt:=trail(p,dest)
+	# Grid rounding can enclose the start between adjacent vehicles. Connect
+	# the real capsule to a reachable free cell before following the grid.
+	if alt.size()<2 or alt[-1].distance_to(dest)>3.5:
+		var pose:Transform3D=g.character.global_transform
+		pose.origin+=Vector3.UP*0.06
+		var best:=INF
+		for x in range(-4,5):
+			for z in range(-4,5):
+				var cell:=start+Vector2i(x,z)
+				if not walk.is_in_boundsv(cell) or walk.is_point_solid(cell):continue
+				var entry:=Vector3(cell.x,0,cell.y)
+				var offset:=entry-p
+				offset.y=0
+				if offset.length()<1.25 or g.character.test_move(pose,offset):continue
+				var route:=trail(entry,dest)
+				if route.is_empty() or route[-1].distance_to(dest)>3.5:continue
+				var cost:=offset.length()+route.size()
+				if cost>=best:continue
+				best=cost
+				alt=route
+				alt.insert(0,p)
 	for cell in temporary:walk.set_point_solid(cell,false)
 	if alt.size()<2 or alt[-1].distance_to(dest)>3.5:return false
 	path=alt

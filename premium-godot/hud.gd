@@ -97,6 +97,11 @@ func navigation(path:PackedVector3Array,pos:Vector3,target:Vector3)->String:
 func instruments(dark:Color,accent:Color)->void:
 	var x:=size.x*0.5-178 if game.touch else size.x-382
 	var y:=size.y-100
+	if game.sim.active(2):
+		var elevation:String=game.sim.road.elevation_text()
+		if not elevation.is_empty():
+			draw_rect(Rect2(x+176,y-26,180,26),dark)
+			fit(Vector2(x+188,y-7),elevation,160,16,accent)
 	draw_rect(Rect2(x,y,356,84),dark)
 	var speed:float=game.car_speed
 	var damage:int=game.car.get_meta("damage")

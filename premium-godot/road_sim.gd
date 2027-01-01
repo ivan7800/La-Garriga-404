@@ -1,6 +1,18 @@
 extends RefCounted
 # Optional controls, independent of campaign assists.
 var g:Node3D
+const Terrain=preload("res://relief.gd")
+# Signed slope along the chassis. Gravity also opposes braking downhill.
+static func slope_rate(rate:float,grade:float,delta_speed:float)->float:
+	if is_zero_approx(delta_speed):return rate
+	return maxf(0.25,rate-signf(delta_speed)*9.81*grade/sqrt(1.0+grade*grade))
+
+func elevation_text()->String:
+	if not Terrain.available():return ""
+	var pos:Vector3=g.car.position
+	var grade:=Terrain.grade(pos,-g.car.basis.z)
+	return "≈ %.0f m    ·    %+.1f %%"%[Terrain.height(pos.x,pos.z),100*grade]
+
 var gear:=1
 var stalled:=false
 var turn:=0

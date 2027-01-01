@@ -3,7 +3,26 @@ extends Control
 const CELLS:=28.54
 const SCALE:=0.01
 const ROUTE:=[0,3,15,1,2,27,11,0]
-var dem:Array
+static var dem:Array
+static var checked:=false
+static func available()->bool:
+	if not checked:
+		checked=true
+		var file:="res://data/terrain.json"
+		if FileAccess.file_exists(file):
+			var grid=JSON.parse_string(FileAccess.get_file_as_string(file))
+			if grid is Array and grid.size()==120:
+				for row in grid:
+					if row is not Array or row.size()!=144:return false
+				dem=grid
+	return not dem.is_empty()
+
+static func grade(pos:Vector3,forward:Vector3)->float:
+	if not available():return 0.0
+	var a:=pos-forward*15.0
+	var b:=pos+forward*15.0
+	return clampf((height(b.x,b.z)-height(a.x,a.z))/30.0,-0.18,0.18)
+
 var g:Node3D
 var cam:Camera3D
 var track:=Curve3D.new()
@@ -17,7 +36,7 @@ var stops:=[]
 var label:Label
 var status:Label
 var surface:=SurfaceTool.new()
-func height(x:float,z:float)->float:
+static func height(x:float,z:float)->float:
 	var px:=clampf(87.043+x/CELLS,0,142.99)
 	var py:=clampf(54.98+z/CELLS,0,118.99)
 	var i:=int(px)
@@ -107,11 +126,10 @@ func caption(x:int,y:int,size_px:int)->Label:
 func setup(game:Node3D)->void:
 	g=game
 	size=Vector2(1280,720)
-	if not FileAccess.file_exists("res://data/terrain.json"):
+	if not available():
 		caption(70,80,24).text="Relieve sin preparar · Consulta README"
 		button("Volver",20,160,g.menu.open.bind("map"))
 		return
-	dem=JSON.parse_string(FileAccess.get_file_as_string("res://data/terrain.json"))
 	var vp:=SubViewport.new()
 	vp.size=Vector2i(1280,720) if g.quality>=2 else Vector2i(960,540)
 	vp.own_world_3d=true

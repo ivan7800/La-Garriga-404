@@ -23,6 +23,34 @@ func trail(p:Vector3,dest:Vector3)->PackedVector3Array:
 	var b:=Vector2i(roundi(dest.x),roundi(dest.z))
 	for v in walk.get_id_path(a,b,true):pts.append(Vector3(v.x,0,v.y))
 	return pts
+# Replan around nearby cars only after sustained contact. Keep the static grid intact.
+var traffic_until:=0.0
+func around_traffic(p:Vector3,dest:Vector3)->bool:
+	var start:=Vector2i(roundi(p.x),roundi(p.z))
+	var temporary:Array[Vector2i]=[]
+	for car in g.population.motors:
+		if not car.visible or not car.collision_layer or car.position.distance_squared_to(p)>225:continue
+		var centre:=Vector2i(roundi(car.position.x),roundi(car.position.z))
+		for x in range(-4,5):
+			for z in range(-4,5):
+				var cell:=centre+Vector2i(x,z)
+				if cell==start or not walk.is_in_boundsv(cell) or walk.is_point_solid(cell):continue
+				var local:Vector3=car.to_local(Vector3(cell.x,0,cell.y))
+				if absf(local.x)>1.65 or absf(local.z)>2.95:continue
+				temporary.append(cell)
+				walk.set_point_solid(cell)
+	var alt:=trail(p,dest)
+	for cell in temporary:walk.set_point_solid(cell,false)
+	if alt.size()<2 or alt[-1].distance_to(dest)>3.5:return false
+	path=alt
+	path.append(dest)
+	idx=1
+	checkpoint=0
+	progress_time=elapsed
+	avoidance=0
+	traffic_until=elapsed+12.0
+	print("Foot replan ",done_count()+1," cells ",temporary.size())
+	return true
 var g
 var c
 var path:=PackedVector3Array()
@@ -165,7 +193,7 @@ func steer(time:float):
 	if not g.driving and step%4==0:
 		var space=g.get_world_3d().direct_space_state
 		for i in range(mini(idx+18,path.size()-1),idx,-1):
-			var q:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,path[i]+Vector3.UP,1,[g.character.get_rid()])
+			var q:=PhysicsRayQueryParameters3D.create(p+Vector3.UP,path[i]+Vector3.UP,3 if elapsed<traffic_until else 1,[g.character.get_rid()])
 			var side:=p.direction_to(path[i]).cross(Vector3.UP)*0.46
 			if not space.intersect_ray(q).is_empty():continue
 			q.from+=side
@@ -215,6 +243,8 @@ func steer(time:float):
 			if absf(collision.get_normal().y)<0.75:
 				contact_body=collision.get_collider()
 				contact=contact_body.get_class()
+		if not g.driving and attempts>=2 and contact=="AnimatableBody3D" and g.population.motors.has(contact_body):
+			if around_traffic(p,dest):return
 		if g.driving and attempts>=3 and contact=="AnimatableBody3D":
 			var behind:bool=contact_body is AnimatableBody3D and g.population.motors.has(contact_body) and (contact_body.global_position-p).dot(-g.car.basis.z)<-1.0
 			if behind:

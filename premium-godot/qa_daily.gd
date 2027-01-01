@@ -209,6 +209,13 @@ func run()->void:
 	v.leave()
 	s.choose(2)
 	g.driving=true
+	var road=s.road
+	check(road.slope_rate(7.5,0.1,10)<7.5 and road.slope_rate(7.5,-0.1,10)>7.5,"slope acceleration")
+	check(road.slope_rate(12.0,-0.1,-5)<12.0 and road.slope_rate(12.0,0.1,-5)>12.0,"grade braking and reverse")
+	check(road.slope_rate(4.2,0.0,8)==4.2 and road.slope_rate(4.2,0.12,0)==4.2,"level and stopped")
+	check(not road.elevation_text().is_empty(),"altimeter")
+	var slope:float=road.Terrain.grade(g.car.position,Vector3.FORWARD)
+	check(is_equal_approx(slope,-road.Terrain.grade(g.car.position,Vector3.BACK)),"reversed road grade")
 	m.open("course60")
 	valley.start()
 	g.car_speed=12

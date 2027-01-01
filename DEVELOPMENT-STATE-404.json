@@ -66,7 +66,7 @@
       "investigation_endings": 3
     },
     "candidate_070": {
-      "local_daily": 118,
+      "local_daily": 123,
       "local_terrain": "synthetic",
       "hours_checked": 7728,
       "journey": 45,
@@ -223,12 +223,12 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Relieve independiente, variaciones de los veinte oficios y destinos vecinales.",
+  "current_scope": "Relieve 3D y pendientes en conducción, variaciones de los veinte oficios y destinos vecinales.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {
     "target": "main",
-    "authorized": false,
+    "authorized": true,
     "pr": 31
   },
   "verify_before_resume": [

@@ -3,6 +3,10 @@ render_mode cull_disabled;
 varying vec3 pos;
 varying vec3 facing;
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
+// Origin and axis scaling match tools/compile-osm.py and ICGC WMS crop.
+uniform sampler2D orthophoto : source_color, filter_linear_mipmap,repeat_disable;
+const vec2 ORTHO_MIN = vec2(-2235.73,-1530.38);
+const vec2 ORTHO_MAX = vec2(1474.47,1523.4);
 vec3 material_tile(vec2 uv,vec2 cell,float distance_m){
 	vec2 t=0.5*cell+0.006+0.488*fract(uv);
 	return textureLod(atlas,t,clamp(log2(max(1.0,distance_m*0.18)),0.0,3.0)).rgb;
@@ -41,6 +45,17 @@ void vertex(){
 }
 void fragment(){
 	vec3 c=COLOR.rgb;
+	// Geometry tags only base earth and green polygons. Close to the player
+	// use a low-frequency colour wash so aerial objects do not look painted on.
+	if (COLOR.a<0.2 && facing.y>0.8 && pos.y<0.01){
+		vec2 uv=(pos.xz-ORTHO_MIN)/(ORTHO_MAX-ORTHO_MIN);
+		vec2 edge=min(uv,vec2(1.0)-uv);
+		float coverage=smoothstep(0.0,0.018,min(edge.x,edge.y));
+		float distance_m=length(VERTEX);
+		float lod=mix(3.0,0.4,smoothstep(28.0,120.0,distance_m));
+		vec3 photo=textureLod(orthophoto,clamp(uv,vec2(0.0),vec2(1.0)),lod).rgb;
+		c=mix(c,photo*1.12,coverage*mix(0.22,0.68,smoothstep(25.0,120.0,distance_m)));
+	}
 	float matte=0.84;
 	float dist_fade=1.0-smoothstep(25.0,100.0,length(VERTEX));
 	float light=0.0;

@@ -91,3 +91,7 @@ Dieciocho comprobaciones de pistas, límites, desenlaces bloqueados, guardado fa
 ## Urban terrain collision · 0.99.1 RC
 
 Diez comprobaciones nuevas: formas originales de tráfico y peatones en el DEM, prueba de rayo, bloqueo del personaje, retirada de cuerpos ocultos y lejanos, desactivación de máscaras y exclusión del vehículo activo. Se mantienen los recorridos DEM de la RC previa y el formato de guardado. Falta evidencia física y humana; no se declara GOLD.
+
+## Real World GEO · 0.99.2 RC
+
+Verificar fuente y cobertura, continuidad de la transición de malla, correspondencia entre triángulos físicos y visuales, recorrido a pie y en coche, material en modo plano y relieve, regresión del motor y almacenamiento. No se certifica fidelidad arquitectónica ni rendimiento físico. Documentación: [REAL-WORLD-404.md](REAL-WORLD-404.md).

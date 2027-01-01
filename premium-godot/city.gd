@@ -104,14 +104,15 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	surfaces.set_shader_parameter("bricks",preload("res://art/brick.png"))
 	surfaces.set_shader_parameter("aggregate",preload("res://art/gravel.png"))
 	surfaces.set_shader_parameter("lawn",preload("res://art/grass.png"))
+	surfaces.set_shader_parameter("orthophoto",preload("res://art/garriga-ortho-2025.jpg"))
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
 	solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
 	# Flat terrain is deliberate in this first playable district.
-	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color("a5a18a"),Vector3.UP)
+	quad(geo, Vector3(-920,0,-690),Vector3(-920,0,900),Vector3(400,0,900),Vector3(400,0,-690),Color(Color("a5a18a"),0.1),Vector3.UP)
 	for a in data.areas:
 		if a.kind=="garden":courtyard(a.p)
-		polygon(geo,a.p,0.008,Color("718466") if a.kind in ["park","grass","garden"] else Color("bcb09a"))
+		polygon(geo,a.p,0.008,Color(Color("718466"),0.1) if a.kind in ["park","grass","garden"] else Color("bcb09a"))
 	for patch in data.water:
 		# The generated Congost strips follow the existing OSM centreline.
 		# Their two longitudinal edges receive a narrow mineral/reed bank;

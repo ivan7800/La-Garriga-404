@@ -186,7 +186,7 @@ func _draw()->void:
 	var heading:float=game.car.rotation.y if game.driving else game.character.rotation.y
 	var direction:=Vector2(-sin(heading),-cos(heading))
 	draw_colored_polygon(PackedVector2Array([p+direction*15,p+direction*5+direction.orthogonal()*5,p+direction*5-direction.orthogonal()*5]),Color("70e3c3"))
-	line_text(map_origin+Vector2(2,252),"N   ·   © OpenStreetMap",14,Color("d4d7d0"))
+	line_text(map_origin+Vector2(2,252),"N  ·  © OpenStreetMap / ICGC",14,Color("d4d7d0"))
 	# Real OSM points of interest: one nearby landmark, no map clutter.
 	if not game.driving and game.venues.inside<0:
 		var nearest:Dictionary={}

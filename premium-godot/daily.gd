@@ -360,13 +360,23 @@ func page(id:String)->void:
 				m.btn(t("Conversar","Conversa"),social.bind(person,0))
 				m.btn(t("Invitar · 20 CR","Convida · 20 CR"),social.bind(person,1))
 				m.btn(t("Discutir","Discuteix"),social.bind(person,2))
+				var item:=request_item(here)
+				var amount:=offer_price(here)
+				if d.stock[item]>0:
+					var action:=t("Regalar","Regala") if not amount else t("Vender","Ven")
+					m.btn(action+" · "+request_name(here)+("  +%d CR"%amount if amount else "  +3 ♥"),help_resident.bind(here,item,amount))
 			elif g.venues.inside<0:
 				m.btn("GPS · "+g.venues.NAMES[destination(person)],gps.bind(destination(person)))
 				m.btn(t("Anterior","Anterior"),func():person=posmod(person-1,N);m.open("friends"))
 				m.btn(t("Siguiente","Següent"),func():person=(person+1)%N;m.open("friends"))
 			var relation:String=t("Amistad","Amistat") if d.bond[person]>=4 else t("Conocido","Conegut")
 			summary=Work.title(person%20,c.ca)+"\n"+g.venues.NAMES[destination(person)]+"\n"+relation+"  %d/10"%d.bond[person]
-			if here>=0:summary+="\n\n"+(t("Me alegra volver a verte. ¿Cómo va el trabajo?","M’alegra tornar-te a veure. Com va la feina?") if d.bond[person] else t("Suelo pasar por aquí a esta hora. ¿Nos conocemos?","Acostumo a passar per aquí a aquesta hora. Ens coneixem?"))
+			if d.met[person]==d.day:
+				summary+="\n"+t("Ya nos hemos visto hoy.","Ja ens hem vist avui.")
+			else:
+				summary+="\n\n"+t("Me vendría bien","Em faria servei")+" · "+request_name(person)
+				if offer_price(person)==0:summary+="\n"+t("Hoy no puedo pagarlo.","Avui no ho puc pagar.")
+				elif not d.stock[request_item(person)]:summary+="\n"+t("Sin existencias en tu mochila.","No en tens a la motxilla.")
 			panel(name_of(person)+"   ·   %d/46"%(person+1),summary,t("Una conversación por persona y día. Entra en su local y abre Vecindario. Los horarios cambian.","Una conversa per persona i dia. Entra al seu local i obre Veïnat. Els horaris canvien."))
 		"jobs50":
 			for i in range(browse*5,browse*5+5):
@@ -604,3 +614,31 @@ func display_stall(room:Node3D)->void:
 	sign.position=Vector3(0,2.4,0)
 	sign.pixel_size=0.006
 	sign.text="FRUITA DEL VALLÈS    /    %d    ·    J"%d.crates
+
+# A resident buys at most once per day, sharing the daily meeting limit.
+func request_item(i:int)->int:
+	if g.climate.wetness>0.45:return 0
+	if destination(i) in [19,20,21,22] or valley.mood[i]<35:return 1
+	return (d.day+i)%3
+
+func request_name(i:int)->String:
+	return [t("Bocadillo","Entrepà"),t("Agua","Aigua"),t("Jabón","Sabó")][request_item(i)]
+
+func offer_price(i:int)->int:
+	var amount:=price(request_item(i))+3+mini(4,d.bond[i]/2)
+	return amount if valley.savings[i]>=amount+40 else 0
+
+func help_resident(i:int,item:int,quoted:int)->void:
+	if not active(1) or i<0 or i>=N or present()!=i:return
+	if request_item(i)!=item or not d.stock[item] or offer_price(i)!=quoted:return
+	var old:=before()
+	var product:=request_name(i)
+	var previous_mood:int=valley.mood[i]
+	d.stock[item]-=1
+	d.met[i]=d.day
+	d.bond[i]=mini(10,d.bond[i]+(3 if quoted==0 else 1))
+	valley.savings[i]-=quoted
+	valley.mood[i]=mini(100,previous_mood+(18 if quoted==0 else 8))
+	if not finish(old,quoted,"friends",name_of(i)+"  ·  "+product):
+		valley.savings[i]+=quoted
+		valley.mood[i]=previous_mood

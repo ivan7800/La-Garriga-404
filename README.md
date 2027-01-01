@@ -1,10 +1,14 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.80 · Living World & Realism**
+**El precio del silencio · Godot 4.8 · Alpha 0.80.1 · Living World & Realism**
 
-## Alpha 0.80 · Living World & Realism
+## Alpha 0.80.1 · Living World & Realism
 
-**Teléfono → Mapa y GPS → Relieve 3D → Explorar libremente.** Coloca el recorrido en el punto de partida deseado. Camina con W/S y gira con A/D o con los botones. Conducir cambia al vehículo si hay espacio. S frena y da marcha atrás. Espacio frena. Reubicar regresa al punto del recorrido. La vista usa terreno con colisiones, alturas aproximadas y fachadas estilizadas por proximidad. La luz y la adherencia dependen de la hora y la lluvia al entrar. El vehículo usa un volumen de colisión simplificado. Este entorno es independiente. No traslada al personaje de campaña, que mantiene su suelo plano, sus misiones y sus colisiones.
+**Teléfono → Mapa y GPS → Relieve 3D → Explorar libremente.** Coloca el recorrido en el punto de partida deseado. Camina con W/S y gira con A/D o con los botones. Conducir cambia al vehículo si hay espacio. S frena y da marcha atrás. Espacio frena. Reubicar regresa al punto del recorrido. La vista usa terreno con colisiones, alturas aproximadas y fachadas estilizadas por proximidad. La luz y la adherencia dependen de la hora y la lluvia al entrar. El vehículo usa un volumen de colisión simplificado. La exploración libre no cambia la ubicación de la partida.
+
+**Caminar desde mi posición.** Abre Relieve 3D a pie, en el exterior, antes de iniciar una misión o un turno y sin alerta. En Historia y Encargos puedes caminar hacia el contacto. En Vida libre puedes seguir una marca. La flecha indica la dirección en línea recta. Pulsa Continuar aquí para regresar con el personaje a la posición alcanzada, o Cancelar paseo para conservar el origen. Se comprueban los obstáculos y los límites del escenario. Durante el paseo el reloj está en pausa. La conducción libre, las misiones activas y los interiores conservan sus propios escenarios.
+
+**Vida libre → J → Vecindario.** Consulta qué necesita cada vecino y lleva ese producto en la mochila. En su local puedes venderle una unidad o regalársela si no puede pagarla sin bajar de 40 CR de ahorro. Los regalos mejoran el ánimo y la amistad. Se comparte el límite de un encuentro diario por persona.
 
 **Vida libre → J → Mochila y mercado → Mi puesto.** Marca el GPS, entra con H en el Mercat de Caselles y vuelve al puesto. La licencia cuesta 180 CR y un lote de 12 cajas cuesta 72 CR. Puedes almacenar 36. La demanda depende del clima, el día, el ahorro, el ánimo y la amistad. Decide el precio de una venta al día. El margen mostrado descuenta las cajas vendidas. No incluye la licencia ni el inventario pendiente de vender. Las cajas aparecen en el mostrador y los compradores pagan con sus ahorros.
 

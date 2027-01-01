@@ -100,6 +100,23 @@ func run()->void:
 	s.social(person,1)
 	s.social(person,1)
 	check(s.d.bond[person]==2 and c.cash==funds-20,"one meeting per day")
+	var client:int=s.present()
+	var product:int=s.request_item(client)
+	var bid:int=s.offer_price(client)
+	var saved_funds:int=c.cash
+	var prev_budget:int=s.valley.savings[client]
+	var quantity:int=s.d.stock[product]
+	s.help_resident(client,product,bid+1)
+	check(s.d.stock[product]==quantity,"reject stale price")
+	s.help_resident(client,product,bid)
+	s.help_resident(client,product,bid)
+	check(bid>0 and s.d.stock[product]==quantity-1 and s.valley.savings[client]==prev_budget-bid and c.cash==saved_funds+bid,"neighbour sale exactly once")
+	var friend:int=s.present()
+	var gift:int=s.request_item(friend)
+	s.valley.savings[friend]=5
+	s.d.stock[gift]=1
+	s.help_resident(friend,gift,0)
+	check(s.d.bond[friend]==3 and s.valley.savings[friend]==5 and s.d.stock[gift]==0,"gift protects household savings")
 	v.leave()
 	g.character.position=v.SITES[36]
 	v.visit()
@@ -338,6 +355,38 @@ func run()->void:
 	check(survey.motor and survey.walker_distance>1.0 and survey.explorer.is_on_floor(),"drive on relief")
 	survey.toggle_free()
 	check(not survey.free_mode and survey.nav[0].visible,"return panorama")
+	g.character.position=g.START
+	g.yaw=0.06
+	c.phase=1
+	check(not survey.can_link(),"cannot bypass active mission")
+	c.phase=0
+	survey.walk_from_player()
+	for k in 50:await physics_frame
+	check(survey.linked and not survey.vehicle_btn.visible and survey.confirmed_point.distance_to(g.START)<0.2,"linked walk starts at player")
+	survey.switch_vehicle()
+	check(not survey.motor,"no vehicle shortcut on campaign walk")
+	var obstacle:=StaticBody3D.new()
+	g.add_child(obstacle)
+	g.city.attach_shape(obstacle,BoxShape3D.new(),g.START+Vector3.UP)
+	for k in 2:await physics_frame
+	survey.walk_from_player()
+	for k in 3:await physics_frame
+	check(survey.linked and g.paused and g.character.position==g.START,"reject occupied arrival")
+	obstacle.queue_free()
+	await physics_frame
+	check(not survey.safe_step(Vector3.ZERO,Vector3(5000,0,5000)),"linked walk bounded")
+	survey.toggle_free()
+	check(g.character.position==g.START and not survey.linked,"cancel walk preserves campaign")
+	survey.walk_from_player()
+	for k in 48:await physics_frame
+	Input.action_press("forward")
+	for k in 32:await physics_frame
+	Input.action_release("forward")
+	for k in 18:await physics_frame
+	var arrival:Vector3=survey.confirmed_point
+	survey.walk_from_player()
+	for k in 3:await physics_frame
+	check(not g.paused and c.chapter==12 and g.character.position.distance_to(arrival)<0.1 and arrival.distance_to(g.START)>0.5,"resume campaign at walked position")
 	await process_frame
 	m.open("map")
 	await g.drain_audio()

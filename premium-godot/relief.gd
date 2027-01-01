@@ -250,6 +250,11 @@ func tr2(es:String,ca:String)->String:return g.campaign.tr2(es,ca)
 func prepare_free()->void:
 	explore_btn=button(tr2("Explorar libremente","Explora lliurement"),956,290,toggle_free)
 	explore_btn.position.y=22
+	link_button=button(tr2("Caminar desde mi posición","Camina des d’aquí"),956,290,walk_from_player)
+	link_button.position.y=92
+	link_button.visible=can_link()
+	direction_hint=caption(34,112,23)
+	direction_hint.hide()
 	for i in 2:
 		var b:=button(["◀  A","D  ▶"][i],175+i*145,135,func():pass)
 		turn_keys.append(b)
@@ -261,6 +266,7 @@ func prepare_free()->void:
 	turn_keys.append(home)
 
 func switch_vehicle()->void:
+	if linked and not motor:return
 	motor=not motor
 	if motor:
 		var shape:=PhysicsShapeQueryParameters3D.new()
@@ -286,6 +292,9 @@ func respawn()->void:
 	var p:=track.sample_baked(distance)
 	var q:=track.sample_baked(minf(distance+6,track.get_baked_length()))-track.sample_baked(maxf(distance-6,0))
 	yaw=atan2(-q.x,-q.z)
+	if linked:
+		p=point(entry_point.x,entry_point.z,0.12)
+		yaw=g.yaw
 	explorer.position=p+Vector3.UP*1.5
 	explorer.velocity=Vector3.ZERO
 	speed=0
@@ -297,6 +306,12 @@ func toggle_free()->void:
 	speed=0
 	auto=false
 	orbit=false
+	if not free_mode:
+		linked=false
+		arrival_pending=false
+		direction_hint.hide()
+		link_button.text=tr2("Caminar desde mi posición","Camina des d’aquí")
+	link_button.visible=linked or (not free_mode and can_link())
 	for b in nav:b.visible=not free_mode
 	for b in turn_keys:b.visible=free_mode
 	vehicle_btn.visible=free_mode
@@ -366,6 +381,9 @@ func update_view()->void:
 
 func _physics_process(dt:float)->void:
 	if not free_mode or not explorer:return
+	if arrival_pending:
+		finish_walk()
+		return
 	if spawn_delay>0:
 		spawn_delay-=1
 		return
@@ -394,6 +412,17 @@ func _physics_process(dt:float)->void:
 	explorer.velocity=forward*speed+Vector3.UP*maxf(-30,explorer.velocity.y-18*dt)
 	explorer.move_and_slide()
 	var p:=explorer.position
+	if linked:
+		var candidate:=Vector3(p.x,0,p.z)
+		if not safe_step(confirmed_point,candidate):
+			explorer.position=start
+			explorer.velocity=Vector3.ZERO
+			speed=0
+			p=start
+		elif explorer.is_on_floor():
+			if candidate.distance_squared_to(confirmed_point)>0.00001:link_button.text=tr2("Continuar aquí","Continua aquí")
+			confirmed_point=candidate
+		show_target()
 	if p.y<height(p.x,p.z)-5 or p.x< -2100 or p.x>1500 or p.z< -1280 or p.z>1650:
 		explorer.position=last_safe
 		explorer.velocity=Vector3.ZERO
@@ -496,3 +525,72 @@ func decorate(house:Dictionary)->int:
 		sign.pixel_size=0.009
 		sign.visibility_range_end=65
 	return count
+
+# A linked walk starts at the player, never at the panorama cursor. Test each
+# step against both worlds before allowing a return to the flat campaign.
+var linked:=false
+var link_button:Button
+var entry_point:=Vector3.ZERO
+var confirmed_point:=Vector3.ZERO
+var direction_hint:Label
+var arrival_pending:=false
+
+func can_link()->bool:
+	if g.driving or g.venues.inside>=0 or g.patrol.level or g.cargo or g.stolen:return false
+	if g.campaign.choice or g.campaign.phase!=0 or g.town.job>=0:return false
+	return g.campaign.active() or g.sim.active(1)
+
+func walk_from_player()->void:
+	if linked:
+		arrival_pending=true
+		return
+	if free_mode or not can_link():return
+	entry_point=g.character.position
+	entry_point.y=0
+	confirmed_point=entry_point
+	linked=true
+	toggle_free()
+	vehicle_btn.hide()
+	turn_keys[2].hide()
+	direction_hint.show()
+	link_button.text=tr2("Continuar aquí","Continua aquí")
+	explore_btn.text=tr2("Cancelar paseo","Cancel·la el passeig")
+
+func safe_step(origin:Vector3,target:Vector3)->bool:
+	var limits:Array=g.city.bounds
+	if target.x<limits[0]+0.7 or target.x>limits[1]-0.7 or target.z<limits[2]+0.7 or target.z>limits[3]-0.7:return false
+	var pose:Transform3D=g.character.global_transform
+	pose.origin=origin+Vector3.UP*0.015
+	return not g.character.test_move(pose,target-origin)
+
+func finish_walk()->void:
+	arrival_pending=false
+	if not linked or not can_link() or not explorer.is_on_floor():return
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=g.character.get_child(0).shape
+	query.transform=Transform3D(Basis.IDENTITY,confirmed_point+Vector3.UP*0.91)
+	query.collision_mask=3
+	query.exclude=[g.character.get_rid()]
+	if not g.get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+		link_button.text=tr2("Lugar ocupado","Lloc ocupat")
+		return
+	g.character.position=confirmed_point
+	g.character.velocity=Vector3.ZERO
+	g.yaw=yaw
+	g.character.rotation.y=yaw
+	g.update_street()
+	g.route()
+	g.update_camera(1)
+	linked=false
+	free_mode=false
+	g.menu.close()
+
+func show_target()->void:
+	if not g.has_target():
+		direction_hint.text=tr2("Paseo libre · Continúa aquí para regresar","Passeig lliure · Continua aquí per tornar")
+		return
+	var diff:Vector3=g.target_position()-confirmed_point
+	var local:=diff.rotated(Vector3.UP,-yaw)
+	var angle:=atan2(local.x,-local.z)
+	var arrow:String=["↑","↗","→","↘","↓","↙","←","↖"][posmod(roundi(angle*4/PI),8)]
+	direction_hint.text=tr2("Destino","Destí")+"   %s   %.0f m"%[arrow,diff.length()]

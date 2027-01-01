@@ -124,22 +124,33 @@ func run()->void:
 		match test.KIND[i]:
 			0:
 				for n in 4:
-					if test.options[n]!=test.target[n]:test.action(n)
+					if (n==test.answer_key if i!=0 else test.options[n]!=test.target[n]):test.action(n)
 			1:
-				for n in 3:
-					if test.value&(1<<n):test.action(n)
+				for mask in 8:
+					var result:int=test.value
+					for n in 3:
+						if mask&(1<<n):result=result^test.switches[n]
+					if result==test.target[0]:
+						for n in 3:
+							if mask&(1<<n):test.action(n)
+						break
 			2:
 				for n in test.target:test.action(n)
 			3:
 				for n in test.target:
-					test.start_ms=Time.get_ticks_msec()-roundi(n/0.072)
+					test.start_ms=Time.get_ticks_msec()-roundi((200-n if i==17 else n)/0.072)
 					test.action(0)
 			4:
-				var count:int=test.target[0]
-				while count%3:
-					test.action(1)
-					count-=5
-				for n in count/3:test.action(0)
+				var paths:={test.value:[]}
+				var todo:=[test.value]
+				while not todo.is_empty() and not paths.has(test.target[0]):
+					var pos:int=todo.pop_front()
+					for n in 3:
+						var next:int=pos+test.options[n]
+						if next<mini(test.value,test.target[0]) or next>maxi(test.value,test.target[0]) or paths.has(next):continue
+						paths[next]=paths[pos]+[n]
+						todo.append(next)
+				for n in paths.get(test.target[0],[]):test.action(n)
 		check(test.solved,"practical "+str(i))
 		test.collect()
 		test.collect()
@@ -167,6 +178,28 @@ func run()->void:
 	var economy:Array=valley.snapshot().duplicate(true)
 	valley.simulate()
 	check(economy==valley.snapshot(),"single economy tick")
+	var saved_hour:float=g.climate.hour
+	var saved_day:int=s.d.day
+	s.d.day=6
+	g.climate.hour=16
+	valley.savings[0]=10
+	check(s.destination(0)==15,"free activity")
+	valley.savings[0]=400
+	valley.mood[0]=5
+	check(s.destination(0)==19,"exercise")
+	valley.mood[0]=90
+	check(s.destination(0)==33,"creative activity")
+	var accessible:=true
+	for day in range(1,8):
+		s.d.day=day
+		for hour in 24:
+			g.climate.hour=hour
+			for i in 46:
+				if not v.is_open(s.destination(i)):accessible=false
+	check(accessible,"7728 open destinations")
+	s.d.day=saved_day
+	g.climate.hour=saved_hour
+	valley.restore(economy)
 	var visitor:int=valley.invitation()
 	g.character.position=v.SITES[s.destination(visitor)]
 	v.visit()

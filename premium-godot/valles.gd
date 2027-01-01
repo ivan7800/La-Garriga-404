@@ -77,7 +77,11 @@ func society()->void:
 	summary+=t("Ánimo","Ànim")+" %d/100    ·    "%mood[i]+t("Ahorro","Estalvi")+" %d CR\n\n"%savings[i]
 	if accepted==g.sim.d.day:summary+=t("Encuentro completado. Mañana habrá otra invitación.","Trobada completada. Demà hi haurà una altra invitació.")
 	else:
-		summary+=t("Ven a verme a ","Vine a veure’m a ")+g.venues.NAMES[site]+". "+t("Mi horario cambia durante el día.","El meu horari canvia durant el dia.")
+		var plan:=t("Mi horario cambia durante el día.","El meu horari canvia durant el dia.")
+		if site in [15,16,17] and savings[i]<65:plan=t("Hoy busco un plan gratuito.","Avui busco un pla gratuït.")
+		elif site in [19,20,21,22] and mood[i]<35:plan=t("Necesito despejarme un rato.","Necessito esbargir-me una estona.")
+		elif site>=31 and site<=34 and mood[i]>75:plan=t("Me apetece un taller creativo.","Em ve de gust un taller creatiu.")
+		summary+=t("Ven a verme a ","Vine a veure’m a ")+g.venues.NAMES[site]+". "+plan
 		if g.venues.inside==site:m.btn(t("Compartir un rato","Passa una estona"),meet)
 		elif g.venues.inside<0:m.btn("GPS · "+g.venues.NAMES[site],g.sim.gps.bind(site))
 	m.btn(t("Volver","Torna"),m.open.bind("friends"))

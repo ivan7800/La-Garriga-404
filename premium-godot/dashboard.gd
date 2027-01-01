@@ -871,6 +871,7 @@ func pont_advance(expected:int,key:int)->void:
 func flat_service(rest:bool)->void:
 	if page!="pont" or not g.venues.at_home or c.pont_step!=4:return
 	var old:=[c.health,c.energy,g.climate.hour,g.venues.coat]
+	var daily_snapshot:Array=g.sim.before()
 	if rest:
 		c.health=100
 		c.energy=100
@@ -881,7 +882,7 @@ func flat_service(rest:bool)->void:
 	if not c.save():
 		c.health=old[0]
 		c.energy=old[1]
-		g.climate.hour=old[2]
+		g.sim.rollback(daily_snapshot)
 		g.venues.coat=old[3]
 		message=t("No se pudo guardar.","No s’ha pogut desar.")
 		open("pont")

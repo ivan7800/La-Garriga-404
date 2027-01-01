@@ -112,6 +112,9 @@ func age(hours:float,midnight:bool)->void:
 		d.debt=mini(99999,d.debt+bill)
 		if d.debt>350 and d.needs:d.vitals[4]=maxf(0,d.vitals[4]-15)
 		if bill:g.note(t("Recibos","Rebuts")+" +%d CR"%bill)
+		# Commit the household economy before the midnight autosave, including
+		# clock changes from sleep and work. The day stamp prevents duplicates.
+		valley.simulate()
 func tick(dt:float,old_hour:float)->void:
 	environment()
 	if active(1):
@@ -134,7 +137,12 @@ func status()->String:
 	return calendar()+"   /   "+(need_names()[low]+" %d%%"%roundi(d.vitals[low]) if d.needs else t("Relajado","Relaxat"))
 func need_names()->Array:
 	return [t("Saciedad","Sacietat"),t("Hidratación","Hidratació"),t("Descanso","Descans"),t("Higiene","Higiene"),t("Calma","Calma")]
-func before()->Array:return [d.duplicate(true),g.campaign.cash,g.climate.hour]
+func before()->Array:return [d.duplicate(true),g.campaign.cash,g.climate.hour,valley.snapshot().duplicate(true)]
+func rollback(old:Array)->void:
+	d=old[0]
+	g.campaign.cash=old[1]
+	g.climate.hour=old[2]
+	valley.restore(old[3])
 func finish(old:Array,delta:int,id:String,msg:String="")->bool:
 	var c=g.campaign
 	if c.money()+delta<0:msg=t("Saldo insuficiente","Saldo insuficient")
@@ -148,9 +156,7 @@ func finish(old:Array,delta:int,id:String,msg:String="")->bool:
 			else:g.menu.open(id)
 			return true
 		msg=t("Error al guardar","Error en desar")
-	d=old[0]
-	c.cash=old[1]
-	g.climate.hour=old[2]
+	rollback(old)
 	g.menu.message=msg
 	if id=="":g.note(msg)
 	else:g.menu.open(id)
@@ -186,8 +192,19 @@ func finance(action:String)->void:
 	var delta:=0
 	match action:
 		"pay":
+			if not d.debt:return
 			delta=-d.debt
 			d.debt=0
+		"pay_some":
+			var amount:int=mini(150,mini(d.debt,g.campaign.money()))
+			if amount<=0:return
+			d.debt-=amount
+			delta=-amount
+		"prepay":
+			var amount:int=mini(150,mini(d.loan,g.campaign.money()))
+			if amount<=0:return
+			d.loan-=amount
+			delta=-amount
 		"loan":
 			if d.loan or d.debt:return
 			d.loan=1050
@@ -365,14 +382,19 @@ func page(id:String)->void:
 			if g.venues.inside not in [1,35]:m.btn("Gimnàs · GPS",gps.bind(19))
 			panel(t("Provisiones","Provisions"),t("Compra dentro del mercado o la tienda. Los sábados cada artículo cuesta 2 CR menos. Puedes llevar nueve unidades de cada producto.","Compra dins del mercat o la botiga. Els dissabtes cada article costa 2 CR menys. Pots dur nou unitats de cada producte."),calendar())
 		"bills":
-			if d.debt:m.btn(t("Pagar recibos","Paga rebuts"),finance.bind("pay"))
+			if d.debt:
+				if c.money()>=d.debt:m.btn(t("Pagar recibos","Paga rebuts")+" · %d CR"%d.debt,finance.bind("pay"))
+				var partial:int=mini(150,mini(d.debt,c.money()))
+				if partial>0 and partial<d.debt:m.btn(t("Abonar","Abona")+" · %d CR"%partial,finance.bind("pay_some"))
 			elif not d.loan:m.btn(t("Préstamo · +900 CR","Préstec · +900 CR"),finance.bind("loan"))
+			if d.loan and c.money()>0:m.btn(t("Amortizar","Amortitza")+" · %d CR"%mini(150,mini(d.loan,c.money())),finance.bind("prepay"))
 			if (d.rent or not g.town.home) and g.venues.inside!=11:m.btn(t("Dejar alquiler","Deixa lloguer") if d.rent else t("Alquilar · 75 CR","Lloga · 75 CR"),finance.bind("rent"))
 			if not d.furniture and (g.town.home or d.rent):m.btn(t("Escritorio · 135 CR","Escriptori · 135 CR"),finance.bind("desk"))
 			m.btn("Hostal dels Pins · GPS",gps.bind(11))
 			if g.venues.inside==11:m.btn("Mercat · GPS",depart.bind(35))
 			m.btn(t("Propiedades","Propietats"),m.open.bind("estate"))
-			panel(t("Cuenta personal","Compte personal"),t("Pendiente de pago","Pendent de pagament")+"    %d CR\n"%d.debt+t("Préstamo pendiente","Préstec pendent")+"    %d CR\n\n"%d.loan+t("El préstamo cuesta 7 cuotas de 150 CR. El alquiler se paga al entrar y cada medianoche. En propiedad, los gastos son 22 CR al día.","El préstec costa 7 quotes de 150 CR. El lloguer es paga en entrar i cada mitjanit. En propietat, les despeses són 22 CR al dia."),t("Tu habitación está en el Hostal dels Pins. H para entrar y E para descansar.","La teva habitació és a l’Hostal dels Pins. H per entrar i E per descansar."))
+			var next_bill:int=75*d.rent+mini(d.loan,150)+(22 if g.town.home else 0)
+			panel(t("Cuenta personal","Compte personal"),t("Saldo","Saldo")+"    %d CR\n"%c.money()+t("Pendiente de pago","Pendent de pagament")+"    %d CR\n"%d.debt+t("Préstamo pendiente","Préstec pendent")+"    %d CR\n"%d.loan+t("Próximo recibo","Pròxim rebut")+"    %d CR\n\n"%next_bill+t("Abona recibos o amortiza hasta 150 CR. Alquiler y propiedad se liquidan cada medianoche.","Abona rebuts o amortitza fins a 150 CR. Lloguer i propietat es liquiden cada mitjanit."),t("Tu habitación está en el Hostal dels Pins. H para entrar y E para descansar.","La teva habitació és a l’Hostal dels Pins. H per entrar i E per descansar."))
 		"friends":
 			m.btn(t("Invitación del día","Invitació del dia"),m.open.bind("neighbours60"))
 			var here:=present()
@@ -575,7 +597,6 @@ func trade_stall(cost:int)->void:
 			var people:=buyers(cost)
 			var count:=mini(d.crates,people.size())
 			if count==0:return
-			var previous:Array=valley.savings.duplicate()
 			for i in count:
 				var buyer:int=people[i]
 				valley.savings[buyer]-=cost
@@ -584,7 +605,7 @@ func trade_stall(cost:int)->void:
 			d.sold=count
 			d.revenue=count*cost
 			d.customers=people.size()
-			if not finish(old,d.revenue,"stall80"):valley.savings=previous
+			finish(old,d.revenue,"stall80")
 func stall_page()->void:
 	var m=g.menu
 	var event:String=[t("Día normal","Dia normal"),t("Mercado de sábado","Mercat de dissabte"),t("Lluvia · menos demanda","Pluja · menys demanda"),t("Jornada gastronómica","Jornada gastronòmica")][market_event()]
@@ -660,9 +681,7 @@ func help_resident(i:int,item:int,quoted:int)->void:
 	d.bond[i]=mini(10,d.bond[i]+(3 if quoted==0 else 1))
 	valley.savings[i]-=quoted
 	valley.mood[i]=mini(100,previous_mood+(18 if quoted==0 else 8))
-	if not finish(old,quoted,"friends",name_of(i)+"  ·  "+product):
-		valley.savings[i]+=quoted
-		valley.mood[i]=previous_mood
+	finish(old,quoted,"friends",name_of(i)+"  ·  "+product)
 
 func street_person()->int:
 	if not active(1) or g.driving or g.venues.inside>=0 or g.patrol.level:return -1

@@ -49,3 +49,7 @@ Candidato anticipado a la fase RADIO-ENGINE-404. Aceptación técnica: 12 emisor
 ## Physical Terrain · 0.92.0
 
 Primera entrega de soporte DEM físico para el personaje y vehículo activo en la vista de relieve. Se conservan las 50.931 caras de colisión de suelo y edificios; las cuatro muestras de rayos en CI local usaron entre 800 y 10.880 caras activas por posición. La prueba en una calle inclinada recorrió 15,76 m a pie (+1,66 m) y 9,22 m en vehículo (+0,92 m), verificó salto, aterrizaje y bloqueo por pared. Falta sustituir el resto de la simulación plana (tráfico, interiores y actores), suspensión completa, evaluación humana y GPU física. No se declara GOLD.
+
+## Mediterranean Visuals · 0.93.0
+
+La primera revisión visual del relieve incorpora siete categorías de material, atlas original y vegetación instanciada sobre zonas verdes OSM. El QA local verificó 95 plantas en 40 lotes, sin invadir edificios o carreteras; se conserva el presupuesto y paridad geométrica. CI captura tres ambientes con renderizador de software, además de la comparación de rendimiento. La evaluación humana de estética, legibilidad y hardware físico sigue abierta.

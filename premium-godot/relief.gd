@@ -6,6 +6,7 @@ var faces:=PackedVector3Array()
 var physical_sectors=preload("res://terrain_collision_sectors.gd").new()
 var live:=false
 var collidable:=true
+var surface_kind:=0
 const ROUTE:=[0,3,15,1,2,27,11,0]
 static var dem:Array
 static var checked:=false
@@ -43,6 +44,7 @@ var surface:=SurfaceTool.new()
 var sectors=preload("res://geometry_sectors.gd").new()
 var sector_mode:=false
 var ground_meshes:Array[MeshInstance3D]=[]
+var green=preload("res://relief_vegetation.gd").new()
 static func height(x:float,z:float)->float:
 	var px:=clampf(87.043+x/CELLS,0,142.99)
 	var py:=clampf(54.98+z/CELLS,0,118.99)
@@ -60,6 +62,7 @@ func point(x:float,z:float,add:=0.0)->Vector3:
 	return Vector3(x,y+add,z)
 func pair(a:Array,add:=0.0)->Vector3:return point(a[0],a[1],add)
 func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
+	var tagged:=Color(color.r,color.g,color.b,float(surface_kind)/8.0)
 	var n:=(c-a).cross(b-a).normalized()
 	if n.y<0:n=-n
 	if collidable:
@@ -67,9 +70,9 @@ func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 		faces.append(b)
 		faces.append(c)
 	if sector_mode:
-		sectors.triangle(a*SCALE,b*SCALE,c*SCALE,color,n)
+		sectors.triangle(a*SCALE,b*SCALE,c*SCALE,tagged,n)
 		return
-	surface.set_color(color)
+	surface.set_color(tagged)
 	surface.set_normal(n)
 	for p in [a,b,c]:surface.add_vertex(p*SCALE)
 func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,col:Color)->void:
@@ -85,6 +88,7 @@ func strip(a:Vector3,b:Vector3,width:float,col:Color,lift:float)->void:
 		quad(point(p.x-side.x,p.z-side.z,lift),point(q.x-side.x,q.z-side.z,lift),point(q.x+side.x,q.z+side.z,lift),point(p.x+side.x,p.z+side.z,lift),col)
 func geometry(data:Dictionary)->ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface_kind=1
 	for i in range(-75,55):
 		for j in range(-47,60):
 			var x:=i*CELLS
@@ -96,10 +100,13 @@ func geometry(data:Dictionary)->ArrayMesh:
 			var green:=Color("8baf75").lerp(Color("38645d"),smoothstep(220,390,a.y))
 			quad(a,b,c,d,green)
 	collidable=false
+	surface_kind=3
 	for river in data.water:
 		if river.size()==4:
 			strip(pair(river[0]).lerp(pair(river[3]),0.5),pair(river[1]).lerp(pair(river[2]),0.5),15,Color("3babc6"),0.6)
+	surface_kind=2
 	for road in data.roads:strip(pair(road[0]),pair(road[1]),maxf(3,road[2]),Color("56656b"),0.76)
+	surface_kind=4
 	for rail in data.rails:strip(pair(rail[0]),pair(rail[1]),4,Color("302e35"),0.9)
 	collidable=true
 	for house in data.buildings:
@@ -114,13 +121,16 @@ func geometry(data:Dictionary)->ArrayMesh:
 		var ids:=Geometry2D.triangulate_polygon(outline)
 		var top:=PackedVector3Array()
 		for p in outline:top.append(Vector3(p.x,roof,p.y))
+		surface_kind=7 if house.style=="church" else 5
 		for k in top.size():
 			var a:=top[k]
 			var b:=top[k-1]
 			quad(a,b,point(b.x,b.z,-2),point(a.x,a.z,-2),Color(g.city.HERITAGE.get(str(house.id),{}).get("wall",house.c)).lerp(Color("ffe7c0"),0.24))
+		surface_kind=6 if house.roof else 0
 		for k in range(0,ids.size(),3):
 			tri(top[ids[k]],top[ids[k+1]],top[ids[k+2]],Color("ca7751") if house.roof else Color("cca789"))
 	collidable=false
+	surface_kind=0
 	if live:
 		if sector_mode:return null
 		surface.index()
@@ -176,26 +186,31 @@ func setup(game:Node3D)->void:
 	sector_mode=live and not "--benchmark-unbatched" in OS.get_cmdline_user_args()
 	ground.mesh=geometry(g.city.data)
 	sector_mode=false
-	var mat:=StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo=true
-	mat.vertex_color_is_srgb=true
-	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	var mat:=ShaderMaterial.new()
+	mat.shader=preload("res://relief_material.gdshader")
+	mat.set_shader_parameter("urban_atlas",preload("res://art/materials.png"))
+	mat.set_shader_parameter("nature_atlas",preload("res://art/nature_materials.jpg"))
+	mat.set_shader_parameter("detail_strength",0.9 if g.quality>=2 else 0.6)
+	mat.set_shader_parameter("texture_distance",120.0 if g.quality>=2 else 64.0)
+	mat.set_shader_parameter("wetness",g.climate.wetness)
+	mat.set_shader_parameter("dusk",1.0-g.climate.intensity)
 	ground.material_override=mat
 	vp.add_child(ground)
 	if live and ground.mesh==null:ground_meshes=sectors.attach(ground,mat)
+	green.generate(g.city.data,self,ground,g.quality)
 	var sun:=DirectionalLight3D.new()
 	night=g.climate.hour<6 or g.climate.hour>=21
 	sun.rotation_degrees=Vector3(-39,-38,0)
 	sun.light_energy=0.22 if night else 1.0
 	sun.shadow_enabled=g.quality>=2
 	sun.directional_shadow_max_distance=90
-	mat.roughness=0.92-0.32*g.climate.wetness
 	vp.add_child(sun)
 	cam=Camera3D.new()
 	cam.near=3.5
 	cam.far=4500
 	cam.environment=Environment.new()
-	cam.environment.background_mode=Environment.BG_COLOR
+	cam.environment.background_mode=Environment.BG_SKY if g.quality>=2 else Environment.BG_COLOR
+	cam.environment.sky=g.climate.env.sky
 	cam.environment.background_color=Color("accdda")
 	cam.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	cam.environment.ambient_light_color=Color("f7f0dc")

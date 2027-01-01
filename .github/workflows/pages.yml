@@ -82,6 +82,7 @@ jobs:
             dist/vespre.png
             dist/cockpit.png
             dist/room*.png
+            dist/visual-*.png
             menu.png
             play.png
             radio.png

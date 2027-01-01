@@ -1,0 +1,57 @@
+extends SceneTree
+var failed:=false
+func check(ok:bool,what:String)->void:
+	print("PASS: " if ok else "FAIL: ",what)
+	failed=failed or not ok
+func _initialize()->void:call_deferred("run")
+func run()->void:
+	var g=preload("res://main.tscn").instantiate()
+	root.add_child(g)
+	await process_frame
+	g.set_physics_process(false)
+	g.sim.choose(1,true)
+	g.menu.close()
+	g.toggle_landscape()
+	var live=g.landscape
+	var counts:={}
+	for instance in live.ground_meshes:
+		var mesh:Mesh=instance.mesh
+		var colors:PackedColorArray=mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		for col in colors:
+			var id:=roundi(col.a*8.0)
+			counts[id]=counts.get(id,0)+1
+	for id in range(1,8):
+		check(counts.get(id,0)>0,"tagged relief surface "+str(id))
+	var mat:ShaderMaterial=live.ground.material_override
+	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
+	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")
+	check(atlas.get_width()>=1024 and atlas.get_height()>=1024,"nature atlas full resolution")
+	var green=live.green
+	check(green.plants.size()>25 and green.plants.size()<=green.LIMIT,"bounded green polygons vegetation")
+	var safe:=true
+	for p in green.plants:
+		if not green.clear_place(Vector2(p.x,p.z)):safe=false
+	check(safe,"all plants clear of roads and buildings")
+	check(green.instances.size()>0 and green.instances.size()<green.plants.size(),"multi-mesh batching")
+	var second=preload("res://relief_vegetation.gd").new()
+	var temp:=Node3D.new()
+	live.vp.add_child(temp)
+	second.generate(g.city.data,live,temp,g.quality)
+	check(second.plants==green.plants,"deterministic foliage layout")
+	temp.queue_free()
+	g.climate.wetness=1.0
+	g.climate.hour=23
+	g.climate.advance(0)
+	live.sync_view()
+	check(is_equal_approx(float(mat.get_shader_parameter("wetness")),1.0),"rain material parameters")
+	check(is_equal_approx(float(green.leaf_material.get_shader_parameter("breeze")),1.1),"wind reacts to weather")
+	check(live.sun_live.light_color==g.climate.sun.light_color,"shared celestial lighting")
+	g.quality=2
+	live.sync_view()
+	check(live.cam.environment.background_mode==Environment.BG_SKY and float(mat.get_shader_parameter("texture_distance"))>=100,"high quality sky and detail")
+	print("LG404_VISUAL_PLANTS ",green.plants.size()," batches ",green.instances.size()," tags ",counts)
+	await g.drain_audio()
+	g.queue_free()
+	await process_frame
+	print("LG404_VISUAL_MATERIAL ",not failed)
+	quit(1 if failed else 0)

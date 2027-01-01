@@ -53,6 +53,9 @@ grep -q "LG404_TERRAIN_SECTORS true" "$temp/terrain-sector"
 XDG_DATA_HOME="$temp/terrain-live-profile" timeout 120 "$editor" --headless -s res://qa_terrain_live.gd 2>&1 | tee "$temp/terrain-live"
 grep -q "LG404_TERRAIN_LIVE true" "$temp/terrain-live"
 ! grep -qE 'SCRIPT ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/terrain-live" || exit 1
+XDG_DATA_HOME="$temp/visual-material-profile" timeout 90 "$editor" --headless -s res://qa_visual_material.gd 2>&1 | tee "$temp/visual-material"
+grep -q "LG404_VISUAL_MATERIAL true" "$temp/visual-material"
+! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/visual-material" || exit 1
 python3 "$root/qa/021/heritage_map.py"
 XDG_DATA_HOME="$(mktemp -d)" timeout 90 "$editor" --headless -s res://qa_town.gd 2>&1 | tee "$temp/town"
 grep -q "LG404_TOWN true" "$temp/town"
@@ -90,6 +93,10 @@ for room in 35 36 37 38; do test -s "$root/dist/room$room.png"; done
 for heritage in 920965563 920965564 920965566 920965567 placa station congost silenci pont parking jardi; do
   test -s "$root/dist/heritage-$heritage.png"
 done
+LG_VISUAL_DIR="$root/dist" XDG_DATA_HOME="$temp/visual-render-profile" LIBGL_ALWAYS_SOFTWARE=1 timeout 150 xvfb-run -a "$editor" --rendering-method gl_compatibility --audio-driver Dummy -s res://qa_visual_render.gd 2>&1 | tee "$temp/visual-render"
+grep -q "LG404_VISUAL_RENDER true" "$temp/visual-render"
+! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/visual-render" || exit 1
+for image in day rain night; do test -s "$root/dist/visual-$image.png"; done
 if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
   for quality in deck lite; do
     LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short "--$quality" > "$temp/$quality.log" 2>&1 || { tail -40 "$temp/$quality.log"; exit 1; }

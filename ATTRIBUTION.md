@@ -22,3 +22,7 @@ El atlas de escaparates art/aparadors.jpg es una creación con IA para esta edic
 ## RADIO-ENGINE-404
 
 Audio original generado para este proyecto mediante Sound: 11 instrumentales y 2 locuciones de una voz ficticia bilingüe autorizada para este proyecto. La relación de archivos y sus títulos se registra en [RADIO-ENGINE-404.md](RADIO-ENGINE-404.md). No incluye obras musicales ni grabaciones protegidas de terceros obtenidas de fuentes externas. Los archivos personales no forman parte del repositorio ni se redistribuyen.
+
+## Mediterranean Visuals · 0.93.0
+
+`premium-godot/art/nature_materials.jpg`: atlas de cuatro materiales originales generado para este proyecto mediante ImageGen (tierra/vegetación, teja, piedra y lecho fluvial), convertido a JPEG de alta calidad y con mipmaps en la importación. No es una fotografía ni reconstrucción exacta de propiedades o edificios reales.

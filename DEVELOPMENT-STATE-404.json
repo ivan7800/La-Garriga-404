@@ -1,10 +1,10 @@
 {
-  "version": "0.92.0",
+  "version": "0.93.0",
   "stage": "alpha",
   "gold": false,
   "baseline": "f8bfba580012401f607ea1da34a9b10a2c8ca74f",
-  "branch": "feature/physical-terrain-092",
-  "gate": "DEM physical terrain support in active live mode, collision streaming, x/z compatibility, tests and export. Physical GPU/human acceptance pending.",
+  "branch": "feature/mediterranean-visual-093",
+  "gate": "Visual foundation: tagged shader surfaces, original material atlas, instanced green areas, day/rain/night render acceptance, no collision changes; human visual QA pending.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -97,6 +97,14 @@
         "qa_terrain_live.gd"
       ],
       "limits": "active avatar support only; traffic and other systems canonical flat; approximate DEM, no physical vehicle suspension; pending GPU and human testing"
+    },
+    "visual_foundation": {
+      "surface_types": 7,
+      "tested_local_vegetation": 95,
+      "tested_local_batches": 40,
+      "material_test": "qa_visual_material.gd",
+      "render_test": "qa_visual_render.gd",
+      "human_art_review": "pending"
     }
   },
   "previous": {

@@ -10,6 +10,7 @@ var sources:Array=[]
 var dots:Array[Node3D]=[]
 var projected:Dictionary={}
 var visible_copies:=0
+var last_visual_quality:=-1
 var sync_count:=0
 var projection_updates:=0
 var unbatched:bool="--benchmark-unbatched" in OS.get_cmdline_user_args()
@@ -197,11 +198,23 @@ func sync_view()->void:
 	detail_near(p)
 	var sky:=Color("172742").lerp(Color("accdda"),g.climate.intensity)
 	cam.environment.background_color=sky
+	cam.environment.tonemap_exposure=g.climate.env.tonemap_exposure
+	cam.environment.ambient_light_energy=g.climate.env.ambient_light_energy+0.06
+	if last_visual_quality!=g.quality:
+		last_visual_quality=g.quality
+		cam.environment.background_mode=Environment.BG_SKY if g.quality>=2 else Environment.BG_COLOR
+		ground.material_override.set_shader_parameter("detail_strength",0.9 if g.quality>=2 else 0.6)
+		ground.material_override.set_shader_parameter("texture_distance",120.0 if g.quality>=2 else 64.0)
+		sun_live.shadow_enabled=g.quality>=2
 	cam.environment.fog_light_color=sky
 	cam.environment.ambient_light_color=Color("97b3cd").lerp(Color("f7f0dc"),g.climate.intensity)
 	cam.environment.fog_density=0.0015+0.002*g.climate.wetness
-	sun_live.light_energy=0.18+g.climate.intensity
-	ground.material_override.roughness=0.93-0.42*g.climate.wetness
+	sun_live.light_energy=0.12+g.climate.sun.light_energy
+	ground.material_override.set_shader_parameter("wetness",g.climate.wetness)
+	ground.material_override.set_shader_parameter("dusk",1.0-g.climate.intensity)
+	green.weather(g.climate.wetness)
+	sun_live.rotation=g.climate.sun.rotation
+	sun_live.light_color=g.climate.sun.light_color
 	cam.transform=g.cam.global_transform
 	cam.fov=g.cam.fov
 	var active_body:Node3D=g.car if g.driving else g.character

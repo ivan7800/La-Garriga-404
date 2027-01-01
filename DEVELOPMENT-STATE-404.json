@@ -1,10 +1,10 @@
 {
-  "version": "0.80.1",
+  "version": "0.90.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "8b1774d6cd855aea6cb0b9d13158f624dbce0d04",
-  "branch": "feature/alpha-080-campaign-walk",
-  "gate": "Paseos enlazados antes de activar la misión. Validación física en hardware pendiente.",
+  "baseline": "38339a9aae2e42fc275c99e7c88dc29aee2a058e",
+  "branch": "feature/unified-world-090",
+  "gate": "Pruebas de barrio, cámara y restauración. Pendiente hardware.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Candidata en candidate_080. Las demás cifras son históricas.",
+    "note": "Resultados anteriores a 0.90.0. Consultar qa_world.gd en la ejecución de exportación.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -214,8 +214,8 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Repetir los 80 encargos desde cero con el piloto corregido y clasificar los avisos restantes. Probar cruces a mano, Intel UHD, mando y aceptación humana antes de cerrar G1–G5.",
-  "current": "2fe1672fcd8b09fb6b4ba3963b9b53a93df2aab1",
+  "next": "Validar el recorrido completo en dispositivos físicos y la geometría de colisión en pendiente.",
+  "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
   "blockers": [
@@ -228,7 +228,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Trayectos a pie vinculados a campaña y favores con inventario y ahorro vecinal.",
+  "current_scope": "Relieve en partida, compras en el mercado y encuentros en la calle.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

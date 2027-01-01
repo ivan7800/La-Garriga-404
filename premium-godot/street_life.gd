@@ -76,7 +76,7 @@ func populate(owner_game: Node3D) -> void:
 						city.bake_parts(joint,100)
 				city.bake_parts(body,100)
 				for limb in parts:city.bake_parts(limb,100)
-			var actor := {"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"hinges":hinges,"phase":count*2.4,"speed":5.2+count%3 if motor else 1.1+count%3*0.15,"stun":0.0,"stun_total":0.0,"stun_start":Vector3.ZERO,"stun_dir":Vector3.ZERO,"bonk_cooldown":0.0}
+			var actor := {"slot":count,"wait":0.0,"routine":count%3,"body":body,"a":a,"b":b,"motor":motor,"parts":parts,"hinges":hinges,"phase":count*2.4,"speed":5.2+count%3 if motor else 1.1+count%3*0.15,"stun":0.0,"stun_total":0.0,"stun_start":Vector3.ZERO,"stun_dir":Vector3.ZERO,"bonk_cooldown":0.0}
 			if motor:
 				var curve := make_loop(road.points)
 				actor.curve = curve
@@ -144,6 +144,7 @@ func advance(dt:float) -> void:
 	var lunch:bool=hour>=13 and hour<15
 	var wet:bool=game.climate.wetness>0.5
 	var paces := Vector3(1.72 if shift else 1.12,1.52 if lunch else 1.26,1.66 if hour<10 else 1.38)
+	route_budget=1
 	traffic_positions.clear()
 	for car in motors:
 		if car.visible:traffic_positions.append(car.position)
@@ -196,6 +197,10 @@ func advance(dt:float) -> void:
 			actor.b=actor.a
 			actor.a=goal
 			goal=actor.b
+		var scheduled:=false
+		if not actor.motor and not panic:
+			goal=resident_goal(actor)
+			scheduled=actor.has("journey") and not actor.journey.is_empty()
 		var heading := -body.basis.z if actor.motor else body.position.direction_to(goal)
 		var blocked:bool=actor.motor and game.scenery.must_stop(body.position,heading)
 		for obstacle in obstacles:
@@ -224,7 +229,7 @@ func advance(dt:float) -> void:
 			continue
 		var animate:=body.position.distance_squared_to(eye)<animate_sq
 		if panic:actor.wait=0.0
-		if not actor.cafe_seen and not panic and not wet and not blocked and actor.wait<=0 and not shift and city.avenue.service>0 and absf(body.position.z)<40:
+		if not scheduled and not actor.cafe_seen and not panic and not wet and not blocked and actor.wait<=0 and not shift and city.avenue.service>0 and absf(body.position.z)<40:
 			var cafe:int=city.avenue.nearest_cafe(body.position,3.8)
 			if cafe>=0:
 				var point:Vector3=city.avenue.cafes[cafe].position
@@ -233,7 +238,7 @@ func advance(dt:float) -> void:
 					body.look_at(point)
 					actor.wait=3.6 if lunch else 1.8
 					actor.cafe_seen=true
-		if animate and not panic and not wet and not blocked and not actor.cafe_seen and actor.wait<=0:
+		if animate and not scheduled and not panic and not wet and not blocked and not actor.cafe_seen and actor.wait<=0:
 			for site in range(35,game.venues.SITES.size()):
 				var door:Vector3=game.venues.SITES[site]
 				door.y=body.position.y
@@ -254,6 +259,7 @@ func advance(dt:float) -> void:
 				part.rotation.x=lerpf(part.rotation.x,0.64 if gesture else 0.0,ease)
 				joint.rotation.x=lerpf(joint.rotation.x,1.18 if gesture else 0.0,ease)
 			continue
+		if scheduled and body.position.distance_squared_to(goal)<0.0144:continue
 		if body.position.distance_squared_to(goal)<0.0144:
 			actor.cafe_seen=false
 			if not panic:
@@ -319,3 +325,56 @@ func limb_shape(parent:Node3D,p:Vector3,r:Vector3,tint:Color)->void:
 	var part:MeshInstance3D=city.oval(parent,p,r,tint)
 	part.mesh.radial_segments=8
 	part.mesh.rings=3
+
+# One path request per frame. A quarter of the pedestrian pool represents
+# named residents in free life, rotating through the roster each day.
+var route_budget:=1
+func resident_goal(actor:Dictionary)->Vector3:
+	var body:AnimatableBody3D=actor.body
+	var sim=game.sim
+	if not sim.active(1) or actor.slot%4!=0:
+		if actor.has("journey"):
+			actor.erase("journey")
+			actor.tag.hide()
+			if actor.has("previous"):
+				actor.a=body.position
+				actor.b=actor.previous
+		return actor.b
+	var id:int=posmod(actor.slot+sim.d.day-1,sim.N)
+	var stamp:int=sim.d.day*24+int(game.climate.hour)
+	if actor.get("stamp",-1)!=stamp or not actor.has("journey"):
+		if not route_budget:
+			if actor.has("journey") and not actor.journey.is_empty():
+				return actor.journey[mini(actor.cursor,actor.journey.size()-1)]
+			return actor.b
+		route_budget-=1
+		var place:int=sim.destination(id)
+		var walk:AStar3D=game.patrol.foot
+		var route:=walk.get_point_path(walk.get_closest_point(body.position),walk.get_closest_point(game.venues.SITES[place]))
+		actor.stamp=stamp
+		actor.journey=route
+		actor.cursor=0
+		if not actor.has("tag"):
+			var tag:=Label3D.new()
+			body.add_child(tag)
+			tag.position.y=2.1
+			tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+			tag.visibility_range_end=16
+			tag.pixel_size=0.006
+			actor.tag=tag
+		actor.tag.text=sim.name_of(id)+"  ·  "+game.venues.NAMES[place]
+		actor.tag.visible=not route.is_empty()
+		actor.wait=0.0
+	var path:PackedVector3Array=actor.journey
+	if path.is_empty():return actor.b
+	while actor.cursor<path.size() and body.position.distance_squared_to(path[actor.cursor])<0.08:
+		actor.cursor+=1
+	if actor.cursor==path.size():
+		actor.wait=1.0
+		actor.tag.hide()
+		return body.position
+	if actor.cursor>0:
+		actor.previous=path[actor.cursor-1]
+		actor.a=actor.previous
+		actor.b=path[actor.cursor]
+	return path[actor.cursor]

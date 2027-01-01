@@ -1,10 +1,10 @@
 {
-  "version": "0.70.0",
+  "version": "0.80.0",
   "stage": "alpha",
   "gold": false,
-  "baseline": "d0156aa06be11b21a91aa0a39edf9ac7fbf9709e",
-  "branch": "feature/alpha-070-relief",
-  "gate": "Alpha 0.70. Terreno principal plano. Pruebas físicas pendientes.",
+  "baseline": "9b5577ad29b52680c01ce33df38943bbfd26d255",
+  "branch": "feature/alpha-080-living-world",
+  "gate": "Alpha 0.80. Mundo de exploración física separado de campaña. Equipos físicos pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -27,7 +27,7 @@
     "stress_laps": 94,
     "stress_simulated_s": 1817.67,
     "commands": "qa/014/README.md",
-    "note": "Pruebas locales de la candidata en candidate_070. Las demás cifras son históricas.",
+    "note": "Candidata en candidate_080. Las demás cifras son históricas.",
     "candidate_030": {
       "headless": 520,
       "town_scripted": 22,
@@ -71,6 +71,11 @@
       "hours_checked": 7728,
       "journey": 45,
       "simulated_seconds": 3735.3
+    },
+    "candidate_080": {
+      "local_daily": 139,
+      "local_terrain": "synthetic",
+      "physical_devices": []
     }
   },
   "previous": {
@@ -223,13 +228,12 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Relieve 3D y pendientes en conducción, variaciones de los veinte oficios y destinos vecinales.",
+  "current_scope": "Exploración del relieve, fachadas de proximidad, movilidad vecinal y puesto del Mercat.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {
     "target": "main",
-    "authorized": true,
-    "pr": 31
+    "authorized": false
   },
   "verify_before_resume": [
     "git status -sb",

@@ -1,6 +1,14 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · Alpha 0.70 · Vallès 3D**
+**El precio del silencio · Godot 4.8 · Alpha 0.80 · Living World & Realism**
+
+## Alpha 0.80 · Living World & Realism
+
+**Teléfono → Mapa y GPS → Relieve 3D → Explorar libremente.** Coloca el recorrido en el punto de partida deseado. Camina con W/S y gira con A/D o con los botones. Conducir cambia al vehículo si hay espacio. S frena y da marcha atrás. Espacio frena. Reubicar regresa al punto del recorrido. La vista usa terreno con colisiones, alturas aproximadas y fachadas estilizadas por proximidad. La luz y la adherencia dependen de la hora y la lluvia al entrar. El vehículo usa un volumen de colisión simplificado. Este entorno es independiente. No traslada al personaje de campaña, que mantiene su suelo plano, sus misiones y sus colisiones.
+
+**Vida libre → J → Mochila y mercado → Mi puesto.** Marca el GPS, entra con H en el Mercat de Caselles y vuelve al puesto. La licencia cuesta 180 CR y un lote de 12 cajas cuesta 72 CR. Puedes almacenar 36. La demanda depende del clima, el día, el ahorro, el ánimo y la amistad. Decide el precio de una venta al día. El margen mostrado descuenta las cajas vendidas. No incluye la licencia ni el inventario pendiente de vender. Las cajas aparecen en el mostrador y los compradores pagan con sus ahorros.
+
+**Vecindario.** Hasta doce peatones de Vida libre muestran su nombre y destino, rotando entre las 46 fichas. Buscan una ruta por la red peatonal y conservan sus reacciones al tráfico. Los encuentros interiores siguen el horario del local. La posición exacta del peatón no se guarda entre sesiones.
 
 ## Alpha 0.70 · Vallès 3D
 

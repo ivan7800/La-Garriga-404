@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.4 RC · Real World Streets · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.5 RC · Real World Heritage · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.5 RC · Real World Heritage
+
+14 conjuntos de patrimonio ya existentes proyectados sobre el DEM: 40 elementos visuales reutilizados, incluidos los cuatro tejados modernistas y las ocho manecillas animadas del reloj. Se conservan modelos, materiales y estado del juego; son interpretaciones originales, no fotogrametría.
 
 ## 0.99.4 RC · Real World Streets
 

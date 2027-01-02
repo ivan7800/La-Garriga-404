@@ -469,6 +469,11 @@ const HERITAGE:={
 	"920965564":{"name":"Casa Barraquer","wall":"d3d9d7","accent":"477aa9","tile":"9e6748","tower":3.4,"roof":1.9}
 }
 var heritage_points:Dictionary={}
+# Register only already-authored decorative models, not building shells or
+# interactive objects. The relief renderer shares their mesh resources.
+var relief_landmarks:Array[Dictionary]=[]
+func register_landmark(node:Node3D,b:Dictionary,roof:bool)->void:
+	relief_landmarks.append({"node":node,"id":str(b.id),"roof":roof,"p":b.p,"h":float(b.h)})
 func modernist_roof(b:Dictionary)->void:
 	var id:=str(b.id)
 	var spec:Dictionary=HERITAGE[id]
@@ -526,6 +531,7 @@ func modernist_roof(b:Dictionary)->void:
 		for i in range(-3,4):
 			box(roof,Vector3(length/8.0,0.1,0.035),Vector3(i*length/8.0,0.22,side*span),trim if i%2 else stone)
 	bake_parts(roof,180)
+	register_landmark(roof,b,true)
 
 # Polygon from data/OSM-LaGarriga-2026-12-18.zip, way 794902638,
 # projected with the same origin as prepare_map.py (ODbL).
@@ -571,6 +577,7 @@ func church_portal(b:Dictionary)->void:
 	for side in [-1,1]:
 		box(front,Vector3(2.6,0.19,0.20),Vector3(side*1.12,5.76,0.12),mould).rotation.z=-side*0.26
 	bake_parts(front,175)
+	register_landmark(front,b,false)
 
 var landmarks:=0
 func landmark(b:Dictionary)->void:
@@ -659,6 +666,7 @@ func landmark(b:Dictionary)->void:
 			for tag in child.get_children():tag.reparent(roof)
 		elif child.get_child_count()>0:bake_parts(child,410)
 	bake_parts(roof,510)
+	register_landmark(roof,b,true)
 
 # Keep the simplified footprints out of the playable carriageway.
 var setbacks:=0
@@ -1007,6 +1015,7 @@ func civic_front(b:Dictionary,cw:bool)->void:
 	badge.pixel_size=0.012
 	badge.modulate=cream
 	badge.visibility_range_end=80
+	register_landmark(front,b,false)
 
 # Removable plaza layer, keeping the original OSM shells and walkable routes.
 func civic_arcade()->void:

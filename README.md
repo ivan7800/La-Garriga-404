@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.4 RC · Real World Streets**
+**El precio del silencio · Godot 4.8 · 0.99.5 RC · Real World Heritage**
+
+## 0.99.5 RC · Real World Heritage
+
+14 conjuntos de patrimonio ya existentes proyectados sobre el DEM: 40 elementos visuales reutilizados, incluidos los cuatro tejados modernistas y las ocho manecillas animadas del reloj. Se conservan modelos, materiales y estado del juego; son interpretaciones originales, no fotogrametría.
 
 ## 0.99.4 RC · Real World Streets
 

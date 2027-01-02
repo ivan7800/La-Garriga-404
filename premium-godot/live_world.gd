@@ -263,6 +263,7 @@ func sync_view()->void:
 		night=dark
 		rendered_cell=Vector2i(999,999)
 	detail_near(p)
+	sync_landmark_clocks()
 	var sky:=Color("172742").lerp(Color("accdda"),g.climate.intensity)
 	cam.environment.background_color=sky
 	cam.environment.tonemap_exposure=g.climate.env.tonemap_exposure

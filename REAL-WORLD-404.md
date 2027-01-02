@@ -50,3 +50,18 @@ Fuentes de los cambios previos integrados: [PR 48](https://github.com/ivan7800/L
 Las capas de carretera, pavimento, caminos, cauce y ferrocarril se recortan contra cada triángulo de terreno (incluido el borde entre resolutions) y se elevan por una separación constante. Elimina las intersecciones geométricas por interpolación aproximada sin cambiar terreno físico, rutas o partidas. Anchuras y pavimentos siguen siendo interpretaciones donde no se midieron.
 
 QA geométrica local: 69.510 vértices de carretera (23.170 triángulos); error máximo en centroides respecto al plano de terreno de **0,0000577 m**, error relativo máximo de área proyectada 0,000018, y 66.611 triángulos de colisión inalterados. La geometría visual total pasa de 94.177 a 121.675 triángulos agrupados en 224 sectores. CI debe demostrar rendimiento y captura gráfica; no es una medición de precisión topográfica del LiDAR.
+
+
+## Real World Passeig · 0.99.7 RC
+
+- 32 conjuntos originales de farolas, 67 nodos visuales (tres placas radio incluidas); no son nuevos objetos físicos ni ubicaciones topográficas medidas. Las bombillas comparten material y energía con el motor climático existente. Cada base se eleva con el mismo DEM físico.
+- 32 halos originales en una sola instancia MultiMesh, sin luz adicional por halo. En vista jugable se seleccionan como máximo cuatro fuentes próximas (dos en calidad baja), atenuación, color y energía de la fuente original; sin sombras dinámicas añadidas. Día, distancia e interiores desactivan las luces según corresponda.
+- QA comprueba alineación, identidad de recursos, placas, material y límites de luces. La prueba gráfica CI añade capturas diurna/nocturna del mismo punto de El Passeig e inspección de las transformaciones del lote en render real. QA local: material, paridad sectorial, recorrido DEM, transmisión, seguridad de publicación, guardado 25/25, autopruebas 520/520 y web 48/48 superadas. Pendientes CI y prueba humana de GPU.
+- Fases 0.99.5 y 0.99.6 fusionadas tras CI completo: [#51](https://github.com/ivan7800/La-Garriga-404/pull/51), [#52](https://github.com/ivan7800/La-Garriga-404/pull/52). Próximos objetivos: mobiliario adicional, estación longitudinal, detalle de fachadas y revisión de recorridos.
+
+
+## Real World Transport · 0.99.8 RC
+
+- Funciones compartidas de trazado entre el mundo plano y el DEM: 3.110 marcas discontinuas de carretera, 52 tramos de raíles (dos por segmento existente), mismos ejes y patrón original. Desnivel de pintura frente al plano DEM comprobado por centroides; error máximo 0,0000466 m. Son marcas interpretadas, no registro real de la normativa o estado de cada calle.
+- La estación reutiliza la malla original de marquesina, andén y bancos, con 5.734 vértices, colores, índices y materiales preservados; proyección por vértice y corrección de normales por la pendiente local. Rótulo original «LA GARRIGA» ajustado individualmente. No es nivelación topográfica del andén ni se añaden superficies físicas o cambios de vías. No se garantiza una reconstrucción exacta de la estación.
+- Geometría DEM visual 131.287 triángulos (224 sectores), física 66.611 sin cambios. QA local: material, sectorización, recorrido DEM, transmisión, seguridad, guardados 25/25, autopruebas 520/520 y web 48/48 superadas. CI debe comprobar la relación coste/calidad y la nueva captura de estación. La aprobación depende de la fase [#53](https://github.com/ivan7800/La-Garriga-404/pull/53) y de sus propios controles.

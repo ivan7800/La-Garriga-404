@@ -290,6 +290,7 @@ func sync_view()->void:
 	cam.position.y+=altitude_offset+0.12
 	cam.position.y=maxf(cam.position.y,point(cam.position.x,cam.position.z).y+0.45)
 	cam.rotation.x+=atan(grade(p,-cam.basis.z))
+	sync_street_lamps(cam.position,g.venues.inside>=0)
 	headlamp.visible=g.beam.visible
 	if headlamp.visible:
 		headlamp.transform=g.beam.global_transform

@@ -57,8 +57,29 @@ func run()->void:
 	check(maximum_area_error<0.005,"road projected area preserved with no missing or duplicated sections")
 	check(tested_vertices>30000 and max_error<0.005,"road faces exactly drape onto terrain triangles")
 	print("LG404_DRAPE vertices=",tested_vertices," centroid_error_m=",max_error," area_error_ratio=",maximum_area_error)
+	var expected_marks:=0
+	var expected_tracks:=0
+	var markings_ok:=true
+	var paint_error:=0.0
+	for road in g.city.data.roads:
+		var lines:Array=g.city.marking_lines(road)
+		expected_marks+=lines.size()
+		for line in lines:
+			if absf(line[0].distance_to(line[1])-2.7)>0.001:markings_ok=false
+			var verts:PackedVector3Array=survey.draped_strip(line[0],line[1],0.11,0.98*0.14)
+			if verts.is_empty():markings_ok=false
+			for i in range(0,verts.size(),3):
+				var mid:Vector3=(verts[i]+verts[i+1]+verts[i+2])/3.0
+				paint_error=maxf(paint_error,absf(mid.y-survey.height(mid.x,mid.z)-0.98*0.14))
+	for rail in g.city.data.rails:
+		var lines:Array=g.city.rail_lines(rail)
+		expected_tracks+=lines.size()
+		if lines.size()!=2 or absf(lines[0][0].distance_to(lines[1][0])-1.48)>0.001:markings_ok=false
+	check(markings_ok and expected_marks>3000 and paint_error<0.005,"original road paint and rail plans with accurate terrain drape")
 	var geom=survey.geometry(g.city.data)
 	check(geom!=null and survey.faces.size()>80000,"source DEM and building collision geometry")
+	check(survey.lane_marks==expected_marks and survey.rail_tracks==expected_tracks and survey.faces.size()/3==66611,"all shared markings present, unchanged physical triangle count")
+	print("LG404_TRANSPORT_PAINT marks=",expected_marks," rails=",expected_tracks," error_m=",paint_error)
 	var sectors=preload("res://terrain_collision_sectors.gd").new()
 	var node:=Node3D.new()
 	root.add_child(node)

@@ -86,6 +86,44 @@ func run()->void:
 		heritage_image.save_png(path.path_join("visual-heritage-"+id+".png"))
 		valid=valid and metric.x>=20
 		print("LG404_VISUAL_HERITAGE ",id," colors=",metric.x)
+	for i in live.street_halo_transforms.size():
+		valid=valid and live.street_halos.multimesh.get_instance_transform(i).is_equal_approx(live.street_halo_transforms[i])
+	# Street-level proof: the same camera and geometry in day and night.
+	g.character.position=Vector3(1,0,-12)
+	g.cam.position=Vector3(1,2.1,-12)
+	g.cam.look_at(Vector3(2,2.3,25))
+	for hour in [15.0,23.0]:
+		g.climate.hour=hour
+		g.climate.advance(0)
+		live.sync_view()
+		await process_frame
+		await RenderingServer.frame_post_draw
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var street:Image=live.vp.get_texture().get_image()
+		if street.is_empty():
+			valid=false
+			continue
+		var metric:=inspect(street)
+		street.save_png(path.path_join("visual-passeig-"+("day" if hour==15.0 else "night")+".png"))
+		valid=valid and metric.x>=10
+		print("LG404_VISUAL_PASSEIG ",hour," colors=",metric.x)
+	g.climate.hour=15.0
+	g.climate.advance(0)
+	g.character.position=Vector3(69,0,-148)
+	live.sync_view()
+	live.cam.position=live.point(69,-148,5.0)
+	live.cam.look_at(live.point(79,-140,1.8))
+	await process_frame
+	await RenderingServer.frame_post_draw
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var station:Image=live.vp.get_texture().get_image()
+	if station.is_empty():
+		valid=false
+	else:
+		valid=valid and inspect(station).x>=20
+		station.save_png(path.path_join("visual-station.png"))
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

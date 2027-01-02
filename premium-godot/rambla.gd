@@ -13,6 +13,7 @@ var rain:MultiMeshInstance3D
 var halos:=MultiMeshInstance3D.new()
 var halo_material:=StandardMaterial3D.new()
 var lanterns:=PackedVector3Array()
+var lamp_bases:Array[Node3D]=[]
 var level:=1
 var last_light:=-1.0
 
@@ -119,6 +120,7 @@ func lamp(p:Vector3,side:int)->void:
 	var base:=Node3D.new()
 	add_child(base)
 	base.position=p
+	lamp_bases.append(base)
 	lanterns.append(p+Vector3.UP*4.05)
 	var iron:=Color("283d3a")
 	var bronze:=Color("ae8043")
@@ -227,10 +229,15 @@ func light(dark:float)->void:
 	bulbs.emission_energy_multiplier=0.08+3.8*dark
 	for label in signs:label.shaded=dark<0.42
 
+func halo_visible(at:Vector3,indoors:bool)->bool:
+	return level>0 and last_light>0.08 and not indoors and absf(at.x)<105 and at.z>START-105 and at.z<END+105
+
+func tint_halos(wet:float)->void:
+	halo_material.albedo_color=Color(1.0,0.64,0.31,last_light*(0.62+wet*0.33))
+
 func view(camera:Camera3D,wet:float,indoors:bool)->void:
-	halos.visible=level>0 and last_light>0.08 and not indoors and absf(camera.position.x)<105 and camera.position.z>START-105 and camera.position.z<END+105
-	if halos.visible:
-		halo_material.albedo_color=Color(1.0,0.64,0.31,last_light*(0.62+wet*0.33))
+	halos.visible=halo_visible(camera.position,indoors)
+	if halos.visible:tint_halos(wet)
 	rain.visible=not indoors and wet>0.04 and level>0
 	if rain.visible:
 		rain.position=camera.global_position

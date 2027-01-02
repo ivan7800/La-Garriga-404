@@ -43,7 +43,7 @@ test('Pages stamp, upgrade, failed asset integrity and offline fallback',t=>{
     for(const ext of ['wasm','js','pck'])writeFileSync(join(dir,'premium/index.'+ext),tag)
     execFileSync('python3',['packaging/stamp_pages.py',dir])
     const info=JSON.parse(readFileSync(join(dir,'version.json')))
-    assert.equal(info.version,'0.99.6')
+    assert.equal(info.version,'0.99.8')
     assert.equal(info.stage,'release-candidate')
     assert.equal(info.gold,false)
     const events={}

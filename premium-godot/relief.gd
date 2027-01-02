@@ -9,6 +9,8 @@ var collidable:=true
 var surface_kind:=0
 var pitched_roofs:=0
 var pedestrian_strips:=0
+var lane_marks:=0
+var rail_tracks:=0
 const ROOF_PROFILE=preload("res://roof_profile.gd")
 const ROUTE:=[0,3,15,1,2,27,11,0]
 static var dem:Array
@@ -226,6 +228,17 @@ func geometry(data:Dictionary)->ArrayMesh:
 	for road in data.roads:strip(pair(road[0]),pair(road[1]),maxf(3,road[2]),Color("51565a"),0.76)
 	surface_kind=4
 	for rail in data.rails:strip(pair(rail[0]),pair(rail[1]),4,Color("302e35"),0.9)
+	# Reuse the flat world's exact dash pattern and double-rail plan. No
+	# paint is added to paths or short alleys, and no new physical faces.
+	surface_kind=0
+	for road in data.roads:
+		for line in g.city.marking_lines(road):
+			strip(line[0],line[1],0.11,Color("bdbbad"),0.98)
+			lane_marks+=1
+	for rail in data.rails:
+		for line in g.city.rail_lines(rail):
+			strip(line[0],line[1],0.148,Color("8c817b"),1.08)
+			rail_tracks+=1
 	collidable=true
 	for house in data.buildings:
 		var zone:=district(pair(house.p[0]))
@@ -325,6 +338,8 @@ func setup(game:Node3D)->void:
 	if live and ground.mesh==null:ground_meshes=sectors.attach(ground,mat)
 	green.generate(g.city.data,self,ground,g.quality)
 	project_landmarks()
+	project_street_lamps()
+	project_station()
 	var sun:=DirectionalLight3D.new()
 	night=g.climate.hour<6 or g.climate.hour>=21
 	sun.rotation_degrees=Vector3(-39,-38,0)
@@ -608,10 +623,10 @@ func project_landmarks()->void:
 			for p in entry.p:eave=maxf(eave,height(p[0],p[1])+float(entry.h))
 			delta=eave-source.global_position.y
 		var before:=landmark_visuals.size()
-		copy_landmark_meshes(source,delta,str(entry.id))
+		copy_visual_meshes(source,delta,str(entry.id),landmark_visuals,true)
 		if landmark_visuals.size()>before:landmark_groups+=1
 
-func copy_landmark_meshes(source:Node3D,delta:float,id:String)->void:
+func copy_visual_meshes(source:Node3D,delta:float,id:String,records:Array[Dictionary],clock_tracking:bool=false)->void:
 	var visual:Node3D
 	if source is MeshInstance3D and source.mesh:
 		var mesh:=MeshInstance3D.new()
@@ -632,10 +647,10 @@ func copy_landmark_meshes(source:Node3D,delta:float,id:String)->void:
 		pose.origin.y+=delta
 		visual.global_transform=pose
 		var record:Dictionary={"source":source,"visual":visual,"delta":delta,"id":id}
-		landmark_visuals.append(record)
-		if source.get_parent() in g.city.hands:landmark_clocks.append(record)
+		records.append(record)
+		if clock_tracking and source.get_parent() in g.city.hands:landmark_clocks.append(record)
 	for child in source.get_children():
-		if child is Node3D:copy_landmark_meshes(child,delta,id)
+		if child is Node3D:copy_visual_meshes(child,delta,id,records,clock_tracking)
 
 func sync_landmark_clocks()->void:
 	for record in landmark_clocks:
@@ -643,6 +658,115 @@ func sync_landmark_clocks()->void:
 		var pose:Transform3D=record.source.global_transform
 		pose.origin.y+=float(record.delta)
 		record.visual.global_transform=pose
+
+# El Passeig keeps its original authored furniture, plaques and climate logic.
+# Only visual nodes cross into this viewport; the light pool is bounded.
+const STREET_LIGHT_LIMIT:=4
+var street_visuals:Array[Dictionary]=[]
+var street_sources:Array[Dictionary]=[]
+var street_pool:Array[OmniLight3D]=[]
+var street_halos:MultiMeshInstance3D
+var street_halo_transforms:Array[Transform3D]=[]
+func project_street_lamps()->void:
+	var avenue:Node3D=g.city.avenue
+	for base in avenue.lamp_bases:
+		var at:Vector3=base.global_position
+		var delta:=height(at.x,at.z)
+		copy_visual_meshes(base,delta,str(street_sources.size()),street_visuals)
+		for child in base.get_children():
+			if child is OmniLight3D:
+				street_sources.append({"source":child,"delta":delta})
+	var original:MultiMesh=avenue.halos.multimesh
+	if original==null:return
+	street_halos=MultiMeshInstance3D.new()
+	var batch:=MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.mesh=original.mesh
+	batch.instance_count=original.instance_count
+	for i in batch.instance_count:
+		var pose:=Transform3D(Basis.IDENTITY,avenue.lanterns[i])
+		pose.origin+=Vector3.UP*height(pose.origin.x,pose.origin.z)
+		street_halo_transforms.append(pose)
+		batch.set_instance_transform(i,pose)
+	street_halos.multimesh=batch
+	street_halos.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	street_halos.extra_cull_margin=2
+	street_halos.hide()
+	ground.add_child(street_halos)
+	if live:
+		for i in STREET_LIGHT_LIMIT:
+			var lamp:=OmniLight3D.new()
+			lamp.shadow_enabled=false
+			lamp.hide()
+			ground.add_child(lamp)
+			street_pool.append(lamp)
+
+func sync_street_lamps(at:Vector3,indoors:bool)->void:
+	var avenue:Node3D=g.city.avenue
+	if street_halos:
+		street_halos.visible=g.quality>0 and avenue.halo_visible(at,indoors)
+		if street_halos.visible:avenue.tint_halos(g.climate.wetness)
+	var nearby:Array[Dictionary]=[]
+	var cap:=2 if g.quality==0 else STREET_LIGHT_LIMIT
+	if not indoors:
+		for record in street_sources:
+			var source:OmniLight3D=record.source
+			if not source.visible:continue
+			var distance:=Vector2(at.x-source.global_position.x,at.z-source.global_position.z).length_squared()
+			if distance>pow(source.distance_fade_begin+source.distance_fade_length+source.omni_range,2):continue
+			nearby.append({"record":record,"distance":distance})
+		nearby.sort_custom(func(a,b):return a.distance<b.distance)
+	for i in street_pool.size():
+		var lamp:=street_pool[i]
+		lamp.visible=i<mini(cap,nearby.size())
+		if not lamp.visible:continue
+		var record:Dictionary=nearby[i].record
+		var source:OmniLight3D=record.source
+		lamp.global_position=source.global_position+Vector3.UP*float(record.delta)
+		lamp.light_color=source.light_color
+		lamp.light_energy=source.light_energy
+		lamp.omni_range=source.omni_range
+		lamp.omni_attenuation=source.omni_attenuation
+		lamp.distance_fade_enabled=source.distance_fade_enabled
+		lamp.distance_fade_begin=source.distance_fade_begin
+		lamp.distance_fade_length=source.distance_fade_length
+
+# The long platform cannot use one rigid altitude offset. Keep the existing
+# authored vertex colours, triangle indices and sign, but drape each corner.
+var station_source:MeshInstance3D
+var station_visual:MeshInstance3D
+var station_signs:Array[Dictionary]=[]
+func project_station()->void:
+	var assembly:Node3D=g.city.station_assembly
+	if not is_instance_valid(assembly):return
+	for source in assembly.get_children():
+		if source is MeshInstance3D and source.mesh is ArrayMesh:
+			station_source=source
+			var mesh:=ArrayMesh.new()
+			for i in source.mesh.get_surface_count():
+				var arrays:Array=source.mesh.surface_get_arrays(i)
+				var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+				var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+				for j in vertices.size():
+					var at:Vector3=source.global_transform*vertices[j]
+					var dx:float=(height(at.x+0.12,at.z)-height(at.x-0.12,at.z))/0.24
+					var dz:float=(height(at.x,at.z+0.12)-height(at.x,at.z-0.12))/0.24
+					var direction:Vector3=(source.global_basis.inverse().transposed()*normals[j]).normalized()
+					normals[j]=Vector3(direction.x-dx*direction.y,direction.y,direction.z-dz*direction.y).normalized()
+					vertices[j]=at+Vector3.UP*height(at.x,at.z)
+				arrays[Mesh.ARRAY_VERTEX]=vertices
+				arrays[Mesh.ARRAY_NORMAL]=normals
+				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+				mesh.surface_set_material(i,source.mesh.surface_get_material(i))
+			station_visual=MeshInstance3D.new()
+			station_visual.mesh=mesh
+			station_visual.material_override=source.material_override
+			station_visual.cast_shadow=source.cast_shadow
+			station_visual.visibility_range_end=source.visibility_range_end
+			ground.add_child(station_visual)
+		elif source is Label3D:
+			var at:Vector3=source.global_position
+			copy_visual_meshes(source,height(at.x,at.z),"station",station_signs)
 
 # Nearby detailing shares one mesh. Distant blocks retain their OSM silhouettes.
 var buildings_by_cell:Dictionary={}

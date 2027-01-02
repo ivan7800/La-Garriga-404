@@ -97,6 +97,61 @@ func run()->void:
 		if not record.visual.global_transform.is_equal_approx(expected):clocks_ok=false
 	check(clocks_ok,"church clock uses authoritative animated hands")
 	print("LG404_LANDMARKS groups=",live.landmark_groups," visuals=",live.landmark_visuals.size()," clocks=",live.landmark_clocks.size())
+	var street_ok:=true
+	var plaques:=0
+	var street_ids:={}
+	for record in live.street_visuals:
+		street_ids[record.id]=true
+		var source:Node3D=record.source
+		var visual:Node3D=record.visual
+		var expected:Transform3D=source.global_transform
+		expected.origin.y+=float(record.delta)
+		if not visual.global_transform.is_equal_approx(expected):street_ok=false
+		if source is MeshInstance3D and (source.mesh!=visual.mesh or source.material_override!=visual.material_override):street_ok=false
+		if source is Label3D:
+			plaques+=1
+			if source.text!=visual.text:street_ok=false
+		if visual is PhysicsBody3D or visual.get_script()!=null:street_ok=false
+	check(street_ids.size()==32 and live.street_sources.size()==32 and plaques==3 and street_ok,"32 original lamps and three radio plaques projected without gameplay copies")
+	var original_halos:MultiMesh=g.city.avenue.halos.multimesh
+	var projected_halos:MultiMesh=live.street_halos.multimesh
+	var halos_ok:bool=projected_halos.mesh==original_halos.mesh and projected_halos.instance_count==32 and live.street_halo_transforms.size()==32
+	for i in live.street_halo_transforms.size():
+		var old:Vector3=g.city.avenue.lanterns[i]
+		var projected:Transform3D=live.street_halo_transforms[i]
+		if projected.origin.distance_to(old+Vector3.UP*live.height(old.x,old.z))>0.001:halos_ok=false
+	check(halos_ok,"single shared halo batch with terrain-aligned transforms")
+	var at:=Vector3(0,0,0)
+	g.climate.hour=15.0
+	g.climate.advance(0)
+	live.sync_street_lamps(at,false)
+	check(not live.street_halos.visible and live.street_pool.all(func(lamp):return not lamp.visible),"daylight turns off projected lamps")
+	g.climate.hour=23.0
+	g.climate.advance(0)
+	g.quality=2
+	g.city.avenue.level=2
+	live.sync_street_lamps(at,false)
+	var lit:=0
+	var lights_ok:=true
+	for lamp in live.street_pool:
+		if not lamp.visible:continue
+		lit+=1
+		var found:=false
+		for record in live.street_sources:
+			var source:OmniLight3D=record.source
+			if lamp.global_position.distance_to(source.global_position+Vector3.UP*float(record.delta))<0.001:
+				found=source.visible and is_equal_approx(source.light_energy,lamp.light_energy) and source.light_color==lamp.light_color
+		if not found or lamp.shadow_enabled:lights_ok=false
+	check(lit==4 and live.street_halos.visible and lights_ok,"night lighting uses four nearest original sources, without shadows")
+	g.quality=0
+	live.sync_street_lamps(at,false)
+	check(live.street_pool.filter(func(lamp):return lamp.visible).size()==2 and not live.street_halos.visible,"low quality limits lights to two")
+	live.sync_street_lamps(Vector3(500,0,500),false)
+	check(live.street_pool.all(func(lamp):return not lamp.visible),"distant lamps do not consume visible light slots")
+	live.sync_street_lamps(at,true)
+	check(live.street_pool.all(func(lamp):return not lamp.visible) and not live.street_halos.visible,"indoor view suppresses street lighting")
+	g.quality=2
+	print("LG404_STREET_LAMPS sources=",live.street_sources.size()," visuals=",live.street_visuals.size()," plaques=",plaques)
 	var mat:ShaderMaterial=live.ground.material_override
 	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
 	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")

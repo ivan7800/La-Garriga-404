@@ -114,7 +114,7 @@ done
 LG_VISUAL_DIR="$root/dist" XDG_DATA_HOME="$temp/visual-render-profile" LIBGL_ALWAYS_SOFTWARE=1 timeout 150 xvfb-run -a "$editor" --rendering-method gl_compatibility --audio-driver Dummy -s res://qa_visual_render.gd 2>&1 | tee "$temp/visual-render"
 grep -q "LG404_VISUAL_RENDER true" "$temp/visual-render"
 ! grep -qE 'SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|ObjectDB instances were leaked' "$temp/visual-render" || exit 1
-for image in day rain night heritage-920965566 heritage-920965567; do test -s "$root/dist/visual-$image.png"; done
+for image in day rain night heritage-920965566 heritage-920965567 passeig-day passeig-night; do test -s "$root/dist/visual-$image.png"; done
 if [[ "${GITHUB_EVENT_NAME:-}" == pull_request ]]; then
   for quality in deck lite; do
     LIBGL_ALWAYS_SOFTWARE=1 timeout 130 xvfb-run -a "$temp/linux/LaGarriga.x86_64" --rendering-method gl_compatibility --audio-driver Dummy -- --benchmark-short "--$quality" > "$temp/$quality.log" 2>&1 || { tail -40 "$temp/$quality.log"; exit 1; }

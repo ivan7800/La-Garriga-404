@@ -127,14 +127,69 @@ func tri(a:Vector3,b:Vector3,c:Vector3,color:Color)->void:
 func quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,col:Color)->void:
 	tri(a,b,c,col)
 	tri(a,c,d,col)
+# Clip overlays to the exact terrain triangles instead of sampling a coarse
+# longitudinal strip (which could intersect slopes and create broken paving).
+static func clip_edge(poly:PackedVector2Array,a:Vector2,b:Vector2)->PackedVector2Array:
+	var out:=PackedVector2Array()
+	if poly.is_empty():return out
+	var edge:=b-a
+	var last:=poly[-1]
+	var last_d:=edge.cross(last-a)
+	for p in poly:
+		var d:=edge.cross(p-a)
+		if (d>=0.0)!=(last_d>=0.0):
+			var t:=last_d/(last_d-d)
+			out.append(last.lerp(p,t))
+		if d>=0.0:out.append(p)
+		last=p
+		last_d=d
+	return out
+
+func draped_strip(a:Vector3,b:Vector3,width:float,lift:float)->PackedVector3Array:
+	var result:=PackedVector3Array()
+	var p:=Vector2(a.x,a.z)
+	var q:=Vector2(b.x,b.z)
+	if p.distance_squared_to(q)<0.0001 or width<=0:return result
+	var side:=p.direction_to(q).orthogonal()*width*0.5
+	var poly:=PackedVector2Array([p-side,q-side,q+side,p+side])
+	var low:Vector2=poly[0]
+	var high:Vector2=poly[0]
+	for v in poly:
+		low=low.min(v)
+		high=high.max(v)
+	for i in range(maxi(COARSE_MIN.x,floori(low.x/CELLS)),mini(COARSE_MAX.x,ceili(high.x/CELLS))):
+		for j in range(maxi(COARSE_MIN.y,floori(low.y/CELLS)),mini(COARSE_MAX.y,ceili(high.y/CELLS))):
+			var n:=2 if detailed_cell(i,j) else 1
+			var step_m:=CELLS/n
+			for u in n:
+				for v in n:
+					var x:=i*CELLS+u*step_m
+					var z:=j*CELLS+v*step_m
+					var aa:=Vector2(x,z)
+					var bb:=Vector2(x+step_m,z)
+					var cc:=Vector2(x+step_m,z+step_m)
+					var dd:=Vector2(x,z+step_m)
+					for face in [[aa,bb,cc],[aa,cc,dd]]:
+						var clipped:=clip_edge(poly,face[0],face[1])
+						clipped=clip_edge(clipped,face[1],face[2])
+						clipped=clip_edge(clipped,face[2],face[0])
+						if clipped.size()<3:continue
+						for k in range(1,clipped.size()-1):
+							var m:=clipped[0]
+							var e:=clipped[k]
+							var f:=clipped[k+1]
+							if absf((e-m).cross(f-m))<0.0001:continue
+							result.append(point(m.x,m.y,lift))
+							result.append(point(e.x,e.y,lift))
+							result.append(point(f.x,f.y,lift))
+	return result
+
+var draped_triangles:=0
 func strip(a:Vector3,b:Vector3,width:float,col:Color,lift:float)->void:
-	lift*=0.14
-	var side:=a.direction_to(b).cross(Vector3.UP).normalized()*width*0.5
-	var steps:=maxi(1,ceili(a.distance_to(b)/9))
-	for i in steps:
-		var p:=a.lerp(b,float(i)/steps)
-		var q:=a.lerp(b,float(i+1)/steps)
-		quad(point(p.x-side.x,p.z-side.z,lift),point(q.x-side.x,q.z-side.z,lift),point(q.x+side.x,q.z+side.z,lift),point(p.x+side.x,p.z+side.z,lift),col)
+	var verts:=draped_strip(a,b,width,lift*0.14)
+	for k in range(0,verts.size(),3):
+		tri(verts[k],verts[k+1],verts[k+2],col)
+		draped_triangles+=1
 func geometry(data:Dictionary)->ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface_kind=1

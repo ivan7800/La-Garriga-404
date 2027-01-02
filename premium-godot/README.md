@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.5 RC · Real World Heritage · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.6 RC · Real World Terrain Surfaces · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.6 RC · Real World Terrain Surfaces
+
+Carreteras, caminos, pavimentos, cauce y vía se recortan por cada triángulo del DEM en vez de interpolar una banda aproximada. Esto evita que las capas se hundan en pendientes; mantiene la superficie física y las rutas. La malla visual aumenta de 94.177 a 121.675 triángulos, pendiente benchmark CI.
 
 ## 0.99.5 RC · Real World Heritage
 

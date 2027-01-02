@@ -36,6 +36,27 @@ func run()->void:
 			max_delta=maxf(max_delta,absf(coarse-detailed))
 	check(max_delta>0.5,"fine samples add real elevation detail")
 	print("LG404_REAL_DEM detail delta ",max_delta," m")
+	var tested_vertices:=0
+	var max_error:=0.0
+	var maximum_area_error:=0.0
+	for segment in g.city.data.roads:
+		var a:Vector3=survey.pair(segment[0])
+		var b:Vector3=survey.pair(segment[1])
+		var width:=maxf(3.0,float(segment[2]))
+		var verts:PackedVector3Array=survey.draped_strip(a,b,width,0.1064)
+		var area:=0.0
+		# Compare the centroid, not just vertices: every face must lie on
+		# one existing physical terrain plane (including the stitched seam).
+		for i in range(0,verts.size(),3):
+			var centre:Vector3=(verts[i]+verts[i+1]+verts[i+2])/3.0
+			max_error=maxf(max_error,absf(centre.y-survey.height(centre.x,centre.z)-0.1064))
+			tested_vertices+=3
+			area+=absf((verts[i+1]-verts[i]).cross(verts[i+2]-verts[i]).y)*0.5
+		var expected_area:=Vector2(a.x-b.x,a.z-b.z).length()*width
+		if expected_area>0.5:maximum_area_error=maxf(maximum_area_error,absf(area-expected_area)/expected_area)
+	check(maximum_area_error<0.005,"road projected area preserved with no missing or duplicated sections")
+	check(tested_vertices>30000 and max_error<0.005,"road faces exactly drape onto terrain triangles")
+	print("LG404_DRAPE vertices=",tested_vertices," centroid_error_m=",max_error," area_error_ratio=",maximum_area_error)
 	var geom=survey.geometry(g.city.data)
 	check(geom!=null and survey.faces.size()>80000,"source DEM and building collision geometry")
 	var sectors=preload("res://terrain_collision_sectors.gd").new()

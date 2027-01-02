@@ -1,10 +1,10 @@
 # LIVING WORLD GOLD EDITION · Validación de entrega
 
-**Estado: candidata técnica 0.99.6; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
+**Estado: candidata técnica 0.99.7; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
 Esta matriz conserva las exigencias de `ACCEPTANCE_GATES.md`. Se debe repetir sobre
 el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sintéticos.
 
-## Evidencia automatizada ya disponible (1 de enero de 2027)
+## Evidencia automatizada ya disponible (2 de enero de 2027)
 
 | Fase | PR | Evidencia |
 |---|---|---|
@@ -22,9 +22,10 @@ el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sinté
 | 0.99.1 | publicado | CI verde y Pages confirmado; 10 comprobaciones de colisiones urbanas sobre DEM |
 | 0.99.2 | #48 | CI test, Windows y benchmark superados; LiDAR y ortofoto oficiales, fusionado en main |
 | 0.99.3 | #49 | CI test, Windows y benchmark superados; 1.117 alturas estimadas, fusionado en main |
-| 0.99.4 | #50 | 422 cubiertas, 2.822 tramos peatonales/acerado interpretado; CI pendiente |
-| 0.99.5 | #51 | 14 conjuntos patrimoniales y 8 manecillas proyectadas, pruebas locales y capturas CI pendientes |
-| 0.99.6 | candidato | Capas viales ajustadas a triángulos reales, error máximo 0,058 mm en centroides; CI pendiente |
+| 0.99.4 | #50 | 422 cubiertas, 2.822 tramos peatonales/acerado interpretado; CI y Pages superados |
+| 0.99.5 | #51 | 14 conjuntos patrimoniales y 8 manecillas proyectadas; CI [53221364618](https://github.com/ivan7800/La-Garriga-404/actions/runs/53221364618) superado, fusionado |
+| 0.99.6 | #52 | Capas viales ajustadas a triángulos reales; CI [53222053572](https://github.com/ivan7800/La-Garriga-404/actions/runs/53222053572) superado, fusionado |
+| 0.99.7 | candidato | 32 farolas y tres placas originales proyectadas; luces acotadas, CI pendiente |
 
 Los benchmarks usan un renderizador de software y **no** acreditan FPS en GPU real.
 Los recorridos y las interacciones programadas no acreditan calidad de experiencia,

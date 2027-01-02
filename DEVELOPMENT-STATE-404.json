@@ -1,10 +1,10 @@
 {
-  "version": "0.99.6",
+  "version": "0.99.7",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "7aab3480371aa3869807a2e9f3739e8bd9a40b72",
-  "branch": "feature/real-world-drape-0996",
-  "gate": "Superficies ajustadas por triángulo DEM; render, benchmark y GPU física pendientes.",
+  "baseline": "0ec23ab385fd2d4d72ec54b83dfcddcb18f5a3ab",
+  "branch": "feature/real-world-passeig-0997",
+  "gate": "CI de render, benchmark y GPU física pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -239,6 +239,25 @@
       "classic": "48/48",
       "drivetrain": "pass",
       "release_safety": "pass"
+    },
+    "real_world_passeig": {
+      "lamps": 32,
+      "visual_nodes": 67,
+      "radio_plaques": 3,
+      "light_cap": 4,
+      "low_light_cap": 2,
+      "physical_devices": [],
+      "ci": "pending",
+      "visual_material": "pass",
+      "render_script_syntax": "pass",
+      "terrain_live": "pass",
+      "terrain_sectors": "pass",
+      "sectors": "pass",
+      "drivetrain": "pass",
+      "release_safety": "pass",
+      "saves": "25/25",
+      "self": "520/520",
+      "classic": "48/48"
     }
   },
   "previous": {
@@ -377,7 +396,7 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Revisar capturas, rendimiento y aceptación física.",
+  "next": "Revisar capturas del Passeig, rendimiento, estación y aceptación física.",
   "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
@@ -391,7 +410,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Real World Terrain Surfaces: recorte exacto de capas visuales en triángulos DEM sin alterar navegación ni física.",
+  "current_scope": "Real World Passeig: 32 farolas originales y placas, iluminación climática acotada sobre DEM.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

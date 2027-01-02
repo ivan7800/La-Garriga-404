@@ -1,10 +1,14 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.6 RC · Real World Terrain Surfaces**
+**El precio del silencio · Godot 4.8 · 0.99.7 RC · Real World Passeig**
+
+## 0.99.7 RC · Real World Passeig
+
+El Passeig recupera sus 32 farolas originales (67 nodos visuales, incluidas las tres placas de Ràdio 404), ajustadas al terreno de forma individual. La misma iluminación de día/noche y material de bombillas; un único lote de halos y hasta cuatro luces cercanas sin sombras (dos en calidad baja). No se duplican colisiones ni estado, ni se cambian partidas. Modelos y ubicaciones interpretados, no inventario real de farolas. Render y benchmark CI pendientes.
 
 ## 0.99.6 RC · Real World Terrain Surfaces
 
-Carreteras, caminos, pavimentos, cauce y vía se recortan por cada triángulo del DEM en vez de interpolar una banda aproximada. Esto evita que las capas se hundan en pendientes; mantiene la superficie física y las rutas. La malla visual aumenta de 94.177 a 121.675 triángulos, pendiente benchmark CI.
+Carreteras, caminos, pavimentos, cauce y vía se recortan por cada triángulo del DEM en vez de interpolar una banda aproximada. Esto evita que las capas se hundan en pendientes; mantiene la superficie física y las rutas. La malla visual aumenta de 94.177 a 121.675 triángulos, benchmark CI superado.
 
 ## 0.99.5 RC · Real World Heritage
 

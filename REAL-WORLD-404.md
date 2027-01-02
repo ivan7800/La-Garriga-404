@@ -26,3 +26,13 @@ Siguientes prioridades: patrimonio y siluetas; aceras, pasos y mobiliario; ilumi
 - 1.117 mediciones aceptadas de 1.376 edificios (81,2 %), rango 3,0–21,7 m. Excluidos 128 de autoría/altura declarada, 33 de altura mixta, 72 de bajo soporte y 26 extremos. No se modifican las huellas ni los edificios nominados. La geometría conserva los ajustes de separación de vías existentes.
 - Datos derivados: `premium-godot/data/building-heights.json` SHA256 8263fb35add52911b57ae7aac07bd00813f217e0181ac95d28f388dc77125248. Compilador `tools/import-building-heights.py`; hashes de las fuentes y del mapa en el JSON.
 - Validación: 95 sectores de fachadas regenerados; firma de datos para impedir reutilizar caché de alturas anterior; QA de material, terreno, conducción, ciudad y guardado. CI y pruebas físicas pendientes.
+
+
+## Real World Streets · 0.99.4 RC
+
+- 422 cubiertas inclinadas originales en edificios genéricos con huellas rectangulares compatibles. Se usa una única función de triangulación en ambos modos. Conserva la huella y alero; el faldón y cumbrera (0,65–2,1 m sobre el alero) son una interpretación, no una medición de altura de cubierta. Los inmuebles con nombre o fachada cívica, industrial, singular o huellas irregulares conservan su representación anterior. No se altera el mapa de navegación.
+- 2.822 tramos visuales de pasos OSM y aceras interpretadas (no son 2.822 calles ni un inventario topográfico). La anchura se estima; materiales originales compartidos y suelo físico DEM intacto.
+- Fachadas de proximidad: contraventanas y alféizares, actualización de detalle por cambio de zona, noche o preset. Teja original reutilizada en ambos modos, sin texturas ajenas.
+- Pruebas: misma selección de cubiertas en ambos renderizadores; área de proyección y orientación del polígono, edificios nominados intactos, etiquetas de material, preservación de paredes y paridad de colisión, recorridos y perfiles. Render y benchmark GitHub pendientes; la GPU física sigue sin certificar.
+
+Fuentes de los cambios previos integrados: [PR 48](https://github.com/ivan7800/La-Garriga-404/pull/48) y [PR 49](https://github.com/ivan7800/La-Garriga-404/pull/49), CI exitoso antes de fusionar. Despliegue de 0.99.3 aún en proceso al preparar esta fase.

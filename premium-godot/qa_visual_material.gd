@@ -43,8 +43,24 @@ func run()->void:
 		for col in colors:
 			var id:=roundi(col.a*8.0)
 			counts[id]=counts.get(id,0)+1
-	for id in range(1,8):
+	for id in range(1,9):
 		check(counts.get(id,0)>0,"tagged relief surface "+str(id))
+	check(g.city.pitched_roofs>100 and live.pitched_roofs==g.city.pitched_roofs,"same bounded pitched roof selection in both renderers")
+	check(live.pedestrian_strips>=g.city.data.paths.size(),"OSM footpaths and cosmetic urban pavements")
+	check(counts.get(5,0)>30000 and counts.get(6,0)>10000,"all urban building shell surfaces retained")
+	var roof_model=preload("res://roof_profile.gd")
+	var sample={"roof":true,"name":"","style":"urban","p":[[0,0],[10,0],[10,6],[0,6]]}
+	var roof_faces:Array=roof_model.plan(sample)
+	var reverse:Dictionary=sample.duplicate(true)
+	reverse.p.reverse()
+	check(roof_faces.size()==6 and roof_model.plan(reverse).size()==6,"roof triangulates either outline winding")
+	var area:=0.0
+	for face in roof_faces:
+		area+=absf((face[1]-face[0]).cross(face[2]-face[0]).y)*0.5
+	check(absf(area-60.0)<0.01,"roof projected area covers original footprint exactly")
+	sample.name="Protected"
+	check(roof_model.plan(sample).is_empty(),"named architecture is untouched")
+	print("LG404_ARCHITECTURE pitched=",live.pitched_roofs," paths=",live.pedestrian_strips)
 	var mat:ShaderMaterial=live.ground.material_override
 	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
 	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")
@@ -52,6 +68,7 @@ func run()->void:
 	var ortho:Texture2D=mat.get_shader_parameter("orthophoto")
 	check(ortho!=null and ortho.get_width()==2048 and ortho.get_height()==1686 and mat.get_shader_parameter("real_terrain"),"ICGC orthophoto active in relief")
 	check(g.city.surfaces.get_shader_parameter("orthophoto")==ortho,"same orthophoto reused in flat renderer")
+	check(g.city.surfaces.get_shader_parameter("roof_atlas")==atlas,"original roof material reused in flat renderer")
 	var ground_tag:=false
 	for instance in g.city.ground_meshes:
 		for color in instance.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]:

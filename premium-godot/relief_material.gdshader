@@ -63,12 +63,20 @@ void fragment(){
     }else if(kind==4){ // rail
         rough=0.72-0.25*wetness;
         spec=0.38;
+    }else if(kind==8){ // pavements and OSM footpaths
+        if(detail>0.001){
+            c=micro(c,tile(urban_atlas,world_pos.xz/1.2,vec2(1.0,0.0),distance_m),vec3(0.61,0.57,0.49),detail*0.8);
+            vec2 grid=fract(world_pos.xz/0.30);
+            c*=1.0-0.18*detail*(1.0-smoothstep(0.0,0.045,min(grid.x,grid.y)));
+        }
+        rough=0.91-wetness*0.27;
+        c*=1.0-0.17*wetness;
     }else if(kind==5 || kind==7){ // plaster and masonry
         vec2 uv=vec2(abs(world_normal.x)>abs(world_normal.z)?world_pos.z:world_pos.x,world_pos.y)/2.0;
         if(detail>0.001){
             vec3 t=kind==7?tile(nature_atlas,uv,vec2(0.0,1.0),distance_m):tile(urban_atlas,uv,vec2(0.0,1.0),distance_m);
             vec3 mean=kind==7?vec3(0.56,0.52,0.45):vec3(0.77,0.64,0.46);
-            c=micro(c,t,mean,detail*0.52);
+            c=micro(c,t,mean,detail*0.42);
             float foundation=1.0-smoothstep(0.0,0.22,fract(world_pos.y/3.1));
             c*=mix(1.0,0.95,foundation*detail);
         }

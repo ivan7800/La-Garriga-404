@@ -12,6 +12,8 @@ var solid := SurfaceTool.new()
 var windows := SurfaceTool.new()
 var bounds: Array
 var building_polygons := 0
+var pitched_roofs:=0
+const ROOF_PROFILE=preload("res://roof_profile.gd")
 var rng := RandomNumberGenerator.new()
 
 var avenue=preload("res://rambla.gd").new()
@@ -127,6 +129,7 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	surfaces.set_shader_parameter("aggregate",preload("res://art/gravel.png"))
 	surfaces.set_shader_parameter("lawn",preload("res://art/grass.png"))
 	surfaces.set_shader_parameter("orthophoto",preload("res://art/garriga-ortho-2025.jpg"))
+	surfaces.set_shader_parameter("roof_atlas",preload("res://art/nature_materials.jpg"))
 	geo.begin(Mesh.PRIMITIVE_TRIANGLES)
 	solid.begin(Mesh.PRIMITIVE_TRIANGLES)
 	windows.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -342,7 +345,18 @@ func building(b:Dictionary) -> void:
 	if ids.is_empty():return
 	building_polygons+=1
 	landmark(b)
-	polygon(solid,p,h,Color("97735e") if b.roof else Color("a39b8d"))
+	var roof_faces:Array=ROOF_PROFILE.plan(b) if designated.is_empty() and not CIVIC.has(str(b.id)) else []
+	if roof_faces.is_empty():
+		polygon(solid,p,h,Color(Color("97735e"),0.65) if b.roof else Color("a39b8d"))
+	else:
+		pitched_roofs+=1
+		for face in roof_faces:
+			var a:Vector3=face[0]+Vector3.UP*h
+			var q:Vector3=face[1]+Vector3.UP*h
+			var c:Vector3=face[2]+Vector3.UP*h
+			var n:Vector3=(q-a).cross(c-a).normalized()
+			if n.y<0:n=-n
+			triangle(solid,a,q,c,Color(Color("97735e"),0.65),n)
 	var cw:=Geometry2D.is_polygon_clockwise(poly)
 	if CIVIC.has(str(b.id)) and not baking:civic_front(b,cw)
 	for i in range(p.size()):

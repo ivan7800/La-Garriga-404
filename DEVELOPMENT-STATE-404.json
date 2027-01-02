@@ -1,10 +1,10 @@
 {
-  "version": "0.99.3",
+  "version": "0.99.4",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "57c1ff5a5a78d7b54aa519c15a1ffdb69c8298fb",
-  "branch": "feature/real-world-urban-0993",
-  "gate": "Alturas estimadas de 1117 edificios; aceptación CI y física pendientes.",
+  "baseline": "644eeb9778fd92377400b04e6010bedabd3d5b32",
+  "branch": "feature/real-world-streets-0994",
+  "gate": "Geometría urbana y material: CI y aceptación física pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -193,6 +193,20 @@
       "physical_devices": [],
       "self": "520/520",
       "classic": "48/48"
+    },
+    "candidate_0994": {
+      "pitched_roofs": 422,
+      "pedestrian_strips": 2822,
+      "facade_cache_cells": 95,
+      "visual_material": "pass",
+      "terrain_live": "pass",
+      "terrain_sectors": "pass",
+      "sectors": "pass",
+      "drivetrain": "pass",
+      "release_safety": "pass",
+      "physical_devices": [],
+      "self": "520/520",
+      "classic": "48/48"
     }
   },
   "previous": {
@@ -331,7 +345,7 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Patrimonio, fachadas originales, aceras, pasos y mobiliario; revisión visual física.",
+  "next": "Revisión visual de escenas y landmarks, iluminación y señalética, pruebas físicas.",
   "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
@@ -345,7 +359,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Real World Urban: alturas de edificios, sin modificar huellas, misiones ni perfiles.",
+  "current_scope": "Real World Streets: cubiertas, caminos y aceras interpretadas, fachadas cercanas, sin cambios de perfiles o navegación.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

@@ -99,3 +99,7 @@ Verificar fuente y cobertura, continuidad de la transición de malla, correspond
 ## Real World Urban · 0.99.3 RC
 
 Comprobar el número de alturas aceptadas, conservación de todas las huellas con el ajuste vial anterior, IDs, edificios nominados, coherencia de alturas entre modos, firma de caché, regeneración de los 95 sectores y regresión de movimiento y perfiles. No certifica fidelidad de fachadas ni rendimiento en hardware.
+
+## Real World Streets · 0.99.4 RC
+
+Verificar cubiertas compartidas, huella proyectada exacta y ambas orientaciones; conservar edificios nominados, colisión de paredes y terrario DEM, caminos y navegación canónica. Material de teja compartido, aceras cosméticas y decorado de proximidad, regresión de movimiento y perfiles. Verificar capturas de día, lluvia y noche y benchmark de software; no certifica fotogrametría ni GPU real.

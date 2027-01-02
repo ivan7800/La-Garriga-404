@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.3 RC · Real World Urban**
+**El precio del silencio · Godot 4.8 · 0.99.4 RC · Real World Streets**
+
+## 0.99.4 RC · Real World Streets
+
+422 cubiertas inclinadas originales para huellas urbanas compatibles, material de teja compartido, 2.822 tramos visuales de caminos OSM y aceras interpretadas sobre el relieve, fachadas de proximidad con contraventanas y alféizares. Conserva huellas, edificios singulares, vías, perfiles y misión. No es fotogrametría ni levantamiento arquitectónico.
 
 ## 0.99.3 RC · Real World Urban
 

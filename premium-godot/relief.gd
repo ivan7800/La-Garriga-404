@@ -7,6 +7,9 @@ var physical_sectors=preload("res://terrain_collision_sectors.gd").new()
 var live:=false
 var collidable:=true
 var surface_kind:=0
+var pitched_roofs:=0
+var pedestrian_strips:=0
+const ROOF_PROFILE=preload("res://roof_profile.gd")
 const ROUTE:=[0,3,15,1,2,27,11,0]
 static var dem:Array
 static var real_dem:Dictionary={}
@@ -154,8 +157,18 @@ func geometry(data:Dictionary)->ArrayMesh:
 	for river in data.water:
 		if river.size()==4:
 			strip(pair(river[0]).lerp(pair(river[3]),0.5),pair(river[1]).lerp(pair(river[2]),0.5),15,Color("3babc6"),0.6)
+	# Reuse OSM paths and road centre lines. Pavement widths are illustrative,
+	# not surveyed; no new barriers or road graph edges are introduced.
+	surface_kind=8
+	for path in data.paths:
+		strip(pair(path[0]),pair(path[1]),clampf(float(path[2]),1.2,3.8),Color("b8aa96"),0.27)
+		pedestrian_strips+=1
+	for road in data.roads:
+		if road[4] in ["residential","tertiary","living_street"] and float(road[2])>=5.0:
+			strip(pair(road[0]),pair(road[1]),float(road[2])+1.8,Color("b7ae9d"),0.57)
+			pedestrian_strips+=1
 	surface_kind=2
-	for road in data.roads:strip(pair(road[0]),pair(road[1]),maxf(3,road[2]),Color("56656b"),0.76)
+	for road in data.roads:strip(pair(road[0]),pair(road[1]),maxf(3,road[2]),Color("51565a"),0.76)
 	surface_kind=4
 	for rail in data.rails:strip(pair(rail[0]),pair(rail[1]),4,Color("302e35"),0.9)
 	collidable=true
@@ -177,8 +190,14 @@ func geometry(data:Dictionary)->ArrayMesh:
 			var b:=top[k-1]
 			quad(a,b,point(b.x,b.z,-2),point(a.x,a.z,-2),Color(g.city.HERITAGE.get(str(house.id),{}).get("wall",house.c)).lerp(Color("ffe7c0"),0.24))
 		surface_kind=6 if house.roof else 0
-		for k in range(0,ids.size(),3):
-			tri(top[ids[k]],top[ids[k+1]],top[ids[k+2]],Color("ca7751") if house.roof else Color("cca789"))
+		var roof_faces:Array=ROOF_PROFILE.plan(house) if not g.city.HERITAGE.has(str(house.id)) and not g.city.CIVIC.has(str(house.id)) else []
+		if roof_faces.is_empty():
+			for k in range(0,ids.size(),3):
+				tri(top[ids[k]],top[ids[k+1]],top[ids[k+2]],Color("b67856") if house.roof else Color("a7a194"))
+		else:
+			pitched_roofs+=1
+			for face in roof_faces:
+				tri(face[0]+Vector3.UP*roof,face[1]+Vector3.UP*roof,face[2]+Vector3.UP*roof,Color("b67856"))
 	collidable=false
 	surface_kind=0
 	if live:
@@ -520,14 +539,18 @@ func _physics_process(dt:float)->void:
 # Nearby detailing shares one mesh. Distant blocks retain their OSM silhouettes.
 var buildings_by_cell:Dictionary={}
 var rendered_cell:=Vector2i(999,999)
+var rendered_quality:=-1
+var rendered_night:=false
 var frontage:MeshInstance3D
 var places:Node3D
 var night:=false
 func district(p:Vector3)->Vector2i:return Vector2i(floori(p.x/75.0),floori(p.z/75.0))
 func detail_near(p:Vector3)->void:
 	var cell:=district(p)
-	if cell==rendered_cell:return
+	if cell==rendered_cell and rendered_quality==g.quality and rendered_night==night:return
 	rendered_cell=cell
+	rendered_quality=g.quality
+	rendered_night=night
 	if frontage==null:
 		frontage=MeshInstance3D.new()
 		frontage.material_override=ground.material_override
@@ -595,6 +618,14 @@ func decorate(house:Dictionary)->int:
 					quad(sill-v,sill+v,top+v,top-v,shade)
 					if g.quality>0:
 						quad(sill-axis*0.03+normal*0.02,sill+axis*0.03+normal*0.02,top+axis*0.03+normal*0.02,top-axis*0.03+normal*0.02,cream)
+						# Two restrained Mediterranean shutters and a projecting stone sill.
+						for sign_i in [-1,1]:
+							var frame:Vector3=lo+side*sign_i*1.12+normal*0.055
+							var shutter:=axis*0.14
+							quad(frame-shutter,frame+shutter,frame+shutter+u*1.42,frame-shutter+u*1.42,trim)
+						var sill_edge:=axis*0.78
+						var slab:=lo+normal*0.15-u*0.055
+						quad(slab-sill_edge,slab+sill_edge,slab+sill_edge+normal*0.15,slab-sill_edge+normal*0.15,cream)
 				if not title.is_empty() or entry:
 					quad(hi-side*1.22,hi+side*1.22,hi+u*0.19+side*1.22,hi+u*0.19-side*1.22,cream)
 					for side_sign in [-1,1]:

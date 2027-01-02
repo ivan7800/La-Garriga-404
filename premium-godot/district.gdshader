@@ -4,6 +4,7 @@ varying vec3 pos;
 varying vec3 facing;
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 // Origin and axis scaling match tools/compile-osm.py and ICGC WMS crop.
+uniform sampler2D roof_atlas : source_color, filter_linear_mipmap;
 uniform sampler2D orthophoto : source_color, filter_linear_mipmap,repeat_disable;
 const vec2 ORTHO_MIN = vec2(-2235.73,-1530.38);
 const vec2 ORTHO_MAX = vec2(1474.47,1523.4);
@@ -131,7 +132,12 @@ void fragment(){
 			matte=max(0.074,matte-wet*0.61);
 		}
 	}else if (facing.y>0.8){
-		if(detail)c*=1.0-dist_fade*(0.1+0.07*sin(pos.x*31.4)+0.1*step(0.9,fract(pos.z*3.0)));
+		if(abs(COLOR.a-0.65)<0.02 && dist_fade>0.0){
+			vec2 uv=vec2(0.506,0.006)+0.488*fract(pos.xz/2.1);
+			vec3 tiles=textureLod(roof_atlas,uv,clamp(log2(max(1.0,length(VERTEX)*0.16)),0.0,3.0)).rgb;
+			c*=mix(vec3(1.0),clamp(tiles/vec3(0.65,0.38,0.24),vec3(0.55),vec3(1.45)),dist_fade*0.68);
+			matte=0.86-wet*0.13;
+		}else if(detail)c*=1.0-dist_fade*(0.1+0.07*sin(pos.x*31.4)+0.1*step(0.9,fract(pos.z*3.0)));
 	}else{
 		vec2 uv=vec2(dot(pos.xz,vec2(facing.z,-facing.x)),pos.y);
 		if (!detail && lite_detail && dist_fade>0.0 && c.r>0.36 && c.g>0.27){

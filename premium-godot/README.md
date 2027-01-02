@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.3 RC · Real World Urban · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.4 RC · Real World Streets · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.4 RC · Real World Streets
+
+422 cubiertas inclinadas originales para huellas urbanas compatibles, material de teja compartido, 2.822 tramos visuales de caminos OSM y aceras interpretadas sobre el relieve, fachadas de proximidad con contraventanas y alféizares. Conserva huellas, edificios singulares, vías, perfiles y misión. No es fotogrametría ni levantamiento arquitectónico.
 
 ## 0.99.3 RC · Real World Urban
 

@@ -1,10 +1,10 @@
 {
-  "version": "0.99.5",
+  "version": "0.99.6",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "99affc819fcec55a83a33d249aae184ed6b66bed",
-  "branch": "feature/real-world-heritage-0995",
-  "gate": "Patrimonio reutilizado en DEM; capturas CI y pruebas físicas pendientes.",
+  "baseline": "7aab3480371aa3869807a2e9f3739e8bd9a40b72",
+  "branch": "feature/real-world-drape-0996",
+  "gate": "Superficies ajustadas por triángulo DEM; render, benchmark y GPU física pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -223,6 +223,22 @@
       "sectors": "pass",
       "drivetrain": "pass",
       "release_safety": "pass"
+    },
+    "candidate_0996": {
+      "road_vertices": 69510,
+      "road_centroid_max_error_m": 5.77269737e-05,
+      "road_area_max_relative_error": 1.799310949e-05,
+      "geometry_triangles": 121675,
+      "physics_triangles": 66611,
+      "terrain_sectors": "pass",
+      "visual_material": "pass",
+      "sectors": "pass",
+      "terrain_live": "pass",
+      "physical_devices": [],
+      "self": "520/520",
+      "classic": "48/48",
+      "drivetrain": "pass",
+      "release_safety": "pass"
     }
   },
   "previous": {
@@ -361,7 +377,7 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Revisión gráfica física, señalética, mobiliario, tráfico y rutas reales.",
+  "next": "Revisar capturas, rendimiento y aceptación física.",
   "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
@@ -375,7 +391,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Real World Heritage: proyección de 14 conjuntos existentes, material y reloj sincronizado.",
+  "current_scope": "Real World Terrain Surfaces: recorte exacto de capas visuales en triángulos DEM sin alterar navegación ni física.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

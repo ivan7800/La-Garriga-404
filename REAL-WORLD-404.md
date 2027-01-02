@@ -43,3 +43,10 @@ Fuentes de los cambios previos integrados: [PR 48](https://github.com/ivan7800/L
 - 14 conjuntos existentes, 40 elementos visuales proyectados a la altura de la geometría DEM, reutilizando directamente los recursos Mesh y Material. Incluye la Illa Raspall (Casa Barbey, Torre Iris, La Bombonera y Casa Barraquer), cubiertas de lugares emblemáticos y accesos cívicos existentes. No se crean copias de estado, scripts o cuerpos físicos.
 - Ocho manecillas del reloj de Sant Esteve sincronizadas con la fuente original del juego. En cubiertas, el anclaje se calcula con el mismo alero que la malla DEM; portales usan el terreno local. No se adapta todavía la marquesina longitudinal de la estación, que requiere muestreo a lo largo de toda su estructura.
 - Tonalidad de fachadas menos lavada; dos nuevas capturas CI específicas de Casa Barbey y Torre Iris sobre el relieve. Capturas por software y aceptación humana/visual física pendientes. Modelos originales estilizados, no levantamiento de fachadas exactas.
+
+
+## Real World Terrain Surfaces · 0.99.6 RC
+
+Las capas de carretera, pavimento, caminos, cauce y ferrocarril se recortan contra cada triángulo de terreno (incluido el borde entre resolutions) y se elevan por una separación constante. Elimina las intersecciones geométricas por interpolación aproximada sin cambiar terreno físico, rutas o partidas. Anchuras y pavimentos siguen siendo interpretaciones donde no se midieron.
+
+QA geométrica local: 69.510 vértices de carretera (23.170 triángulos); error máximo en centroides respecto al plano de terreno de **0,0000577 m**, error relativo máximo de área proyectada 0,000018, y 66.611 triángulos de colisión inalterados. La geometría visual total pasa de 94.177 a 121.675 triángulos agrupados en 224 sectores. CI debe demostrar rendimiento y captura gráfica; no es una medición de precisión topográfica del LiDAR.

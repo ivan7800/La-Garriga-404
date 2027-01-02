@@ -107,3 +107,7 @@ Verificar cubiertas compartidas, huella proyectada exacta y ambas orientaciones;
 ## Real World Heritage · 0.99.5 RC
 
 Comprobar todas las piezas registradas, uso de las mismas mallas/materiales sin scripts o cuerpos físicos duplicados, anclaje del alero DEM, reloj sincronizado y preservación de la simulación. Capturas específicas de Casa Barbey y Torre Iris en CI; no afirmar fidelidad fotogramétrica ni certificación física.
+
+## Real World Terrain Surfaces · 0.99.6 RC
+
+Verificar cada triángulo de carretera contra plano físico en centroides, conservación de área de la banda proyectada, continuidad de costuras y paridad exacta física. Mantener navegación y perfiles. Render y benchmark requeridos debido al aumento de geometría visual.

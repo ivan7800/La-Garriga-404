@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.5 RC · Real World Heritage**
+**El precio del silencio · Godot 4.8 · 0.99.6 RC · Real World Terrain Surfaces**
+
+## 0.99.6 RC · Real World Terrain Surfaces
+
+Carreteras, caminos, pavimentos, cauce y vía se recortan por cada triángulo del DEM en vez de interpolar una banda aproximada. Esto evita que las capas se hundan en pendientes; mantiene la superficie física y las rutas. La malla visual aumenta de 94.177 a 121.675 triángulos, pendiente benchmark CI.
 
 ## 0.99.5 RC · Real World Heritage
 

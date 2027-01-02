@@ -1,6 +1,10 @@
 # La Garriga Vice 404 · El precio del silencio
 
-**0.99.7 RC · Real World Passeig · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+**0.99.8 RC · Real World Transport · Godot 4.8** · [Navegador](https://ivan7800.github.io/La-Garriga-404/premium/) · [Windows x64](https://ivan7800.github.io/La-Garriga-404/downloads/Windows.zip) · [Linux x64](https://ivan7800.github.io/La-Garriga-404/downloads/Linux.zip) · [Clásico RC4.2](https://ivan7800.github.io/La-Garriga-404/classic/)
+
+## 0.99.8 RC · Real World Transport
+
+Se recuperan 3.110 marcas viales y 52 tramos de raíles del diseño existente, ajustados al DEM. La marquesina de la estación (5.734 vértices), bancos y letrero originales se proyectan sobre el relieve. El ajuste no añade colisiones ni cambia la navegación; señalización y estación siguen siendo modelos interpretados. Render y benchmark CI pendientes.
 
 ## 0.99.7 RC · Real World Passeig
 

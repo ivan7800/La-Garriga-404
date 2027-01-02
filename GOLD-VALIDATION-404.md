@@ -1,6 +1,6 @@
 # LIVING WORLD GOLD EDITION · Validación de entrega
 
-**Estado: candidata técnica 0.99.7; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
+**Estado: candidata técnica 0.99.8; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
 Esta matriz conserva las exigencias de `ACCEPTANCE_GATES.md`. Se debe repetir sobre
 el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sintéticos.
 
@@ -25,7 +25,8 @@ el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sinté
 | 0.99.4 | #50 | 422 cubiertas, 2.822 tramos peatonales/acerado interpretado; CI y Pages superados |
 | 0.99.5 | #51 | 14 conjuntos patrimoniales y 8 manecillas proyectadas; CI [53221364618](https://github.com/ivan7800/La-Garriga-404/actions/runs/53221364618) superado, fusionado |
 | 0.99.6 | #52 | Capas viales ajustadas a triángulos reales; CI [53222053572](https://github.com/ivan7800/La-Garriga-404/actions/runs/53222053572) superado, fusionado |
-| 0.99.7 | candidato | 32 farolas y tres placas originales proyectadas; luces acotadas, CI pendiente |
+| 0.99.7 | #53 | 32 farolas y tres placas originales proyectadas; luces acotadas, CI en curso |
+| 0.99.8 | candidato | Marcas viales, raíles y estación proyectados; CI pendiente |
 
 Los benchmarks usan un renderizador de software y **no** acreditan FPS en GPU real.
 Los recorridos y las interacciones programadas no acreditan calidad de experiencia,

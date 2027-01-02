@@ -1,6 +1,10 @@
 # LA GARRIGA VICE — 404
 
-**El precio del silencio · Godot 4.8 · 0.99.7 RC · Real World Passeig**
+**El precio del silencio · Godot 4.8 · 0.99.8 RC · Real World Transport**
+
+## 0.99.8 RC · Real World Transport
+
+Se recuperan 3.110 marcas viales y 52 tramos de raíles del diseño existente, ajustados al DEM. La marquesina de la estación (5.734 vértices), bancos y letrero originales se proyectan sobre el relieve. El ajuste no añade colisiones ni cambia la navegación; señalización y estación siguen siendo modelos interpretados. Render y benchmark CI pendientes.
 
 ## 0.99.7 RC · Real World Passeig
 

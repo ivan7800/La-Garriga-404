@@ -152,6 +152,23 @@ func run()->void:
 	check(live.street_pool.all(func(lamp):return not lamp.visible) and not live.street_halos.visible,"indoor view suppresses street lighting")
 	g.quality=2
 	print("LG404_STREET_LAMPS sources=",live.street_sources.size()," visuals=",live.street_visuals.size()," plaques=",plaques)
+	var station_ok:bool=is_instance_valid(live.station_source) and is_instance_valid(live.station_visual)
+	var count_station:=0
+	if station_ok:
+		var source:MeshInstance3D=live.station_source
+		var visual:MeshInstance3D=live.station_visual
+		var original_station:Array=source.mesh.surface_get_arrays(0)
+		var rendered_station:Array=visual.mesh.surface_get_arrays(0)
+		var old_vertices:PackedVector3Array=original_station[Mesh.ARRAY_VERTEX]
+		var new_vertices:PackedVector3Array=rendered_station[Mesh.ARRAY_VERTEX]
+		count_station=old_vertices.size()
+		station_ok=visual.material_override==source.material_override and old_vertices.size()==new_vertices.size() and original_station[Mesh.ARRAY_INDEX]==rendered_station[Mesh.ARRAY_INDEX] and original_station[Mesh.ARRAY_COLOR]==rendered_station[Mesh.ARRAY_COLOR]
+		for i in mini(old_vertices.size(),new_vertices.size()):
+			var corner:Vector3=source.global_transform*old_vertices[i]
+			if new_vertices[i].distance_to(corner+Vector3.UP*live.height(corner.x,corner.z))>0.001:station_ok=false
+	check(station_ok and count_station>1000,"original station canopy/platform mesh and seating draped per vertex")
+	check(live.station_signs.size()==1 and live.station_signs[0].visual.text=="LA GARRIGA","original station sign retained")
+	print("LG404_STATION vertices=",count_station)
 	var mat:ShaderMaterial=live.ground.material_override
 	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
 	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")

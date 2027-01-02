@@ -1,10 +1,10 @@
 {
-  "version": "0.99.7",
+  "version": "0.99.8",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "0ec23ab385fd2d4d72ec54b83dfcddcb18f5a3ab",
-  "branch": "feature/real-world-passeig-0997",
-  "gate": "CI de render, benchmark y GPU física pendientes.",
+  "baseline": "a609cf9ca96507f2e86e797500880e781f1ca61f",
+  "branch": "feature/real-world-transport-0998",
+  "gate": "CI propio y PR 53 (dependencia) pendientes; GPU física no certificada.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -258,6 +258,26 @@
       "saves": "25/25",
       "self": "520/520",
       "classic": "48/48"
+    },
+    "real_world_transport": {
+      "lane_marks": 3110,
+      "rail_tracks": 52,
+      "paint_centroid_error_m": 4.659157792e-05,
+      "station_vertices": 5734,
+      "geometry_triangles": 131287,
+      "physics_triangles": 66611,
+      "visual_material": "pass",
+      "terrain_sectors": "pass",
+      "render_script_syntax": "pass",
+      "physical_devices": [],
+      "ci": "pending",
+      "terrain_live": "pass",
+      "sectors": "pass",
+      "drivetrain": "pass",
+      "release_safety": "pass",
+      "saves": "25/25",
+      "self": "520/520",
+      "classic": "48/48"
     }
   },
   "previous": {
@@ -396,7 +416,7 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Revisar capturas del Passeig, rendimiento, estación y aceptación física.",
+  "next": "Revisar capturas, fachadas de proximidad, rendimiento y aceptación física.",
   "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
@@ -410,7 +430,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Real World Passeig: 32 farolas originales y placas, iluminación climática acotada sobre DEM.",
+  "current_scope": "Real World Transport: 3110 marcas, 52 raíles, estación original ajustada por vértice.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

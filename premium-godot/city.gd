@@ -150,14 +150,11 @@ func build(initial_quality:=1, progressive:=false) -> void:
 				quad(geo,a,b,b+across*1.65,a+across*1.65,Color("a7a48a"),Vector3.UP)
 		polygon(geo,patch,0.013,Color("477e7c"))
 	for rail in data.rails:
-		var a:=point(rail[0])
-		var b:=point(rail[1])
-		var side:=a.direction_to(b).cross(Vector3.UP)*0.74
-		for i in [-1,1]:
-			var q:Vector3=side*i
-			var w:=side*0.10
-			var lift:=Vector3.UP*0.038
-			quad(geo,a+q-w+lift,b+q-w+lift,b+q+w+lift,a+q+w+lift,Color("6d5951"),Vector3.UP)
+		for line in rail_lines(rail):
+			var a:Vector3=line[0]+Vector3.UP*0.038
+			var b:Vector3=line[1]+Vector3.UP*0.038
+			var side:=Vector3(-b.z+a.z,0,b.x-a.x).normalized()*0.074
+			quad(geo,a-side,b-side,b+side,a+side,Color("6d5951"),Vector3.UP)
 	for r in data.paths:
 		road(r,0.015,Color("b8aa96"),0.0)
 	# OSM way 794902638, existing map snapshot, pedestrian paving. This
@@ -240,8 +237,10 @@ func build(initial_quality:=1, progressive:=false) -> void:
 	silenci_furniture()
 	if not baking:civic_arcade()
 
+var station_assembly:Node3D
 func station_platform()->void:
 	var platform:=Node3D.new()
+	station_assembly=platform
 	platform.name="heritage_station"
 	add_child(platform)
 	platform.position=Vector3(79,0,-141)
@@ -321,13 +320,33 @@ func road(r:Array,y:float,col:Color,extra:float) -> void:
 		var t := TAU*i/8.0; var u := TAU*(i+1)/8.0
 		triangle(geo,a,a+Vector3(cos(t),0,sin(t))*width,a+Vector3(cos(u),0,sin(u))*width,col,Vector3.UP)
 		triangle(geo,b,b+Vector3(cos(t),0,sin(t))*width,b+Vector3(cos(u),0,sin(u))*width,col,Vector3.UP)
-func markings(r:Array) -> void:
-	var a := point(r[0],0.057); var b := point(r[1],0.057); var d := b-a
-	if d.length()<13:return
-	var axis := d.normalized(); var side := Vector3(-axis.z,0,axis.x)*0.055
+# Shared original plan: the relief renderer drapes the same paint and rails.
+static func marking_lines(r:Array)->Array[Array]:
+	var lines:Array[Array]=[]
+	if float(r[2])<6.0 or str(r[4]) in ["service","track"]:return lines
+	var a:=Vector3(r[0][0],0,r[0][1])
+	var b:=Vector3(r[1][0],0,r[1][1])
+	var d:=b-a
+	if d.length()<13:return lines
+	var axis:=d.normalized()
 	for t in range(5,int(d.length())-4,9):
-		var s := a+axis*t; var e := s+axis*2.7
-		quad(geo,s-side,e-side,e+side,s+side,Color("bdbbad"),Vector3.UP)
+		var start:=a+axis*t
+		lines.append([start,start+axis*2.7])
+	return lines
+
+static func rail_lines(r:Array)->Array[Array]:
+	var a:=Vector3(r[0][0],0,r[0][1])
+	var b:=Vector3(r[1][0],0,r[1][1])
+	if a.distance_squared_to(b)<0.0001:return []
+	var side:=a.direction_to(b).cross(Vector3.UP)*0.74
+	return [[a-side,b-side],[a+side,b+side]]
+
+func markings(r:Array) -> void:
+	for line in marking_lines(r):
+		var a:Vector3=line[0]+Vector3.UP*0.057
+		var b:Vector3=line[1]+Vector3.UP*0.057
+		var side:=Vector3(-b.z+a.z,0,b.x-a.x).normalized()*0.055
+		quad(geo,a-side,b-side,b+side,a+side,Color("bdbbad"),Vector3.UP)
 # x,z footprints use Godot 2D winding. Offset panels away from the interior.
 func exterior(axis:Vector3,cw:bool)->Vector3:
 	return Vector3(-axis.z,0,axis.x)*(1.0 if cw else -1.0)

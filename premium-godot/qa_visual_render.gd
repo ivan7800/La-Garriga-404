@@ -108,6 +108,22 @@ func run()->void:
 		street.save_png(path.path_join("visual-passeig-"+("day" if hour==15.0 else "night")+".png"))
 		valid=valid and metric.x>=10
 		print("LG404_VISUAL_PASSEIG ",hour," colors=",metric.x)
+	g.climate.hour=15.0
+	g.climate.advance(0)
+	g.character.position=Vector3(69,0,-148)
+	live.sync_view()
+	live.cam.position=live.point(69,-148,5.0)
+	live.cam.look_at(live.point(79,-140,1.8))
+	await process_frame
+	await RenderingServer.frame_post_draw
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var station:Image=live.vp.get_texture().get_image()
+	if station.is_empty():
+		valid=false
+	else:
+		valid=valid and inspect(station).x>=20
+		station.save_png(path.path_join("visual-station.png"))
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

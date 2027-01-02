@@ -61,6 +61,31 @@ func run()->void:
 		img.save_png(path.path_join("visual-"+["day","rain","night"][i]+".png"))
 		print("LG404_VISUAL_FRAME ",i," colors=",stat.x," luminance=",stat.y)
 	var valid:=stats[0].x>=20 and stats[1].x>=20 and stats[2].x>=10 and stats[0].y>stats[2].y+0.03
+	# Inspect actual DEM views of two distinct original heritage assemblies.
+	g.climate.hour=15.0
+	g.climate.weather=0
+	g.climate.wetness=0
+	g.climate.advance(0)
+	for id in ["920965566","920965567"]:
+		var centre:Vector3=g.city.heritage_points[id]
+		g.character.position=centre+Vector3(17,0,20)
+		live.sync_view()
+		var target:Vector3=live.point(centre.x,centre.z,7.0)
+		var eye:Vector3=live.point(centre.x+20.0,centre.z+22.0,11.0)
+		live.cam.position=eye
+		live.cam.look_at(target)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var heritage_image:Image=live.vp.get_texture().get_image()
+		if heritage_image.is_empty():
+			valid=false
+			continue
+		var metric:=inspect(heritage_image)
+		heritage_image.save_png(path.path_join("visual-heritage-"+id+".png"))
+		valid=valid and metric.x>=20
+		print("LG404_VISUAL_HERITAGE ",id," colors=",metric.x)
 	await g.drain_audio()
 	g.queue_free()
 	await process_frame

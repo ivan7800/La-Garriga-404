@@ -36,3 +36,10 @@ Siguientes prioridades: patrimonio y siluetas; aceras, pasos y mobiliario; ilumi
 - Pruebas: misma selección de cubiertas en ambos renderizadores; área de proyección y orientación del polígono, edificios nominados intactos, etiquetas de material, preservación de paredes y paridad de colisión, recorridos y perfiles. Render y benchmark GitHub pendientes; la GPU física sigue sin certificar.
 
 Fuentes de los cambios previos integrados: [PR 48](https://github.com/ivan7800/La-Garriga-404/pull/48) y [PR 49](https://github.com/ivan7800/La-Garriga-404/pull/49), CI exitoso antes de fusionar. Despliegue de 0.99.3 aún en proceso al preparar esta fase.
+
+
+## Real World Heritage · 0.99.5 RC
+
+- 14 conjuntos existentes, 40 elementos visuales proyectados a la altura de la geometría DEM, reutilizando directamente los recursos Mesh y Material. Incluye la Illa Raspall (Casa Barbey, Torre Iris, La Bombonera y Casa Barraquer), cubiertas de lugares emblemáticos y accesos cívicos existentes. No se crean copias de estado, scripts o cuerpos físicos.
+- Ocho manecillas del reloj de Sant Esteve sincronizadas con la fuente original del juego. En cubiertas, el anclaje se calcula con el mismo alero que la malla DEM; portales usan el terreno local. No se adapta todavía la marquesina longitudinal de la estación, que requiere muestreo a lo largo de toda su estructura.
+- Tonalidad de fachadas menos lavada; dos nuevas capturas CI específicas de Casa Barbey y Torre Iris sobre el relieve. Capturas por software y aceptación humana/visual física pendientes. Modelos originales estilizados, no levantamiento de fachadas exactas.

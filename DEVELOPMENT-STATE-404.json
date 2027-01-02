@@ -1,10 +1,10 @@
 {
-  "version": "0.99.4",
+  "version": "0.99.5",
   "stage": "release-candidate",
   "gold": false,
-  "baseline": "644eeb9778fd92377400b04e6010bedabd3d5b32",
-  "branch": "feature/real-world-streets-0994",
-  "gate": "Geometría urbana y material: CI y aceptación física pendientes.",
+  "baseline": "99affc819fcec55a83a33d249aae184ed6b66bed",
+  "branch": "feature/real-world-heritage-0995",
+  "gate": "Patrimonio reutilizado en DEM; capturas CI y pruebas físicas pendientes.",
   "engine": "Godot 4.8.stable.official.6b1d9928d",
   "qa": {
     "self": 520,
@@ -207,6 +207,22 @@
       "physical_devices": [],
       "self": "520/520",
       "classic": "48/48"
+    },
+    "candidate_0995": {
+      "assemblies": 14,
+      "visuals": 40,
+      "clock_hands": 8,
+      "facade_cache_cells": 95,
+      "visual_material": "pass",
+      "render_script_syntax": "pass",
+      "physical_devices": [],
+      "self": "520/520",
+      "classic": "48/48",
+      "terrain_live": "pass",
+      "terrain_sectors": "pass",
+      "sectors": "pass",
+      "drivetrain": "pass",
+      "release_safety": "pass"
     }
   },
   "previous": {
@@ -345,7 +361,7 @@
       "python3 qa/omega/archives.py ../omega-404/187f9c0"
     ]
   },
-  "next": "Revisión visual de escenas y landmarks, iluminación y señalética, pruebas físicas.",
+  "next": "Revisión gráfica física, señalética, mobiliario, tráfico y rutas reales.",
   "current": null,
   "requirements": "SCOPE_LOCK.md",
   "evidence": "qa/014/",
@@ -359,7 +375,7 @@
     "local": "../omega-404/395306d/",
     "site": "https://ivan7800.github.io/La-Garriga-404/"
   },
-  "current_scope": "Real World Streets: cubiertas, caminos y aceras interpretadas, fachadas cercanas, sin cambios de perfiles o navegación.",
+  "current_scope": "Real World Heritage: proyección de 14 conjuntos existentes, material y reloj sincronizado.",
   "phase": "Candidata en revisión",
   "gates": "ACCEPTANCE_GATES.md",
   "publication": {

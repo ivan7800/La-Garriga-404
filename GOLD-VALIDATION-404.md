@@ -1,6 +1,6 @@
 # LIVING WORLD GOLD EDITION · Validación de entrega
 
-**Estado: candidata técnica 0.99.4; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
+**Estado: candidata técnica 0.99.5; GOLD pendiente.** La fusión de una fase y un CI verde no equivalen a certificar GOLD.
 Esta matriz conserva las exigencias de `ACCEPTANCE_GATES.md`. Se debe repetir sobre
 el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sintéticos.
 
@@ -22,7 +22,8 @@ el SHA exacto de la futura RC, sin sustituir pruebas físicas por eventos sinté
 | 0.99.1 | publicado | CI verde y Pages confirmado; 10 comprobaciones de colisiones urbanas sobre DEM |
 | 0.99.2 | #48 | CI test, Windows y benchmark superados; LiDAR y ortofoto oficiales, fusionado en main |
 | 0.99.3 | #49 | CI test, Windows y benchmark superados; 1.117 alturas estimadas, fusionado en main |
-| 0.99.4 | candidato | 422 cubiertas, 2.822 tramos peatonales/acerado interpretado; CI pendiente |
+| 0.99.4 | #50 | 422 cubiertas, 2.822 tramos peatonales/acerado interpretado; CI pendiente |
+| 0.99.5 | candidato | 14 conjuntos patrimoniales y 8 manecillas proyectadas, pruebas locales y capturas CI pendientes |
 
 Los benchmarks usan un renderizador de software y **no** acreditan FPS en GPU real.
 Los recorridos y las interacciones programadas no acreditan calidad de experiencia,

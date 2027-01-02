@@ -61,6 +61,42 @@ func run()->void:
 	sample.name="Protected"
 	check(roof_model.plan(sample).is_empty(),"named architecture is untouched")
 	print("LG404_ARCHITECTURE pitched=",live.pitched_roofs," paths=",live.pedestrian_strips)
+	var landmark_ids:={}
+	var same_resources:=true
+	var aligned:=true
+	for record in live.landmark_visuals:
+		landmark_ids[record.id]=true
+		var source:Node3D=record.source
+		var visual:Node3D=record.visual
+		if source is MeshInstance3D and (visual.mesh!=source.mesh or visual.material_override!=source.material_override):same_resources=false
+		if visual is PhysicsBody3D or visual.get_script()!=null:same_resources=false
+		var target:Vector3=source.global_position+Vector3.UP*float(record.delta)
+		if visual.global_position.distance_to(target)>0.001:aligned=false
+	check(live.landmark_groups==g.city.relief_landmarks.size() and live.landmark_groups>=9,"all registered landmark assemblies projected")
+	check(["920965566","920965567","920965563","920965564"].all(func(id):return landmark_ids.has(id)),"four existing modernist roof models reused")
+	check(same_resources and aligned,"same original resources and DEM offsets, no gameplay or physics duplicates")
+	var root_offsets:=true
+	for entry in g.city.relief_landmarks:
+		if not entry.roof:continue
+		var expected:float=-INF
+		for p in entry.p:expected=maxf(expected,live.height(p[0],p[1])+float(entry.h))
+		var actual:float=entry.node.global_position.y
+		var found:=false
+		for rec in live.landmark_visuals:
+			if rec.id==entry.id and entry.node.is_ancestor_of(rec.source):
+				found=true
+				if absf(actual+float(rec.delta)-expected)>0.001:root_offsets=false
+		if not found:root_offsets=false
+	check(root_offsets,"landmark roof base matches DEM shell eave")
+	g.city.clock_faces(17.25)
+	live.sync_landmark_clocks()
+	var clocks_ok:bool=live.landmark_clocks.size()>0
+	for record in live.landmark_clocks:
+		var expected:Transform3D=record.source.global_transform
+		expected.origin.y+=float(record.delta)
+		if not record.visual.global_transform.is_equal_approx(expected):clocks_ok=false
+	check(clocks_ok,"church clock uses authoritative animated hands")
+	print("LG404_LANDMARKS groups=",live.landmark_groups," visuals=",live.landmark_visuals.size()," clocks=",live.landmark_clocks.size())
 	var mat:ShaderMaterial=live.ground.material_override
 	check(mat.shader!=null and mat.get_shader_parameter("nature_atlas")!=null,"original nature atlas connected")
 	var atlas:Texture2D=mat.get_shader_parameter("nature_atlas")

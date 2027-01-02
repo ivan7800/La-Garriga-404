@@ -103,3 +103,7 @@ Comprobar el número de alturas aceptadas, conservación de todas las huellas co
 ## Real World Streets · 0.99.4 RC
 
 Verificar cubiertas compartidas, huella proyectada exacta y ambas orientaciones; conservar edificios nominados, colisión de paredes y terrario DEM, caminos y navegación canónica. Material de teja compartido, aceras cosméticas y decorado de proximidad, regresión de movimiento y perfiles. Verificar capturas de día, lluvia y noche y benchmark de software; no certifica fotogrametría ni GPU real.
+
+## Real World Heritage · 0.99.5 RC
+
+Comprobar todas las piezas registradas, uso de las mismas mallas/materiales sin scripts o cuerpos físicos duplicados, anclaje del alero DEM, reloj sincronizado y preservación de la simulación. Capturas específicas de Casa Barbey y Torre Iris en CI; no afirmar fidelidad fotogramétrica ni certificación física.

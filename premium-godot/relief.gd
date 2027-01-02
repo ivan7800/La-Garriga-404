@@ -188,7 +188,7 @@ func geometry(data:Dictionary)->ArrayMesh:
 		for k in top.size():
 			var a:=top[k]
 			var b:=top[k-1]
-			quad(a,b,point(b.x,b.z,-2),point(a.x,a.z,-2),Color(g.city.HERITAGE.get(str(house.id),{}).get("wall",house.c)).lerp(Color("ffe7c0"),0.24))
+			quad(a,b,point(b.x,b.z,-2),point(a.x,a.z,-2),Color(g.city.HERITAGE.get(str(house.id),{}).get("wall",house.c)).lerp(Color("c5b7a5"),0.12))
 		surface_kind=6 if house.roof else 0
 		var roof_faces:Array=ROOF_PROFILE.plan(house) if not g.city.HERITAGE.has(str(house.id)) and not g.city.CIVIC.has(str(house.id)) else []
 		if roof_faces.is_empty():
@@ -269,6 +269,7 @@ func setup(game:Node3D)->void:
 	vp.add_child(ground)
 	if live and ground.mesh==null:ground_meshes=sectors.attach(ground,mat)
 	green.generate(g.city.data,self,ground,g.quality)
+	project_landmarks()
 	var sun:=DirectionalLight3D.new()
 	night=g.climate.hour<6 or g.climate.hour>=21
 	sun.rotation_degrees=Vector3(-39,-38,0)
@@ -535,6 +536,58 @@ func _physics_process(dt:float)->void:
 		walker_distance+=Vector2(p.x-start.x,p.z-start.z).length()
 		if last_safe.distance_to(p)>5:last_safe=p
 	update_view()
+
+# Static heritage: reuse the existing flat-world meshes and materials on DEM.
+# Roof decorations anchor to the elevated shell eave; portals anchor to the
+# local sidewalk elevation. No physics, scripts, AI or mission state copied.
+var landmark_visuals:Array[Dictionary]=[]
+var landmark_groups:=0
+var landmark_clocks:Array[Dictionary]=[]
+func project_landmarks()->void:
+	for entry in g.city.relief_landmarks:
+		var source:Node3D=entry.node
+		if not is_instance_valid(source):continue
+		var delta:float=height(source.global_position.x,source.global_position.z)
+		if entry.roof:
+			var eave:float=-INF
+			for p in entry.p:eave=maxf(eave,height(p[0],p[1])+float(entry.h))
+			delta=eave-source.global_position.y
+		var before:=landmark_visuals.size()
+		copy_landmark_meshes(source,delta,str(entry.id))
+		if landmark_visuals.size()>before:landmark_groups+=1
+
+func copy_landmark_meshes(source:Node3D,delta:float,id:String)->void:
+	var visual:Node3D
+	if source is MeshInstance3D and source.mesh:
+		var mesh:=MeshInstance3D.new()
+		mesh.mesh=source.mesh
+		mesh.material_override=source.material_override
+		mesh.cast_shadow=source.cast_shadow
+		mesh.visibility_range_begin=source.visibility_range_begin
+		mesh.visibility_range_end=source.visibility_range_end
+		for i in source.get_surface_override_material_count():
+			mesh.set_surface_override_material(i,source.get_surface_override_material(i))
+		visual=mesh
+	elif source is Label3D:
+		# Labels alone are copied: no child gameplay nodes, scripts or signals.
+		visual=source.duplicate(0)
+	if visual:
+		ground.add_child(visual)
+		var pose:=source.global_transform
+		pose.origin.y+=delta
+		visual.global_transform=pose
+		var record:Dictionary={"source":source,"visual":visual,"delta":delta,"id":id}
+		landmark_visuals.append(record)
+		if source.get_parent() in g.city.hands:landmark_clocks.append(record)
+	for child in source.get_children():
+		if child is Node3D:copy_landmark_meshes(child,delta,id)
+
+func sync_landmark_clocks()->void:
+	for record in landmark_clocks:
+		if not is_instance_valid(record.source) or not is_instance_valid(record.visual):continue
+		var pose:Transform3D=record.source.global_transform
+		pose.origin.y+=float(record.delta)
+		record.visual.global_transform=pose
 
 # Nearby detailing shares one mesh. Distant blocks retain their OSM silhouettes.
 var buildings_by_cell:Dictionary={}
